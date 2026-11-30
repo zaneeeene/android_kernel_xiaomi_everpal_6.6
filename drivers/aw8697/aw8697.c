@@ -1752,7 +1752,8 @@ static void aw8697_rtp_work_routine(struct work_struct *work)
 			release_firmware(rtp_file);
 		} else  {
 			vfree(aw8697_rtp);
-			aw8697_rtp = vmalloc(aw8697->ram.base_addr >> 2);
+			aw8697_rtp = vmalloc(struct_size(aw8697_rtp, data,
+						aw8697->ram.base_addr >> 2));
 			if (!aw8697_rtp) {
 				pr_err("%s: error allocating memory\n", __func__);
 				pm_relax(aw8697->dev);

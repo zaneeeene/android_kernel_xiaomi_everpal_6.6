@@ -167,12 +167,13 @@ int create_rb(void)
 	int32_t tail;
 	int32_t head;
 	grb = kzalloc(sizeof(struct rb), GFP_KERNEL);
-	if (grb == NULL) {
-		goto err;;
-	}
+	if (!grb)
+		return -ENOMEM;
 	grb->gbuffer = kzalloc(BUFFER_SIZE, GFP_KERNEL);
-	if (grb->gbuffer == NULL) {
-		goto err;
+	if (!grb->gbuffer) {
+		kfree(grb);
+		grb = NULL;
+		return -ENOMEM;
 	}
 
 	rb_init();
@@ -183,12 +184,6 @@ int create_rb(void)
 	grb->aval_size = get_free_size(tail, head);
 
 	return 0;
-err:
-	if (grb)
-		kfree(grb);
-	if (grb->gbuffer)
-		kfree(grb->gbuffer);
-	return  -EPERM;
 }
 
 void rb_init(void)

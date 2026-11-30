@@ -60,6 +60,10 @@ destination Git tree IDs; it retains real source and Kconfig contents. Regressio
 checks cover source identity rejection, old-target rejection, linked dependencies,
 preservation of out-of-scope links and idempotence. See [PROVENANCE.md](PROVENANCE.md).
 
+The next BSP diagnostic run is
+[46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870),
+with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
+
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
 
