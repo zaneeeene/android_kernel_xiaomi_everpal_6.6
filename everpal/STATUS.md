@@ -97,9 +97,15 @@ revision `5b12ee78e2bc27ea23536014a0fe8f33aba104c8`. Serial host checks pass,
 including reproduction of the previous source's incorrect empty-read count.
 Their full module check is
 [run 46532600520](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46532600520)
-at tooling revision `45ff9760c1fed3fb2ebb64e87b7393e64442fae6`, with a completion
-watcher active. This is separate from the earlier passing allocation-fix build;
-concurrency, firmware, ioctl, device lifetime and hardware streaming remain open.
+passed at tooling revision `45ff9760c1fed3fb2ebb64e87b7393e64442fae6`, including
+the serial host checks, compilation, modpost and module linking. Logs and
+diagnostics are preserved under `evidence/aw8697-module-link-4/` and alongside it.
+Additional sysfs changes now delay EOF until final bytes are accepted, wake the
+prefill worker on each chunk, reject excessive periods and return partial
+progress on interrupted writes. The expanded host checks pass and reproduce the
+previous premature-EOF failure; full module compilation of these later changes
+is still pending. Concurrency, firmware, ioctl, device lifetime and hardware
+streaming remain open.
 
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.

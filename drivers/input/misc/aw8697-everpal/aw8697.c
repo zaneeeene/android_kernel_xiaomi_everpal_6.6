@@ -4132,14 +4132,16 @@ static ssize_t aw8697_custom_wave_store(struct device *dev,
 {
 	struct aw8697 *aw8697 = dev_get_drvdata(dev);
 	unsigned long  buf_len, period_size, offset;
+	bool end_of_stream;
 	int ret;
 	period_size = (aw8697->ram.base_addr >> 2);
 	offset = 0;
 	pr_debug("write size %zu, period size %lu", count, period_size);
 	if (!period_size)
 		return -EAGAIN;
-	if (count % period_size || count < period_size)
-		rb_end();
+	if (period_size > (unsigned long)get_rb_max_size())
+		return -EMSGSIZE;
+	end_of_stream = count % period_size || count < period_size;
 	atomic_set(&aw8697->is_in_write_loop, 1);
 
 	while (count > 0) {
@@ -4147,14 +4149,19 @@ static ssize_t aw8697_custom_wave_store(struct device *dev,
 		ret = write_rb(buf + offset,  buf_len);
 		if (ret < 0)
 			goto exit;
-		count -= buf_len;
-		offset += buf_len;
+		count -= ret;
+		offset += ret;
+		wake_up_interruptible(&aw8697->stop_wait_q);
 	}
+	if (end_of_stream)
+		rb_end();
 	ret = offset;
 exit:
 	atomic_set(&aw8697->is_in_write_loop, 0);
 	wake_up_interruptible(&aw8697->stop_wait_q);
 	pr_debug(" return size %d", ret);
+	if (offset)
+		return offset;
 	return ret;
 }
 
