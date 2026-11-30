@@ -1,0 +1,47 @@
+{
+  "ack": {
+    "url": "https://github.com/aosp-mirror/kernel_common.git",
+    "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+    "tag": "android15-6.6-2024-08_r4"
+  },
+  "stock": {
+    "url": "https://github.com/Xiaomi-MT6833/kernel_xiaomi_evergo.git",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+    "branch": "R"
+  },
+  "addster": {
+    "url": "https://github.com/Addster09/android_kernel_xiaomi_mt6833.git",
+    "revision": "e58a753a0ee7a716323a19850c5ec8f7ce317f62",
+    "branch": "seventeen"
+  },
+  "xiaomi_dev": {
+    "url": "https://github.com/xiaomi-mt6833-dev/kernel_xiaomi_mt6833.git",
+    "revision": "9eece662e12ebf912fbdd8d228d78ba82bd38cba",
+    "branch": "lineage-23.2"
+  },
+  "oneplus": {
+    "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_mt6833.git",
+    "revision": "f0266cf4f62898afe94125407f9ed3197ff1937b",
+    "branch": "oneplus/mt6833_t_13.0_N300"
+  },
+  "camellia": {
+    "url": "https://github.com/SantiPT007/kernel_xiaomi_mt6833.git",
+    "revision": "24cc801b33e079197e4014aa82d426a53499e505",
+    "branch": "camellia-6.6",
+    "bsp_import": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "alps_parent": "1011832d18b5cd44a9d76449f1b61637bbec42ce"
+  },
+  "oppo_kernel_provenance": {
+    "url": "https://github.com/oppo-source/android_kernel_oppo_mt6833.git",
+    "branch": "oppo/mt6833_v_15.0.0",
+    "status": "revision resolved independently; full subtree equivalence audit pending",
+    "revision": "90ec041f3559aa0900f08d54e01d871392bb2f18",
+    "tree": "96357121f75bf99b50798ff86ede163f96c1c2fd"
+  },
+  "oppo_modules_provenance": {
+    "url": "https://github.com/oppo-source/android_kernel_modules_oppo_mt6833.git",
+    "status": "revision resolved independently; full subtree equivalence audit pending",
+    "revision": "fd665efc22338844f8331b71eb3c775f563029f9",
+    "tree": "437551bf0fd802011a4760cb0d53960cad5dd35a"
+  }
+}
