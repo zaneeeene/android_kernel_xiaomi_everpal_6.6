@@ -90,6 +90,11 @@ SCP sensors, UFS/RPMB, encryption, USB, NFC/eSE, IR, video codecs, DRM/Widevine,
 SELinux enforcing, suspend/resume, wake sources and long-term stability on
 stock and each target port ROM. 4.14 vendor modules are not ABI-compatible
 with 6.6; rebuild from source and establish correct early loading order.
+The pinned BSP and stock sensor headers also differ in OIS, secondary gyro,
+elliptic-fusion and sensor limits; the BSP lacks stock's secondary SAR type.
+The Nanohub compile-guard correction preserves optional feature definitions but
+does not establish SCP/HAL event ABI compatibility. See [BSP-BUILD.md](BSP-BUILD.md)
+and its reproducible comparison before enabling runtime sensor testing.
 
 ## RELEASE-001
 

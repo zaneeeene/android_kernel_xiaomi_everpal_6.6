@@ -55,18 +55,53 @@ The next run also records phase exit codes and Image presence in
 phase-results.json. Coverage remains a failing phase until all required target
 symbols and exact hardware lists are satisfied.
 
-## Open compiler blockers
+## Follow-up validation
 
-- Camera CONFIG_MACH_CAMERA_MT6833 is unset in the resolved diagnostic config.
-  Its Makefile uses that selector to choose MT6833 platform paths. The fallback
-  seninf directory lacks seninf_impl.c, and its object list also names an invalid
-  ../../common path. Confirm the intended camera Kconfig and source layout before
-  modifying platform selection. Do not replace the target's exact sensor list
-  with the OPPO diagnostic sensors.
-- Nanohub references ID_PALM_DETECT, ID_BACK_TAP_DETECT and ID_ROTATION_DETECT
-  without matching definitions. Establish their ABI against the matching SCP
-  firmware/header sources; inventing numeric IDs or accepting clang's suggested
-  unrelated enum names would change sensor semantics.
+[Run 46527242016](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46527242016)
+tests the header/build-path patch and phase-result recording at orchestration
+`db9978d82984b26ce1633220dab3e8b22609e9e5`. A completion watcher is active.
+It predates the camera-selector and Nanohub guard changes below; do not count it
+as validation of those changes.
+
+Further investigation preserved pinned source excerpts and blob IDs under
+`evidence/bsp-platform-audit/`, with a source manifest in sources.json.
+
+- The camera Kconfig declares MACH_CAMERA_MT6833, but the published overlay does
+  not set it. Both camera Makefiles test for y, then select mt6853 with derived
+  platform mt6833 and project k6833v1_64. The existing camera_hw_mt6833 and
+  seninf_mt6833 directories contain their implementation files. The additional
+  `configs/mt6833-diagnostic.config` enables that selector explicitly. Host GNU
+  make checks confirm selection of both real implementation objects and removal
+  of the invalid fallback seninf object paths. The OPPO diagnostic sensor list
+  remains diagnostic; the required everpal list remains unchanged.
+- The Nanohub IDs are present in hf_sensor_type.h **only inside**
+  CONFIG_OPLUS_FEATURE_SENSOR_ALGORITHM. The switch cases lacked that guard,
+  while the diagnostic config leaves the feature disabled. The additional
+  `patches/bsp-nanohub-feature-guards.patch` matches those cases to their existing
+  header condition. No enum values or Kconfig feature selections change. When
+  the feature is enabled all three cases remain available. The standard gesture
+  cases remain available in both configurations.
+
+`TMPDIR=<temporary-directory> python3 scripts/test-bsp-platform.py` applies both
+patches to pinned excerpts, reproduces the original disabled-feature compiler
+failure, verifies event payloads with the feature enabled/disabled, and exercises
+actual camera Makefile selection. All three host tests passed. A subsequent
+runner build must still compile the full affected source with Android clang.
+
+## Open integration blockers
+
+- Compiled enum comparison finds seven differences among 114 shared constants
+  between the BSP header with the OPPO algorithm disabled and the Xiaomi stock
+  header. In particular ID_OIS is 72 versus 74, ID_GYRO_SECONDARY is 73 versus
+  75, and SENSOR_TYPE_ELLIPTIC_FUSION is 120 versus 77. Stock also defines a
+  secondary SAR sensor that this BSP header lacks. The report is
+  `evidence/bsp-platform-audit/sensor-enum-comparison.json`, reproducible with
+  `TMPDIR=<temporary-directory> python3 scripts/compare-sensor-enums.py`.
+  Establish mappings, event layouts and sensor limits against the actual everpal
+  SCP firmware and vendor HAL. The compile guard does not resolve that ABI.
+- Camera selector checks establish source selection, not everpal sensor, EEPROM,
+  power sequence, GPIO, firmware or HAL compatibility. The actual everpal camera
+  variants still require implementation and validation.
 - The source path fixes may expose further API, warning or linkage failures.
   None has been declared fixed by a patch application check alone.
 - Vendor, GPU and connectivity coverage, full module symbols/signatures and

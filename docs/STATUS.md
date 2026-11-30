@@ -71,8 +71,14 @@ The subsequent BSP diagnostic run was
 [46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870),
 with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
 All 43 link repairs completed. Header/build-path corrections and the camera
-Makefile correction are staged for another diagnostic run; open camera-platform
-and Nanohub ABI issues remain documented in [BSP-BUILD.md](BSP-BUILD.md).
+Makefile correction are being checked by
+[run 46527242016](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46527242016)
+at orchestration `db9978d82984b26ce1633220dab3e8b22609e9e5`; its completion
+watcher is active. That run predates the additional MT6833 camera selector and
+Nanohub feature-guard changes. Three host regression tests passed for these
+additional changes, but their full runner compilation remains pending.
+The sensor ABI comparison also found seven differing shared constants against
+Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 
 AW8697 allocation fixes at `8b77136` have a new
 [module-link check 46519180941](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46519180941).

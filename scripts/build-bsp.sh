@@ -19,15 +19,18 @@ clang --version > "$out/compiler.txt"
 git -C "$kernel" rev-parse HEAD > "$out/source-revision.txt"
 python3 "$root/scripts/prepare-bsp-layout.py" "$kernel" > "$out/layout-repairs.json"
 git -C "$kernel" diff --binary > "$out/layout-repairs.patch"
-git -C "$kernel" apply --check "$root/patches/bsp-build-paths.patch"
-git -C "$kernel" apply "$root/patches/bsp-build-paths.patch"
+for patch in bsp-build-paths.patch bsp-nanohub-feature-guards.patch; do
+    git -C "$kernel" apply --check "$root/patches/$patch"
+    git -C "$kernel" apply "$root/patches/$patch"
+done
 git -C "$kernel" diff --binary > "$out/build-repairs.patch"
 make "${args[@]}" gki_defconfig 2>&1 | tee "$out/config.log"
 bash "$kernel/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" \
     "$kernel/$dm/arch/arm64/configs/mgk_64_k66_defconfig" \
     "$kernel/$dm/kernel/configs/mt6833_overlay.config" \
     "$kernel/$dm/kernel/configs/sign.config" \
-    "$kernel/$dm/kernel/configs/userdebug.config" 2>&1 | tee -a "$out/config.log"
+    "$kernel/$dm/kernel/configs/userdebug.config" \
+    "$root/configs/mt6833-diagnostic.config" 2>&1 | tee -a "$out/config.log"
 cp "$out/.config" "$out/requested.config"
 make "${args[@]}" olddefconfig 2>&1 | tee -a "$out/config.log"
 cp "$out/.config" "$out/resolved.config"
@@ -36,7 +39,7 @@ coverage_status=0
 kernel_status=0
 device_modules_status=0
 python3 "$root/scripts/check-config.py" "$out/.config" > "$out/everpal-coverage.log" 2>&1 || coverage_status=$?
-# Compile the published BSP configuration as-is to collect real failures.
+# Compile the published BSP configuration with explicit diagnostic corrections.
 # This build is diagnostic and retains all selected vendor drivers.
 make "${args[@]}" -k -j"$jobs" Image modules 2>&1 | tee "$out/build-kernel.log" || kernel_status=$?
 if [[ -s $out/Module.symvers ]]; then

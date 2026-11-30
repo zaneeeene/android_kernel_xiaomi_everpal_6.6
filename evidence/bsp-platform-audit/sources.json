@@ -1,0 +1,176 @@
+[
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/core/hf_sensor_type.h",
+    "blob": "d99c47f122d4e4a2218f3dc128d5fefd2ecd5208",
+    "matches": [
+      "\tSENSOR_TYPE_ROTATION_DETECT=88,",
+      "\tSENSOR_TYPE_BACK_TAP_DETECT=89,",
+      "\tSENSOR_TYPE_PALM_DETECT = 91,",
+      "\tSENSOR_TYPE_BACK_TAP_DETECT,",
+      "\tSENSOR_TYPE_ROTATION_DETECT,",
+      "\tSENSOR_TYPE_SENSOR_MAX,",
+      "\tID_BACK_TAP_DETECT = SENSOR_TYPE_BACK_TAP_DETECT - ID_OFFSET,",
+      "\tID_ROTATION_DETECT = SENSOR_TYPE_ROTATION_DETECT - ID_OFFSET,",
+      "\tID_PALM_DETECT = SENSOR_TYPE_PALM_DETECT - ID_OFFSET,",
+      "        ID_VIRTUAL_SENSOR_MAX,    // virtual sensor end",
+      "\tID_SENSOR_MAX,"
+    ]
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/core/oplus_sensor.h",
+    "blob": "6b4fddb5770a1314b16c90544cea1df76e38faab",
+    "matches": [
+      "#include <linux/types.h>"
+    ]
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/core/hf_manager.h",
+    "blob": "13833abef242963fa3c8cc73ad4ab99c003250ce",
+    "matches": [
+      "#include <linux/hrtimer.h>",
+      "#include <linux/interrupt.h>",
+      "#include <linux/kthread.h>",
+      "#include <linux/ioctl.h>",
+      "#include <linux/types.h>",
+      "#include \"hf_sensor_type.h\"",
+      "#include \"hf_sensor_io.h\"",
+      "\tstruct sensor_state state[SENSOR_TYPE_SENSOR_MAX];",
+      "\tint64_t last_time_stamp[SENSOR_TYPE_SENSOR_MAX];",
+      "\tstruct sensor_state request[SENSOR_TYPE_SENSOR_MAX];"
+    ]
+  },
+  {
+    "label": "camellia",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "24cc801b33e079197e4014aa82d426a53499e505",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/core/hf_sensor_type.h",
+    "blob": "2d0d105018fe90b835cc9bc8bcf0845a745e9884",
+    "matches": [
+      "\tSENSOR_TYPE_BACK_TAP_DETECT,",
+      "\tSENSOR_TYPE_ROTATION_DETECT,",
+      "\tSENSOR_TYPE_SENSOR_MAX,",
+      "\tID_SENSOR_MAX,"
+    ]
+  },
+  {
+    "label": "stock",
+    "repo": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+    "path": "drivers/misc/mediatek/sensor/2.0/core/hf_sensor_type.h",
+    "blob": "ba1e4240510be7d2bb4c07a04e5c8515153383e8",
+    "matches": [
+      "\tSENSOR_TYPE_SENSOR_MAX,",
+      "\tID_SENSOR_MAX,"
+    ]
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/seninf_mt6833/Makefile",
+    "blob": "26d8304dc3d8465c83b3b206b2dcd3b7e51dcc4f",
+    "matches": [
+      "imgsensor_isp6s_mon-objs += \\"
+    ]
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6833v1_64/Makefile",
+    "blob": "80bb83b59253900dc27a6109e648efb6c05c42ce",
+    "matches": []
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/Makefile",
+    "blob": "33084db1fd3f7fa77924ba4425c79657c53025db",
+    "matches": [
+      "MTK_PLATFORM := isp4_t",
+      "ifeq ($(CONFIG_MACH_CAMERA_MT6877),y)",
+      "MTK_PLATFORM := mt6853",
+      "ifeq ($(CONFIG_MACH_CAMERA_MT6833),y)",
+      "MTK_PLATFORM := mt6853",
+      "obj-$(CONFIG_MTK_IMGSENSOR_ISP6S_MON) += mt6853/"
+    ]
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/Makefile",
+    "error": "gh: Not Found (HTTP 404)"
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_hw_mt6833/imgsensor_cfg_table.c",
+    "blob": "c3213b69861c0b2b21371306168b9aa69d4ef549",
+    "matches": []
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/seninf_mt6833/seninf_impl.c",
+    "blob": "e7b70a32310ee51b700a8fc76951d14b3d5674d7",
+    "matches": [
+      "#include \"seninf.h\"",
+      "\t\t\tunsigned int camsv_tg_offset, struct SENINF *pseninf)",
+      "\tcam_reg_data = SENINF_RD32(pseninf->pseninf_base[0] + cam_tg_offset);",
+      "\tsv_reg_data = SENINF_RD32(pseninf->pseninf_base[0] + camsv_tg_offset);",
+      "\t\tcam_tg_offset, SENINF_RD32(pseninf->pseninf_base[0] + cam_tg_offset),",
+      "\t\tcamsv_tg_offset, SENINF_RD32(pseninf->pseninf_base[0] + camsv_tg_offset));",
+      "\tSENINF_WR32(pseninf->pseninf_base[0] + cam_tg_offset, sv_reg_data);",
+      "\tSENINF_WR32(pseninf->pseninf_base[0] + camsv_tg_offset, cam_reg_data);",
+      "\t\tcam_tg_offset, SENINF_RD32(pseninf->pseninf_base[0] + cam_tg_offset),",
+      "\t\tcamsv_tg_offset, SENINF_RD32(pseninf->pseninf_base[0] + camsv_tg_offset));",
+      "static MINT32 __do_swap(unsigned int tg_src, unsigned int tg_dest, struct SENINF *pseninf)",
+      "\t\tSENINF_CAM_MUX0_OPT + (tg_dest * 4), pseninf);",
+      "\t\tSENINF_CAM_MUX0_CHK_CTL_0 + (tg_dest * 0x10), pseninf);",
+      "\t\tSENINF_CAM_MUX0_CHK_CTL_1 + (tg_dest * 0x10), pseninf);",
+      "\t\t\tSENINF_RD32(pseninf->pseninf_base[0] + cam_mux_ctrl_addr_offset),",
+      "\t\t\tSENINF_RD32(pseninf->pseninf_base[0] + sv_mux_ctrl_addr_offset));",
+      "\t\t\tSENINF_RD32(pseninf->pseninf_base[0] + cam_mux_ctrl_addr_offset);",
+      "\t\t\t\tSENINF_RD32(pseninf->pseninf_base[0] + sv_mux_ctrl_addr_offset);",
+      "\t\tSENINF_WR32(pseninf->pseninf_base[0]",
+      "\t\t\t\tpseninf->pseninf_base[0] + sv_mux_ctrl_addr_offset);",
+      "\t\tSENINF_WR32(pseninf->pseninf_base[0] + sv_mux_ctrl_addr_offset, sv_mux_ctrl_value);",
+      "\t\t\tSENINF_RD32(pseninf->pseninf_base[0] + cam_mux_ctrl_addr_offset),",
+      "\t\t\tSENINF_RD32(pseninf->pseninf_base[0] + sv_mux_ctrl_addr_offset));",
+      "extern MINT32 _switch_tg_for_stagger(unsigned int cam_tg, struct SENINF *pseninf)",
+      "\t\t\t\tp_cache->swap_cam_mux_dest[i], pseninf);",
+      "extern MINT32 _seninf_set_tg_for_switch(unsigned int cam_tg_src, unsigned int cam_tg_dest)",
+      "extern MINT32 _seninf_irq(MINT32 Irq, void *DeviceId, struct SENINF *pseninf)",
+      "\tpr_debug(\"seninf crc/ecc erorr irq 0x%08x 0x%08x 0x%08x 0x%08x 0x%08x 0x%08x\\n\",",
+      "\tSENINF_RD32(pseninf->pseninf_base[0] + 0x0Ac8),",
+      "\tSENINF_RD32(pseninf->pseninf_base[1] + 0x0Ac8),",
+      "\tSENINF_RD32(pseninf->pseninf_base[2] + 0x0Ac8),",
+      "\tSENINF_RD32(pseninf->pseninf_base[3] + 0x0Ac8),",
+      "\tSENINF_RD32(pseninf->pseninf_base[4] + 0x0Ac8),",
+      "\tSENINF_RD32(pseninf->pseninf_base[5] + 0x0Ac8));"
+    ]
+  },
+  {
+    "label": "bsp",
+    "repo": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/misc/mediatek/Kconfig",
+    "blob": "0f13dbf1f3712b7f64bdaf581ff9cc1d6d163e02",
+    "matches": [
+      "\t  If the macro is enabled, compile the mt6853 related code."
+    ]
+  }
+]
