@@ -75,9 +75,14 @@ Logs, resolved configuration and exact repair patches are preserved under that
 evidence directory, with the Actions step log alongside it.
 
 [Run 46531919152](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46531919152)
-now tests orchestration `ae8768df0243e104e0c9735a4472016b16223c6b`, including
-the camera selector, Nanohub guards and host regression checks below. Its
-completion watcher is active; the full compilation result remains pending.
+tested orchestration `ae8768df0243e104e0c9735a4472016b16223c6b`, including
+the camera selector, Nanohub guards and host regression checks below. The host
+checks and compilation passed, reaching device-module modpost. The overall
+result remains **failure**: modpost found unresolved symbols and a section
+mismatch, and the required-everpal coverage check still failed. Evidence is
+preserved under `evidence/bsp-diagnostics-5/` and in the adjacent Actions log.
+Phase results are coverage 1, kernel/core modules 0, device modules 2, Image
+present. A complete device-module link has not passed.
 
 Further investigation preserved pinned source excerpts and blob IDs under
 `evidence/bsp-platform-audit/`, with a source manifest in sources.json.
@@ -102,7 +107,42 @@ Further investigation preserved pinned source excerpts and blob IDs under
 patches to pinned excerpts, reproduces the original disabled-feature compiler
 failure, verifies event payloads with the feature enabled/disabled, and exercises
 actual camera Makefile selection. All three host tests passed. A subsequent
-runner build must still compile the full affected source with Android clang.
+runner build 46531919152 also compiled the affected sources with Android clang.
+
+## Modpost blockers from run 46531919152
+
+- `get_eng_version`, `get_project`, `get_PCB_Version` and `is_project` are
+  unresolved in charging, battery, keypad, display and modem modules. Modpost
+  prints only ten reports by default and says ten more were suppressed. The
+  printed reports are symbol/module pairs, not ten unique missing functions.
+- The real MediaTek provider exists in
+  `vendor/oplus/kernel/system/oplus_project/gki_mtk/oplus_project.c` and exports
+  all four functions. Its parent Makefiles require OPLUS_FEATURE_OPROJECT, which
+  is unset in this diagnostic configuration. The external device-module Kbuild
+  also does not traverse the vendor system project-provider directory. Enabling
+  a Kconfig symbol alone does not demonstrate provider compilation or linkage.
+- That provider reads an `oplus_project` DT node and OPPO CDT properties such as
+  nProject, nPCB and eng_version. They have not been mapped to everpal bootloader
+  data or device-tree bindings. Preserve genuine everpal revision detection and
+  policy rather than supply constant-return functions to satisfy modpost.
+- Source audit of `vendor/oplus/kernel/charger/oplus_charger.c` shows engineering
+  version affects charging current, low-temperature limits, charge timeout and
+  high-temperature shutdown paths. This dependency needs real board/policy work.
+  The v1/oplus_charger.c path is a symlink; the evidence manifest records its
+  link blob and the canonical target blob separately.
+- The section mismatch is in `oplus_gpio`: module cleanup is annotated __init.
+  `patches/bsp-modpost-diagnostics.patch` changes oplus_gpio_exit to __exit so
+  module unload code is retained in the proper section. The same patch raises
+  MAX_UNRESOLVED_REPORTS from 10 to 1000 for the next diagnostic run. It changes
+  reporting only; unresolved symbols and section checks remain fatal.
+
+Pinned source files and exact blob identities are preserved under
+`evidence/bsp-modpost-audit/`. The patch applies cleanly to those exact source
+files; full runner validation is
+[run 46536694329](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46536694329)
+at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`. Its completion
+watcher is active and its result remains pending. No driver selection was
+removed and no project-info stub was added.
 
 ## Open integration blockers
 
