@@ -11,6 +11,11 @@ identified from stock configuration and device tree, then checked after
 olddefconfig. Keep failing compiler diagnostics; do not disable failing drivers
 to make a green build. Build all selected modules, GPU and connectivity stacks,
 and verify symbol dependencies and signatures before packaging.
+The unchanged generic ACK Image/modules and the adapted AW8697 full module
+link have passed; the latter used CONFIG_CFI_CLANG=y. BSP diagnostics still
+stop during configuration at inherited vendor-link defects. Audited repairs and
+their limits are tracked in [PROVENANCE.md](PROVENANCE.md). No BSP compile or
+everpal device result has passed yet.
 
 ## BOARD-001: board device trees
 
@@ -19,6 +24,9 @@ i2c3. Preserve both variants. Stock references <evergreen/cust.dtsi>, but the
 published R source tree has no such file: establish the intended equivalent
 from the newer listed Xiaomi trees and compare DWS pin definitions. The stock
 overlay syntax and 4.14 phandles cannot simply be appended to a 6.6 DTB.
+The stock evergreen DWS source has now been found under `dws/mt6853`; its 24
+setting differences from evergo are recorded in [BOARD.md](BOARD.md). The missing
+generated include and 6.6 binding conversion still need to be resolved.
 Audit reserved memory, TEE/ATF ABI, clocks, pinctrl, regulators, UFS, DTBO symbols,
 and bootloader-provided properties before first boot.
 

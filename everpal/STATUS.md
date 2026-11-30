@@ -1,0 +1,91 @@
+# Verified progress and next actions
+
+## Source authority
+
+Use SantiPT007/kernel_xiaomi_mt6833, `camellia-6.6` at
+`24cc801b33e079197e4014aa82d426a53499e505`, as the Camellia reference.
+The independently checked OPPO ancestry and source mappings are documented in
+[PROVENANCE.md](PROVENANCE.md). Camellia board configuration is not everpal
+hardware evidence.
+
+## Completed checks
+
+- Generic ACK [run 46508538746](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46508538746)
+  passed the unchanged GKI Image and modules build with pinned Android clang
+  r510928. Artifact `ack-baseline-1` contains configuration, compiler identity,
+  exported symbols and the generic Image. Its log is preserved in
+  `evidence/ack-baseline-46508538746.log`. This Image has no everpal board port.
+- BSP import [run 46508613087](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46508613087)
+  published branch `mt6833-bsp` at
+  `4d671a384c087dd68f83b20ea251570c43b4ef27`. A separate Git tree comparison
+  confirms every original Santi BSP root entry is unchanged, with only the
+  `everpal` metadata directory added.
+- AW8697 [run 46511194150](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46511194150)
+  compiled both source objects and their composite object at porting revision
+  `5155fcb`. The preceding falsely green job is preserved as failure evidence.
+- AW8697 [run 46513437458](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46513437458)
+  passed full module compilation, modpost and linking with the exact baseline
+  configuration and Android clang. `CONFIG_CFI_CLANG=y` and `CONFIG_WERROR=y`;
+  BTF was skipped because vmlinux was unavailable. Runtime, signatures and
+  hardware validation remain open. See [AW8697.md](AW8697.md) for evidence.
+- The adapted haptic source is available in the full kernel fork on branch
+  [`everpal-aw8697`](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/tree/everpal-aw8697),
+  commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
+  `drivers/input/misc/aw8697-everpal`. It is staged for external module
+  validation and is not wired into the device configuration yet.
+- The required-config checker accepts complete coverage and rejects a missing
+  haptic symbol or disabled SC8551 symbol. This checks configuration only.
+
+## BSP diagnostic failure and follow-up
+
+[Run 46511544986](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46511544986)
+failed before compilation: the imported charger link
+`kernel_device_modules-6.6/drivers/power/oplus` still points one directory above
+the flattened kernel root. `scripts/prepare-bsp-layout.py` repairs only tracked
+dangling links with that exact relocation when their real vendor source exists
+inside the checkout. It preserves driver selections and emits a JSON audit plus
+Git patch with the next diagnostic build. Synthetic checks verified the repair,
+preservation of valid/out-of-scope/missing links, and idempotence.
+
+AW8697's first module-link attempt, run 46513079740, stopped before compilation
+because wildcard artifact downloads add a directory named after the artifact.
+The workflow now downloads the exact baseline artifact name directly.
+
+[BSP run 46513511566](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46513511566)
+repaired 41 relocated links, then failed before compilation at the fingerprint
+Kconfig include. Two source defects also exist in the original OPPO repository:
+the fingerprint link names absent `non_uff_drivers`, and a DFR include link has
+the wrong relative path. The repair now has explicit exceptions with verified
+destination Git tree IDs; it retains real source and Kconfig contents. Regression
+checks cover source identity rejection, old-target rejection, linked dependencies,
+preservation of out-of-scope links and idempotence. See [PROVENANCE.md](PROVENANCE.md).
+
+The next BSP diagnostic run is
+[46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870),
+with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
+
+AW8697 allocation fixes at `8b77136` have a new
+[module-link check 46519180941](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46519180941).
+The earlier pass applies to the driver before these fixes; the new result is
+pending. The allocation audit and remaining streaming issues are in
+[AW8697.md](AW8697.md).
+
+The diagnostic BSP run is expected to expose missing everpal coverage; neither
+that check nor a generic ACK build establishes an everpal kernel.
+
+## Next actions
+
+1. Preserve ACK/BSP compiler diagnostics and fix failures without disabling
+   required functionality. Build and link vendor, GPU and connectivity modules.
+2. Complete AW8697 firmware/open-file/remove lifetime, misc ioctl ABI and
+   ringbuffer synchronization before hardware use; repeat module-link validation
+   after driver changes, then verify loading, signatures and runtime CFI behavior.
+3. Resolve evergreen generated pinctrl include using the stock
+   `drivers/misc/mediatek/dws/mt6853/evergreen.dws` now preserved locally.
+   [BOARD.md](BOARD.md) records all 24 changed XML settings against evergo and
+   the remaining generator/binding validation. The pinned newer Xiaomi DTS
+   directories did not supply evergreen at the stock path.
+4. Continue the board/subsystem work in [UNRESOLVED.md](UNRESOLVED.md).
+
+No everpal 6.6 boot, runtime test, flashable image or release is available.
+Full kernel checkouts stay on runners; local work remains compact.
