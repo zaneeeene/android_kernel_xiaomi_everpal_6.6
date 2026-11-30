@@ -1,0 +1,53 @@
+name: MT6833 BSP diagnostics
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Import MT6833 BSP']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  compile:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout BSP staging branch (runner only)
+        uses: actions/checkout@v4
+        with:
+          ref: mt6833-bsp
+          path: kernel
+          persist-credentials: false
+      - name: Read port orchestration
+        uses: actions/checkout@v4
+        with:
+          repository: zaneeeene/everpal-6.6-porting
+          ref: 3d6a6f0c5ee835a41433ee1d10ff2eda3209710c
+          path: porting
+          persist-credentials: false
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Obtain pinned Android clang r510928
+        run: |
+          mkdir -p toolchain
+          curl --fail --location --retry 3 https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz -o toolchain/clang.tar.gz
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Compile published BSP configuration and audit everpal coverage
+        env:
+          JOBS: '4'
+        run: bash porting/scripts/build-bsp.sh kernel out/mt6833
+      - name: Preserve resolved configuration and compiler failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt6833-diagnostics-${{ github.run_number }}
+          if-no-files-found: error
+          path: |
+            out/mt6833/*.log
+            out/mt6833/*.txt
+            out/mt6833/*.config
+            out/mt6833/Module.symvers
+            out/mt6833/modules.order
