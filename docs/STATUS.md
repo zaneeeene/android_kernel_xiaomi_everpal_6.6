@@ -37,6 +37,11 @@ hardware evidence.
   `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat module build passed.
 - The required-config checker accepts complete coverage and rejects a missing
   haptic symbol or disabled SC8551 symbol. This checks configuration only.
+- [BSP diagnostic run 46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870)
+  completed configuration and compiled the kernel Image and core modules.
+  Its overall result failed: required everpal coverage is incomplete, and the
+  separate device-module compilation found header, camera Makefile and sensor
+  identifier errors. [BSP-BUILD.md](BSP-BUILD.md) records the phase evidence.
 
 ## BSP diagnostic failure and follow-up
 
@@ -62,9 +67,12 @@ destination Git tree IDs; it retains real source and Kconfig contents. Regressio
 checks cover source identity rejection, old-target rejection, linked dependencies,
 preservation of out-of-scope links and idempotence. See [PROVENANCE.md](PROVENANCE.md).
 
-The next BSP diagnostic run is
+The subsequent BSP diagnostic run was
 [46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870),
 with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
+All 43 link repairs completed. Header/build-path corrections and the camera
+Makefile correction are staged for another diagnostic run; open camera-platform
+and Nanohub ABI issues remain documented in [BSP-BUILD.md](BSP-BUILD.md).
 
 AW8697 allocation fixes at `8b77136` have a new
 [module-link check 46519180941](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46519180941).

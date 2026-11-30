@@ -12,12 +12,16 @@ jobs=${JOBS:-4}
 [[ $jobs =~ ^[1-9][0-9]*$ ]] || exit 2
 args=(-C "$kernel" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1
       KCONFIG_EXT_PREFIX="$dm/" DEVICE_MODULES_REL_DIR="$dm"
-      DEVICE_MODULES_PATH="$kernel/$dm"
+       DEVICE_MODULES_PATH="$kernel/$dm"
+       KERNEL_SRC="$kernel"
       "DEVCIE_MODULES_INCLUDE=-I$kernel/$dm/include")
 clang --version > "$out/compiler.txt"
 git -C "$kernel" rev-parse HEAD > "$out/source-revision.txt"
 python3 "$root/scripts/prepare-bsp-layout.py" "$kernel" > "$out/layout-repairs.json"
 git -C "$kernel" diff --binary > "$out/layout-repairs.patch"
+git -C "$kernel" apply --check "$root/patches/bsp-build-paths.patch"
+git -C "$kernel" apply "$root/patches/bsp-build-paths.patch"
+git -C "$kernel" diff --binary > "$out/build-repairs.patch"
 make "${args[@]}" gki_defconfig 2>&1 | tee "$out/config.log"
 bash "$kernel/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" \
     "$kernel/$dm/arch/arm64/configs/mgk_64_k66_defconfig" \
@@ -28,14 +32,30 @@ cp "$out/.config" "$out/requested.config"
 make "${args[@]}" olddefconfig 2>&1 | tee -a "$out/config.log"
 cp "$out/.config" "$out/resolved.config"
 status=0
-python3 "$root/scripts/check-config.py" "$out/.config" > "$out/everpal-coverage.log" 2>&1 || status=1
+coverage_status=0
+kernel_status=0
+device_modules_status=0
+python3 "$root/scripts/check-config.py" "$out/.config" > "$out/everpal-coverage.log" 2>&1 || coverage_status=$?
 # Compile the published BSP configuration as-is to collect real failures.
 # This build is diagnostic and retains all selected vendor drivers.
-make "${args[@]}" -k -j"$jobs" Image modules 2>&1 | tee "$out/build-kernel.log" || status=1
+make "${args[@]}" -k -j"$jobs" Image modules 2>&1 | tee "$out/build-kernel.log" || kernel_status=$?
 if [[ -s $out/Module.symvers ]]; then
-    make "${args[@]}" -k -j"$jobs" M="$dm" modules 2>&1 | tee "$out/build-device-modules.log" || status=1
+    make "${args[@]}" -k -j"$jobs" M="$dm" modules 2>&1 | tee "$out/build-device-modules.log" || device_modules_status=$?
 else
     echo 'Device-module link validation blocked: kernel Module.symvers missing.' > "$out/build-device-modules.log"
+    device_modules_status=1
+fi
+python3 - "$out" "$coverage_status" "$kernel_status" "$device_modules_status" <<'PY'
+import json
+from pathlib import Path
+import sys
+out = Path(sys.argv[1])
+results = dict(zip(('everpal_coverage', 'kernel_image_and_core_modules',
+                   'device_modules'), map(int, sys.argv[2:])))
+results['image_present'] = (out / 'arch/arm64/boot/Image').is_file()
+(out / 'phase-results.json').write_text(json.dumps(results, indent=2) + '\n')
+PY
+if (( coverage_status || kernel_status || device_modules_status )); then
     status=1
 fi
 echo 'BSP DIAGNOSTIC ONLY: no everpal boot validation; GPU and connectivity integration still required.' > "$out/STATUS.txt"
