@@ -1,0 +1,47 @@
+# Xiaomi everpal: Android Common Kernel 6.6 port
+
+Target: evergo / evergreen (everpal), MediaTek MT6833P. Development is experimental.
+No everpal 6.6 image has passed a build or a device boot yet.
+
+The full kernel lives in the GitHub fork:
+https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6
+
+This small repository contains pinned source references, hardware evidence,
+patches, CI orchestration, and the unresolved-work ledger. Full checkouts and
+compilation belong on GitHub Actions runners, not on the phone.
+
+## Rules
+
+- Fix required drivers; do not substitute no-op implementations or hide failures
+  by disabling required Kconfig symbols.
+- Record missing implementations and failed verification in
+  [UNRESOLVED.md](docs/UNRESOLVED.md).
+- Preserve upstream authorship and license headers, and pin every imported source.
+- Existing kernel repositories and local projects are outside this work's scope.
+- A successful ACK baseline build is not an everpal kernel. A BSP build is not
+  device validation. Only hardware testing can establish that a feature works.
+- Do not publish a flashable release until board configuration, early module
+  loading, storage, charging protections, and boot packaging have been verified.
+
+## Repository structure
+
+`sources.lock.json` records exact source revisions. `evidence/stock/` contains
+small source excerpts with original paths and licenses. `docs/DRIVERS.md` maps
+hardware to source and validation needs. `scripts/` and `.github/workflows/`
+provide runner builds and remote source integration.
+
+The kernel fork's `everpal-6.6` branch starts at ACK android15-6.6-2024-08_r4,
+the ACK revision present in the reference MT6833 BSP history. The old 6.6.30
+base is a bring-up reference, not a claim of current security maintenance.
+Rebase onto a maintained 6.6 release after the BSP delta is understood.
+
+## Build and validation
+
+The `ACK baseline` workflow compiles the pinned generic arm64 GKI with Image
+and modules and saves the configuration and compiler log. It does not include
+everpal hardware support. `Import MT6833 BSP` assembles the unmodified source
+drop remotely on a separate branch and records provenance. No source downloads
+or full-tree compilation are needed on the phone.
+
+See [UNRESOLVED.md](docs/UNRESOLVED.md) for the remaining work. The Camellia
+release's working-device claims apply to Camellia only.

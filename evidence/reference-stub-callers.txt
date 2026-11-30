@@ -1,0 +1,506 @@
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:15:int register_device_proc(char *name, char *version, char *vendor);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:36:    if (is_project(23035) || is_project(23321)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1335:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1339:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1349:    if ((is_project(0x2260B) || is_project(22669) || is_project(0x2266A) || is_project(22609))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1374:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1378:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1410:        if (is_project(22277) && uSensorId == IMX709_SENSOR_ID22277) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1412:        }else if (is_project(23231) && uSensorId == IMX709_SENSOR_ID23231){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1438:    if (is_project(20817) || is_project(20827) || is_project(20831)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1439:        || is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1448:    }else if((is_project(21015) || is_project(21217) || is_project(21016) || is_project(21218)) && uSensorId == (IMX766_SENSOR_ID_21015-SENSOR_ID_OFFSET_21015)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1450:    }else if(is_project(21305) && uSensorId == IMX766_SENSOR_ID_21305){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1452:    }else if(is_project(21305) && uSensorId == IMX355_SENSOR_ID_21305){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1454:    } else if (is_project(22277) && uSensorId == IMX709_SENSOR_ID22277) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1456:    } else if (is_project(22277) && uSensorId == IMX355_SENSOR_ID22277) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1458:    } else if (is_project(22277) && uSensorId == OV64B_SENSOR_ID22277) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1460:    } else if (is_project(23231) && uSensorId == IMX709_SENSOR_ID23231) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1462:    } else if (is_project(23231) && uSensorId == IMX355_SENSOR_ID23231) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1464:    } else if (is_project(23231) && uSensorId == IMX882_SENSOR_ID23231) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1485:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1489:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1520:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1524:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1528:    if (is_project(22610) || is_project(23231)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1529:        || is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1530:        || is_project(23707) || is_project(23709) || is_project(23051) || is_project(23241)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1531:        || is_project(23243) || is_project(23035) || is_project(23321) || is_project(22277)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1551:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1555:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1559:    if (is_project(22610) || is_project(23231)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1560:        || is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1561:        || is_project(23707) || is_project(23709) || is_project(23051) || is_project(23241)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1562:        || is_project(23243) || is_project(23035) || is_project(23321) || is_project(22277)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1595:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1599:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1607:            if (is_project(20615) || is_project(21609) ||
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1608:                is_project(20662) || is_project(20619)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1610:            } else if (is_project(20730) || is_project(20731) || is_project(20732)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1619:            if (is_project(20615) || is_project(21609) ||
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1620:                is_project(20662) || is_project(20619)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1622:            } else if (is_project(20730) || is_project(20731) || is_project(20732)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1668:            if (is_project(22277)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1670:            } else if (is_project(23231)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1694:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1698:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1721:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1725:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1771:    if (is_project(20817) || is_project(20827) || is_project(20831)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1775:    if (is_project(21881) || is_project(21882)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1810:                if (is_project(20171) || is_project(20353)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1811:                    || is_project(20615) || is_project(20619)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1812:                    || is_project(21015) || is_project(21217)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1813:                    || is_project(21061) || is_project(21218)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1814:                    || is_project(21609) || is_project(20662)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1815:                    || is_project(21305)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1817:                } else if (is_project(20817) || is_project(20827) || is_project(20831)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1818:                           || is_project(21881) || is_project(21882)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1834:            if (is_project(20391) || is_project(20392) || is_project(20075) || is_project(20076)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1835:              || is_project(20151) || is_project(20301) || is_project(20302)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1836:              || is_project(20131) || is_project(20133) || is_project(20255) || is_project(20257)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1837:              || is_project(20001) || is_project(20002) || is_project(20003) || is_project(20200)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1838:              || is_project(20015) || is_project(20016) || is_project(20108) || is_project(20109)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1839:              || is_project(20307) || is_project(21037) || is_project(20013)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1840:              || is_project(21101) || is_project(21102) || is_project(21235) || is_project(21236)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1841:              || is_project(0x2163B) || is_project(0x2163C) || is_project(0x2163D)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1842:              || is_project(21639) || is_project(0x216CD) || is_project(0x216CE)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1843:              || is_project(21831) || is_project(19165) || is_project(20095) || is_project(20610)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1844:              || is_project(20611) || is_project(20680) || is_project(20613) || is_project(20686)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1845:              || is_project(20041) || is_project(20042) || is_project(20043) || is_project(22631)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1846:              || is_project(22603) || is_project(22604) || is_project(22609) || is_project(22632)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1847:              || is_project(0x2260A) || is_project(0x2260B) || is_project(22669) || is_project(23602)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_eeprom.c:1848:              || is_project(0x2266A) || is_project(0x2266B) || is_project(0x2266C))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:111:			 if (is_project(20095) || is_project(20610) || is_project(20611) || is_project(20680)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:112:                            || is_project(20639) || is_project(20638) || is_project(0x206B7)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:125:            if (is_project(20730) || is_project(20731) || is_project(20732) || is_project(20682)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:137:            if(is_project(19165)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:142:    } else if (is_project(21690) || is_project(21691) || is_project(21692)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:155:    if (is_project(20817) || is_project(20827) || is_project(20831)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:157:            pcbVer = get_PCB_Version();
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:173:    if (is_project(21881) || is_project(21882)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:197:    if (is_project(19165)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:204:            if (is_project(20171) || is_project(20353) || is_project(20131)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:205:                || is_project(20133) || is_project(20255) || is_project(20257) || is_project(21061)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:206:                || is_project(20615) || is_project(21609) || is_project(20662) || is_project(21305)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:207:                || is_project(20619) || is_project(21651) || is_project(20645) || is_project(21127)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:208:                || is_project(21015) || is_project(21217) || is_project(21016) || is_project(21218)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:209:                || is_project(20827) || is_project(20831) || is_project(21881) || is_project(21882)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:213:            if (is_project(20730) || is_project(20731) || is_project(20732)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:217:            if (is_project(20181) || is_project(20355) || is_project(21081) || is_project(22277)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:218:                || is_project(22693) || is_project(22694) || is_project(22612) || is_project(0x226B1)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:219:                || is_project(23031) || is_project(23231) || is_project(23051) || is_project(23241)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:220:                || is_project(23243)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:221:                printk("pmic_gpio_enable");
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:222:                pmic_gpio_enable(pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:224:            if (is_project(22629) || is_project(22710) || is_project(22711)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:225:                printk("pmic_gpio_enable 22629");
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:226:                pmic_gpio_enable(pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:228:            if (is_project(22633) || is_project(22712) || is_project(22713)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:229:                printk("pmic_gpio_enable 22633");
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:235:                pmic_gpio_enable(pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:237:            if (is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:249:        if (is_project(22633) || is_project(22712) || is_project(22713)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:254:        } else if (is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:263:        && (is_project(20601) || is_project(20602)|| is_project(20660))) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:276:        && (is_project(20601) || is_project(20602)|| is_project(20660))) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:306:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d", __func__, is_fan53870_pmic(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:310:            fan53870_cam_ldo_set_voltage(fan53870_avdd_20645[avddIdx][0], fan53870_avdd_20645[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:312:            fan53870_cam_ldo_set_voltage(fan53870_dvdd_20645[0], fan53870_dvdd_20645[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:318:            fan53870_cam_ldo_disable(fan53870_avdd_20645[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:320:            fan53870_cam_ldo_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:338:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d", __func__, is_fan53870_pmic(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:342:            fan53870_cam_ldo_set_voltage(fan53870_avdd[avddIdx][0], fan53870_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:344:            fan53870_cam_ldo_set_voltage(fan53870_avdd1[0],fan53870_avdd1[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:346:            fan53870_cam_ldo_set_voltage(fan53870_dvdd[avddIdx][0],fan53870_dvdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:352:            fan53870_cam_ldo_disable(fan53870_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:354:            fan53870_cam_ldo_disable(fan53870_avdd1[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:356:            fan53870_cam_ldo_disable(fan53870_dvdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:373:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:374:            __func__, pmic_ldo_get_type(), pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:379:            pmic_ldo_set_voltage_mv(pmic_avdd_1[avddIdx][0], pmic_avdd_1[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:381:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:383:            pmic_ldo_set_voltage_mv(2, 1050);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:385:            pmic_ldo_set_voltage_mv(7, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:392:            pmic_ldo_set_disable(pmic_avdd_1[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:394:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:396:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:398:            pmic_ldo_set_disable(7);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:416:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d avddIdx:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:417:        __func__, pmic_ldo_get_type(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:421:            pmic_ldo_set_voltage_mv(
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:425:            pmic_ldo_set_voltage_mv(IMGSENSOR_SENSOR_IDX_SUB, PMIC_AVDD_VOLTAGE_MV_1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:428:            if (is_project(20181) && pcb == PCB_VERSION_10 && is_fan53870_pmic() != FAN_53870_PMIC_FAILED) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:429:                pmic_ldo_set_voltage_mv(IMGSENSOR_SENSOR_IDX_MAIN2, PMIC_AVDD_VOLTAGE_MV_1300);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:431:                pmic_ldo_set_voltage_mv(IMGSENSOR_SENSOR_IDX_MAIN2, PMIC_AVDD_VOLTAGE_MV_1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:438:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:441:            pmic_ldo_set_disable(WL2868C_LDO1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:443:            pmic_ldo_set_disable(WL2868C_LDO2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:460:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:461:            __func__, pmic_ldo_get_type(), pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:466:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:468:            pmic_ldo_set_voltage_mv(1, 1000);   //IMGSENSOR_HW_PIN_DVDD:4
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:470:            pmic_ldo_set_voltage_mv(2, 1050);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:472:            pmic_ldo_set_voltage_mv(5, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:479:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:481:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:483:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:485:            pmic_ldo_set_disable(5);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:501:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:502:            __func__, pmic_ldo_get_type(), pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:507:            pmic_ldo_set_voltage_mv(6, 2200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:508:            pmic_ldo_set_voltage_mv(3, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:510:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:512:            pmic_ldo_set_voltage_mv(1, 900);   //IMGSENSOR_HW_PIN_DVDD:4
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:514:            pmic_ldo_set_voltage_mv(6, 2200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:515:            pmic_ldo_set_voltage_mv(2, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:517:            pmic_ldo_set_voltage_mv(6, 2200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:518:            pmic_ldo_set_voltage_mv(2, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:520:            pmic_ldo_set_voltage_mv(5, 3000);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:527:            pmic_ldo_set_disable(3);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:528:            pmic_ldo_set_disable(6);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:530:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:532:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:534:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:535:            pmic_ldo_set_disable(6);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:537:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:538:            pmic_ldo_set_disable(6);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:540:            pmic_ldo_set_disable(5);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:593:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:594:            __func__, pmic_ldo_get_type(), pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:599:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:601:            pmic_ldo_set_voltage_mv(1, 1100);   //  IMGSENSOR_HW_PIN_DVDD:4
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:603:            pmic_ldo_set_voltage_mv(2, 1050);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:605:            pmic_ldo_set_voltage_mv(2, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:607:            pmic_ldo_set_voltage_mv(5, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:614:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:616:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:618:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:620:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:622:            pmic_ldo_set_disable(5);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:640:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d", __func__, is_fan53870_pmic(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:644:            fan53870_cam_ldo_set_voltage(fan53870_avdd_20730[avddIdx][0], fan53870_avdd_20730[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:647:            fan53870_cam_ldo_set_voltage(fan53870_afvdd_20730[0],fan53870_afvdd_20730[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:651:            fan53870_cam_ldo_set_voltage(fan53870_dvdd_20730[sensor_idx][0],fan53870_dvdd_20730[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:658:            fan53870_cam_ldo_disable(fan53870_avdd_20730[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:662:            fan53870_cam_ldo_disable(fan53870_dvdd_20730[dvddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:665:            fan53870_cam_ldo_disable(fan53870_afvdd_20730[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:687:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d", __func__, is_fan53870_pmic(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:688:    pr_debug("%s GetPcbVer:%d",__func__,get_PCB_Version());
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:689:    PCB_Version = get_PCB_Version();
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:690:    if(((PCB_Version == 4)||(PCB_Version == 2)) && !is_project(20619)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:697:            fan53870_cam_ldo_set_voltage(fan53870_avdd_20615[avddIdx][0], fan53870_avdd_20615[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:699:            fan53870_cam_ldo_set_voltage(fan53870_avdd1_20615[0],fan53870_avdd1_20615[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:701:            fan53870_cam_ldo_set_voltage(fan53870_dvdd_20615[avddIdx][0],fan53870_dvdd_20615[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:707:            fan53870_cam_ldo_disable(fan53870_avdd_20615[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:709:            fan53870_cam_ldo_disable(fan53870_avdd1_20615[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:711:            fan53870_cam_ldo_disable(fan53870_dvdd_20615[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:729:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d pin: %d", __func__, is_fan53870_pmic(), pwr_status, avddIdx, pin);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:732:            fan53870_cam_ldo_set_voltage(fan53870_avdd_20817[avddIdx][0], fan53870_avdd_20817[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:734:            fan53870_cam_ldo_set_voltage(fan53870_avdd1_20817[0], fan53870_avdd1_20817[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:736:            fan53870_cam_ldo_set_voltage(fan53870_afvdd_20817[0], fan53870_afvdd_20817[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:738:            fan53870_cam_ldo_set_voltage(fan53870_dvdd_20817[avddIdx][0],fan53870_dvdd_20817[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:744:            fan53870_cam_ldo_disable(fan53870_avdd_20817[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:746:            fan53870_cam_ldo_disable(fan53870_avdd1_20817[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:748:            fan53870_cam_ldo_disable(fan53870_afvdd_20817[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:750:            fan53870_cam_ldo_disable(fan53870_dvdd_20817[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:769:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d pin: %d", __func__, is_fan53870_pmic(), pwr_status, avddIdx, pin);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:773:            pmic_ldo_set_voltage_mv(fan53870_avdd_20817[avddIdx][0], fan53870_avdd_20817[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:775:            pmic_ldo_set_voltage_mv(fan53870_dvdd_20817[avddIdx][0],fan53870_dvdd_20817[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:777:            pmic_ldo_set_voltage_mv(fan53870_afvdd_20817[0], fan53870_afvdd_20817[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:784:            pmic_ldo_set_disable(fan53870_avdd_20817[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:786:            pmic_ldo_set_disable(fan53870_dvdd_20817[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:788:            pmic_ldo_set_disable(fan53870_afvdd_20817[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:806:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:807:            __func__, pmic_ldo_get_type(), pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:812:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:814:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:816:            pmic_ldo_set_voltage_mv(2, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:818:            pmic_ldo_set_voltage_mv(2, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:826:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:828:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:830:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:855:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:857:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:859:            pmic_ldo_set_voltage_mv(2, 1120);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:861:            pmic_ldo_set_voltage_mv(7, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:873:                    pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:876:                pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:879:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:881:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:883:            pmic_ldo_set_disable(7);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:910:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:912:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:914:            pmic_ldo_set_voltage_mv(1, 1120);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:916:            pmic_ldo_set_voltage_mv(2, 800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:918:            pmic_ldo_set_voltage_mv(7, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:930:                    pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:933:                pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:936:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:938:			pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:940:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:942:            pmic_ldo_set_disable(7);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:958:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:959:            __func__, pmic_ldo_get_type(), pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:964:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:966:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:968:            pmic_ldo_set_voltage_mv(2, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:970:            pmic_ldo_set_voltage_mv(2, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:978:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:980:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:982:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:999:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d pin: %d", __func__, is_fan53870_pmic(), pwr_status, avddIdx, pin);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1003:            pmic_ldo_set_voltage_mv(fan53870_avdd_21881[avddIdx][0], fan53870_avdd_21881[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1005:            pmic_ldo_set_voltage_mv(fan53870_dvdd_21881[avddIdx][0],fan53870_dvdd_21881[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1007:            pmic_ldo_set_voltage_mv(fan53870_afvdd_21881[0], fan53870_afvdd_21881[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1014:            pmic_ldo_set_disable(fan53870_avdd_21881[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1016:            pmic_ldo_set_disable(fan53870_dvdd_21881[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1018:            pmic_ldo_set_disable(fan53870_afvdd_21881[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1039:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d sensorIdx:%d, pin:%d[RST:2, AVDD:3, DVDD:4, DOVDD:5, MCLK:14]",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1040:                    __func__, pmic_ldo_get_type(), pwr_status , sensor_idx, pin);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1058:            pmic_ldo_set_voltage_mv(pmic_avdd[sensor_idx][0], pmic_avdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1060:            pmic_ldo_set_voltage_mv(pmic_dvdd[sensor_idx][0], pmic_dvdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1062:            pmic_ldo_set_voltage_mv(pmic_afvdd[sensor_idx][0], pmic_afvdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1069:            pmic_ldo_set_disable(pmic_avdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1071:            pmic_ldo_set_disable(pmic_dvdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1073:            pmic_ldo_set_disable(pmic_afvdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1090:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d", __func__, is_fan53870_pmic(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1094:            fan53870_cam_ldo_set_voltage(fan53870_avdd_20601[avddIdx][0], fan53870_avdd_20601[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1096:            fan53870_cam_ldo_set_voltage(fan53870_avdd1_20601[0],fan53870_avdd1_20601[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1098:            fan53870_cam_ldo_set_voltage(fan53870_dvdd_20601[0],fan53870_dvdd_20601[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1104:            fan53870_cam_ldo_disable(fan53870_avdd_20601[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1106:            fan53870_cam_ldo_disable(fan53870_avdd1_20601[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1108:            fan53870_cam_ldo_disable(fan53870_dvdd_20601[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1126:    pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d avddIdx:%d", __func__, is_fan53870_pmic(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1130:            fan53870_cam_ldo_set_voltage(fan53870_avdd_20630[avddIdx][0], fan53870_avdd_20630[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1133:                fan53870_cam_ldo_set_voltage(fan53870_dvdd_20630[0][0],fan53870_dvdd_20630[0][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1135:                fan53870_cam_ldo_set_voltage(fan53870_dvdd_20630[1][0],fan53870_dvdd_20630[1][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1139:                fan53870_cam_ldo_set_voltage(fan53870_afvdd_20630[0],fan53870_afvdd_20630[1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1146:            fan53870_cam_ldo_disable(fan53870_avdd_20630[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1149:                fan53870_cam_ldo_disable(fan53870_dvdd_20630[0][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1151:                fan53870_cam_ldo_disable(fan53870_dvdd_20630[1][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1155:                fan53870_cam_ldo_disable(fan53870_afvdd_20630[0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1178:	pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d sensor_idx:%d", __func__, is_fan53870_pmic(), pwr_status, sensor_idx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1183:				fan53870_cam_ldo_set_voltage(fan53870_avdd[sensor_idx][0], fan53870_avdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1184:				//pmic_ldo_set_voltage_mv
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1190:				fan53870_cam_ldo_set_voltage(fan53870_avdd1[sensor_idx][0], fan53870_avdd1[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1196:				fan53870_cam_ldo_set_voltage(fan53870_dvdd[sensor_idx][0], fan53870_dvdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1202:				fan53870_cam_ldo_set_voltage(fan53870_afvdd[sensor_idx][0], fan53870_afvdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1213:				fan53870_cam_ldo_disable(fan53870_avdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1219:				fan53870_cam_ldo_disable(fan53870_avdd1[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1225:				fan53870_cam_ldo_disable(fan53870_dvdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1231:				fan53870_cam_ldo_disable(fan53870_afvdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1256:	pr_debug("[%s] is_fan53870_pmic:%d pwr_status:%d sensor_idx:%d", __func__, is_fan53870_pmic(), pwr_status, sensor_idx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1261:				fan53870_cam_ldo_set_voltage(fan53870_avdd[sensor_idx][0], fan53870_avdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1262:				//pmic_ldo_set_voltage_mv
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1268:				fan53870_cam_ldo_set_voltage(fan53870_avdd1[sensor_idx][0], fan53870_avdd1[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1277:				fan53870_cam_ldo_set_voltage(fan53870_dvdd[sensor_idx][0], fan53870_dvdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1283:				fan53870_cam_ldo_set_voltage(fan53870_afvdd[sensor_idx][0], fan53870_afvdd[sensor_idx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1294:				fan53870_cam_ldo_disable(fan53870_avdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1300:				fan53870_cam_ldo_disable(fan53870_avdd1[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1309:				fan53870_cam_ldo_disable(fan53870_dvdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1315:				fan53870_cam_ldo_disable(fan53870_afvdd[sensor_idx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1339:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1341:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1343:            pmic_ldo_set_voltage_mv(2, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1345:            pmic_ldo_set_voltage_mv(7, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1353:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1355:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1357:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1359:            pmic_ldo_set_disable(7);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1420:            pmic_ldo_set_voltage_mv(pmic_avdd[avddIdx][0], pmic_avdd[avddIdx][1]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1422:            pmic_ldo_set_voltage_mv(1, 1100);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1424:            pmic_ldo_set_voltage_mv(2, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1426:            pmic_ldo_set_voltage_mv(7, 2800);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1434:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1436:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1438:            pmic_ldo_set_disable(2);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1440:            pmic_ldo_set_disable(7);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1458:    pcb = get_PCB_Version();
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1460:    if (pmic_ldo_get_type() < 0)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1463:    if (is_project(23231)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1467:    if(is_project(21081)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1471:    if (is_project(21851) || is_project(21876)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1475:    if (is_project(0x212A1)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1479:    if (is_project(20181) || is_project(20355)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1484:    if (is_project(0x2169E) || is_project(0x2169F) || is_project(0x216C9)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1485:     || is_project(0x216CA) || is_project(21711) || is_project(21712))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1488:    if (is_project(22693) || is_project(22694) || is_project(22612) || is_project(0x226B1))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1490:    if (is_project(22629) || is_project(22710) || is_project(22711))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1492:    if (is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689) || is_project(23707) || is_project(23709))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1494:    if (is_project(22633) || is_project(22712) || is_project(22713))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1497:    pr_debug("[%s] pmic_ldo_get_type:%d pwr_status:%d avddIdx:%d",
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1498:                    __func__, pmic_ldo_get_type(), pwr_status, avddIdx);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1500:    if (is_project(21690) || is_project(21691) || is_project(21692)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1501:        || is_project(21684) || is_project(21685) || is_project(21686))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1504:    if (is_project(22083) || is_project(22084) || is_project(22291) || is_project(22292))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1507:    if (is_project(22087) || is_project(22088) || is_project(22331) || is_project(22332) || is_project(22333) || is_project(22334) || is_project(22869))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1510:    if (is_project(20291) || is_project(20292) || is_project(20293)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1511:        || is_project(20294) || is_project(20295))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1514:    if (is_project(20391) || is_project(20392))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1517:    if (is_project(19165))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1520:    if ( is_project(0x210A0))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1523:    if (is_project(20041) || is_project(20042) || is_project(20043))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1526:    if (is_project(20151) || is_project(20301) || is_project(20302))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1529:    if(is_project(20633) || is_project(20631))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1532:    if(is_project(20730) || is_project(20731) || is_project(20732))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1535:    if( is_project(20638) || is_project(20639) || is_project(0x206B7))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1538:    if (is_project(20609) || is_project(0x2060B) || is_project(0x2060A)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1539:        || is_project(0x206FF) || is_project(20796) || is_project(0x2070C) || is_project(20795) || is_project(21747) || is_project(21748)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1543:    if (is_project(22277)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1547:    if (is_project(23031)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1551:    if (is_project(23035) || is_project(23321)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1555:    if (is_project(23231)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1559:    if (is_project(23051) || is_project(23241) || is_project(23243)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1564:    if (is_project(20075) || is_project(20076))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1566:    if((is_project(20001)) || (is_project(20002)) || (is_project(20003)) || (is_project(20200)))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1571:    if ((is_project(19131)) || (is_project(19132)) || (is_project(19420)))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1575:    if (is_project(21101) || is_project(21102) || is_project(21235)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1576:        || is_project(21236) || is_project(21831)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1580:    if ( is_project(20015) || is_project(20016) || is_project(21037)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1581:        || is_project(20108) || is_project(20109) || is_project(20307) || is_project(20013))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1585:    if (is_project(20682) || is_project(20683)|| is_project(19661))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1589:    if ( is_project(21041) || is_project(21042))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1592:    if (is_project(0x2163B) || is_project(0x2163C) || is_project(21639) || is_project(0x2163D) || is_project(0x216CD) || is_project(0x216CE)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1596:    if (is_project(22603) || is_project(22604) || is_project(22609) || is_project(22631)|| is_project(22632)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1597:        || is_project(0x2260A) || is_project(0x2260B) || is_project(22669) || is_project(23602)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1598:        || is_project(0x2266A) || is_project(0x2266B) || is_project(0x2266C)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1602:    if (is_project(22083) || is_project(22291) || is_project(22292) || is_project(22084)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1606:    if (is_project(23053) || is_project(23054) || is_project(23253) || is_project(23055)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1610:    if(is_project(21061)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1614:    if(is_project(20615) || is_project(21609) || is_project(20662)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1615:        || is_project(20619) || is_project(21651)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1619:    if(is_project(21015) || is_project(21217) || is_project(21016) || is_project(21218)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1624:    if(is_project(20817) || is_project(20827) || is_project(20831)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1626:        pcbVer = get_PCB_Version();
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1635:    if(is_project(21881) || is_project(21882)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1640:    if(is_project(20601) || is_project(20602) || is_project(20660)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1644:    if(is_project(20645)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1647:    if(is_project(21127)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1650:    if(is_project(21305)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1654:    if(is_project(0x216A0)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1657:    if(is_project(22610) || is_project(22705) || is_project(22706)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1660:    if(is_project(20095) || is_project(20610) || is_project(20611) || is_project(20680) || is_project(20613) || is_project(20686))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1665:            pmic_ldo_set_voltage_mv(
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1669:            pmic_ldo_set_voltage_mv(1, 1200);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1675:            pmic_ldo_set_disable(pmic_avdd[avddIdx][0]);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1678:            pmic_ldo_set_disable(1);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1727:    register_device_proc(name, version, manufacture);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1732:    if (is_project(20171) || is_project(20353)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1733:          || is_project(20391) || is_project(20392) || is_project(21061) || is_project(21305)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1734:          || is_project(20151) || is_project(20301) || is_project(20302) || is_project(21127)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1735:          || is_project(20131) || is_project(20133) || is_project(20255) || is_project(20257)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1736:          || is_project(0x2169E) || is_project(0x2169F) || is_project(0x216C9) || is_project(0x216CA)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1737:          || is_project(19131) || is_project(19132) || is_project(19133) || is_project(19420)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1738:          || is_project(20001) || is_project(20075) || is_project(20076) || is_project(20002)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1739:          || is_project(20003) || is_project(20200) || is_project(20041) || is_project(20042)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1740:          || is_project(20043) || is_project(21235)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1741:          || is_project(20181) || is_project(21081) || is_project(20355)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1742:          || is_project(21101) || is_project(21102) || is_project(21236) || is_project(21831)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1743:          || is_project(20827) || is_project(20831) || is_project(21881) || is_project(21882)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1744:          || is_project(0x2163B) || is_project(0x2163C) || is_project(0x2163D)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1745:          || is_project(21639) || is_project(0x216CD) || is_project(0x216CE)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1746:          || is_project(21711) || is_project(21712) || is_project(0x212A1)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1747:          || is_project(22603) || is_project(22604) || is_project(22609) || is_project(22631)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1748:          || is_project(0x2260A) || is_project(0x2260B) || is_project(22669) || is_project(22632)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1749:          || is_project(21851) || is_project(21876) || is_project(23602)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1750:          || is_project(0x2266A) || is_project(0x2266B) || is_project(0x2266C)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1751:          || is_project(22612) || is_project(22693) || is_project(22694)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1752:          || is_project(22087) || is_project(22088) || is_project(22331) || is_project(22332) || is_project(22333) || is_project(22334) || is_project(22869)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1753:          || is_project(22083) || is_project(22291) || is_project(22292) || is_project(22084) || is_project(22629)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1754:          || is_project(22710) || is_project(22711) || is_project(22633) || is_project(22712) || is_project(22713)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1755:          || is_project(22277) || is_project(23031) || is_project(23231) || is_project(23035) || is_project(23321)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1756:          || is_project(23053) || is_project(23054) || is_project(23253) || is_project(23055)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1757:          || is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689) || is_project(23707) || is_project(23709)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1758:		  || is_project(23051) || is_project(23241) || is_project(23243)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1764:            camellia_chg_set_camera_status(val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1765:            camellia_chg_set_camera_on(val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1772:            camellia_chg_set_camera_status(val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1773:            camellia_chg_set_camera_on(val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1779:    if (is_project(21015) || is_project(21217) || is_project(20609) || is_project(0x2060A) || is_project(0x2060B)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1780:        || is_project(0x2070C) || is_project(20796) || is_project(20795) || is_project(0x206FF)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1782:        camellia_chg_set_camera_status(val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.c:1783:        camellia_chg_set_camera_on(val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:25:int register_device_proc(char *name, char *version, char *vendor);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:194:extern int pmic_ldo_get_type(void);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:195:extern int pmic_ldo_set_voltage_mv(unsigned int ldo_num, int set_mv);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:196:extern int pmic_ldo_set_disable(unsigned int ldo_num);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:200:extern int is_fan53870_pmic(void);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:201:extern int fan53870_cam_ldo_set_voltage(int LDO_NUM, int set_mv);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:202:extern int fan53870_cam_ldo_disable(int LDO_NUM);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:203:extern void pmic_gpio_enable(int pwr_status);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:205:extern void camellia_chg_set_camera_status(bool val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom.h:206:extern void camellia_chg_set_camera_on(bool val);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom_v1.c:89:    if (is_project(24713) || is_project(24714) || is_project(24715) || is_project(24728)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom_v1.c:91:    } else if (is_project(23618) || is_project(23702) || is_project(23703) || is_project(23704)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_custom_v1.c:133:    register_device_proc(name, version, manufacture);
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1680:    if (is_project(21331) || is_project(21332) || is_project(21337)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1681:        || is_project(21338) || is_project(22875) ||is_project(22876)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1685:    } else if (is_project(24713) || is_project(24714) || is_project(24715) || is_project(24728)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1690:    } else if (is_project(21333) || is_project(21334) || is_project(21335)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1691:        || is_project(21336) || is_project(21339)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1695:    } else if (is_project(21107) || is_project(21361) || is_project(21362)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1696:        || is_project(21363)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1700:    } else if (is_project(20375) || is_project(20376) || is_project(20377)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1701:        || is_project(20378) || is_project(20379) || is_project(0x2037A)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1705:    } else if (is_project(21251) || is_project(21253) || is_project(21254)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1709:    } else if (is_project(22081)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1713:    } else if (is_project(22261) || is_project(22262)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1717:    } else if (is_project(22263) || is_project(22264) || is_project(22265) || is_project(22266)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1721:    } else if (is_project(0x2167A) || is_project(0x2167B) || is_project(0x2167C) || is_project(0x2167D)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1725:    } else if (is_project(0x216AF) || is_project(0x216B0) || is_project(0x216B1)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1729:    } else if (is_project(20761) || is_project(20762) || is_project(20764) || is_project(20767)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1733:    } else if (is_project(22351) || is_project(22352) || is_project(22353)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1737:    } else if (is_project(22361) || is_project(22362) || is_project(22363)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1738:            || is_project(22364) ||is_project(22368)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1742:    } else if (is_project(22365) || is_project(22366) || is_project(22367)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1746:    } else if (is_project(23618) || is_project(23702) || is_project(23703) || is_project(23704)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1761:      if (is_project(21331) || is_project(21332) || is_project(21333)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1762:        || is_project(21334) || is_project(21335) || is_project(21336)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1763:        || is_project(22875) || is_project(22876)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1764:        || is_project(21337) || is_project(21338) || is_project(21339)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1775:      } else if (is_project(20375) || is_project(20376) || is_project(20377)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1776:        || is_project(20378) || is_project(20379) || is_project(0x2037A)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/CamelliaImgsensor/imgsensor_hwcfg_mt6768.c:1779:      } else if (is_project(22351) || is_project(22352) || is_project(22353)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:477:			if(is_project(0x2169E) || is_project(0x2169F) || is_project(0x216C9) || is_project(0x216CA)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:478:                          || is_project(21711) || is_project(21712)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:481:			} else if(is_project(22083) || is_project(22084) || is_project(22291) || is_project(22292)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:484:			} else if(is_project(23053) || is_project(23054) || is_project(23253) || is_project(23055)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:487:			} else if(is_project(22087) || is_project(22088) || is_project(22331) || is_project(22332) || is_project(22333)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:488:			    || is_project(22334) || is_project(22869)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:491:			} else if(is_project(22693) || is_project(22694) || is_project(22612) || is_project(0x226B1)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:494:			} else if(is_project(22629) || is_project(22710) || is_project(22711)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:495:			   || is_project(22633) || is_project(22712) || is_project(22713)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:498:			} else if(is_project(23613) || is_project(23686) || is_project(23687) || is_project(23689)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:499:			   || is_project(23707) || is_project(23709)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:502:			} else if(is_project(21081)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:505:			} else if(is_project(23031)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:508:			} else if(is_project(23051) || is_project(23241) || is_project(23243)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:511:			} else if(is_project(22277)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:514:			} else if(is_project(23231)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:517:			} else if(is_project(0x212A1)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:520:			} else if(is_project(0x2266A) || is_project(22604) || is_project(22603) || is_project(22631)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:521:				|| is_project(22632) || is_project(0x2266B)|| is_project(0x2266C) || is_project(0x2260A)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:522:				|| is_project(0x2260B) || is_project(22609)|| is_project(22669) || is_project(23602)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:525:			} else if(is_project(22610) || is_project(22705) || is_project(22706)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:528:			} else if(is_project(23035) || is_project(23321)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/gpio/gpio.c:637:	if (is_project(19165)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:88:	if (is_project(22629) || is_project(22710) || is_project(22711)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:160:	if (is_project(22629) || is_project(22710) || is_project(22711)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:183:	if (is_project(22083) || is_project(22084) || is_project(22291) || is_project(22292) || is_project(22631) || is_project(22632) || is_project(23602)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:184:	|| is_project(23053) || is_project(23054) || is_project(23253) || is_project(23055)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:185:	|| is_project(21101) || is_project(21102) || is_project(21235) || is_project(21236) || is_project(21041) || is_project(21042)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:186:	|| is_project(22087) || is_project(22088) || is_project(22331) || is_project(22332) || is_project(22333) || is_project(22334) || is_project(22869)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:187:	|| is_project(0x216A0) || is_project(22610) || is_project(22705) || is_project(22706) || is_project(21831) || is_project(0x2163B) || is_project(0x2163C) || is_project(0x2163D)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:188:	|| is_project(21639) || is_project(0x216CD) || is_project(0x216CE) || is_project(22603) || is_project(22604) || is_project(22609)
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:189:	|| is_project(0x2260A) || is_project(0x2260B) || is_project(22669) || is_project(0x2266A) || is_project(0x2266B) || is_project(0x2266C)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:228:	if (is_project(20609) || is_project(0x2060A) || is_project(0x2060B) || is_project(0x2070C) || is_project(0x206FF) || is_project(20795) || is_project(20796) || is_project(0x2070C) || is_project(0x2070B) || is_project(0x2070E) || is_project(0x210A0) || is_project(21747) || is_project(21748))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:264:	if (is_project(21711) || is_project(21712))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/common/v1_1/camera_hw/regulator/regulator.c:300:	if (is_project(22609) || is_project(0x2266B) || is_project(0x2266C) || is_project(22669) || is_project(0x2266A) || is_project(0x2260B)) {
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6833v1_64/sc800cs_mipi_raw_lijing/sc800csmipiraw_Sensor.c:3234:	if(is_project(22291)||is_project(22292)){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6833v1_64/sc800cs_mipi_raw_lijing/sc800csmipiraw_Sensor.c:3624:            if(is_project(22291)||is_project(22292))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6833v1_64/sc800cs_mipi_raw_lijing/sc800csmipiraw_Sensor.c:3974:			if(is_project(22291)||is_project(22292))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6833v1_64/sc800cs_mipi_raw_lijing/sc800csmipiraw_Sensor.c:4021:			if(is_project(22291)||is_project(22292))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6833v1_64/sc800cs_mipi_raw_lijing/sc800csmipiraw_Sensor.c:4077:            if(is_project(22291)||is_project(22292))
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6877v1_64/sc202cs_mipi_mono22633/sc202csmipimono22633_Sensor.c:841:/*		 if (is_project(22633) || is_project(22712) || is_project(22713) ){
+HEAD:kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_project/k6877v1_64/sc202cs_mipi_mono22633/sc202csmipimono22633_Sensor.c:901:/*	      if (is_project(22633) || is_project(22712) || is_project(22713) ){

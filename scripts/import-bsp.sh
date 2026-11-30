@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+set -euo pipefail
+# Run on a disposable CI runner. Full source trees never need to live on phone.
+kernel=${1:?usage: import-bsp.sh KERNEL_DIR}
+kernel=$(realpath "$kernel")
+root=$(cd "$(dirname "$0")/.." && pwd)
+readarray -t pins < <(python3 - "$root/sources.lock.json" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1]))
+print(d['ack']['revision'])
+print(d['camellia']['url'])
+print(d['camellia']['alps_parent'])
+print(d['camellia']['bsp_import'])
+PY
+)
+test "$(git -C "$kernel" rev-parse HEAD)" = "${pins[0]}"
+test -z "$(git -C "$kernel" status --porcelain)"
+git -C "$kernel" remote add mt6833-reference "${pins[1]}"
+# The ALPS parent is retained as ancestry, not squashed away.
+git -C "$kernel" fetch --filter=blob:none mt6833-reference "${pins[2]}" "${pins[3]}"
+git -C "$kernel" merge --ff-only "${pins[2]}"
+git -C "$kernel" cherry-pick -x "${pins[3]}"
+mkdir -p "$kernel/everpal"
+cp "$root/sources.lock.json" "$kernel/everpal/sources.lock.json"
+cp "$root/docs/UNRESOLVED.md" "$kernel/everpal/UNRESOLVED.md"
+cat > "$kernel/everpal/README.md" <<'EOF'
+# MT6833 BSP staging branch
+
+Unmodified MT6833 source drop, imported with original attribution on the
+pinned ACK/ALPS history. This is not an everpal kernel and has no passing
+device validation. OPPO board drivers and generic vendor configurations are
+retained for audit; no required driver has been disabled to obtain a build.
+
+Tracking, hardware evidence and CI: https://github.com/zaneeeene/everpal-6.6-porting
+EOF
+git -C "$kernel" add everpal
+git -C "$kernel" commit -m 'everpal: record MT6833 BSP provenance and unresolved bring-up work'
