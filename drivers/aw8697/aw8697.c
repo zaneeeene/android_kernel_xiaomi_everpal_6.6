@@ -2334,16 +2334,17 @@ static long aw8697_file_unlocked_ioctl(struct file *file, unsigned int cmd,
 	pr_info("%s enter\n", __func__);
 	dev_info(aw8697->dev, "%s: cmd=0x%x, arg=0x%lx\n", __func__, cmd, arg);
 
-	mutex_lock(&aw8697->lock);
-
 	if (_IOC_TYPE(cmd) != AW8697_HAPTIC_IOCTL_MAGIC) {
 		dev_err(aw8697->dev, "%s: cmd magic err\n", __func__);
 		return -EINVAL;
 	}
 
+	mutex_lock(&aw8697->lock);
+
 	switch (cmd) {
 	default:
 		dev_err(aw8697->dev, "%s, unknown cmd\n", __func__);
+		ret = -ENOTTY;
 		break;
 	}
 
@@ -3096,22 +3097,6 @@ static int aw8697_parse_dt(struct device *dev, struct aw8697 *aw8697,
 	return 0;
 }
 
-static inline void get_play_length(struct qti_hap_play_info *play,
-				   int *length_us)
-{
-	struct qti_hap_effect *effect = play->effect;
-	int tmp;
-	//printk("%s  %d enter\n", __func__, __LINE__);
-
-	tmp = effect->pattern_length * effect->play_rate_us;
-	tmp *= wf_s_repeat[effect->wf_s_repeat_n];
-	tmp *= wf_repeat[effect->wf_repeat_n];
-	if (effect->brake_en)
-		tmp += effect->play_rate_us * effect->brake_pattern_length;
-
-	*length_us = tmp;
-}
-
 static int aw8697_haptics_upload_effect(struct input_dev *dev,
 					struct ff_effect *effect,
 					struct ff_effect *old)
@@ -3144,7 +3129,6 @@ static int aw8697_haptics_upload_effect(struct input_dev *dev,
 		 ret = wait_event_interruptible(aw8697->stop_wait_q, atomic_read(&aw8697->exit_in_rtp_loop) == 0);
 		 pr_info("%s  wakeup \n", __func__);
 		 if (ret == -ERESTARTSYS) {
-			 mutex_unlock(&aw8697->lock);
 			 pr_err("%s wake up by signal return erro\n", __func__);
 			 return ret;
 		 }
@@ -3502,7 +3486,9 @@ static int aw8697_read_chipid(struct aw8697 *aw8697)
 
 	while (cnt < AW_READ_CHIPID_RETRIES) {
 		/* hardware reset */
-		aw8697_hw_reset(aw8697);
+		ret = aw8697_hw_reset(aw8697);
+		if (ret)
+			return ret;
 
 		ret = aw8697_i2c_read(aw8697, AW8697_REG_ID, &reg);
 		if (ret < 0) {
@@ -4806,14 +4792,15 @@ static int aw8697_i2c_probe(struct i2c_client *i2c)
 			pinctrl_lookup_state(aw8697->aw8697_pinctrl, n);
 		if (IS_ERR(state)) {
 			printk("cannot find '%s'\n", n);
-			rc = -EINVAL;
-			//goto exit;
+			return PTR_ERR(state);
 		}
 		printk("found pin control %s\n", n);
 		aw8697->pinctrl_state[i] = state;
-		aw8697->enable_pin_control = 1;
-		aw8697_set_interrupt(aw8697);
 	}
+	aw8697->enable_pin_control = 1;
+	rc = aw8697_set_interrupt(aw8697);
+	if (rc)
+		return rc;
 #endif
 	printk("%s ---%d \n", __func__, __LINE__);
 	if (!aw8697->enable_pin_control) {
