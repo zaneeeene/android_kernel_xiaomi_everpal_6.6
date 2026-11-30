@@ -11,6 +11,11 @@ identified from stock configuration and device tree, then checked after
 olddefconfig. Keep failing compiler diagnostics; do not disable failing drivers
 to make a green build. Build all selected modules, GPU and connectivity stacks,
 and verify symbol dependencies and signatures before packaging.
+The unchanged generic ACK Image/modules and the adapted AW8697 full module
+link have passed; the latter used CONFIG_CFI_CLANG=y. BSP diagnostics still
+stop during configuration at inherited vendor-link defects. Audited repairs and
+their limits are tracked in [PROVENANCE.md](PROVENANCE.md). No BSP compile or
+everpal device result has passed yet.
 
 ## BOARD-001: board device trees
 

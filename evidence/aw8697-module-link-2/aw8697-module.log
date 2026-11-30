@@ -1,0 +1,12 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+  CC [M]  drivers/aw8697-everpal/aw8697.o
+  CC [M]  drivers/aw8697-everpal/ringbuffer.o
+  LD [M]  drivers/aw8697-everpal/aw8697-haptic.o
+  MODPOST drivers/aw8697-everpal/Module.symvers
+  CC [M]  drivers/aw8697-everpal/aw8697-haptic.mod.o
+  LD [M]  drivers/aw8697-everpal/aw8697-haptic.ko
+  BTF [M] drivers/aw8697-everpal/aw8697-haptic.ko
+Skipping BTF generation for drivers/aw8697-everpal/aw8697-haptic.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'

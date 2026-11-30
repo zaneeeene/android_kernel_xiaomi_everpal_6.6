@@ -1,0 +1,102 @@
+{
+  "santi_repository": "SantiPT007/kernel_xiaomi_mt6833",
+  "santi_revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+  "oppo_repository": "oppo-source/android_kernel_modules_oppo_mt6833",
+  "oppo_revision": "fd665efc22338844f8331b71eb3c775f563029f9",
+  "oppo_paths": {
+    "vendor/oplus/kernel/dfr/include": {
+      "entries": [
+        {
+          "name": "keyevent_handler.h",
+          "sha": "bafce8f369ca2494178765927c3a8b982fe49396",
+          "type": "file"
+        },
+        {
+          "name": "oplus_bsp_dfr_ubt.h",
+          "sha": "4e7b7ee31a332de79bb1fa376918fd802c5ad0c9",
+          "type": "file"
+        },
+        {
+          "name": "theia_bright_black_check.h",
+          "sha": "1ac1eaf52a6953ac23bc9a360b272e01b41fdae7",
+          "type": "file"
+        },
+        {
+          "name": "theia_send_event.h",
+          "sha": "e885bedf0cc5e834283c58b6ee4363d7f31b92b1",
+          "type": "file"
+        }
+      ]
+    },
+    "vendor/oplus/kernel/dfr/soc/oplus/dfr/include": {
+      "sha": "3611dd266cbbdf609ba01d64c047dbaf2869a357",
+      "type": "symlink",
+      "target": "../../include/"
+    },
+    "kernel/kernel_device_modules-6.6/drivers/input/fingerprint": {
+      "sha": "9ffdd4eb642e80746771b7cfd44a1c7657276d08",
+      "type": "symlink",
+      "target": "../../../../vendor/oplus/secure/biometrics/fingerprints/bsp/non_uff_drivers"
+    },
+    "vendor/oplus/secure/biometrics/fingerprints/bsp": {
+      "entries": [
+        {
+          "name": "drivers",
+          "sha": "5e3a643c27a9834a2ece6c69145deabd36010cdc",
+          "type": "dir"
+        },
+        {
+          "name": "drivers_kernel",
+          "sha": "dd73196abc10d3a7e779bd07df693110c3b86f46",
+          "type": "dir"
+        },
+        {
+          "name": "uff",
+          "sha": "3f4a851ee4113d0ab5873af4de51a4d1e9fce5b0",
+          "type": "dir"
+        }
+      ]
+    },
+    "vendor/oplus/secure/biometrics/fingerprints/bsp/drivers/Kconfig": {
+      "sha": "54273d4c085298f29e597bd346e07330b7b18eac",
+      "type": "file",
+      "content": "menuconfig OPLUS_FINGERPRINT\n\tbool \"OPLUS fingerprint\"\n\tdepends on SPI_MASTER\n\thelp\n\t  Say Y here to enable OPLUS fingerprint support\n\nconfig OPLUS_FINGERPRINT_GKI_DISABLE\n       default n\n       tristate \"Fingerprint enable gki\"\n\nif OPLUS_FINGERPRINT\n### platform config\nconfig OPLUS_FINGERPRINT_QCOM\n       default n\n       tristate \"Fingerprint base on QCOM\"\n\nconfig OPLUS_FINGERPRINT_MTK\n       default n\n       tristate \"Fingerprint base on MTK\"\n\n### fingerprint sensor config\nconfig OPLUS_FINGERPRINT_FPC\n       default n\n       tristate \"Fingerprint base on fpc capacitive chip\"\nconfig OPLUS_FINGERPRINT_GOODIX\n       default n\n       tristate \"Fingerprint base on goodix capacitive chip\"\nconfig OPLUS_FINGERPRINT_GOODIX_OPTICAL\n       default n\n       tristate \"Fingerprint base on goodix optical chip\"\nconfig OPLUS_FINGERPRINT_SILEAD_OPTICAL\n       default n\n       tristate \"Fingerprint base on silead optical chip\"\nconfig OPLUS_FINGERPRINT_EGIS_OPTICAL\n       default n\n       tristate \"Fingerprint base on egis optical chip\"\nconfig OPLUS_FINGERPRINT_EGIS\n       default n\n       tristate \"Fingerprint base on egis chip\"\nconfig OPLUS_FINGERPRINT_SILEAD\n       default n\n       tristate \"Fingerprint base on silead chip\"\nconfig OPLUS_FINGERPRINT_JIIOV_OPTICAL\n       default n\n       tristate \"Fingerprint base on jiiov optical chip\"\n\nconfig OPLUS_FINGERPRINT_JIIOV_CAPACITIVE\n       default n\n       tristate \"Fingerprint base on jiiov capacitive chip\"\n\nconfig OPLUS_FINGERPRINT_CHIPONE\n       default n\n       tristate \"Fingerprint base on chipone chip\"\n\nconfig OPLUS_FINGERPRINT_FOCALTECH\n       default n\n       tristate \"Fingerprint base on focaltech chip\"\n\nconfig OPLUS_FINGERPRINT_CDFPS\n       default n\n       tristate \"Fingerprint base on cdfinger chip\"\n\n### fingerprint feature config\nconfig OPLUS_FINGERPRINT_NAVIGATION_ENABLE\n       default n\n       tristate \"Fingerprint navigation function\"\n\nconfig OPLUS_FINGERPRINT_ENABLE_TEE_BINDERCORE\n       default n\n       tristate \"Fingerprint mtk bind big core\"\nendif #OPLUS_FINGERPRINT\n"
+    },
+    "vendor/oplus/secure/biometrics/fingerprints/bsp/drivers/Makefile": {
+      "sha": "955e078789d5d3e7034f8185a02bb8e7f8a957a3",
+      "type": "file",
+      "content": "obj-$(CONFIG_OPLUS_FINGERPRINT) += oplus_fp_common/\n\n### Capacitive fingerprint sensor\nobj-$(CONFIG_OPLUS_FINGERPRINT_FPC) += fpc/\nobj-$(CONFIG_OPLUS_FINGERPRINT_CDFPS) += cdfingerfp/\nobj-$(CONFIG_OPLUS_FINGERPRINT_JIIOV_CAPACITIVE) += anc_capacitive_driver/\nobj-$(CONFIG_OPLUS_FINGERPRINT_EGIS) += egis/\n\nobj-$(CONFIG_OPLUS_FINGERPRINT_CHIPONE) +=chipone/\n\n### Optical fingerprint sensor\nifneq ($(CONFIG_OPLUS_FINGERPRINT_GOODIX)_$(CONFIG_OPLUS_FINGERPRINT_GOODIX_OPTICAL), _)\nobj-y += goodix_optical_fp/\nendif\nobj-$(CONFIG_OPLUS_FINGERPRINT_SILEAD_OPTICAL) += silead_optical_fp/\nobj-$(CONFIG_OPLUS_FINGERPRINT_EGIS_OPTICAL)   += egis_optical_fp/\nobj-$(CONFIG_OPLUS_FINGERPRINT_SILEAD) += silead/\nobj-$(CONFIG_OPLUS_FINGERPRINT_JIIOV_OPTICAL)  += anc_driver/\nobj-$(CONFIG_OPLUS_FINGERPRINT_GOODIX_OPTICAL)\t+= \tgoodix_optical_fp/\nobj-$(CONFIG_OPLUS_FINGERPRINT_FOCALTECH) += focaltech_fp/\n### FEATURE MACRO\nccflags-$(CONFIG_OPLUS_FINGERPRINT_NAVIGATION_ENABLE) += -DFP_NAVIGATION_ENABLE\n"
+    }
+  },
+  "santi_subtrees": {
+    "vendor/oplus/secure": "41e061b6dabfb47821f10437aec523d0f513fe1f",
+    "vendor/oplus/kernel": "1aef3de476395587ac85c94bdfe637c49c2b6f3d"
+  },
+  "santi_entries": {
+    "vendor/oplus/secure/biometrics/fingerprints/bsp/drivers": {
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5e3a643c27a9834a2ece6c69145deabd36010cdc"
+    },
+    "vendor/oplus/secure/biometrics/fingerprints/bsp/drivers/Kconfig": {
+      "mode": "100755",
+      "type": "blob",
+      "sha": "54273d4c085298f29e597bd346e07330b7b18eac"
+    },
+    "vendor/oplus/secure/biometrics/fingerprints/bsp/drivers/Makefile": {
+      "mode": "100755",
+      "type": "blob",
+      "sha": "955e078789d5d3e7034f8185a02bb8e7f8a957a3"
+    },
+    "vendor/oplus/kernel/dfr/include": {
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e62d22cd104e0fcc5cba109875cb41958e7b6ad9"
+    },
+    "vendor/oplus/kernel/dfr/soc/oplus/dfr/include": {
+      "mode": "120000",
+      "type": "blob",
+      "sha": "3611dd266cbbdf609ba01d64c047dbaf2869a357"
+    }
+  }
+}

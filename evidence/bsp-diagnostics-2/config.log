@@ -1,0 +1,48 @@
+make: Entering directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel'
+make[1]: Entering directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833'
+  GEN     Makefile
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTLD  scripts/kconfig/conf
+kernel_device_modules-6.6/drivers/power/Kconfig:5:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:6:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:7:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:8:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:9:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:11:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:12:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:13:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/power/Kconfig:14:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:4:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:5:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:6:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:1:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:2:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:3:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/sensorHub/Kconfig:14:warning: no new line at end of file
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:1:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:2:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:3:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:4:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:9:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:10:warning: ignoring unsupported character ''
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/Kconfig:33:warning: no new line at end of file
+kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/nanohub/Kconfig:3:warning: ignoring type redefinition of 'NANOHUB' from 'tristate' to 'bool'
+kernel_device_modules-6.6/sound/soc/mediatek/Kconfig:438:warning: ignoring unsupported character '+'
+kernel_device_modules-6.6/Kconfig.ext:145: can't open file "kernel_device_modules-6.6/drivers/input/fingerprint/Kconfig"
+make[3]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/scripts/kconfig/Makefile:94: gki_defconfig] Error 1
+make[2]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/Makefile:714: gki_defconfig] Error 2
+make[1]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/Makefile:252: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833'
+make: *** [Makefile:252: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel'

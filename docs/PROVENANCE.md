@@ -48,3 +48,34 @@ Machine-readable tree IDs and path mappings are preserved in
 `evidence/bsp-root-tree-audit.json` and
 `evidence/bsp-module-subtree-differences.json`. Equal tree IDs verify source
 identity; they do not establish that the source compiles or works on hardware.
+
+## Disposable build layout repairs
+
+BSP diagnostic run 46513511566 repaired 41 vendor links that still assumed the
+unflattened layout, then stopped at `drivers/input/fingerprint/Kconfig` before
+compilation. The exact changes are preserved in
+`evidence/bsp-diagnostics-2/layout-repairs.patch`. Its original unresolved-link
+list was collected before applying repairs; the trace_sched_assist link may
+resolve through its repaired parent link without any direct edit. Subsequent
+audits collect unresolved links after all repairs.
+
+Two additional defects exist in both pinned Santi and OPPO sources:
+
+- `kernel_device_modules-6.6/drivers/input/fingerprint` names an absent
+  `vendor/oplus/secure/biometrics/fingerprints/bsp/non_uff_drivers`. The available
+  `bsp/drivers` tree supplies the OPLUS_FINGERPRINT Kconfig and real implementations
+  for capacitive and optical sensors. Its tree ID is identical in both sources:
+  `5e3a643c27a9834a2ece6c69145deabd36010cdc`. The build repair redirects this link
+  to `bsp/drivers`, retaining its entire Kconfig and source. This restores vendor
+  configuration parsing; it does not establish everpal fingerprint compatibility.
+- `vendor/oplus/kernel/dfr/soc/oplus/dfr/include` points to `../../include/`,
+  which resolves to the absent `dfr/soc/include`. It needs `../../../include`
+  to reach the real DFR header tree
+  `e62d22cd104e0fcc5cba109875cb41958e7b6ad9`.
+
+`prepare-bsp-layout.py` allows those two corrections only with their exact old
+link targets and expected destination tree IDs. Source listings, Kconfig and
+Makefile hashes are recorded in `evidence/bsp-link-target-audit.json`. It does not
+create missing device-tree sources or supply build-tool prebuilts. The staging
+branch remains unchanged; all layout repairs happen in disposable build trees
+and are preserved with the build evidence.

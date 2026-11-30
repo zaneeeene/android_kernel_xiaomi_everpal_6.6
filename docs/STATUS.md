@@ -23,6 +23,11 @@ hardware evidence.
 - AW8697 [run 46511194150](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46511194150)
   compiled both source objects and their composite object at porting revision
   `5155fcb`. The preceding falsely green job is preserved as failure evidence.
+- AW8697 [run 46513437458](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46513437458)
+  passed full module compilation, modpost and linking with the exact baseline
+  configuration and Android clang. `CONFIG_CFI_CLANG=y` and `CONFIG_WERROR=y`;
+  BTF was skipped because vmlinux was unavailable. Runtime, signatures and
+  hardware validation remain open. See [AW8697.md](AW8697.md) for evidence.
 - The adapted haptic source is available in the full kernel fork on branch
   [`everpal-aw8697`](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/tree/everpal-aw8697),
   commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
@@ -46,10 +51,14 @@ AW8697's first module-link attempt, run 46513079740, stopped before compilation
 because wildcard artifact downloads add a directory named after the artifact.
 The workflow now downloads the exact baseline artifact name directly.
 
-Follow-up runs:
-
-- AW8697 module link: https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46513437458
-- BSP with audited layout repairs: https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46513511566
+[BSP run 46513511566](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46513511566)
+repaired 41 relocated links, then failed before compilation at the fingerprint
+Kconfig include. Two source defects also exist in the original OPPO repository:
+the fingerprint link names absent `non_uff_drivers`, and a DFR include link has
+the wrong relative path. The repair now has explicit exceptions with verified
+destination Git tree IDs; it retains real source and Kconfig contents. Regression
+checks cover source identity rejection, old-target rejection, linked dependencies,
+preservation of out-of-scope links and idempotence. See [PROVENANCE.md](PROVENANCE.md).
 
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
@@ -59,8 +68,8 @@ that check nor a generic ACK build establishes an everpal kernel.
 1. Preserve ACK/BSP compiler diagnostics and fix failures without disabling
    required functionality. Build and link vendor, GPU and connectivity modules.
 2. Complete AW8697 firmware/open-file/remove lifetime, misc ioctl ABI and
-   ringbuffer synchronization before hardware use; then run full module link
-   and CFI validation with the chosen Android compiler.
+   ringbuffer synchronization before hardware use; repeat module-link validation
+   after driver changes, then verify loading, signatures and runtime CFI behavior.
 3. Resolve evergreen generated pinctrl include using the stock
    `drivers/misc/mediatek/dws/mt6853/evergreen.dws` now preserved locally.
    [BOARD.md](BOARD.md) records all 24 changed XML settings against evergo and
