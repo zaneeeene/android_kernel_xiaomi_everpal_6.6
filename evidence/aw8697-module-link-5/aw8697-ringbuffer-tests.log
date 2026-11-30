@@ -1,0 +1,2 @@
+PASS: sysfs EOF order, per-chunk wakeups, partial-progress retry, write errors and period bounds
+PASS: allocation failures, empty/short/EOF reads, wraparound, capacity, invalid lengths, interrupted wait and forced exit

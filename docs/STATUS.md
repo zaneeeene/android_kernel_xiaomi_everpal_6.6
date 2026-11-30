@@ -77,11 +77,16 @@ at orchestration `db9978d82984b26ce1633220dab3e8b22609e9e5`. Kernel/core modules
 passed again; the repaired header and malformed-command errors disappeared.
 Device modules still failed at the camera fallback objects and Nanohub IDs.
 That run predates the additional MT6833 camera selector and Nanohub guards.
-Three host regression tests passed for those additional changes; their full
-compilation is now being checked by
+Three host regression tests passed for those additional changes. Their full
+compilation was checked by
 [run 46531919152](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46531919152)
-at orchestration `ae8768df0243e104e0c9735a4472016b16223c6b`, with a completion
-watcher active.
+at orchestration `ae8768df0243e104e0c9735a4472016b16223c6b`: affected sources
+compiled and device modules reached modpost. The run failed on unresolved OPPO
+project-info symbols and an incorrectly annotated GPIO unload callback; ten
+additional unresolved reports were suppressed by modpost's default limit.
+The next patch corrects __init to __exit on that callback and expands diagnostic
+reporting while keeping unresolved symbols fatal. Real provider/policy mapping
+to everpal remains open.
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 
@@ -95,7 +100,7 @@ audit and remaining streaming issues are in [AW8697.md](AW8697.md).
 AW8697 transfer-count and ring-write bounds fixes are published at kernel
 revision `5b12ee78e2bc27ea23536014a0fe8f33aba104c8`. Serial host checks pass,
 including reproduction of the previous source's incorrect empty-read count.
-Their full module check is
+Their full module check
 [run 46532600520](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46532600520)
 passed at tooling revision `45ff9760c1fed3fb2ebb64e87b7393e64442fae6`, including
 the serial host checks, compilation, modpost and module linking. Logs and
@@ -104,9 +109,10 @@ Additional sysfs changes now delay EOF until final bytes are accepted, wake the
 prefill worker on each chunk, reject excessive periods and return partial
 progress on interrupted writes. The expanded host checks pass and reproduce the
 previous premature-EOF failure. Full module compilation of these later changes
-is [run 46534524071](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46534524071)
-at tooling revision `fde8b4982a98c8715fa69841bd0a9061dbc913c1`, with a completion
-watcher active. Matching kernel staging sources are at
+passed in [run 46534524071](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46534524071)
+at tooling revision `fde8b4982a98c8715fa69841bd0a9061dbc913c1`, including host
+checks, compilation, modpost and linking. Evidence is preserved under
+`evidence/aw8697-module-link-5/` and alongside it. Matching kernel staging sources are at
 `53d44a4602a06c04a5da1419c182cf3c5ff74d80`. Concurrency, firmware, ioctl,
 device lifetime and hardware streaming remain open.
 

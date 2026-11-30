@@ -18,7 +18,11 @@ then failed required-everpal coverage and device-module compilation. Header
 paths, malformed camera build rules and missing sensor identifiers are tracked
 in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
 [PROVENANCE.md](PROVENANCE.md). No complete BSP or everpal device result has
-passed yet.
+passed yet. Run 46531919152 cleared the camera/Nanohub compilation failures and
+reached device-module modpost. It still fails on OPPO project-info dependencies
+and a GPIO unload-section mismatch. The genuine project provider depends on
+OPPO CDT/DT properties; its charging-policy use must be mapped to everpal with
+source evidence. Do not replace those dependencies with constant project IDs.
 
 ## BOARD-001: board device trees
 

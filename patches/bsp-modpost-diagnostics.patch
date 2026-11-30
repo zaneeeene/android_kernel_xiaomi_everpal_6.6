@@ -1,0 +1,22 @@
+--- a/vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c
++++ b/vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c
+@@ -699,7 +699,7 @@
+ 	return platform_driver_register(&oplus_gpio_driver);
+ }
+ 
+-static void __init oplus_gpio_exit(void)
++static void __exit oplus_gpio_exit(void)
+ {
+ 	OPLUS_GPIO_MSG("enter\n");
+ 
+--- a/scripts/mod/modpost.c
++++ b/scripts/mod/modpost.c
+@@ -53,7 +53,7 @@
+  * Cut off the warnings when there are too many. This typically occurs when
+  * vmlinux is missing. ('make modules' without building vmlinux.)
+  */
+-#define MAX_UNRESOLVED_REPORTS	10
++#define MAX_UNRESOLVED_REPORTS	1000
+ static unsigned int nr_unresolved;
+ 
+ /* In kernel, this size is defined in linux/module.h;
