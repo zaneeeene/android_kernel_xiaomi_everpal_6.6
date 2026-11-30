@@ -1,0 +1,2 @@
+# Preserve original source excerpts, including upstream CRLF and whitespace.
+evidence/** -text -whitespace

@@ -33,13 +33,15 @@
   },
   "oppo_kernel_provenance": {
     "url": "https://github.com/oppo-source/android_kernel_oppo_mt6833.git",
-    "revision_prefix": "90ec041f3559",
     "branch": "oppo/mt6833_v_15.0.0",
-    "status": "reported by Camellia import commit; independently resolve and compare before claiming verified provenance"
+    "status": "revision resolved independently; full subtree equivalence audit pending",
+    "revision": "90ec041f3559aa0900f08d54e01d871392bb2f18",
+    "tree": "96357121f75bf99b50798ff86ede163f96c1c2fd"
   },
   "oppo_modules_provenance": {
     "url": "https://github.com/oppo-source/android_kernel_modules_oppo_mt6833.git",
-    "revision_prefix": "fd665efc2233",
-    "status": "reported by Camellia import commit; independently resolve and compare before claiming verified provenance"
+    "status": "revision resolved independently; full subtree equivalence audit pending",
+    "revision": "fd665efc22338844f8331b71eb3c775f563029f9",
+    "tree": "437551bf0fd802011a4760cb0d53960cad5dd35a"
   }
 }

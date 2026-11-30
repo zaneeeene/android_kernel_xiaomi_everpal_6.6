@@ -18,7 +18,7 @@ test "$(git -C "$kernel" rev-parse HEAD)" = "${pins[0]}"
 test -z "$(git -C "$kernel" status --porcelain)"
 git -C "$kernel" remote add mt6833-reference "${pins[1]}"
 # The ALPS parent is retained as ancestry, not squashed away.
-git -C "$kernel" fetch --filter=blob:none mt6833-reference "${pins[2]}" "${pins[3]}"
+git -C "$kernel" fetch --filter=blob:none --depth=250 mt6833-reference "${pins[2]}" "${pins[3]}"
 git -C "$kernel" merge --ff-only "${pins[2]}"
 git -C "$kernel" cherry-pick -x "${pins[3]}"
 mkdir -p "$kernel/everpal"
