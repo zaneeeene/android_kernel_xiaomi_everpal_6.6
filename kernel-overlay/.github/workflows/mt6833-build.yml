@@ -25,9 +25,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: db9978d82984b26ce1633220dab3e8b22609e9e5
+          ref: ae8768df0243e104e0c9735a4472016b16223c6b
           path: porting
           persist-credentials: false
+      - name: Check pinned platform corrections
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          python3 porting/scripts/test-bsp-platform.py
+          python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
+          cmp porting/evidence/bsp-platform-audit/sensor-enum-comparison.json sensor-enum-comparison.json
       - name: Install dependencies
         run: |
           sudo apt-get update
