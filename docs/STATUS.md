@@ -10,6 +10,11 @@ hardware evidence.
 
 ## Completed checks
 
+- Generic ACK [run 46508538746](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46508538746)
+  passed the unchanged GKI Image and modules build with pinned Android clang
+  r510928. Artifact `ack-baseline-1` contains configuration, compiler identity,
+  exported symbols and the generic Image. Its log is preserved in
+  `evidence/ack-baseline-46508538746.log`. This Image has no everpal board port.
 - BSP import [run 46508613087](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46508613087)
   published branch `mt6833-bsp` at
   `4d671a384c087dd68f83b20ea251570c43b4ef27`. A separate Git tree comparison
@@ -28,8 +33,6 @@ hardware evidence.
 
 ## Running verification
 
-- Generic ACK Image/modules:
-  https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46508538746
 - Original MT6833 BSP configuration and required-everpal coverage:
   https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46511544986
 

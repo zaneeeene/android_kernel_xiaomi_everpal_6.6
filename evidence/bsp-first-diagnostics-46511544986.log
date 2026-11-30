@@ -1,0 +1,44 @@
+compile	Compile published BSP configuration and audit everpal coverage	﻿2026-11-30T21:03:38.2357720Z ##[group]Run bash porting/scripts/build-bsp.sh kernel out/mt6833
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.2358178Z ^[[36;1mbash porting/scripts/build-bsp.sh kernel out/mt6833^[[0m
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.2383705Z shell: /usr/bin/bash -e {0}
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.2384057Z env:
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.2384283Z   JOBS: 4
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.2384487Z ##[endgroup]
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.3736653Z make: Entering directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.3760629Z make[1]: Entering directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.4469258Z   GEN     Makefile
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.4593701Z   HOSTCC  scripts/basic/fixdep
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:38.8174862Z   HOSTCC  scripts/kconfig/conf.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.0449987Z   HOSTCC  scripts/kconfig/confdata.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.1481049Z   HOSTCC  scripts/kconfig/expr.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.2373958Z   LEX     scripts/kconfig/lexer.lex.c
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.3399992Z   YACC    scripts/kconfig/parser.tab.[ch]
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.5027652Z   HOSTCC  scripts/kconfig/lexer.lex.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.6419215Z   HOSTCC  scripts/kconfig/menu.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.7223697Z   HOSTCC  scripts/kconfig/parser.tab.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.8077221Z   HOSTCC  scripts/kconfig/preprocess.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.8662346Z   HOSTCC  scripts/kconfig/symbol.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:39.9984298Z   HOSTCC  scripts/kconfig/util.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:40.0206768Z   HOSTLD  scripts/kconfig/conf
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3456989Z kernel_device_modules-6.6/drivers/power/Kconfig:5:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3457461Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3457767Z kernel_device_modules-6.6/drivers/power/Kconfig:6:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3458141Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3458439Z kernel_device_modules-6.6/drivers/power/Kconfig:7:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3458827Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3459133Z kernel_device_modules-6.6/drivers/power/Kconfig:8:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3459517Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3460001Z kernel_device_modules-6.6/drivers/power/Kconfig:9:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3460374Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3460686Z kernel_device_modules-6.6/drivers/power/Kconfig:11:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3461042Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3461346Z kernel_device_modules-6.6/drivers/power/Kconfig:12:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3461727Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3462105Z kernel_device_modules-6.6/drivers/power/Kconfig:12: can't open file "kernel_device_modules-6.6/drivers/power/oplus/Kconfig"
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3465979Z make[3]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/scripts/kconfig/Makefile:94: gki_defconfig] Error 1
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3467780Z make[2]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/Makefile:714: gki_defconfig] Error 2
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3470090Z make[1]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/Makefile:252: __sub-make] Error 2
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3471205Z make[1]: Leaving directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3471790Z make: *** [Makefile:252: __sub-make] Error 2
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3472446Z make: Leaving directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:03:45.3490413Z ##[error]Process completed with exit code 2.
