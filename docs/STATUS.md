@@ -30,9 +30,11 @@ hardware evidence.
   hardware validation remain open. See [AW8697.md](AW8697.md) for evidence.
 - The adapted haptic source is available in the full kernel fork on branch
   [`everpal-aw8697`](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/tree/everpal-aw8697),
-  commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
+  initial commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
   `drivers/input/misc/aw8697-everpal`. It is staged for external module
   validation and is not wired into the device configuration yet.
+  Allocation fixes were subsequently published at
+  `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat build is listed below.
 - The required-config checker accepts complete coverage and rejects a missing
   haptic symbol or disabled SC8551 symbol. This checks configuration only.
 
@@ -63,6 +65,12 @@ preservation of out-of-scope links and idempotence. See [PROVENANCE.md](PROVENAN
 The next BSP diagnostic run is
 [46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870),
 with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
+
+AW8697 allocation fixes at `8b77136` have a new
+[module-link check 46519180941](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46519180941).
+The earlier pass applies to the driver before these fixes; the new result is
+pending. The allocation audit and remaining streaming issues are in
+[AW8697.md](AW8697.md).
 
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
