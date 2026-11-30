@@ -85,8 +85,10 @@ compiled and device modules reached modpost. The run failed on unresolved OPPO
 project-info symbols and an incorrectly annotated GPIO unload callback; ten
 additional unresolved reports were suppressed by modpost's default limit.
 The next patch corrects __init to __exit on that callback and expands diagnostic
-reporting while keeping unresolved symbols fatal. Real provider/policy mapping
-to everpal remains open.
+reporting while keeping unresolved symbols fatal. It is being checked by
+[run 46536694329](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46536694329)
+at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`, with a completion
+watcher active. Real provider/policy mapping to everpal remains open.
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 

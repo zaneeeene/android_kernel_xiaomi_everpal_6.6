@@ -138,8 +138,11 @@ runner build 46531919152 also compiled the affected sources with Android clang.
 
 Pinned source files and exact blob identities are preserved under
 `evidence/bsp-modpost-audit/`. The patch applies cleanly to those exact source
-files; full runner validation of the annotation change remains pending. No driver
-selection was removed and no project-info stub was added.
+files; full runner validation is
+[run 46536694329](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46536694329)
+at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`. Its completion
+watcher is active and its result remains pending. No driver selection was
+removed and no project-info stub was added.
 
 ## Open integration blockers
 
