@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: main
+          ref: 3d6a6f0c5ee835a41433ee1d10ff2eda3209710c
           path: porting
           persist-credentials: false
       - name: Assemble attributed BSP history (runner only)

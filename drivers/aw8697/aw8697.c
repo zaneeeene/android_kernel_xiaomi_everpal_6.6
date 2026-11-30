@@ -63,7 +63,6 @@
 
 #define OSC_CALIBRATION_T_LENGTH 5100000
 #define PM_QOS_VALUE_VB 400
-struct pm_qos_request pm_qos_req_vb;
 /******************************************************
  *
  * variable
@@ -1322,10 +1321,11 @@ static unsigned char aw8697_haptic_rtp_get_fifo_afi(struct aw8697 *aw8697)
  *****************************************************/
 static int aw8697_haptic_rtp_init(struct aw8697 *aw8697)
 {
+	struct pm_qos_request latency_req = {};
 	unsigned int buf_len = 0;
 	unsigned int period_size = aw8697->ram.base_addr >> 2 ;
 
-	pm_qos_add_request(&pm_qos_req_vb, PM_QOS_CPU_DMA_LATENCY, PM_QOS_VALUE_VB);
+	cpu_latency_qos_add_request(&latency_req, PM_QOS_VALUE_VB);
 	mutex_lock(&aw8697->rtp_lock);
 	aw8697->rtp_cnt = 0;
 	while ((!aw8697_haptic_rtp_get_fifo_afi(aw8697)) &&
@@ -1344,8 +1344,6 @@ static int aw8697_haptic_rtp_init(struct aw8697 *aw8697)
 			if (aw8697->rtp_cnt == aw8697_rtp->len) {
 				aw8697->rtp_cnt = 0;
 				aw8697_haptic_set_rtp_aei(aw8697, false);
-				mutex_unlock(&aw8697->rtp_lock);
-				pm_qos_remove_request(&pm_qos_req_vb);
 				break;
 			}
 		} else {
@@ -1355,7 +1353,6 @@ static int aw8697_haptic_rtp_init(struct aw8697 *aw8697)
 				pr_info("%s: custom rtp update complete\n", __func__);
 				aw8697->rtp_cnt = 0;
 				aw8697_haptic_set_rtp_aei(aw8697, false);
-				mutex_unlock(&aw8697->rtp_lock);
 				break;
 			}
 		}
@@ -1365,7 +1362,7 @@ static int aw8697_haptic_rtp_init(struct aw8697 *aw8697)
 	}
 	pr_info("%s: exit\n", __func__);
 	mutex_unlock(&aw8697->rtp_lock);
-	pm_qos_remove_request(&pm_qos_req_vb);
+	cpu_latency_qos_remove_request(&latency_req);
 	return 0;
 }
 
@@ -1532,6 +1529,7 @@ static unsigned char aw8697_haptic_osc_read_int(struct aw8697 *aw8697)
 
 static int aw8697_rtp_osc_calibration(struct aw8697 *aw8697)
 {
+	struct pm_qos_request latency_req = {};
 	const struct firmware *rtp_file;
 	int ret = -1;
 	unsigned int buf_len = 0;
@@ -1581,7 +1579,7 @@ static int aw8697_rtp_osc_calibration(struct aw8697 *aw8697)
 	disable_irq(gpio_to_irq(aw8697->irq_gpio));
 	/* haptic start */
 	aw8697_haptic_start(aw8697);
-	pm_qos_add_request(&pm_qos_req_vb, PM_QOS_CPU_DMA_LATENCY, PM_QOS_VALUE_VB);
+	cpu_latency_qos_add_request(&latency_req, PM_QOS_VALUE_VB);
 	while (1) {
 		if (!aw8697_haptic_rtp_get_fifo_afi(aw8697)) {
 			mutex_lock(&aw8697->rtp_lock);
@@ -1614,7 +1612,7 @@ static int aw8697_rtp_osc_calibration(struct aw8697 *aw8697)
 			break;
 		}
 	}
-	pm_qos_remove_request(&pm_qos_req_vb);
+	cpu_latency_qos_remove_request(&latency_req);
 	enable_irq(gpio_to_irq(aw8697->irq_gpio));
 
 	aw8697->osc_cali_flag = 0;
@@ -4712,8 +4710,7 @@ static struct attribute_group aw8697_vibrator_attribute_group = {
  * i2c driver
  *
  ******************************************************/
-static int aw8697_i2c_probe(struct i2c_client *i2c,
-			    const struct i2c_device_id *id)
+static int aw8697_i2c_probe(struct i2c_client *i2c)
 {
 	struct aw8697 *aw8697;
 	struct input_dev *input_dev;
@@ -4918,11 +4915,7 @@ static int aw8697_i2c_probe(struct i2c_client *i2c,
 	input_ff_destroy(aw8697->input_dev);
       err_irq:
       err_id:
-	if (gpio_is_valid(aw8697->irq_gpio))
-		devm_gpio_free(&i2c->dev, aw8697->irq_gpio);
       err_irq_gpio_request:
-	if (gpio_is_valid(aw8697->reset_gpio))
-		devm_gpio_free(&i2c->dev, aw8697->reset_gpio);
       err_reset_gpio_request:
       err_parse_dt:
 	device_init_wakeup(aw8697->dev, false);
@@ -4931,7 +4924,7 @@ static int aw8697_i2c_probe(struct i2c_client *i2c,
 	return ret;
 }
 
-static int aw8697_i2c_remove(struct i2c_client *i2c)
+static void aw8697_i2c_remove(struct i2c_client *i2c)
 {
 	struct aw8697 *aw8697 = i2c_get_clientdata(i2c);
 
@@ -4941,10 +4934,6 @@ static int aw8697_i2c_remove(struct i2c_client *i2c)
 
 	devm_free_irq(&i2c->dev, gpio_to_irq(aw8697->irq_gpio), aw8697);
 
-	if (gpio_is_valid(aw8697->irq_gpio))
-		devm_gpio_free(&i2c->dev, aw8697->irq_gpio);
-	if (gpio_is_valid(aw8697->reset_gpio))
-		devm_gpio_free(&i2c->dev, aw8697->reset_gpio);
 	if (aw8697 != NULL) {
 		flush_workqueue(aw8697->work_queue);
 		destroy_workqueue(aw8697->work_queue);
@@ -4953,8 +4942,6 @@ static int aw8697_i2c_remove(struct i2c_client *i2c)
 	release_rb();
 	devm_kfree(&i2c->dev, aw8697);
 	aw8697 = NULL;
-
-	return 0;
 }
 
 static const struct i2c_device_id aw8697_i2c_id[] = {

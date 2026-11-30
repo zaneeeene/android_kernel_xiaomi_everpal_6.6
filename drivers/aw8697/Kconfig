@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config AW8697_HAPTIC
+	tristate "Awinic AW8697 haptics for Xiaomi everpal"
+	depends on I2C && INPUT
+	help
+	  Stock Xiaomi AW8697 force-feedback and waveform interfaces, ported
+	  to Linux 6.6. Firmware, DT calibration and runtime validation required.
