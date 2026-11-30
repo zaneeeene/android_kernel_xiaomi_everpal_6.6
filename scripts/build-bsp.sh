@@ -16,6 +16,8 @@ args=(-C "$kernel" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1
       "DEVCIE_MODULES_INCLUDE=-I$kernel/$dm/include")
 clang --version > "$out/compiler.txt"
 git -C "$kernel" rev-parse HEAD > "$out/source-revision.txt"
+python3 "$root/scripts/prepare-bsp-layout.py" "$kernel" > "$out/layout-repairs.json"
+git -C "$kernel" diff --binary > "$out/layout-repairs.patch"
 make "${args[@]}" gki_defconfig 2>&1 | tee "$out/config.log"
 bash "$kernel/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" \
     "$kernel/$dm/arch/arm64/configs/mgk_64_k66_defconfig" \

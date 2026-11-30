@@ -31,12 +31,21 @@ hardware evidence.
 - The required-config checker accepts complete coverage and rejects a missing
   haptic symbol or disabled SC8551 symbol. This checks configuration only.
 
-## Running verification
+## BSP diagnostic failure and follow-up
 
-- Original MT6833 BSP configuration and required-everpal coverage:
-  https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46511544986
+[Run 46511544986](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46511544986)
+failed before compilation: the imported charger link
+`kernel_device_modules-6.6/drivers/power/oplus` still points one directory above
+the flattened kernel root. `scripts/prepare-bsp-layout.py` repairs only tracked
+dangling links with that exact relocation when their real vendor source exists
+inside the checkout. It preserves driver selections and emits a JSON audit plus
+Git patch with the next diagnostic build. Synthetic checks verified the repair,
+preservation of valid/out-of-scope/missing links, and idempotence.
 
-Update this section with logs and exact outcomes when those runs complete.
+AW8697's first module-link attempt, run 46513079740, stopped before compilation
+because wildcard artifact downloads add a directory named after the artifact.
+The workflow now downloads the exact baseline artifact name directly.
+
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
 

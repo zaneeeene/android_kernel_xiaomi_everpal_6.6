@@ -32,7 +32,8 @@ jobs:
           assert run['conclusion'] == 'success', 'ACK baseline must have passed'
           assert run['path'] == '.github/workflows/ack-baseline.yml', 'Wrong baseline workflow'
           PY
-          gh run download "$BASELINE_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'ack-baseline-*' --dir baseline
+          baseline_number=$(python3 -c 'import json; print(json.load(open("baseline-run.json"))["run_number"])')
+          gh run download "$BASELINE_RUN" --repo "$GITHUB_REPOSITORY" --name "ack-baseline-$baseline_number" --dir baseline
           python3 - <<'PY'
           import json
           from pathlib import Path
