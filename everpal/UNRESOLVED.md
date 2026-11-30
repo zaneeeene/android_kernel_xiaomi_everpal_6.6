@@ -12,10 +12,13 @@ olddefconfig. Keep failing compiler diagnostics; do not disable failing drivers
 to make a green build. Build all selected modules, GPU and connectivity stacks,
 and verify symbol dependencies and signatures before packaging.
 The unchanged generic ACK Image/modules and the adapted AW8697 full module
-link have passed; the latter used CONFIG_CFI_CLANG=y. BSP diagnostics still
-stop during configuration at inherited vendor-link defects. Audited repairs and
-their limits are tracked in [PROVENANCE.md](PROVENANCE.md). No BSP compile or
-everpal device result has passed yet.
+link have passed; the latter used CONFIG_CFI_CLANG=y. BSP run 46518787870 passed
+configuration and the kernel Image/core-module phase after audited link repairs,
+then failed required-everpal coverage and device-module compilation. Header
+paths, malformed camera build rules and missing sensor identifiers are tracked
+in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
+[PROVENANCE.md](PROVENANCE.md). No complete BSP or everpal device result has
+passed yet.
 
 ## BOARD-001: board device trees
 
@@ -87,6 +90,11 @@ SCP sensors, UFS/RPMB, encryption, USB, NFC/eSE, IR, video codecs, DRM/Widevine,
 SELinux enforcing, suspend/resume, wake sources and long-term stability on
 stock and each target port ROM. 4.14 vendor modules are not ABI-compatible
 with 6.6; rebuild from source and establish correct early loading order.
+The pinned BSP and stock sensor headers also differ in OIS, secondary gyro,
+elliptic-fusion and sensor limits; the BSP lacks stock's secondary SAR type.
+The Nanohub compile-guard correction preserves optional feature definitions but
+does not establish SCP/HAL event ABI compatibility. See [BSP-BUILD.md](BSP-BUILD.md)
+and its reproducible comparison before enabling runtime sensor testing.
 
 ## RELEASE-001
 

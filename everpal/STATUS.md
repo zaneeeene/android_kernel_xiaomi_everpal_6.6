@@ -92,6 +92,15 @@ and compiler. The allocation fixes are now covered by a passing module build;
 runtime allocation-failure injection has not been performed. The allocation
 audit and remaining streaming issues are in [AW8697.md](AW8697.md).
 
+AW8697 transfer-count and ring-write bounds fixes are published at kernel
+revision `5b12ee78e2bc27ea23536014a0fe8f33aba104c8`. Serial host checks pass,
+including reproduction of the previous source's incorrect empty-read count.
+Their full module check is
+[run 46532600520](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46532600520)
+at tooling revision `45ff9760c1fed3fb2ebb64e87b7393e64442fae6`, with a completion
+watcher active. This is separate from the earlier passing allocation-fix build;
+concurrency, firmware, ioctl, device lifetime and hardware streaming remain open.
+
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
 
