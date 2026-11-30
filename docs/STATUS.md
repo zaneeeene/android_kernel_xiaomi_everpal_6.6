@@ -1,0 +1,54 @@
+# Verified progress and next actions
+
+## Source authority
+
+Use SantiPT007/kernel_xiaomi_mt6833, `camellia-6.6` at
+`24cc801b33e079197e4014aa82d426a53499e505`, as the Camellia reference.
+The independently checked OPPO ancestry and source mappings are documented in
+[PROVENANCE.md](PROVENANCE.md). Camellia board configuration is not everpal
+hardware evidence.
+
+## Completed checks
+
+- BSP import [run 46508613087](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46508613087)
+  published branch `mt6833-bsp` at
+  `4d671a384c087dd68f83b20ea251570c43b4ef27`. A separate Git tree comparison
+  confirms every original Santi BSP root entry is unchanged, with only the
+  `everpal` metadata directory added.
+- AW8697 [run 46511194150](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46511194150)
+  compiled both source objects and their composite object at porting revision
+  `5155fcb`. The preceding falsely green job is preserved as failure evidence.
+- The adapted haptic source is available in the full kernel fork on branch
+  [`everpal-aw8697`](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/tree/everpal-aw8697),
+  commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
+  `drivers/input/misc/aw8697-everpal`. It is staged for external module
+  validation and is not wired into the device configuration yet.
+- The required-config checker accepts complete coverage and rejects a missing
+  haptic symbol or disabled SC8551 symbol. This checks configuration only.
+
+## Running verification
+
+- Generic ACK Image/modules:
+  https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46508538746
+- Original MT6833 BSP configuration and required-everpal coverage:
+  https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46511544986
+
+Update this section with logs and exact outcomes when those runs complete.
+The diagnostic BSP run is expected to expose missing everpal coverage; neither
+that check nor a generic ACK build establishes an everpal kernel.
+
+## Next actions
+
+1. Preserve ACK/BSP compiler diagnostics and fix failures without disabling
+   required functionality. Build and link vendor, GPU and connectivity modules.
+2. Complete AW8697 firmware/open-file/remove lifetime, misc ioctl ABI and
+   ringbuffer synchronization before hardware use; then run full module link
+   and CFI validation with the chosen Android compiler.
+3. Resolve evergreen generated pinctrl include from board/DWS evidence. The
+   pinned Addster and xiaomi-mt6833-dev DTS directories expose evergo.dts, but
+   no evergreen.dts or evergreen/cust.dtsi at the stock location. This does not
+   prove the generated include is absent everywhere in those repositories.
+4. Continue the board/subsystem work in [UNRESOLVED.md](UNRESOLVED.md).
+
+No everpal 6.6 boot, runtime test, flashable image or release is available.
+Full kernel checkouts stay on runners; local work remains compact.

@@ -52,3 +52,7 @@ or full-tree compilation are needed on the phone.
 
 See [UNRESOLVED.md](docs/UNRESOLVED.md) for the remaining work. The Camellia
 release's working-device claims apply to Camellia only.
+
+[STATUS.md](docs/STATUS.md) records verified milestones, CI links and the next
+actions. [PROVENANCE.md](docs/PROVENANCE.md) records the checked Santi/OPPO source
+relationship and known layout differences.
