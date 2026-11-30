@@ -37,6 +37,11 @@ hardware evidence.
   `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat module build passed.
 - The required-config checker accepts complete coverage and rejects a missing
   haptic symbol or disabled SC8551 symbol. This checks configuration only.
+- [BSP diagnostic run 46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870)
+  completed configuration and compiled the kernel Image and core modules.
+  Its overall result failed: required everpal coverage is incomplete, and the
+  separate device-module compilation found header, camera Makefile and sensor
+  identifier errors. [BSP-BUILD.md](BSP-BUILD.md) records the phase evidence.
 
 ## BSP diagnostic failure and follow-up
 
@@ -62,9 +67,23 @@ destination Git tree IDs; it retains real source and Kconfig contents. Regressio
 checks cover source identity rejection, old-target rejection, linked dependencies,
 preservation of out-of-scope links and idempotence. See [PROVENANCE.md](PROVENANCE.md).
 
-The next BSP diagnostic run is
+The subsequent BSP diagnostic run was
 [46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870),
 with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
+All 43 link repairs completed. Header/build-path corrections and the camera
+Makefile correction were checked by
+[run 46527242016](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46527242016)
+at orchestration `db9978d82984b26ce1633220dab3e8b22609e9e5`. Kernel/core modules
+passed again; the repaired header and malformed-command errors disappeared.
+Device modules still failed at the camera fallback objects and Nanohub IDs.
+That run predates the additional MT6833 camera selector and Nanohub guards.
+Three host regression tests passed for those additional changes; their full
+compilation is now being checked by
+[run 46531919152](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46531919152)
+at orchestration `ae8768df0243e104e0c9735a4472016b16223c6b`, with a completion
+watcher active.
+The sensor ABI comparison also found seven differing shared constants against
+Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 
 AW8697 allocation fixes at `8b77136` have a new
 [module-link check 46519180941](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46519180941).

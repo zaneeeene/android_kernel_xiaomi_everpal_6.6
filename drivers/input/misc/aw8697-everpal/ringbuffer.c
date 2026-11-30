@@ -40,10 +40,20 @@ static int32_t get_free_size(int32_t tail, int32_t head)
 
 int write_rb(const char *data, int32_t size)
 {
-	int32_t tail = atomic_read(&grb->wr_index);
-	int32_t head = atomic_read(&grb->rd_index);
+	int32_t tail;
+	int32_t head;
 	int32_t part;
 	int32_t ret;
+
+	if (size < 0)
+		return -EINVAL;
+	if (size > BUFFER_SIZE - 1)
+		return -EMSGSIZE;
+	if (!size)
+		return 0;
+
+	tail = atomic_read(&grb->wr_index);
+	head = atomic_read(&grb->rd_index);
 	grb->aval_size = get_free_size(tail, head);
 
 	pr_debug("write  write index %d, read index %d, free size %d", tail, head, grb->aval_size);
@@ -91,6 +101,9 @@ int read_rb(char *data, int32_t size)
 	int32_t filled_size;
 	void *buf;
 	int32_t read_bytes, part;
+
+	if (size <= 0)
+		return 0;
 	buf = data;
 
 	pr_debug("read_rb data:%p, size %d", data, (int)size);
@@ -123,7 +136,7 @@ int read_rb(char *data, int32_t size)
 	wake_up_interruptible(&grb->wait_q);
 	pr_debug("read_rb: after read %d  write index %d, read index %d, aval_size %d", read_bytes, tail, head, grb->aval_size);
 
-	return atomic_read(&grb->eof) ? read_bytes : size;
+	return read_bytes;
 }
 
 int get_rb_free_size(void)

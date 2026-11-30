@@ -1364,21 +1364,27 @@ static int aw8697_haptic_rtp_init(struct aw8697 *aw8697)
 			aw8697->rtp_cnt += buf_len;
 			if (aw8697->rtp_cnt == aw8697_rtp->len) {
 				aw8697->rtp_cnt = 0;
+				aw8697->rtp_init = 0;
 				aw8697_haptic_set_rtp_aei(aw8697, false);
 				break;
 			}
 		} else {
 			buf_len = read_rb(aw8697_rtp->data,  period_size);
-			aw8697_i2c_writes(aw8697, AW8697_REG_RTP_DATA, aw8697_rtp->data, buf_len);
+			if (buf_len)
+				aw8697_i2c_writes(aw8697, AW8697_REG_RTP_DATA,
+						  aw8697_rtp->data, buf_len);
 			if (buf_len < period_size) {
-				pr_info("%s: custom rtp update complete\n", __func__);
+				pr_info("%s: custom RTP short read %u/%u, exit=%d\n",
+					__func__, buf_len, period_size, rb_shoule_exit());
 				aw8697->rtp_cnt = 0;
+				aw8697->rtp_init = 0;
 				aw8697_haptic_set_rtp_aei(aw8697, false);
 				break;
 			}
 		}
 	}
-	if (aw8697->play_mode == AW8697_HAPTIC_RTP_MODE && !atomic_read(&aw8697->exit_in_rtp_loop)) {
+	if (aw8697->rtp_init && aw8697->play_mode == AW8697_HAPTIC_RTP_MODE &&
+	    !atomic_read(&aw8697->exit_in_rtp_loop)) {
 		aw8697_haptic_set_rtp_aei(aw8697, true);
 	}
 	pr_info("%s: exit\n", __func__);
@@ -2770,10 +2776,13 @@ static irqreturn_t aw8697_irq(int irq, void *data)
 
 				if (aw8697->is_custom_wave == 1) {
 					buf_len = read_rb(aw8697_rtp->data,  period_size);
-					aw8697_i2c_writes(aw8697, AW8697_REG_RTP_DATA, aw8697_rtp->data, buf_len);
+					if (buf_len)
+						aw8697_i2c_writes(aw8697, AW8697_REG_RTP_DATA,
+								  aw8697_rtp->data, buf_len);
 					if (buf_len < period_size) {
-						pr_info("%s: rtp update complete\n",
-							__func__);
+						pr_info("%s: custom RTP short read %u/%u, exit=%d\n",
+							__func__, buf_len, period_size,
+							rb_shoule_exit());
 						aw8697_haptic_set_rtp_aei(aw8697,
 									  false);
 						aw8697->rtp_cnt = 0;
