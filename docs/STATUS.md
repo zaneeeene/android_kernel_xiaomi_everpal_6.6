@@ -103,9 +103,12 @@ diagnostics are preserved under `evidence/aw8697-module-link-4/` and alongside i
 Additional sysfs changes now delay EOF until final bytes are accepted, wake the
 prefill worker on each chunk, reject excessive periods and return partial
 progress on interrupted writes. The expanded host checks pass and reproduce the
-previous premature-EOF failure; full module compilation of these later changes
-is still pending. Concurrency, firmware, ioctl, device lifetime and hardware
-streaming remain open.
+previous premature-EOF failure. Full module compilation of these later changes
+is [run 46534524071](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46534524071)
+at tooling revision `fde8b4982a98c8715fa69841bd0a9061dbc913c1`, with a completion
+watcher active. Matching kernel staging sources are at
+`53d44a4602a06c04a5da1419c182cf3c5ff74d80`. Concurrency, firmware, ioctl,
+device lifetime and hardware streaming remain open.
 
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
