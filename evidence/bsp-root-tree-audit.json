@@ -1,0 +1,2318 @@
+{
+  "bsp": {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "entries": {
+      ".clang-format": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0bbb1991defead96a8beb762f692c4ed229b1f20"
+      },
+      ".cocciconfig": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43967c6b20151ee126db08e24758e3c789bcb844"
+      },
+      ".get_maintainer.ignore": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c298bab3d3207fc5c6dd81d843b8a145ea8c655d"
+      },
+      ".gitattributes": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2325c529e1854545a1b611b72ad156bdbc4319cf"
+      },
+      ".gitignore": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0bbae167bf93e9c4ca21160f89ca0c04de2f4404"
+      },
+      ".mailmap": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2643b7203a745283d7f0e655f22966939e5ba3a4"
+      },
+      ".rustfmt.toml": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3de5cc497465c2722e160cb76188a8b287e48b7f"
+      },
+      "BUILD.bazel": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e7d5bfb9134d75123a4b8eb852578dacc90def49"
+      },
+      "COPYING": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a635a38ef9405fdfcfe97f3a435393c1e9cae971"
+      },
+      "CREDITS": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f33a33fd2371707b5b22e99408dc18cae59653de"
+      },
+      "Documentation": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "39fdeff9e07f93d35766124bd473904a43143594"
+      },
+      "Kbuild": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "464b34a08f51ef9d2ae12e6902c92690b5dfa03b"
+      },
+      "Kconfig": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57a142d8d8b4367199267a051e83a8ea17702cb2"
+      },
+      "Kconfig.ext": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48d805f0bfc0c711eb8aa5f57ccc96cda2e0df9a"
+      },
+      "LICENSES": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3ec9c25a010a35c5e9f14f8e5dea7e63ad5e9a47"
+      },
+      "MAINTAINERS": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b46ab23da8de0cc9f2b88741acbba460c1876ef"
+      },
+      "Makefile": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "33d5aeca79dedf2bb21aeaffec742c66fdb9d381"
+      },
+      "Makefile.ext": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "OWNERS": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "414594e3f646ccabc802dfd37dd1cbf63961effb"
+      },
+      "README": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "669ac7c32292798644b21dbb5a0dc657125f444d"
+      },
+      "README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "982f1a7149bbcb9aeae8c6a5426b3728cb9051fe"
+      },
+      "abi.bzl": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8979b84d529409af5d334f387cacc88a4680c46"
+      },
+      "android": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "97db1c71d9c94f2a09f532c8dfe2bdfcc79c4627"
+      },
+      "arch": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1c80de2fee1a322a9b08d104d9eebaf832659735"
+      },
+      "block": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0c837f37f57c2aa7298f45f4b38d7b329c0d8739"
+      },
+      "build.config.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac192501dd54ba4ebaab74a91ffbb08bc0bda233"
+      },
+      "build.config.allmodconfig": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d443b98714c30a5a837dee6525fb13427a6087f"
+      },
+      "build.config.allmodconfig.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fbe380e030a213ab79fa7db7bb6ce6d5caab0ea"
+      },
+      "build.config.allmodconfig.arm": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e92744a9b51827baf504ca14734052c4372e1b41"
+      },
+      "build.config.allmodconfig.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f06b30c8426fa2f6a41ac9e0539174bf19bf3214"
+      },
+      "build.config.amlogic": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97bae1b728ad5cef896969e943ca876d4bad40f7"
+      },
+      "build.config.arm": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d6fa4cd885f88d46be2afd538e1a726005feda5"
+      },
+      "build.config.common": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ef709885691a116571cfd95297e9cd30fc7d34a"
+      },
+      "build.config.constants": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "2f6436b014657126b8d78cbda87642fe2e3772e0"
+      },
+      "build.config.crashdump": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a4214358308456c98079b7942506e9dc6d3e4c1"
+      },
+      "build.config.crashdump.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20a8acc98912961d97ae1e431def93b1ce3e4506"
+      },
+      "build.config.crashdump.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18eed729a8c16de06155b5e5e0b741fc2ceee618"
+      },
+      "build.config.db845c": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3b2a23a52a6bde1a1ffb2c5c9dee78458435d07"
+      },
+      "build.config.gki": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b931d9eb333121f8cc05c4b66228da5ce9d7b41"
+      },
+      "build.config.gki.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3980621c116e12c2d824a68832f356c51d4f217"
+      },
+      "build.config.gki.aarch64.fips140": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "031695579fc84dc8adeec9c10dc212e05f644cf5"
+      },
+      "build.config.gki.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20092cc5e122bf8e39fb545297863181799f8f36"
+      },
+      "build.config.gki_kasan": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1aca62c3a13bc4b000b92a250e743265c67f0bc5"
+      },
+      "build.config.gki_kasan.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9fd2560c45e87a4025d32bf9ac18ccdce8ac655c"
+      },
+      "build.config.gki_kasan.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eec645805f3905ac1e1fc93c7180355fd1c0cc67"
+      },
+      "build.config.gki_kprobes": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1c6cf785766fb73576f6138e29db35d362dde8d"
+      },
+      "build.config.gki_kprobes.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "627c2176f9716860ffdca423272e6bc3fdf732dd"
+      },
+      "build.config.gki_kprobes.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1d3da740b3683c6e29698905fc6e7ec088d5a01"
+      },
+      "build.config.khwasan": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8e0c5e246378033bbde44066c0b1e732717412d"
+      },
+      "build.config.kunit.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "128c611891d7d5e33509ac2a92cf85b18c56283a"
+      },
+      "build.config.kunit.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30988fb16f48e98b80f74ef540b57a35c824182b"
+      },
+      "build.config.microdroid": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d31e0d5587f32916eb7be8536f2cb8cf12930f3d"
+      },
+      "build.config.microdroid.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8ffa55bc2adf002553a6bb7b9a270e0dd3fa32e"
+      },
+      "build.config.microdroid.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10cd8b23a748a4fc64705591140af2d7f9307f5a"
+      },
+      "build.config.rockpi4": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15c10c39f41efba6c7557156e1557d21f4fd314a"
+      },
+      "build.config.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5577460ac788e330dd4dd09db46d3199bf687e45"
+      },
+      "build": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8b34740a8f4b14e5b2516365e187a0bdb1b2ab64"
+      },
+      "certs": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6da9e004507f9ef7484735b158ce983777afe2e2"
+      },
+      "crypto": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c40bf54f0306420454d836081bd5d1ab2b114cfb"
+      },
+      "drivers": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "137674ef58fd75c82dbf47fd80af28e63fdc08a7"
+      },
+      "fs": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "44553c1259fc4d7422f6fa293359dbfd10c290ab"
+      },
+      "include": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cc7655164bf68fe824bdc0fb910c4f88b1d17a80"
+      },
+      "init": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9c3976338676abe39c99688ac55bfa506e10fb92"
+      },
+      "io_uring": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b77d0d6adbac804f815770de67381c25b6c0de19"
+      },
+      "ipc": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6a2db7cedfcd3f9f5b3c1498b90b9090fab4441b"
+      },
+      "kernel-4.14": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bd513133a2db93f473c478353c39ec96866806ef"
+      },
+      "kernel-4.19": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dcadfa75adb0061fe66166a89f18d25f0c03e146"
+      },
+      "kernel-5.10": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c2bf0df007b18b45dbb20f38d331f7e51b69b93d"
+      },
+      "kernel-5.15": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c2bf0df007b18b45dbb20f38d331f7e51b69b93d"
+      },
+      "kernel": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "aca9f489485d35f606171060a7e3d880a62d007b"
+      },
+      "kernel_device_modules-6.6": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2a1ae541a61ed17b2f33efd8e543354ef7f77561"
+      },
+      "lib": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f9a78ccc1186114b80769d27beda982710d2409d"
+      },
+      "mm": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "404af63de5faa856424cd9874fcf49380893dc04"
+      },
+      "modules.bzl": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89f580121bd0c591b778d3750482f45bf438d14f"
+      },
+      "net": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9f9899bec1990242d32de10741b5383db50969b1"
+      },
+      "oplus": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4b7729461e4dcdd998870d1a6e141f0fa881788"
+      },
+      "rust": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e40e6c6c41f965ed93de0545030e93615ba7dea1"
+      },
+      "samples": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4f6c91bd6b7c895924569ffe5eedba912485aca2"
+      },
+      "scripts": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c8ad61d3eb49f14e79b327185fcefc4cae7e663d"
+      },
+      "security": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f41041bb6aa51ec73fe0c92e6186c252dcb33d8c"
+      },
+      "sound": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "632e047a289f7a7ab109e57fc687f91cab628662"
+      },
+      "tools": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6fa5e08e8a27c755f9c2ff6450b97e255e2e1d9b"
+      },
+      "usr": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2c61dc13c34525496afde27ae3ec59e49b9af4e9"
+      },
+      "vendor": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "977446fb14810575d25442e5cc9645e37f713071"
+      },
+      "virt": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6351b8b357cbbeabae98d411658fa5778e82217c"
+      }
+    },
+    "child_trees": {
+      "tools": {
+        "Makefile": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "37e9f6804832641c176afe5ef150031748a77e9a"
+        },
+        "accounting": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f15cf192eb4eded53616934ac51a7f838cf1f5bb"
+        },
+        "arch": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "412e303dcb98cda8f1a7ac5c9915989979f8ddf2"
+        },
+        "bazel": {
+          "mode": "120000",
+          "type": "blob",
+          "sha": "0867f91a359d97517b540c175a549ab32e2eaed7"
+        },
+        "bootconfig": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "43c52138b6d215522752e106f0259ee1b1ba1346"
+        },
+        "bpf": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6fcdf0092e32bec6b5831edbb433700066ffcc6c"
+        },
+        "build": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0584f0f0c7ee82428a24f4ab4bebf04a1ae59460"
+        },
+        "certs": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "56c943bf6758d0e0121a665f575492da4c1b99fe"
+        },
+        "cgroup": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "97f9b79b96b9de1ec325e4764640e3e548d79fd6"
+        },
+        "counter": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "330546a1ab9ed4681360e8aef486d27392b83844"
+        },
+        "crypto": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ffe5420a9fc5ed73e7090a460fccbad19f0b41a0"
+        },
+        "debugging": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b78c9d11483505c669efdedec3788d13725f63b1"
+        },
+        "edid": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "068ee58620417526a0e4c50f950a57c1fb8d6c99"
+        },
+        "firewire": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "33beddab14f1a20e921fc0b181d352253a7c57a0"
+        },
+        "firmware": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "608158118eb66fd8f73f75a59a9eaba3b40105e4"
+        },
+        "gpio": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "628dfce6f4e60a5ac20814359372929774eb17ed"
+        },
+        "hv": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bfa2174ba210a2d140b83bab172bd324f8c61924"
+        },
+        "iio": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "234ff9fe1cc39050e14c56a09bb8bb7331e92cd1"
+        },
+        "include": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "080623f5fc1d4aecda669165b70c5c2854f49bc3"
+        },
+        "kvm": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "90c0f97b122b210c884b63fb71d4530f59fc19b5"
+        },
+        "laptop": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fa460ae7ecfc24cde1435b6999cc186dbf20be98"
+        },
+        "leds": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e883e730ec676c0bf050077aba42cbabec3140aa"
+        },
+        "lib": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a36b1ca0ac5584d5f88ce33ab0cbfa20e1de4534"
+        },
+        "memory-model": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c5814a72ee4e2a768b074bdc783a17d086792a7c"
+        },
+        "mm": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1c702732f3a61e539848aff6f6d025423be7db82"
+        },
+        "net": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "46343638f352cf189df72bff5d328d6ba512ba9a"
+        },
+        "objtool": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "105096bd36487fc8b65105563731ffe125f025f2"
+        },
+        "pci": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7b150d3bcf0af30c26a252dc66a3934eb09a32f1"
+        },
+        "pcmcia": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "99f4ef69fbacf1c2d74f097d2ca86e9e8688571d"
+        },
+        "perf": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "794857cab0b5c2d21c656798c3740325f319b617"
+        },
+        "power": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9aa966612c51ff6b54b4bb9181ca7e2d38d90177"
+        },
+        "rcu": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e547e88fdf8430bcda15eb8b87b86b57769e269b"
+        },
+        "scripts": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0f668a00ce54d51ed0967a416ce4ff8cbb70b53d"
+        },
+        "spi": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c7ec6afabb854b0d6d9da8df87437d6e68128a8a"
+        },
+        "testing": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5b728b43a8f827e3012209d10c99c62ca4b8e3d9"
+        },
+        "thermal": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7a2ab539d4fb34a2b137aaabad9173f61b53de0f"
+        },
+        "time": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efe6122d192ebc2f7618a141578951ac116947f8"
+        },
+        "tracing": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9f09888f23f75ee9ce465b9b2d0a3724dc6ceee2"
+        },
+        "usb": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cb1762b6fedd094c3e78c6586183dce01541223b"
+        },
+        "verification": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7ec3129d0861b609786ec5e537d8c31041dd910f"
+        },
+        "virtio": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bd461df63839dd8f6bd15572bf7ad034f2d5c519"
+        },
+        "wmi": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "73bcb57ef8a69b39961301dba6597709cd00d49a"
+        },
+        "workqueue": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd3a1aaf97c390a37047254783254d012c913738"
+        }
+      },
+      "kernel": {
+        ".gitignore": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43a96fcbfafc85104fd355b96045ad698ad39e24"
+        },
+        "Kconfig.freezer": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "68646feefb3d2f05c693b2785ad72d71b1f890e4"
+        },
+        "Kconfig.hz": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38ef6d06888ef14789ffa40be1f877b65c2d1119"
+        },
+        "Kconfig.kexec": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "37e488d5b4fc0a4117a78ad726a4ff68e7268eff"
+        },
+        "Kconfig.locks": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4198f0273ecdcfd61420f652cc124925be2b534b"
+        },
+        "Kconfig.preempt": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c2f1fd95a8214759dcd2e62d416dfa4e73ca3daf"
+        },
+        "Makefile": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "516f5d09e379967635c6d9815de1fa9cc1d7719c"
+        },
+        "acct.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1a9f929fe629e711ca1deef24265670c37a33db6"
+        },
+        "async.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "673bba6bdf3a0b0c0041e4bb7d63e61b8a63d0d7"
+        },
+        "audit.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c8e5f732c4c79472883e1094e22ca469e43cdb4"
+        },
+        "audit.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a60d2840559e2bda51bd2db82e62474886490996"
+        },
+        "audit_fsnotify.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c565fbf66ac8767285b3de2fbd44928aaab59b2b"
+        },
+        "audit_tree.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e867c17d3f84df3a986140a054075ed5cb7764ab"
+        },
+        "audit_watch.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7a98cd176a127d2ef1726024a34ad9674b54c28f"
+        },
+        "auditfilter.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8317a37dea0bbd6d9e85c0cc7920ff6bdd893304"
+        },
+        "auditsc.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f0d6fb6523fa76fea59ebe32dd68def39d449c0"
+        },
+        "backtracetest.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "370217dd7e39a42ba6943a96c27c3d1101408cb5"
+        },
+        "bounds.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29b2cd00df2ccf2b991b9b78f4514b76c87ee354"
+        },
+        "bpf": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bc7a6e212fe8caa64f3fe7cde61e0230937a066e"
+        },
+        "capability.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dac4df77e376ec01268528f1464c52064861f89a"
+        },
+        "cfi.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "08caad7767176e2c119d2443f84ab7ee61ac0463"
+        },
+        "cgroup": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bf6ee16ec724d269f84d2f24b001d97fe29f1583"
+        },
+        "compat.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fb50f29d9b361db607391c0228c9ee9a6f713b38"
+        },
+        "configs.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a28c79c5f713a2f8b70b18beca1827a75c96b8f2"
+        },
+        "configs": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "019697a1ee8603f9241f58feda2fd7130badf7a7"
+        },
+        "context_tracking.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ef0b35fc28c5a50434837f89d798060a58e26b9"
+        },
+        "cpu.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2dd2fd300e916fa5ffc0c7679146a0c37d0cc5c7"
+        },
+        "cpu_pm.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b0f0d15085db15e602f1d9c4e74225d874191d30"
+        },
+        "crash_core.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cef8e07bc52850419d80841121acc274e3332ebb"
+        },
+        "crash_dump.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "92da32275af51eae116bdfa56b93813cdceb644e"
+        },
+        "cred.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "559c85b9cb2141eb8edb99ef60b85525901ae1ed"
+        },
+        "debug": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "623edc49d67908d8c56f8fe37dc247ef84032e9b"
+        },
+        "delayacct.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f0c358e73d8027c9b906855a84b44103a8606e1"
+        },
+        "dma.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40f1529363169e17c8cc18a9f1df0ff323cd57a5"
+        },
+        "dma": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c5dddf0862e633082521a58b3399952fd2fc5161"
+        },
+        "entry": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c0aba616974079a95c24ccbe6492303f234a077"
+        },
+        "events": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "997835bdf7568f878db39d134e83cfa29a0daffe"
+        },
+        "exec_domain.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33f07c5f25150790bcbbd057171b467b5c0ed2b6"
+        },
+        "exit.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "590fb2fa699f47d18b736be240a96e2744457ec1"
+        },
+        "extable.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71f482581cab4c316ed2ddd2a4eedb6771b11c37"
+        },
+        "fail_function.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d971a0189319764056b764aa68edecad5826ae27"
+        },
+        "fork.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c4e9d2c4d2ef50b41b197ca612a068348167010a"
+        },
+        "freezer.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a576b00be9e47d146ba688a56b3be4606eb44ea2"
+        },
+        "futex": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "386d38948a68c899d49bc87f836240ce39691454"
+        },
+        "gcov": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e17d03e1a0e7ddbb59b4382cf59ac817ac34cf8e"
+        },
+        "gen_kheaders.sh": {
+          "mode": "100755",
+          "type": "blob",
+          "sha": "cd364cd73e994a14074c913c95248eced03595cd"
+        },
+        "groups.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9aaed2a310730f1f1b918ca727628e559d5d4eb3"
+        },
+        "hung_task.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98a7e7477c3d3d1a307e90743a7d483b24ab4947"
+        },
+        "iomem.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc2120776e1c3dc2c5b80d621a6e10abffbec6a7"
+        },
+        "irq": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2becfd0ef6363a09cc25ea68c879c1a30471a1f7"
+        },
+        "irq_work.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c4018b2771d1a596149caeb8b72947548263c364"
+        },
+        "jump_label.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d9c822bbffb8d3c8977d410e683bb8a7c578f3c4"
+        },
+        "kallsyms.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18edd57b5fe81e2f9abfbce0d9188b0d3641ffdc"
+        },
+        "kallsyms_internal.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "27fabdcc40f57931bdb1f25ba3bbbf07c277891f"
+        },
+        "kallsyms_selftest.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b4cac76ea5e989544c9a18f40eda820dc3cef6d0"
+        },
+        "kallsyms_selftest.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c0ca548e2a2259987fe93da3fcc28a602089e5cc"
+        },
+        "kcmp.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5353edfad8e11a646a9654d9868dd18e31cb630a"
+        },
+        "kcov.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f9ac2e9e460fc816beb087f2d3ffb40dc063b10e"
+        },
+        "kcsan": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3fc34ba84eaadfe4ecc3facb49880d19348dd5fd"
+        },
+        "kexec.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8f35a5a42af852c300d24935c11d340fd48c6afb"
+        },
+        "kexec_core.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b7246b7171b73bf220b360a71ea77827e8afabb6"
+        },
+        "kexec_elf.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d3689632e8b90f4f3734994dd39ebc2ea86865d3"
+        },
+        "kexec_file.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f9a419cd22d4c750f9243dfe480846ac194d5627"
+        },
+        "kexec_internal.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "74da1409cd14b5db50c60832eb7445a747ae0447"
+        },
+        "kheaders.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42163c9e94e557c5043e2ac7987b567f23087ee2"
+        },
+        "kprobes.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c2841e5957130795510d8813cce0c75e1a59f280"
+        },
+        "ksyms_common.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cf1a73cbf2f6bc8e31fbf57a8cb2e0ed24e06551"
+        },
+        "ksysfs.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d4bc493b2f4b2e94133cec75e569bef3f3ead25"
+        },
+        "kthread.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce7e31f489e456f2faff411a91df7f0517ffc425"
+        },
+        "latencytop.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "781249098cb6e729b77b81658c217097085e6eb6"
+        },
+        "livepatch": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d46278ee3af0c411cd9ff761dc0d3d37c7c98064"
+        },
+        "locking": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e09777e5406f7ff2b8bbe600e45e2f8d41e4f3de"
+        },
+        "module": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dc2c99283d20b5b4d98daf2a7356598bb086ee45"
+        },
+        "module_signature.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "00132d12487cd75d59f865f9b530af7ed969c48a"
+        },
+        "notifier.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b3ce28f39eb654663eb934cb2d288632c5a56022"
+        },
+        "nsproxy.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15781acaac1ceec97fa2ae649d284c025693186e"
+        },
+        "oplus_cpu": {
+          "mode": "120000",
+          "type": "blob",
+          "sha": "bfd3d0b433eaf85476feafe0d638aeae5511256c"
+        },
+        "padata.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "179fb1518070c21f028e201ab32ae3dd53e23357"
+        },
+        "panic.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ef9f9a4e928de6506a5ab92c1c93c3d3397182e3"
+        },
+        "params.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2d4a0564697e832bcb3e6e9bfe03533d1db0e709"
+        },
+        "pid.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0c5e5455d71a8f7a09dab7b24652bf1f67a4bdad"
+        },
+        "pid_namespace.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "619972c78774f7d2e0ae2ad6fe5aa930ffde9d06"
+        },
+        "pid_sysctl.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2ee41a3a1dfdee623261c86e89116a968d548825"
+        },
+        "power": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd23a17785026059dbecb49328df98b039a27101"
+        },
+        "printk": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f8719ae34bcda17d17fc31ae71ad7b5eb5ff6c48"
+        },
+        "profile.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f568049eb1fe7ccddf9ee79c77628897d3157e8c"
+        },
+        "ptrace.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "443057bee87cb7469990f3ad1d6abe09a42c22f3"
+        },
+        "range.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "56435f96da73bd96d3b937da51ab2d3f3d158245"
+        },
+        "rcu": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6cf565c0696b40065144594ce8953f85edd988b0"
+        },
+        "reboot.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "344ceaf5ed130975305528f90b8ab0a802202b16"
+        },
+        "regset.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "586823786f397f3d4c4e103e5b695b02247a4daf"
+        },
+        "relay.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "83fe0325cde14d68d75f0b35318a034323692c18"
+        },
+        "resource.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e3f5680a564cf656ac0d5847f36b78291c31ade3"
+        },
+        "resource_kunit.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "58ab9f914602b9b1919d4817bf119e3aeead54bd"
+        },
+        "rseq.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9de6e35fe67914f8964387ea3be68e3c48ab5ee8"
+        },
+        "scftorture.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "59032aaccd18337d9785f8ce5c80e10669884857"
+        },
+        "sched": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "97968674b8c1797ddc7b7110c0c4f246e4452b28"
+        },
+        "scs.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7809affe740471eac9a9723f7df7e92353aa0a7"
+        },
+        "seccomp.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "255999ba9190a6f2dfac0fd8bbc3a37cfae2e60a"
+        },
+        "signal.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d8bd6710e65d48bc22eabee3085259f62753753"
+        },
+        "smp.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "695eb13a276d26302f5d413740fed2592502200e"
+        },
+        "smpboot.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f47d8f375946bd6c315ac7e765825a0a0408cec8"
+        },
+        "smpboot.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "34dd3d7ba40bc0a5e3a11d7cf5cea4a641f030ad"
+        },
+        "softirq.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "287726271cda5cb4aff8a81c0fa1fcb5ae677461"
+        },
+        "stackleak.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "34c9d81eea9409410fb289f19108bb7fb8488810"
+        },
+        "stacktrace.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af3465071d7471d3e5945fbf5b43a69d786ebd11"
+        },
+        "static_call.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9c3e69f383792464c01b2aec9e63967829537f9"
+        },
+        "static_call_inline.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "639397b5491ca0ff6eabf18d1431dd2ab9036686"
+        },
+        "stop_machine.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "feffcfdc30751ea6fff4c0276d85ff58c88838ce"
+        },
+        "sys.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "708ea5770e250d364086356be0aeafe479f7901d"
+        },
+        "sys_ni.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "782c1147830c0c3a834fc7fd9312efa263f53e2e"
+        },
+        "sysctl-test.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ef887c19c4887d28c5bc7f80c89abc947bd42d9"
+        },
+        "sysctl.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "354a2d294f526ad6688168443913385eda101fa1"
+        },
+        "task_work.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "95a7e1b7f1dab2d3e5eef4b16e2cefe7f25f2f22"
+        },
+        "taskstats.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8ce3fa0c19e2d7ae7457469da00d184d5834aadc"
+        },
+        "time": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6abe87072d99d54c082684bf44afcda09e52c604"
+        },
+        "torture.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7b475883b9a8dbd2e98421012de214370e9252b"
+        },
+        "trace": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4361a27a3e6e05eadc47589372587277dda815a0"
+        },
+        "tracepoint.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3f2eff85fdd2af6dc10104e0752d369c4b8feffb"
+        },
+        "tsacct.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4252f0645b9e38f7fbc4436a472ca703384a31a4"
+        },
+        "ucount.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4aa6166cb8563c5ba47a04a391c797d058ff0a16"
+        },
+        "uid16.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af6925d8599b9b2aba17bb26e05792e2250a8f89"
+        },
+        "uid16.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cdca040f76024f596f3aa5abe7492f373be10594"
+        },
+        "umh.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1b13c5d34624878edf4a4807d0c8b857d41b97fb"
+        },
+        "up.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a38b8b0952517590b0f0dd7d2da643c63bc8f648"
+        },
+        "user-return-notifier.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "870ecd7c63edb3e47f965c2f8d9a4d69c8202a17"
+        },
+        "user.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b2ce4042b3c98ba7ec176d4cbc8bfac0fa1eafde"
+        },
+        "user_namespace.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d8e47bed3f118ae071b4c675a6812001c78e238"
+        },
+        "usermode_driver.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8303f4c7ca714a0aa96aeec4be8c8423ce8a200d"
+        },
+        "utsname.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b1ac3ca870f24e94dd867bc0cc5fc1541e7b9645"
+        },
+        "utsname_sysctl.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "019e3a1566cf56095476bcdc371a3240506766fc"
+        },
+        "vhost_task.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "da35e5b7f04738fc590a426136944968a905db1a"
+        },
+        "watch_queue.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "778b4056700ff5703e6c5c984c469c173dfcaa69"
+        },
+        "watchdog.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71b4060858fe897512f663f65d60db1b072ce8de"
+        },
+        "watchdog_buddy.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "34dbfe091f4b1323ff362bb4b470c57e5db3b64e"
+        },
+        "watchdog_perf.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8ea00c4a24b2d91e330875ac95776e9fc9301f3b"
+        },
+        "workqueue.c": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "049dc4a38d6ee387394090b8a9cb5da89ab6c778"
+        },
+        "workqueue_internal.h": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f6275944ada776814787ac5a1cfa01f891bfe934"
+        }
+      }
+    }
+  },
+  "oppo_kernel": {
+    "repository": "oppo-source/android_kernel_oppo_mt6833",
+    "revision": "90ec041f3559aa0900f08d54e01d871392bb2f18",
+    "entries": {
+      ".clang-format": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0bbb1991defead96a8beb762f692c4ed229b1f20"
+      },
+      ".cocciconfig": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43967c6b20151ee126db08e24758e3c789bcb844"
+      },
+      ".get_maintainer.ignore": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c298bab3d3207fc5c6dd81d843b8a145ea8c655d"
+      },
+      ".gitattributes": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2325c529e1854545a1b611b72ad156bdbc4319cf"
+      },
+      ".gitignore": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0bbae167bf93e9c4ca21160f89ca0c04de2f4404"
+      },
+      ".mailmap": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2643b7203a745283d7f0e655f22966939e5ba3a4"
+      },
+      ".rustfmt.toml": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3de5cc497465c2722e160cb76188a8b287e48b7f"
+      },
+      "BUILD.bazel": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e7d5bfb9134d75123a4b8eb852578dacc90def49"
+      },
+      "COPYING": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a635a38ef9405fdfcfe97f3a435393c1e9cae971"
+      },
+      "CREDITS": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f33a33fd2371707b5b22e99408dc18cae59653de"
+      },
+      "Documentation": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "39fdeff9e07f93d35766124bd473904a43143594"
+      },
+      "Kbuild": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "464b34a08f51ef9d2ae12e6902c92690b5dfa03b"
+      },
+      "Kconfig": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57a142d8d8b4367199267a051e83a8ea17702cb2"
+      },
+      "Kconfig.ext": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48d805f0bfc0c711eb8aa5f57ccc96cda2e0df9a"
+      },
+      "LICENSES": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3ec9c25a010a35c5e9f14f8e5dea7e63ad5e9a47"
+      },
+      "MAINTAINERS": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b46ab23da8de0cc9f2b88741acbba460c1876ef"
+      },
+      "Makefile": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "33d5aeca79dedf2bb21aeaffec742c66fdb9d381"
+      },
+      "Makefile.ext": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "OWNERS": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "414594e3f646ccabc802dfd37dd1cbf63961effb"
+      },
+      "README": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "669ac7c32292798644b21dbb5a0dc657125f444d"
+      },
+      "README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "982f1a7149bbcb9aeae8c6a5426b3728cb9051fe"
+      },
+      "abi.bzl": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8979b84d529409af5d334f387cacc88a4680c46"
+      },
+      "android": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "97db1c71d9c94f2a09f532c8dfe2bdfcc79c4627"
+      },
+      "arch": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1c80de2fee1a322a9b08d104d9eebaf832659735"
+      },
+      "block": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0c837f37f57c2aa7298f45f4b38d7b329c0d8739"
+      },
+      "build.config.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac192501dd54ba4ebaab74a91ffbb08bc0bda233"
+      },
+      "build.config.allmodconfig": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d443b98714c30a5a837dee6525fb13427a6087f"
+      },
+      "build.config.allmodconfig.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fbe380e030a213ab79fa7db7bb6ce6d5caab0ea"
+      },
+      "build.config.allmodconfig.arm": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e92744a9b51827baf504ca14734052c4372e1b41"
+      },
+      "build.config.allmodconfig.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f06b30c8426fa2f6a41ac9e0539174bf19bf3214"
+      },
+      "build.config.amlogic": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97bae1b728ad5cef896969e943ca876d4bad40f7"
+      },
+      "build.config.arm": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d6fa4cd885f88d46be2afd538e1a726005feda5"
+      },
+      "build.config.common": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ef709885691a116571cfd95297e9cd30fc7d34a"
+      },
+      "build.config.constants": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "2f6436b014657126b8d78cbda87642fe2e3772e0"
+      },
+      "build.config.crashdump": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a4214358308456c98079b7942506e9dc6d3e4c1"
+      },
+      "build.config.crashdump.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20a8acc98912961d97ae1e431def93b1ce3e4506"
+      },
+      "build.config.crashdump.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18eed729a8c16de06155b5e5e0b741fc2ceee618"
+      },
+      "build.config.db845c": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3b2a23a52a6bde1a1ffb2c5c9dee78458435d07"
+      },
+      "build.config.gki": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b931d9eb333121f8cc05c4b66228da5ce9d7b41"
+      },
+      "build.config.gki.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3980621c116e12c2d824a68832f356c51d4f217"
+      },
+      "build.config.gki.aarch64.fips140": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "031695579fc84dc8adeec9c10dc212e05f644cf5"
+      },
+      "build.config.gki.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20092cc5e122bf8e39fb545297863181799f8f36"
+      },
+      "build.config.gki_kasan": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1aca62c3a13bc4b000b92a250e743265c67f0bc5"
+      },
+      "build.config.gki_kasan.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9fd2560c45e87a4025d32bf9ac18ccdce8ac655c"
+      },
+      "build.config.gki_kasan.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eec645805f3905ac1e1fc93c7180355fd1c0cc67"
+      },
+      "build.config.gki_kprobes": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1c6cf785766fb73576f6138e29db35d362dde8d"
+      },
+      "build.config.gki_kprobes.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "627c2176f9716860ffdca423272e6bc3fdf732dd"
+      },
+      "build.config.gki_kprobes.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1d3da740b3683c6e29698905fc6e7ec088d5a01"
+      },
+      "build.config.khwasan": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8e0c5e246378033bbde44066c0b1e732717412d"
+      },
+      "build.config.kunit.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "128c611891d7d5e33509ac2a92cf85b18c56283a"
+      },
+      "build.config.kunit.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30988fb16f48e98b80f74ef540b57a35c824182b"
+      },
+      "build.config.microdroid": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d31e0d5587f32916eb7be8536f2cb8cf12930f3d"
+      },
+      "build.config.microdroid.aarch64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8ffa55bc2adf002553a6bb7b9a270e0dd3fa32e"
+      },
+      "build.config.microdroid.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10cd8b23a748a4fc64705591140af2d7f9307f5a"
+      },
+      "build.config.rockpi4": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15c10c39f41efba6c7557156e1557d21f4fd314a"
+      },
+      "build.config.x86_64": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5577460ac788e330dd4dd09db46d3199bf687e45"
+      },
+      "certs": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6da9e004507f9ef7484735b158ce983777afe2e2"
+      },
+      "crypto": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c40bf54f0306420454d836081bd5d1ab2b114cfb"
+      },
+      "drivers": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "137674ef58fd75c82dbf47fd80af28e63fdc08a7"
+      },
+      "fs": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "44553c1259fc4d7422f6fa293359dbfd10c290ab"
+      },
+      "include": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cc7655164bf68fe824bdc0fb910c4f88b1d17a80"
+      },
+      "init": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9c3976338676abe39c99688ac55bfa506e10fb92"
+      },
+      "io_uring": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b77d0d6adbac804f815770de67381c25b6c0de19"
+      },
+      "ipc": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6a2db7cedfcd3f9f5b3c1498b90b9090fab4441b"
+      },
+      "kernel": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "aca9f489485d35f606171060a7e3d880a62d007b"
+      },
+      "lib": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f9a78ccc1186114b80769d27beda982710d2409d"
+      },
+      "mm": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "404af63de5faa856424cd9874fcf49380893dc04"
+      },
+      "modules.bzl": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89f580121bd0c591b778d3750482f45bf438d14f"
+      },
+      "net": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9f9899bec1990242d32de10741b5383db50969b1"
+      },
+      "rust": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e40e6c6c41f965ed93de0545030e93615ba7dea1"
+      },
+      "samples": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4f6c91bd6b7c895924569ffe5eedba912485aca2"
+      },
+      "scripts": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c8ad61d3eb49f14e79b327185fcefc4cae7e663d"
+      },
+      "security": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f41041bb6aa51ec73fe0c92e6186c252dcb33d8c"
+      },
+      "sound": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "632e047a289f7a7ab109e57fc687f91cab628662"
+      },
+      "tools": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "02fa66091a330a1e28f0ad86e88910c71799b95b"
+      },
+      "usr": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2c61dc13c34525496afde27ae3ec59e49b9af4e9"
+      },
+      "virt": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6351b8b357cbbeabae98d411658fa5778e82217c"
+      }
+    },
+    "matching_import_entries": [
+      ".clang-format",
+      ".cocciconfig",
+      ".get_maintainer.ignore",
+      ".gitattributes",
+      ".gitignore",
+      ".mailmap",
+      ".rustfmt.toml",
+      "BUILD.bazel",
+      "COPYING",
+      "CREDITS",
+      "Documentation",
+      "Kbuild",
+      "Kconfig",
+      "Kconfig.ext",
+      "LICENSES",
+      "MAINTAINERS",
+      "Makefile",
+      "Makefile.ext",
+      "OWNERS",
+      "README",
+      "README.md",
+      "abi.bzl",
+      "android",
+      "arch",
+      "block",
+      "build.config.aarch64",
+      "build.config.allmodconfig",
+      "build.config.allmodconfig.aarch64",
+      "build.config.allmodconfig.arm",
+      "build.config.allmodconfig.x86_64",
+      "build.config.amlogic",
+      "build.config.arm",
+      "build.config.common",
+      "build.config.constants",
+      "build.config.crashdump",
+      "build.config.crashdump.aarch64",
+      "build.config.crashdump.x86_64",
+      "build.config.db845c",
+      "build.config.gki",
+      "build.config.gki.aarch64",
+      "build.config.gki.aarch64.fips140",
+      "build.config.gki.x86_64",
+      "build.config.gki_kasan",
+      "build.config.gki_kasan.aarch64",
+      "build.config.gki_kasan.x86_64",
+      "build.config.gki_kprobes",
+      "build.config.gki_kprobes.aarch64",
+      "build.config.gki_kprobes.x86_64",
+      "build.config.khwasan",
+      "build.config.kunit.aarch64",
+      "build.config.kunit.x86_64",
+      "build.config.microdroid",
+      "build.config.microdroid.aarch64",
+      "build.config.microdroid.x86_64",
+      "build.config.rockpi4",
+      "build.config.x86_64",
+      "certs",
+      "crypto",
+      "drivers",
+      "fs",
+      "include",
+      "init",
+      "io_uring",
+      "ipc",
+      "kernel",
+      "lib",
+      "mm",
+      "modules.bzl",
+      "net",
+      "rust",
+      "samples",
+      "scripts",
+      "security",
+      "sound",
+      "usr",
+      "virt"
+    ],
+    "differing_import_entries": [
+      "tools"
+    ],
+    "missing_import_entries": [],
+    "child_trees": {
+      "tools": {
+        "Makefile": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "37e9f6804832641c176afe5ef150031748a77e9a"
+        },
+        "accounting": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f15cf192eb4eded53616934ac51a7f838cf1f5bb"
+        },
+        "arch": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "412e303dcb98cda8f1a7ac5c9915989979f8ddf2"
+        },
+        "bootconfig": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "43c52138b6d215522752e106f0259ee1b1ba1346"
+        },
+        "bpf": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6fcdf0092e32bec6b5831edbb433700066ffcc6c"
+        },
+        "build": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0584f0f0c7ee82428a24f4ab4bebf04a1ae59460"
+        },
+        "certs": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "56c943bf6758d0e0121a665f575492da4c1b99fe"
+        },
+        "cgroup": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "97f9b79b96b9de1ec325e4764640e3e548d79fd6"
+        },
+        "counter": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "330546a1ab9ed4681360e8aef486d27392b83844"
+        },
+        "crypto": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ffe5420a9fc5ed73e7090a460fccbad19f0b41a0"
+        },
+        "debugging": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b78c9d11483505c669efdedec3788d13725f63b1"
+        },
+        "edid": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "068ee58620417526a0e4c50f950a57c1fb8d6c99"
+        },
+        "firewire": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "33beddab14f1a20e921fc0b181d352253a7c57a0"
+        },
+        "firmware": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "608158118eb66fd8f73f75a59a9eaba3b40105e4"
+        },
+        "gpio": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "628dfce6f4e60a5ac20814359372929774eb17ed"
+        },
+        "hv": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bfa2174ba210a2d140b83bab172bd324f8c61924"
+        },
+        "iio": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "234ff9fe1cc39050e14c56a09bb8bb7331e92cd1"
+        },
+        "include": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "080623f5fc1d4aecda669165b70c5c2854f49bc3"
+        },
+        "kvm": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "90c0f97b122b210c884b63fb71d4530f59fc19b5"
+        },
+        "laptop": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fa460ae7ecfc24cde1435b6999cc186dbf20be98"
+        },
+        "leds": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e883e730ec676c0bf050077aba42cbabec3140aa"
+        },
+        "lib": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a36b1ca0ac5584d5f88ce33ab0cbfa20e1de4534"
+        },
+        "memory-model": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c5814a72ee4e2a768b074bdc783a17d086792a7c"
+        },
+        "mm": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1c702732f3a61e539848aff6f6d025423be7db82"
+        },
+        "net": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "46343638f352cf189df72bff5d328d6ba512ba9a"
+        },
+        "objtool": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "105096bd36487fc8b65105563731ffe125f025f2"
+        },
+        "pci": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7b150d3bcf0af30c26a252dc66a3934eb09a32f1"
+        },
+        "pcmcia": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "99f4ef69fbacf1c2d74f097d2ca86e9e8688571d"
+        },
+        "perf": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "794857cab0b5c2d21c656798c3740325f319b617"
+        },
+        "power": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9aa966612c51ff6b54b4bb9181ca7e2d38d90177"
+        },
+        "rcu": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e547e88fdf8430bcda15eb8b87b86b57769e269b"
+        },
+        "scripts": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0f668a00ce54d51ed0967a416ce4ff8cbb70b53d"
+        },
+        "spi": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c7ec6afabb854b0d6d9da8df87437d6e68128a8a"
+        },
+        "testing": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5b728b43a8f827e3012209d10c99c62ca4b8e3d9"
+        },
+        "thermal": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7a2ab539d4fb34a2b137aaabad9173f61b53de0f"
+        },
+        "time": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efe6122d192ebc2f7618a141578951ac116947f8"
+        },
+        "tracing": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9f09888f23f75ee9ce465b9b2d0a3724dc6ceee2"
+        },
+        "usb": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cb1762b6fedd094c3e78c6586183dce01541223b"
+        },
+        "verification": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7ec3129d0861b609786ec5e537d8c31041dd910f"
+        },
+        "virtio": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bd461df63839dd8f6bd15572bf7ad034f2d5c519"
+        },
+        "wmi": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "73bcb57ef8a69b39961301dba6597709cd00d49a"
+        },
+        "workqueue": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd3a1aaf97c390a37047254783254d012c913738"
+        }
+      }
+    }
+  },
+  "oppo_modules": {
+    "repository": "oppo-source/android_kernel_modules_oppo_mt6833",
+    "revision": "fd665efc22338844f8331b71eb3c775f563029f9",
+    "entries": {
+      "kernel-4.14": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bd513133a2db93f473c478353c39ec96866806ef"
+      },
+      "kernel-4.19": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dcadfa75adb0061fe66166a89f18d25f0c03e146"
+      },
+      "kernel-5.10": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c2bf0df007b18b45dbb20f38d331f7e51b69b93d"
+      },
+      "kernel-5.15": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c2bf0df007b18b45dbb20f38d331f7e51b69b93d"
+      },
+      "kernel": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "21d6a947518cf665aab19c90ae7e065bb2ecf19d"
+      },
+      "vendor": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "977446fb14810575d25442e5cc9645e37f713071"
+      }
+    },
+    "matching_import_entries": [
+      "kernel-4.14",
+      "kernel-4.19",
+      "kernel-5.10",
+      "kernel-5.15",
+      "vendor"
+    ],
+    "differing_import_entries": [
+      "kernel"
+    ],
+    "missing_import_entries": [],
+    "child_trees": {
+      "kernel": {
+        "build": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8b34740a8f4b14e5b2516365e187a0bdb1b2ab64"
+        },
+        "kernel-6.6": {
+          "mode": "120000",
+          "type": "blob",
+          "sha": "aed411897f84e70cb8c3ee2bfd7c60c301d37843"
+        },
+        "kernel_device_modules-6.6": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2a1ae541a61ed17b2f33efd8e543354ef7f77561"
+        },
+        "oplus": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "46c83f26d8b47f5968e8a52915a722f296e8a3c3"
+        },
+        "tools": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9413a9c08221b5a29d24cbed83e062c058ba29ca"
+        },
+        "vendor": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "74d8d2be896e460731ab84e0c9c317c1055ebf48"
+        }
+      }
+    }
+  },
+  "module_path_mapping": [
+    {
+      "source": "kernel/build",
+      "destination": "build",
+      "source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8b34740a8f4b14e5b2516365e187a0bdb1b2ab64"
+      },
+      "import_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8b34740a8f4b14e5b2516365e187a0bdb1b2ab64"
+      },
+      "matches": true
+    },
+    {
+      "source": "kernel/kernel-6.6",
+      "destination": "kernel-6.6",
+      "source_entry": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "aed411897f84e70cb8c3ee2bfd7c60c301d37843"
+      },
+      "import_entry": null,
+      "matches": false
+    },
+    {
+      "source": "kernel/kernel_device_modules-6.6",
+      "destination": "kernel_device_modules-6.6",
+      "source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2a1ae541a61ed17b2f33efd8e543354ef7f77561"
+      },
+      "import_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2a1ae541a61ed17b2f33efd8e543354ef7f77561"
+      },
+      "matches": true
+    },
+    {
+      "source": "kernel/oplus",
+      "destination": "oplus",
+      "source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "46c83f26d8b47f5968e8a52915a722f296e8a3c3"
+      },
+      "import_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4b7729461e4dcdd998870d1a6e141f0fa881788"
+      },
+      "matches": false
+    },
+    {
+      "source": "kernel/tools",
+      "destination": "tools/bazel",
+      "source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9413a9c08221b5a29d24cbed83e062c058ba29ca"
+      },
+      "import_entry": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "0867f91a359d97517b540c175a549ab32e2eaed7"
+      },
+      "matches": false
+    },
+    {
+      "source": "kernel/vendor",
+      "destination": "vendor",
+      "source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "74d8d2be896e460731ab84e0c9c317c1055ebf48"
+      },
+      "import_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "977446fb14810575d25442e5cc9645e37f713071"
+      },
+      "matches": false
+    }
+  ],
+  "module_nested_trees": {
+    "tools": {
+      "bazel": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "0867f91a359d97517b540c175a549ab32e2eaed7"
+      }
+    },
+    "vendor": {
+      "mediatek": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "12d683bdfecafbbbce6b864e8724609264fe2dba"
+      },
+      "oplus": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "b78a912041d824c10359dd6320c5854fbd0ad257"
+      }
+    },
+    "oplus": {
+      ".gitignore": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4460553a6fd5717ed30b35a92028f9ff1f0388b7"
+      },
+      "bazel": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fb66d9962b76639ed6cef8834441f893bf3b6a40"
+      },
+      "build": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f86de2fafdb26ed34d42484b6f40ebf16cf089bb"
+      },
+      "config": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7aa6aad59869f3393f02f6a252d4cb32c21e09ba"
+      },
+      "dts_check": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1c353a32362731616dae8896c6dc26fa2afafade"
+      },
+      "prebuild": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8a2176bfbaf775f0af040da3b01a6d0439eeff3f"
+      },
+      "tools": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "206f23014d10658346a114df896751ca6ea5b71a"
+      }
+    },
+    "bsp-vendor": {
+      "mediatek": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "33582f6633625e91617bed114a7e9f51d4a8e354"
+      },
+      "oplus": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "23a7cc3d6d708314b1d78938038391a3462a8034"
+      },
+      "qcom": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0ffac0c3fb87b03b8b6f08baef729648f9fb3c7b"
+      }
+    },
+    "bsp-oplus": {
+      ".gitignore": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4460553a6fd5717ed30b35a92028f9ff1f0388b7"
+      },
+      "bazel": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "940de2cad4331d149676aa7e32606620df6d8fad"
+      },
+      "build": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f86de2fafdb26ed34d42484b6f40ebf16cf089bb"
+      },
+      "config": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7aa6aad59869f3393f02f6a252d4cb32c21e09ba"
+      },
+      "tools": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "206f23014d10658346a114df896751ca6ea5b71a"
+      }
+    }
+  },
+  "mediatek_trees": {
+    "source-mediatek": {
+      "kernel_modules": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "25bcb7ab10c5ecf3f109a876374d449a58e5125f"
+      }
+    },
+    "import-mediatek": {
+      "kernel_modules": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d93c0af3e33e1397335263e4352f125046e28de2"
+      }
+    }
+  }
+}
