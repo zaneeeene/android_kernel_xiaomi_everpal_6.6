@@ -46,6 +46,11 @@ AW8697's first module-link attempt, run 46513079740, stopped before compilation
 because wildcard artifact downloads add a directory named after the artifact.
 The workflow now downloads the exact baseline artifact name directly.
 
+Follow-up runs:
+
+- AW8697 module link: https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46513437458
+- BSP with audited layout repairs: https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46513511566
+
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
 
@@ -56,10 +61,11 @@ that check nor a generic ACK build establishes an everpal kernel.
 2. Complete AW8697 firmware/open-file/remove lifetime, misc ioctl ABI and
    ringbuffer synchronization before hardware use; then run full module link
    and CFI validation with the chosen Android compiler.
-3. Resolve evergreen generated pinctrl include from board/DWS evidence. The
-   pinned Addster and xiaomi-mt6833-dev DTS directories expose evergo.dts, but
-   no evergreen.dts or evergreen/cust.dtsi at the stock location. This does not
-   prove the generated include is absent everywhere in those repositories.
+3. Resolve evergreen generated pinctrl include using the stock
+   `drivers/misc/mediatek/dws/mt6853/evergreen.dws` now preserved locally.
+   [BOARD.md](BOARD.md) records all 24 changed XML settings against evergo and
+   the remaining generator/binding validation. The pinned newer Xiaomi DTS
+   directories did not supply evergreen at the stock path.
 4. Continue the board/subsystem work in [UNRESOLVED.md](UNRESOLVED.md).
 
 No everpal 6.6 boot, runtime test, flashable image or release is available.
