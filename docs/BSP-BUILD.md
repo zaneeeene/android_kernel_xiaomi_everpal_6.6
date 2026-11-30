@@ -34,9 +34,10 @@ diagnostic configuration has not been changed to hide these mismatches.
 
 ## Compiler failures and corrections
 
-The following corrections are staged in `patches/bsp-build-paths.patch` and
+The following corrections are recorded in `patches/bsp-build-paths.patch` and
 `scripts/build-bsp.sh`. They retain all selected drivers and implementation
-logic. The full build result after these changes remains unverified.
+logic. Run 46527242016 cleared these compiler errors; the full device-module
+build still failed at the separate camera-selector and Nanohub issues.
 
 | Compiler failure | Cause and correction |
 | --- | --- |
@@ -51,17 +52,32 @@ full Git diff is saved as build-repairs.patch, alongside the link-only patch.
 The patch was checked against exact source excerpts, and a GNU make check
 verified the corrected camera flags and object list independently.
 
-The next run also records phase exit codes and Image presence in
+Subsequent runs also record phase exit codes and Image presence in
 phase-results.json. Coverage remains a failing phase until all required target
 symbols and exact hardware lists are satisfied.
 
 ## Follow-up validation
 
 [Run 46527242016](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46527242016)
-tests the header/build-path patch and phase-result recording at orchestration
-`db9978d82984b26ce1633220dab3e8b22609e9e5`. A completion watcher is active.
+tested the header/build-path patch and phase-result recording at orchestration
+`db9978d82984b26ce1633220dab3e8b22609e9e5`. Its overall result is **failure**.
 It predates the camera-selector and Nanohub guard changes below; do not count it
 as validation of those changes.
+
+`evidence/bsp-diagnostics-4/phase-results.json` records coverage exit 1,
+kernel/core-module exit 0, device-module exit 2 and Image present. Its device
+module log no longer reports the repaired charger, DMA boost-pool, SLC or
+cross-scheduler missing headers, nor the malformed clang arguments. It contains
+seven remaining compiler/make error lines: two missing camera fallback objects,
+three undefined Nanohub IDs and two duplicate-case follow-on diagnostics. The
+coverage check still reports the same ten target configuration mismatches.
+Logs, resolved configuration and exact repair patches are preserved under that
+evidence directory, with the Actions step log alongside it.
+
+[Run 46531919152](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46531919152)
+now tests orchestration `ae8768df0243e104e0c9735a4472016b16223c6b`, including
+the camera selector, Nanohub guards and host regression checks below. Its
+completion watcher is active; the full compilation result remains pending.
 
 Further investigation preserved pinned source excerpts and blob IDs under
 `evidence/bsp-platform-audit/`, with a source manifest in sources.json.
@@ -102,8 +118,8 @@ runner build must still compile the full affected source with Android clang.
 - Camera selector checks establish source selection, not everpal sensor, EEPROM,
   power sequence, GPIO, firmware or HAL compatibility. The actual everpal camera
   variants still require implementation and validation.
-- The source path fixes may expose further API, warning or linkage failures.
-  None has been declared fixed by a patch application check alone.
+- The camera-selector and Nanohub changes may expose further API, warning or
+  linkage failures. Host checks alone do not validate the complete modules.
 - Vendor, GPU and connectivity coverage, full module symbols/signatures and
   actual everpal device trees remain incomplete.
 
