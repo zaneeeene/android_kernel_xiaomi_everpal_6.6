@@ -19,6 +19,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Check serial ringbuffer bounds and transfer counts
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-aw8697-ringbuffer.py 2>&1 | tee aw8697-ringbuffer-tests.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,6 +82,7 @@ jobs:
         with:
           name: aw8697-module-link-${{ github.run_number }}
           path: |
+            aw8697-ringbuffer-tests.log
             aw8697-module.log
             compiler.txt
             baseline-run.json
