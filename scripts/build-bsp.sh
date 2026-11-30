@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+set -euo pipefail
+kernel=${1:?usage: build-bsp.sh KERNEL_DIR OUT_DIR}
+out=${2:?usage: build-bsp.sh KERNEL_DIR OUT_DIR}
+kernel=$(realpath "$kernel")
+mkdir -p "$out"
+out=$(realpath "$out")
+root=$(cd "$(dirname "$0")/.." && pwd)
+dm=kernel_device_modules-6.6
+jobs=${JOBS:-4}
+[[ $jobs =~ ^[1-9][0-9]*$ ]] || exit 2
+args=(-C "$kernel" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1
+      KCONFIG_EXT_PREFIX="$dm/" DEVICE_MODULES_REL_DIR="$dm"
+      DEVICE_MODULES_PATH="$kernel/$dm"
+      "DEVCIE_MODULES_INCLUDE=-I$kernel/$dm/include")
+clang --version > "$out/compiler.txt"
+git -C "$kernel" rev-parse HEAD > "$out/source-revision.txt"
+make "${args[@]}" gki_defconfig 2>&1 | tee "$out/config.log"
+bash "$kernel/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" \
+    "$kernel/$dm/arch/arm64/configs/mgk_64_k66_defconfig" \
+    "$kernel/$dm/kernel/configs/mt6833_overlay.config" \
+    "$kernel/$dm/kernel/configs/sign.config" \
+    "$kernel/$dm/kernel/configs/userdebug.config" 2>&1 | tee -a "$out/config.log"
+cp "$out/.config" "$out/requested.config"
+make "${args[@]}" olddefconfig 2>&1 | tee -a "$out/config.log"
+cp "$out/.config" "$out/resolved.config"
+status=0
+python3 "$root/scripts/check-config.py" "$out/.config" > "$out/everpal-coverage.log" 2>&1 || status=1
+# Compile the published BSP configuration as-is to collect real failures.
+# This build is diagnostic and retains all selected vendor drivers.
+make "${args[@]}" -k -j"$jobs" Image modules 2>&1 | tee "$out/build-kernel.log" || status=1
+if [[ -s $out/Module.symvers ]]; then
+    make "${args[@]}" -k -j"$jobs" M="$dm" modules 2>&1 | tee "$out/build-device-modules.log" || status=1
+else
+    echo 'Device-module link validation blocked: kernel Module.symvers missing.' > "$out/build-device-modules.log"
+    status=1
+fi
+echo 'BSP DIAGNOSTIC ONLY: no everpal boot validation; GPU and connectivity integration still required.' > "$out/STATUS.txt"
+exit "$status"
