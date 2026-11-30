@@ -34,7 +34,7 @@ hardware evidence.
   `drivers/input/misc/aw8697-everpal`. It is staged for external module
   validation and is not wired into the device configuration yet.
   Allocation fixes were subsequently published at
-  `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat build is listed below.
+  `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat module build passed.
 - The required-config checker accepts complete coverage and rejects a missing
   haptic symbol or disabled SC8551 symbol. This checks configuration only.
 
@@ -68,9 +68,10 @@ with orchestration pinned to `2f29d2644f866340cfd77a435f63620bb78b8606`.
 
 AW8697 allocation fixes at `8b77136` have a new
 [module-link check 46519180941](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46519180941).
-The earlier pass applies to the driver before these fixes; the new result is
-pending. The allocation audit and remaining streaming issues are in
-[AW8697.md](AW8697.md).
+It passed compilation, modpost and linking with the same CFI-enabled baseline
+and compiler. The allocation fixes are now covered by a passing module build;
+runtime allocation-failure injection has not been performed. The allocation
+audit and remaining streaming issues are in [AW8697.md](AW8697.md).
 
 The diagnostic BSP run is expected to expose missing everpal coverage; neither
 that check nor a generic ACK build establishes an everpal kernel.
