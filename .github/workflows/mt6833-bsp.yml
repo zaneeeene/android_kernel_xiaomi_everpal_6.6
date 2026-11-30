@@ -1,0 +1,42 @@
+name: Import MT6833 BSP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Read port orchestration
+        uses: actions/checkout@v4
+        with:
+          repository: zaneeeene/everpal-6.6-porting
+          ref: main
+          path: porting
+          persist-credentials: false
+      - name: Assemble attributed BSP history (runner only)
+        run: |
+          git init kernel
+          git -C kernel config user.name Zane
+          git -C kernel config user.email 182174286+zaneeeene@users.noreply.github.com
+          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("porting/sources.lock.json"))["ack"]["revision"])')
+          git -C kernel fetch --filter=blob:none --depth=1 origin "$revision"
+          git -C kernel checkout -b mt6833-bsp FETCH_HEAD
+          bash porting/scripts/import-bsp.sh kernel 2>&1 | tee import.log
+          git -C kernel log -5 --format=fuller > provenance.txt
+      - name: Publish BSP staging branch to this fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git -C kernel push "https://github.com/${GITHUB_REPOSITORY}.git" mt6833-bsp:refs/heads/mt6833-bsp
+      - name: Save provenance and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt6833-bsp-provenance
+          path: |
+            import.log
+            provenance.txt
