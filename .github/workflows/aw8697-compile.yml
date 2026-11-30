@@ -7,6 +7,9 @@ on:
       - .github/workflows/aw8697-compile.yml
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
   compile:
     runs-on: ubuntu-24.04

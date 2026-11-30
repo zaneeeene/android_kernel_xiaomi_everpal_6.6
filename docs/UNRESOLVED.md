@@ -65,6 +65,13 @@ verify routing, calls, capture, headset, FM and offload. Port AW8697 haptics,
 including firmware, calibration, interrupts and all expected userspace controls.
 Verify Goodix/FPC fingerprint variant detection and trusted-world interaction.
 
+AW8697 source/API work and compiler evidence are tracked in [AW8697.md](AW8697.md).
+The first object CI run was falsely green because a pipeline hid compiler
+errors; it must not be counted as a successful compile. Stock misc ioctl
+commands are unimplemented, and firmware/open-file/timer/work lifetime and
+ringbuffer concurrency remain release blockers. Do not load this driver on
+hardware until those paths have been corrected and verified.
+
 ## RUNTIME-001: remaining shared platform coverage
 
 Validate CPU/GPU DVFS, thermal protection, modem/VoLTE, connac1x Wi-Fi/BT/GPS/FM,

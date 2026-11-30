@@ -35,6 +35,13 @@ the ACK revision present in the reference MT6833 BSP history. The old 6.6.30
 base is a bring-up reference, not a claim of current security maintenance.
 Rebase onto a maintained 6.6 release after the BSP delta is understood.
 
+The authoritative Camellia reference is
+[SantiPT007/kernel_xiaomi_mt6833](https://github.com/SantiPT007/kernel_xiaomi_mt6833),
+branch `camellia-6.6`, pinned at
+`24cc801b33e079197e4014aa82d426a53499e505`. The BSP import and ALPS parent in
+`sources.lock.json` come from that history. Its hardware claims apply to
+Camellia; everpal still needs its own board and driver integration.
+
 ## Build and validation
 
 The `ACK baseline` workflow compiles the pinned generic arm64 GKI with Image

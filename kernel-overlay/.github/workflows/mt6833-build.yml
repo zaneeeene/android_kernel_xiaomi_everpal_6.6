@@ -6,6 +6,9 @@ on:
     types: [completed]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
   compile:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'

@@ -32,6 +32,7 @@
 #include <linux/syscalls.h>
 #include <linux/power_supply.h>
 #include <linux/pm_qos.h>
+#include <linux/pinctrl/consumer.h>
 #include "aw8697_config.h"
 #include "aw8697_reg.h"
 #include "aw8697.h"
@@ -408,7 +409,7 @@ static int aw8697_rtp_update(struct aw8697 *aw8697)
 {
 	pr_info("%s enter\n", __func__);
 
-	return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG,
+	return request_firmware_nowait(THIS_MODULE, true,
 				       aw8697_rtp_name[aw8697->rtp_file_num],
 				       aw8697->dev, GFP_KERNEL, aw8697,
 				       aw8697_rtp_loaded);
@@ -546,7 +547,7 @@ static int aw8697_ram_update(struct aw8697 *aw8697)
 {
 	aw8697->ram_init = 0;
 	aw8697->rtp_init = 0;
-	return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG,
+	return request_firmware_nowait(THIS_MODULE, true,
 				       aw8697_ram_name, aw8697->dev, GFP_KERNEL,
 				       aw8697, aw8697_ram_loaded);
 }
@@ -796,7 +797,7 @@ static int aw8697_haptic_set_gain(struct aw8697 *aw8697, unsigned char gain)
 		comp_gain = gain * AW8697_VBAT_REFER / aw8697->vbat;
 		if (comp_gain > (128 * AW8697_VBAT_REFER / AW8697_VBAT_MIN)) {
 			comp_gain = 128 * AW8697_VBAT_REFER / AW8697_VBAT_MIN;
-			pr_debug("%s: comp gain limit is %d ", comp_gain);
+			pr_debug("%s: comp gain limit is %d ", __func__, comp_gain);
 		}
 		pr_info("%s: enable vbat comp, level = %x comp level = %x", __func__,
 			   gain, comp_gain);
@@ -1175,8 +1176,12 @@ static int aw8697_haptic_read_f0(struct aw8697 *aw8697)
 	pr_info("%s enter\n", __func__);
 
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_F_LRA_F0_H, &reg_val);
+	if (ret < 0)
+		return ret;
 	f0_reg = (reg_val << 8);
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_F_LRA_F0_L, &reg_val);
+	if (ret < 0)
+		return ret;
 	f0_reg |= (reg_val << 0);
 	if (!f0_reg) {
 		pr_info("%s: not get f0_reg value is 0!\n", __func__);
@@ -1203,8 +1208,12 @@ static int aw8697_haptic_read_cont_f0(struct aw8697 *aw8697)
 	pr_debug("%s enter\n", __func__);
 
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_F_LRA_CONT_H, &reg_val);
+	if (ret < 0)
+		return ret;
 	f0_reg = (reg_val << 8);
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_F_LRA_CONT_L, &reg_val);
+	if (ret < 0)
+		return ret;
 	f0_reg |= (reg_val << 0);
 	if (!f0_reg) {
 		pr_info("%s: not get f0_reg value is 0!\n", __func__);
@@ -1227,8 +1236,12 @@ static int aw8697_haptic_read_cont_f0(struct aw8697 *aw8697)
 	pr_debug("%s enter\n", __func__);
 
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_F_LRA_CONT_H, &reg_val);
+	if (ret < 0)
+		return ret;
 	f0_reg = (reg_val << 8);
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_F_LRA_CONT_L, &reg_val);
+	if (ret < 0)
+		return ret;
 	f0_reg |= (reg_val << 0);
 	if (!f0_reg) {
 		pr_info("%s: not get f0_reg value is 0!\n", __func__);
@@ -1251,8 +1264,12 @@ static int aw8697_haptic_read_beme(struct aw8697 *aw8697)
 	unsigned char reg_val = 0;
 	pr_info("%s  %d enter\n", __func__, __LINE__);
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_WAIT_VOL_MP, &reg_val);
+	if (ret < 0)
+		return ret;
 	aw8697->max_pos_beme = (reg_val << 0);
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_WAIT_VOL_MN, &reg_val);
+	if (ret < 0)
+		return ret;
 	aw8697->max_neg_beme = (reg_val << 0);
 
 	pr_info("%s max_pos_beme=%d\n", __func__, aw8697->max_pos_beme);
@@ -1268,8 +1285,12 @@ static int aw8697_haptic_read_cont_bemf(struct aw8697 *aw8697)
 	unsigned int bemf = 0;
 
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_BEMF_VOL_H, &reg_val);
+	if (ret < 0)
+		return ret;
 	bemf |= (reg_val<<8);
 	ret = aw8697_i2c_read(aw8697, AW8697_REG_BEMF_VOL_L, &reg_val);
+	if (ret < 0)
+		return ret;
 	bemf |= (reg_val<<0);
 
 	pr_info("%s bemf=%d\n", __func__, bemf);
@@ -2210,7 +2231,7 @@ static int aw8697_haptic_f0_calibration(struct aw8697 *aw8697)
 	return ret;
 }
 
-void aw8697_load_calib_f0_data(struct aw8697 *aw8697, unsigned int f0)
+static void aw8697_load_calib_f0_data(struct aw8697 *aw8697, unsigned int f0)
 {
 	unsigned char reg_val = 0;
 	unsigned int f0_limit = 0;
@@ -3292,7 +3313,7 @@ static void aw8697_haptics_set_gain_work_routine(struct work_struct *work)
 		comp_level = aw8697->level * AW8697_VBAT_REFER / aw8697->vbat;
 		if (comp_level > (128 * AW8697_VBAT_REFER / AW8697_VBAT_MIN)) {
 			comp_level = 128 * AW8697_VBAT_REFER / AW8697_VBAT_MIN;
-			pr_debug("%s: comp level limit is %d ", comp_level);
+			pr_debug("%s: comp level limit is %d ", __func__, comp_level);
 		}
 		pr_info("%s: enable vbat comp, level = %x comp level = %x", __func__,
 			   aw8697->level, comp_level);
@@ -3437,11 +3458,20 @@ static int aw8697_set_interrupt (struct aw8697 *aw8697)
 static int aw8697_hw_reset(struct aw8697 *aw8697)
 {
 #ifdef ENABLE_PIN_CONTROL
-	int rc = select_pin_ctl(aw8697, "aw8697_reset_active");
-	msleep(5);
-	rc = select_pin_ctl(aw8697, "aw8697_reset_reset");
-	msleep(5);
-	rc = select_pin_ctl(aw8697, "aw8697_reset_active");
+	if (aw8697->enable_pin_control) {
+		int rc = select_pin_ctl(aw8697, "aw8697_reset_active");
+
+		if (rc)
+			return rc;
+		msleep(5);
+		rc = select_pin_ctl(aw8697, "aw8697_reset_reset");
+		if (rc)
+			return rc;
+		msleep(5);
+		rc = select_pin_ctl(aw8697, "aw8697_reset_active");
+		if (rc)
+			return rc;
+	}
 #endif
 	if (!aw8697->enable_pin_control) {
 		if (aw8697 && gpio_is_valid(aw8697->reset_gpio)) {
@@ -4109,7 +4139,9 @@ static ssize_t aw8697_custom_wave_store(struct device *dev,
 	int ret;
 	period_size = (aw8697->ram.base_addr >> 2);
 	offset = 0;
-	pr_debug(" write szie %d, period size %d", count, period_size);
+	pr_debug("write size %zu, period size %lu", count, period_size);
+	if (!period_size)
+		return -EAGAIN;
 	if (count % period_size || count < period_size)
 		rb_end();
 	atomic_set(&aw8697->is_in_write_loop, 1);

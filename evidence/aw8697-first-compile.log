@@ -1,0 +1,1546 @@
+compile	Set up job	﻿2026-11-30T20:46:12.3883245Z Current runner version: '2.338.2'
+compile	Set up job	2026-11-30T20:46:12.3909171Z ##[group]Runner Image Provisioner
+compile	Set up job	2026-11-30T20:46:12.3910059Z Hosted Compute Agent
+compile	Set up job	2026-11-30T20:46:12.3910742Z Version: 20261111.635
+compile	Set up job	2026-11-30T20:46:12.3911430Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+compile	Set up job	2026-11-30T20:46:12.3912217Z Build Date: 2026-11-11T01:49:01Z
+compile	Set up job	2026-11-30T20:46:12.3913036Z Worker ID: {281ad2ac-0f75-4704-bef3-0448fcbb0a09}
+compile	Set up job	2026-11-30T20:46:12.3913780Z Region: southcentralus
+compile	Set up job	2026-11-30T20:46:12.3914355Z Cloud: Azure
+compile	Set up job	2026-11-30T20:46:12.3914970Z ##[endgroup]
+compile	Set up job	2026-11-30T20:46:12.3916889Z ##[group]Operating System
+compile	Set up job	2026-11-30T20:46:12.3917704Z Ubuntu
+compile	Set up job	2026-11-30T20:46:12.3918252Z 24.04.5
+compile	Set up job	2026-11-30T20:46:12.3918791Z LTS
+compile	Set up job	2026-11-30T20:46:12.3919387Z ##[endgroup]
+compile	Set up job	2026-11-30T20:46:12.3919970Z ##[group]Runner Image
+compile	Set up job	2026-11-30T20:46:12.3920655Z Image: ubuntu-24.04
+compile	Set up job	2026-11-30T20:46:12.3921257Z Version: 20261122.23.1
+compile	Set up job	2026-11-30T20:46:12.3922369Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+compile	Set up job	2026-11-30T20:46:12.3924696Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+compile	Set up job	2026-11-30T20:46:12.3925746Z ##[endgroup]
+compile	Set up job	2026-11-30T20:46:12.3927184Z ##[group]GITHUB_TOKEN Permissions
+compile	Set up job	2026-11-30T20:46:12.3929474Z Contents: read
+compile	Set up job	2026-11-30T20:46:12.3930136Z Metadata: read
+compile	Set up job	2026-11-30T20:46:12.3930773Z ##[endgroup]
+compile	Set up job	2026-11-30T20:46:12.3933026Z Secret source: Actions
+compile	Set up job	2026-11-30T20:46:12.3934154Z Cache mode: write
+compile	Set up job	2026-11-30T20:46:12.3935118Z Prepare workflow directory
+compile	Set up job	2026-11-30T20:46:12.4283074Z Prepare all required actions
+compile	Set up job	2026-11-30T20:46:12.4332076Z Getting action download info
+compile	Set up job	2026-11-30T20:46:12.7389799Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+compile	Set up job	2026-11-30T20:46:12.9001635Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+compile	Set up job	2026-11-30T20:46:13.1520983Z Complete job name: compile
+compile	Run actions/checkout@v4	﻿2026-11-30T20:46:13.2377086Z ##[group]Run actions/checkout@v4
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2378018Z with:
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2378505Z   repository: zaneeeene/everpal-6.6-porting
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2382199Z   token: ***
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2382630Z   ssh-strict: true
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2383078Z   ssh-user: git
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2383527Z   persist-credentials: true
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2384014Z   clean: true
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2384460Z   sparse-checkout-cone-mode: true
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2384985Z   fetch-depth: 1
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2385423Z   fetch-tags: false
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2385879Z   show-progress: true
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2386483Z   lfs: false
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2386906Z   submodules: false
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2387356Z   set-safe-directory: true
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2387868Z   allow-unsafe-pr-checkout: false
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.2388626Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9482318Z Syncing repository: zaneeeene/everpal-6.6-porting
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9484683Z ##[group]Getting Git version info
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9485621Z Working directory is '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting'
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9487552Z [command]/usr/bin/git version
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9851985Z git version 2.56.1
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9911743Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9919808Z Temporarily overriding HOME='/home/runner/work/_temp/e4c4e714-6786-4dc7-a8a1-d9fba2f8d23c' before making global git config changes
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9922160Z Adding repository directory to the temporary git global config as a safe directory
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9924325Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/everpal-6.6-porting/everpal-6.6-porting
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9978693Z Deleting the contents of '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting'
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9983616Z ##[group]Initializing the repository
+compile	Run actions/checkout@v4	2026-11-30T20:46:13.9988256Z [command]/usr/bin/git init /home/runner/work/everpal-6.6-porting/everpal-6.6-porting
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0475739Z hint: Using 'master' as the name for the initial branch. This default branch name
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0477739Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0478748Z hint: to use in all of your new repositories, which will suppress this warning,
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0479519Z hint: call:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0479933Z hint:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0480475Z hint: 	git config --global init.defaultBranch <name>
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0481097Z hint:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0481694Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0482624Z hint: 'development'. The just-created branch can be renamed via this command:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0483629Z hint:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0484467Z hint: 	git branch -m <name>
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0485033Z hint:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0485682Z hint: Disable this message with "git config set advice.defaultBranchName false"
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0488061Z Initialized empty Git repository in /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/.git/
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0500510Z [command]/usr/bin/git remote add origin https://github.com/zaneeeene/everpal-6.6-porting
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0567595Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0568465Z ##[group]Disabling automatic garbage collection
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0571386Z [command]/usr/bin/git config --local gc.auto 0
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0613635Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0614419Z ##[group]Setting up auth
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0621204Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.0667281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.1428380Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.1474139Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.1717341Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.1760601Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.2000758Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.2085014Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.2085886Z ##[group]Fetching the repository
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.2099020Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2b0dca6353b39a37f1fe494b9c33f8fead2efacf:refs/remotes/origin/main
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6547202Z From https://github.com/zaneeeene/everpal-6.6-porting
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6549200Z  * [new ref]         2b0dca6353b39a37f1fe494b9c33f8fead2efacf -> origin/main
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6553095Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6554536Z ##[group]Determining the checkout info
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6556067Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6563542Z [command]/usr/bin/git sparse-checkout disable
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6642797Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6683478Z ##[group]Checking out the ref
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6687807Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6930699Z Switched to a new branch 'main'
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6937567Z branch 'main' set up to track 'origin/main'.
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6944281Z ##[endgroup]
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.6993271Z [command]/usr/bin/git log -1 --format=%H
+compile	Run actions/checkout@v4	2026-11-30T20:46:14.7027297Z 2b0dca6353b39a37f1fe494b9c33f8fead2efacf
+compile	Install compiler and dependencies	﻿2026-11-30T20:46:14.7314376Z ##[group]Run sudo apt-get update
+compile	Install compiler and dependencies	2026-11-30T20:46:14.7315789Z ^[[36;1msudo apt-get update^[[0m
+compile	Install compiler and dependencies	2026-11-30T20:46:14.7318062Z ^[[36;1msudo apt-get install -y clang-18 llvm-18 lld-18 bc bison flex libssl-dev libelf-dev^[[0m
+compile	Install compiler and dependencies	2026-11-30T20:46:14.7367097Z shell: /usr/bin/bash -e {0}
+compile	Install compiler and dependencies	2026-11-30T20:46:14.7368526Z ##[endgroup]
+compile	Install compiler and dependencies	2026-11-30T20:46:14.8444768Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+compile	Install compiler and dependencies	2026-11-30T20:46:14.8911864Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+compile	Install compiler and dependencies	2026-11-30T20:46:14.8950130Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:14.8998265Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+compile	Install compiler and dependencies	2026-11-30T20:46:14.9003198Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:14.9031324Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.0278800Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1506 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.0479472Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [321 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.0502547Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1724 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.0586906Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1978 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.0890987Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [448 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.1043253Z Get:12 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [804 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.1298777Z Get:13 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [882 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.1606908Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.2113644Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1244 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.2182384Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [243 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.2203688Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1241 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.2269163Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [249 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.2773437Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:15.2877940Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [429 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:20.0005954Z Fetched 13.4 MB in 1s (9898 kB/s)
+compile	Install compiler and dependencies	2026-11-30T20:46:21.3790815Z Reading package lists...
+compile	Install compiler and dependencies	2026-11-30T20:46:21.4172488Z Reading package lists...
+compile	Install compiler and dependencies	2026-11-30T20:46:21.6713570Z Building dependency tree...
+compile	Install compiler and dependencies	2026-11-30T20:46:21.6724323Z Reading state information...
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8202566Z clang-18 is already the newest version (1:18.1.3-1ubuntu1).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8204318Z llvm-18 is already the newest version (1:18.1.3-1ubuntu1).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8205110Z llvm-18 set to manually installed.
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8205682Z lld-18 is already the newest version (1:18.1.3-1ubuntu1).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8206539Z bc is already the newest version (1.07.1-3ubuntu4).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8207114Z bc set to manually installed.
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8207725Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.24.04.1).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8208497Z flex is already the newest version (2.6.4-8.2build1).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8209158Z libssl-dev is already the newest version (3.0.13-0ubuntu3.16).
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8209852Z The following additional packages will be installed:
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8210622Z   libdebuginfod-common libdebuginfod1t64 libdw1t64 libelf1t64
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8417522Z The following NEW packages will be installed:
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8422382Z   libelf-dev
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8427213Z The following packages will be upgraded:
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8432647Z   libdebuginfod-common libdebuginfod1t64 libdw1t64 libelf1t64
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8624221Z 4 upgraded, 1 newly installed, 0 to remove and 40 not upgraded.
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8624790Z Need to get 420 kB of archives.
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8626675Z After this operation, 385 kB of additional disk space will be used.
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8628195Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8810621Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdebuginfod-common all 0.190-1.1ubuntu0.2 [14.8 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8834166Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdebuginfod1t64 amd64 0.190-1.1ubuntu0.2 [17.1 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8854985Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdw1t64 amd64 0.190-1.1ubuntu0.2 [261 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8894457Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libelf1t64 amd64 0.190-1.1ubuntu0.2 [58.0 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:21.8919225Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libelf-dev amd64 0.190-1.1ubuntu0.2 [68.5 kB]
+compile	Install compiler and dependencies	2026-11-30T20:46:22.1385968Z Preconfiguring packages ...
+compile	Install compiler and dependencies	2026-11-30T20:46:22.1953224Z Fetched 420 kB in 0s (9874 kB/s)
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2509452Z (Reading database ... 
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2510344Z (Reading database ... 5%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2511227Z (Reading database ... 10%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2511623Z (Reading database ... 15%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2512017Z (Reading database ... 20%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2512383Z (Reading database ... 25%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2512679Z (Reading database ... 30%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2512953Z (Reading database ... 35%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2513196Z (Reading database ... 40%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2513406Z (Reading database ... 45%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2513618Z (Reading database ... 50%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.2578748Z (Reading database ... 55%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.4021189Z (Reading database ... 60%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.5401666Z (Reading database ... 65%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.7085720Z (Reading database ... 70%
+compile	Install compiler and dependencies	2026-11-30T20:46:22.8919000Z (Reading database ... 75%
+compile	Install compiler and dependencies	2026-11-30T20:46:23.0743800Z (Reading database ... 80%
+compile	Install compiler and dependencies	2026-11-30T20:46:23.2605817Z (Reading database ... 85%
+compile	Install compiler and dependencies	2026-11-30T20:46:23.4892482Z (Reading database ... 90%
+compile	Install compiler and dependencies	2026-11-30T20:46:23.6653824Z (Reading database ... 95%
+compile	Install compiler and dependencies	2026-11-30T20:46:23.6654502Z (Reading database ... 100%
+compile	Install compiler and dependencies	2026-11-30T20:46:23.6655055Z (Reading database ... 217196 files and directories currently installed.)
+compile	Install compiler and dependencies	2026-11-30T20:46:23.6697782Z Preparing to unpack .../libdebuginfod-common_0.190-1.1ubuntu0.2_all.deb ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.6740511Z Unpacking libdebuginfod-common (0.190-1.1ubuntu0.2) over (0.190-1.1ubuntu0.1) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.7206751Z Preparing to unpack .../libdebuginfod1t64_0.190-1.1ubuntu0.2_amd64.deb ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.7242606Z Unpacking libdebuginfod1t64:amd64 (0.190-1.1ubuntu0.2) over (0.190-1.1ubuntu0.1) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.7639077Z Preparing to unpack .../libdw1t64_0.190-1.1ubuntu0.2_amd64.deb ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.7699150Z Unpacking libdw1t64:amd64 (0.190-1.1ubuntu0.2) over (0.190-1.1ubuntu0.1) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.8182978Z Preparing to unpack .../libelf1t64_0.190-1.1ubuntu0.2_amd64.deb ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.8254628Z Unpacking libelf1t64:amd64 (0.190-1.1ubuntu0.2) over (0.190-1.1ubuntu0.1) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.8491825Z Selecting previously unselected package libelf-dev:amd64.
+compile	Install compiler and dependencies	2026-11-30T20:46:23.8630824Z Preparing to unpack .../libelf-dev_0.190-1.1ubuntu0.2_amd64.deb ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.8639467Z Unpacking libelf-dev:amd64 (0.190-1.1ubuntu0.2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:23.9118425Z Setting up libdebuginfod-common (0.190-1.1ubuntu0.2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0179910Z Setting up libelf1t64:amd64 (0.190-1.1ubuntu0.2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0180671Z Setting up libdw1t64:amd64 (0.190-1.1ubuntu0.2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0181470Z Setting up libelf-dev:amd64 (0.190-1.1ubuntu0.2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0181932Z Setting up libdebuginfod1t64:amd64 (0.190-1.1ubuntu0.2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0202034Z Processing triggers for man-db (2.12.0-4build2) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0229961Z Not building database; man-db/auto-update is not 'true'.
+compile	Install compiler and dependencies	2026-11-30T20:46:24.0243366Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7463638Z 
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7464591Z Running kernel seems to be up-to-date.
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7465358Z 
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7465647Z Restarting services...
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7572835Z  systemctl restart packagekit.service
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7912937Z 
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7914251Z No containers need to be restarted.
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7914623Z 
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7914952Z No user sessions are running outdated binaries.
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7915400Z 
+compile	Install compiler and dependencies	2026-11-30T20:46:24.7915876Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+compile	Prepare pinned ACK on runner	﻿2026-11-30T20:46:25.7925266Z ##[group]Run git init kernel
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7925601Z ^[[36;1mgit init kernel^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7926014Z ^[[36;1mgit -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7926973Z ^[[36;1mrevision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7927536Z ^[[36;1mgit -C kernel fetch --depth=1 origin "$revision"^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7927906Z ^[[36;1mgit -C kernel checkout --detach FETCH_HEAD^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7928342Z ^[[36;1mmake -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 gki_defconfig^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7928890Z ^[[36;1mmake -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 -j4 modules_prepare^[[0m
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7972731Z shell: /usr/bin/bash -e {0}
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.7972989Z ##[endgroup]
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8063569Z hint: Using 'master' as the name for the initial branch. This default branch name
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8064665Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8065382Z hint: to use in all of your new repositories, which will suppress this warning,
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8066047Z hint: call:
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8066559Z hint:
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8067019Z hint: 	git config --global init.defaultBranch <name>
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8067424Z hint:
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8067799Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8068829Z hint: 'development'. The just-created branch can be renamed via this command:
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8069712Z hint:
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8070175Z hint: 	git branch -m <name>
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8070755Z hint:
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8071249Z hint: Disable this message with "git config set advice.defaultBranchName false"
+compile	Prepare pinned ACK on runner	2026-11-30T20:46:25.8072086Z Initialized empty Git repository in /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/.git/
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:03.7087789Z From https://github.com/aosp-mirror/kernel_common
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:03.7089885Z  * branch                82cb5c6a92bfc730cbdb7332932cdea00cfe3da3 -> FETCH_HEAD
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:10.7903271Z HEAD is now at 82cb5c6a9 ANDROID: GKI: Update symbol list for mtk
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:10.8283859Z make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:10.8323531Z make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:12.3630684Z   GEN     Makefile
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:12.3886492Z   HOSTCC  scripts/basic/fixdep
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:13.4810924Z   HOSTCC  scripts/kconfig/conf.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:13.7398947Z   HOSTCC  scripts/kconfig/confdata.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:13.9542646Z   HOSTCC  scripts/kconfig/expr.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:14.1356768Z   LEX     scripts/kconfig/lexer.lex.c
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:14.1846889Z   YACC    scripts/kconfig/parser.tab.[ch]
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:14.4599911Z   HOSTCC  scripts/kconfig/lexer.lex.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:14.7542039Z   HOSTCC  scripts/kconfig/menu.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:14.9153824Z   HOSTCC  scripts/kconfig/parser.tab.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:15.0873955Z   HOSTCC  scripts/kconfig/preprocess.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:15.2251283Z   HOSTCC  scripts/kconfig/symbol.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:15.4818289Z   HOSTCC  scripts/kconfig/util.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:15.5406935Z   HOSTLD  scripts/kconfig/conf
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7512651Z #
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7513068Z # configuration written to .config
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7513501Z #
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7544843Z make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7547143Z make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7564547Z make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:19.7597528Z make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5837222Z   GEN     Makefile
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5859857Z   HOSTCC  arch/arm64/tools/gen-hyprel
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5898859Z   WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5911319Z   WRAP    arch/arm64/include/generated/uapi/asm/errno.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5923126Z   WRAP    arch/arm64/include/generated/uapi/asm/ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5934828Z   WRAP    arch/arm64/include/generated/uapi/asm/ioctls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5947350Z   WRAP    arch/arm64/include/generated/uapi/asm/ipcbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5967176Z   WRAP    arch/arm64/include/generated/uapi/asm/msgbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.5993760Z   WRAP    arch/arm64/include/generated/uapi/asm/poll.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6019619Z   WRAP    arch/arm64/include/generated/uapi/asm/resource.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6048671Z   WRAP    arch/arm64/include/generated/uapi/asm/sembuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6066307Z   HOSTCC  scripts/dtc/dtc.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6072596Z   WRAP    arch/arm64/include/generated/uapi/asm/shmbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6083815Z   WRAP    arch/arm64/include/generated/uapi/asm/siginfo.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6090898Z   WRAP    arch/arm64/include/generated/uapi/asm/socket.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6092077Z   WRAP    arch/arm64/include/generated/uapi/asm/sockios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6092879Z   WRAP    arch/arm64/include/generated/uapi/asm/stat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6093642Z   WRAP    arch/arm64/include/generated/uapi/asm/swab.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6094436Z   WRAP    arch/arm64/include/generated/uapi/asm/termbits.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6095264Z   WRAP    arch/arm64/include/generated/uapi/asm/termios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6096075Z   WRAP    arch/arm64/include/generated/uapi/asm/types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.6131997Z   HOSTCC  scripts/dtc/flattree.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.7648748Z   HOSTCC  scripts/dtc/fstree.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.7978646Z   HOSTCC  scripts/dtc/data.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.8497196Z   HOSTCC  scripts/dtc/livetree.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.9547646Z   HOSTCC  scripts/dtc/treesource.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:20.9849378Z   HOSTCC  scripts/dtc/srcpos.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1652214Z   WRAP    arch/arm64/include/generated/asm/early_ioremap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1671857Z   WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1696919Z   WRAP    arch/arm64/include/generated/asm/qrwlock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1728112Z   WRAP    arch/arm64/include/generated/asm/qspinlock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1737357Z   WRAP    arch/arm64/include/generated/asm/parport.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1738290Z   UPD     include/generated/uapi/linux/version.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1739068Z   WRAP    arch/arm64/include/generated/asm/user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1739771Z   WRAP    arch/arm64/include/generated/asm/bugs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1740575Z   WRAP    arch/arm64/include/generated/asm/delay.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1748782Z   WRAP    arch/arm64/include/generated/asm/dma-mapping.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1752658Z   WRAP    arch/arm64/include/generated/asm/div64.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1760179Z   HOSTCC  scripts/dtc/checks.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1786690Z   WRAP    arch/arm64/include/generated/asm/dma.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1808438Z   WRAP    arch/arm64/include/generated/asm/emergency-restart.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1837497Z   WRAP    arch/arm64/include/generated/asm/hw_irq.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1861144Z   WRAP    arch/arm64/include/generated/asm/irq_regs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1872029Z   WRAP    arch/arm64/include/generated/asm/kdebug.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1883395Z   WRAP    arch/arm64/include/generated/asm/kmap_size.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1926829Z   WRAP    arch/arm64/include/generated/asm/local.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1927874Z   WRAP    arch/arm64/include/generated/asm/local64.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1956882Z   WRAP    arch/arm64/include/generated/asm/mmiowb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.1986942Z   WRAP    arch/arm64/include/generated/asm/msi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2007387Z   WRAP    arch/arm64/include/generated/asm/serial.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2008463Z   WRAP    arch/arm64/include/generated/asm/softirq_stack.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2009226Z   WRAP    arch/arm64/include/generated/asm/switch_to.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2010051Z   WRAP    arch/arm64/include/generated/asm/trace_clock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2011116Z   WRAP    arch/arm64/include/generated/asm/unaligned.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2011858Z   WRAP    arch/arm64/include/generated/asm/vga.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2135120Z   HOSTCC  scripts/unifdef
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2306486Z   UPD     include/generated/compile.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.2350281Z   HOSTCC  scripts/dtc/util.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.3922388Z   UPD     include/config/kernel.release
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.3974651Z   LEX     scripts/dtc/dtc-lexer.lex.c
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.4052599Z   YACC    scripts/dtc/dtc-parser.tab.[ch]
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.4109815Z   UPD     include/generated/utsrelease.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.4202335Z   HOSTCC  scripts/dtc/libfdt/fdt.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.5553956Z   HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.5565722Z   HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.6416986Z   HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.6827228Z   HDRINST usr/include/asm-generic/int-l64.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.6857204Z   HDRINST usr/include/asm-generic/termios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7017101Z   HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7017699Z   HDRINST usr/include/asm-generic/ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7212233Z   HDRINST usr/include/asm-generic/swab.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7336056Z   HDRINST usr/include/asm-generic/setup.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7460745Z   HDRINST usr/include/asm-generic/stat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7627227Z   HDRINST usr/include/asm-generic/mman-common.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7767000Z   HDRINST usr/include/asm-generic/termbits-common.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7876868Z   HDRINST usr/include/asm-generic/mman.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7877965Z   HDRINST usr/include/asm-generic/param.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.7986022Z   HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8007080Z   HDRINST usr/include/asm-generic/bpf_perf_event.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8090046Z   HDRINST usr/include/asm-generic/sockios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8253878Z   HDRINST usr/include/asm-generic/int-ll64.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8410055Z   HDRINST usr/include/asm-generic/bitsperlong.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8555346Z   HDRINST usr/include/asm-generic/termbits.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8556855Z   HDRINST usr/include/asm-generic/signal.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8592069Z   HDRINST usr/include/asm-generic/statfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8665016Z   HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8706826Z   HDRINST usr/include/asm-generic/errno-base.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8707732Z   HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8796964Z   HDRINST usr/include/asm-generic/ucontext.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.8886891Z   HDRINST usr/include/asm-generic/msgbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9006960Z   HDRINST usr/include/asm-generic/siginfo.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9156731Z   HDRINST usr/include/asm-generic/sembuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9269313Z   HDRINST usr/include/asm-generic/ioctls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9317411Z   HDRINST usr/include/asm-generic/unistd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9336755Z   HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9392407Z   HOSTCC  scripts/dtc/fdtoverlay.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9491277Z   HDRINST usr/include/asm-generic/kvm_para.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9540361Z   HDRINST usr/include/asm-generic/types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9612738Z   HDRINST usr/include/asm-generic/socket.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9704922Z   HDRINST usr/include/asm-generic/auxvec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9729155Z   HOSTCC  scripts/dtc/dtc-lexer.lex.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9846900Z   HDRINST usr/include/asm-generic/fcntl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:21.9976736Z   HDRINST usr/include/asm-generic/signal-defs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0126707Z   HDRINST usr/include/asm-generic/shmbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0266757Z   HDRINST usr/include/asm-generic/poll.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0417087Z   HDRINST usr/include/asm-generic/posix_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0546956Z   HDRINST usr/include/asm-generic/resource.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0658117Z   HDRINST usr/include/asm-generic/errno.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0678759Z   HOSTCC  scripts/dtc/dtc-parser.tab.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0814759Z   HDRINST usr/include/asm-generic/ipcbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.0987252Z   HDRINST usr/include/asm-generic/hugetlb_encode.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1066793Z   HDRINST usr/include/drm/vgem_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1106623Z   HOSTLD  scripts/dtc/fdtoverlay
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1196941Z   HDRINST usr/include/drm/nouveau_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1316808Z   HDRINST usr/include/drm/exynos_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1446721Z   HDRINST usr/include/drm/drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1556720Z   HDRINST usr/include/drm/etnaviv_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1676685Z   HDRINST usr/include/drm/amdgpu_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1696729Z   HDRINST usr/include/drm/vmwgfx_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1886643Z   HDRINST usr/include/drm/v3d_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.1896627Z   HDRINST usr/include/drm/vc4_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2006746Z   HDRINST usr/include/drm/lima_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2036845Z   HDRINST usr/include/drm/habanalabs_accel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2127230Z   HDRINST usr/include/drm/panfrost_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2277006Z   HDRINST usr/include/drm/drm_fourcc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2316797Z   HDRINST usr/include/drm/drm_mode.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2526855Z   HDRINST usr/include/drm/msm_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2536727Z   HDRINST usr/include/drm/qxl_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2646697Z   HDRINST usr/include/drm/omap_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2676653Z   HDRINST usr/include/drm/ivpu_accel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2766454Z   HDRINST usr/include/drm/drm_sarea.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2786692Z   HDRINST usr/include/drm/radeon_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2866751Z   HDRINST usr/include/drm/i915_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.2986713Z   HDRINST usr/include/drm/qaic_accel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3126583Z   HDRINST usr/include/drm/armada_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3229901Z   HDRINST usr/include/drm/virtgpu_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3250844Z   HDRINST usr/include/drm/tegra_drm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3273274Z   HDRINST usr/include/linux/tee.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3340074Z   HOSTLD  scripts/dtc/dtc
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3366017Z   HDRINST usr/include/linux/posix_acl_xattr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3434547Z   HDRINST usr/include/linux/nl80211-vnd-intel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3446779Z   HDRINST usr/include/linux/sound.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3519308Z   HDRINST usr/include/linux/patchkey.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3546396Z   HDRINST usr/include/linux/serial_reg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3553993Z   HDRINST usr/include/linux/atm_idt77105.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3674640Z   HDRINST usr/include/linux/dma-heap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3683272Z   HDRINST usr/include/linux/pci_regs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3732514Z   HDRINST usr/include/linux/ioam6_genl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3786876Z   HDRINST usr/include/linux/sem.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3856894Z   HDRINST usr/include/linux/mctp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3887046Z   HDRINST usr/include/linux/mdio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3927905Z   HDRINST usr/include/linux/qrtr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.3981478Z   HDRINST usr/include/linux/smc_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4035881Z   HDRINST usr/include/linux/netrom.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4047696Z   HDRINST usr/include/linux/ublk_cmd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4105274Z   HOSTCC  scripts/genksyms/genksyms.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4166916Z   HOSTCC  scripts/kallsyms
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4189690Z   HDRINST usr/include/linux/switchtec_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4202416Z   HOSTCC  scripts/selinux/genheaders/genheaders
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4316677Z   HDRINST usr/include/linux/isdn/capicmd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4433421Z   HDRINST usr/include/linux/seg6_hmac.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4607166Z   HDRINST usr/include/linux/virtio_pmem.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4726915Z   HDRINST usr/include/linux/tc_ematch/tc_em_meta.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.4848952Z   HDRINST usr/include/linux/tc_ematch/tc_em_cmp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5016773Z   HDRINST usr/include/linux/tc_ematch/tc_em_text.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5256969Z   HDRINST usr/include/linux/tc_ematch/tc_em_nbyte.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5376913Z   HDRINST usr/include/linux/tc_ematch/tc_em_ipt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5497179Z   HDRINST usr/include/linux/termios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5626975Z   HDRINST usr/include/linux/uinput.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5766875Z   HDRINST usr/include/linux/gpio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5896830Z   HDRINST usr/include/linux/radeonfb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.5970415Z   HOSTCC  scripts/selinux/mdp/mdp
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6035777Z   HDRINST usr/include/linux/pidfd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6206010Z   HDRINST usr/include/linux/rfkill.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6355850Z   HDRINST usr/include/linux/neighbour.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6486920Z   HDRINST usr/include/linux/ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6596812Z   HDRINST usr/include/linux/qemu_fw_cfg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6736705Z   HDRINST usr/include/linux/zorro_ids.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6746877Z   YACC    scripts/genksyms/parse.tab.[ch]
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.6936911Z   HDRINST usr/include/linux/counter.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7056643Z   HDRINST usr/include/linux/if_macsec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7217159Z   HDRINST usr/include/linux/dlmconstants.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7326737Z   HDRINST usr/include/linux/vm_sockets_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7426758Z   HDRINST usr/include/linux/virtio_balloon.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7445050Z   LEX     scripts/genksyms/lex.lex.c
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7490924Z   HDRINST usr/include/linux/seg6_local.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7556914Z   HDRINST usr/include/linux/veth.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7606777Z   HOSTCC  scripts/sorttable
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7636562Z   HOSTCC  scripts/asn1_compiler
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7666531Z   HDRINST usr/include/linux/psp-sev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.7804899Z   HDRINST usr/include/linux/v4l2-controls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.8284794Z   HOSTCC  scripts/genksyms/parse.tab.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.8347442Z   HDRINST usr/include/linux/android_fuse.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.8508878Z   HDRINST usr/include/linux/mptcp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.8683927Z   HDRINST usr/include/linux/in_route.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.8854163Z   HDRINST usr/include/linux/psci.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.8986816Z   HDRINST usr/include/linux/random.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9126696Z   HDRINST usr/include/linux/atmclip.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9216641Z   HDRINST usr/include/linux/ipmi_bmc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9336606Z   HDRINST usr/include/linux/magic.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9456659Z   HDRINST usr/include/linux/pkt_cls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9636690Z   HDRINST usr/include/linux/minix_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9756687Z   HDRINST usr/include/linux/synclink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9876632Z   HDRINST usr/include/linux/idxd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:22.9996643Z   HDRINST usr/include/linux/ethtool.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0187160Z   HOSTCC  scripts/genksyms/lex.lex.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0316985Z   HDRINST usr/include/linux/fib_rules.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0427922Z   HDRINST usr/include/linux/if_slip.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0475983Z   HOSTCC  scripts/sign-file
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0556955Z   HDRINST usr/include/linux/gsmmux.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0727915Z   HDRINST usr/include/linux/mii.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.0897146Z   HDRINST usr/include/linux/arcfb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1024442Z   HDRINST usr/include/linux/packet_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1147549Z   HDRINST usr/include/linux/perf_event.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1310313Z   HDRINST usr/include/linux/screen_info.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1331802Z   HDRINST usr/include/linux/virtio_iommu.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1428589Z   HDRINST usr/include/linux/coresight-stm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1440375Z   HDRINST usr/include/linux/serial.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1519032Z   HDRINST usr/include/linux/iso_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1569789Z   HDRINST usr/include/linux/sonet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1623736Z   HDRINST usr/include/linux/phonet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1691331Z   HDRINST usr/include/linux/bsg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1761981Z   HDRINST usr/include/linux/remoteproc_cdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1803061Z   HDRINST usr/include/linux/ipmi_msgdefs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1890357Z   HDRINST usr/include/linux/if_fc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.1912259Z   HDRINST usr/include/linux/uio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2011100Z   HDRINST usr/include/linux/hw_breakpoint.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2025214Z   HDRINST usr/include/linux/xattr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2120081Z   HDRINST usr/include/linux/serio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2130989Z   HDRINST usr/include/linux/if_fddi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2232361Z   HDRINST usr/include/linux/uleds.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2245645Z   HDRINST usr/include/linux/gunyah.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2344638Z   HDRINST usr/include/linux/lp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2374526Z   HDRINST usr/include/linux/netfilter_arp/arpt_mangle.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2470057Z   HDRINST usr/include/linux/netfilter_arp/arp_tables.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2506077Z   HDRINST usr/include/linux/gen_stats.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2619435Z   HDRINST usr/include/linux/netfilter_arp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2653608Z   HDRINST usr/include/linux/pmu.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2737928Z   HDRINST usr/include/linux/swab.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2777488Z   HDRINST usr/include/linux/rpl_iptunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2865812Z   HDRINST usr/include/linux/genwqe/genwqe_card.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2897660Z   HDRINST usr/include/linux/aspeed-lpc-ctrl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.2991656Z   HDRINST usr/include/linux/igmp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3017261Z   HDRINST usr/include/linux/if_addrlabel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3109261Z   HDRINST usr/include/linux/elf-fdpic.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3148761Z   HDRINST usr/include/linux/tdx-guest.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3246694Z   HDRINST usr/include/linux/nsfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3276762Z   HDRINST usr/include/linux/dw100.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3346809Z   HDRINST usr/include/linux/vbox_vmmdev_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3386722Z   HDRINST usr/include/linux/seg6_genl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3456520Z   HDRINST usr/include/linux/psample.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3507781Z   HDRINST usr/include/linux/kernel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3576528Z   HDRINST usr/include/linux/ccs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3607428Z   HDRINST usr/include/linux/in.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3697859Z   HDRINST usr/include/linux/tiocl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3750623Z   HDRINST usr/include/linux/virtio_scsi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3795970Z   HDRINST usr/include/linux/icmp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3897277Z   HDRINST usr/include/linux/atmarp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.3930837Z   HDRINST usr/include/linux/psp-dbc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4026934Z   HDRINST usr/include/linux/hidraw.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4046055Z   HDRINST usr/include/linux/if.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4146735Z   HDRINST usr/include/linux/fpga-dfl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4196724Z   HDRINST usr/include/linux/virtio_i2c.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4276957Z   HDRINST usr/include/linux/nubus.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4307686Z   HDRINST usr/include/linux/raid/md_p.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4368926Z   HDRINST usr/include/linux/raid/md_u.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4397478Z   HOSTLD  scripts/genksyms/genksyms
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4453866Z   HDRINST usr/include/linux/virtio_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4465264Z   HDRINST usr/include/linux/mpls_iptunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4577355Z   HDRINST usr/include/linux/eventpoll.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4614363Z   HDRINST usr/include/linux/f2fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4723161Z   HDRINST usr/include/linux/net.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4729864Z   HDRINST usr/include/linux/cramfs_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4817692Z   HDRINST usr/include/linux/if_packet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4829498Z   HDRINST usr/include/linux/irqnr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4833340Z   HDRINST usr/include/linux/sev-guest.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4923901Z   HDRINST usr/include/linux/bpf_common.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4927974Z   HDRINST usr/include/linux/ethtool_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.4953500Z   HDRINST usr/include/linux/stat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5044817Z   HDRINST usr/include/linux/hash_info.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5123616Z   HDRINST usr/include/linux/nfs3.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5124157Z   HDRINST usr/include/linux/x25.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5179765Z   HDRINST usr/include/linux/sysctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5240137Z   HDRINST usr/include/linux/netdevice.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5256617Z   HDRINST usr/include/linux/keyctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5330907Z   HDRINST usr/include/linux/acrn.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5367984Z   HDRINST usr/include/linux/sync_file.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5398872Z   HDRINST usr/include/linux/nitro_enclaves.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5503911Z   HDRINST usr/include/linux/openat2.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5510301Z   HDRINST usr/include/linux/acct.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5557035Z   HDRINST usr/include/linux/hsr_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5617330Z   HDRINST usr/include/linux/if_addr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5655593Z   HDRINST usr/include/linux/vfio_ccw.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5663678Z   HDRINST usr/include/linux/fdreg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5741520Z   HDRINST usr/include/linux/vt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5774539Z   HDRINST usr/include/linux/ivtv.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5797715Z   HDRINST usr/include/linux/hiddev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5864708Z   HDRINST usr/include/linux/nfs4.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5885703Z   HDRINST usr/include/linux/suspend_ioctls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.5951847Z   HDRINST usr/include/linux/target_core_user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6002888Z   HDRINST usr/include/linux/if_link.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6033608Z   HDRINST usr/include/linux/connector.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6072266Z   HDRINST usr/include/linux/uuid.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6156856Z   HDRINST usr/include/linux/qnxtypes.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6216924Z   HDRINST usr/include/linux/arm_sdei.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6226790Z   HDRINST usr/include/linux/usbdevice_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6265814Z   HDRINST usr/include/linux/mqueue.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6279606Z   HDRINST usr/include/linux/adfs_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6363216Z   HDRINST usr/include/linux/tps6594_pfsm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6387608Z   HDRINST usr/include/linux/oom.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6422128Z   GEN     arch/arm64/include/generated/asm/cpucaps.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6424434Z   GEN     arch/arm64/include/generated/asm/sysreg-defs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6478224Z   HDRINST usr/include/linux/mman.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6504720Z   HDRINST usr/include/linux/mempolicy.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6507705Z   HDRINST usr/include/linux/hyperv.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6603687Z   HDRINST usr/include/linux/nvram.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6627026Z   HDRINST usr/include/linux/pkt_sched.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6676612Z   HDRINST usr/include/linux/mrp_bridge.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6716732Z   HDRINST usr/include/linux/msg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6770703Z   HDRINST usr/include/linux/timex.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6811763Z   HDRINST usr/include/linux/shm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6835776Z   HDRINST usr/include/linux/param.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6905586Z   CC      scripts/mod/empty.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6910089Z   HDRINST usr/include/linux/kexec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6920328Z   HDRINST usr/include/linux/tcp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.6950934Z   HDRINST usr/include/linux/dma-buf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7046839Z   HOSTCC  scripts/mod/mk_elfconfig
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7059529Z   HDRINST usr/include/linux/bpfilter.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7136893Z   CC      scripts/mod/devicetable-offsets.s
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7174311Z   HDRINST usr/include/linux/if_xdp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7315374Z   HDRINST usr/include/linux/sctp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7470839Z   HDRINST usr/include/linux/dns_resolver.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7548976Z   HDRINST usr/include/linux/rkisp1-config.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7626775Z   HDRINST usr/include/linux/eventfd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7721591Z   HDRINST usr/include/linux/if_ppp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7777712Z   HDRINST usr/include/linux/netfilter.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7805102Z   HDRINST usr/include/linux/hdlc/ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7880033Z   HDRINST usr/include/linux/virtio_vsock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7903657Z   HDRINST usr/include/linux/rpmsg_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.7992780Z   HDRINST usr/include/linux/atmmpc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8048486Z   HDRINST usr/include/linux/bpf_perf_event.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8056936Z   MKELF   scripts/mod/elfconfig.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8063876Z   HDRINST usr/include/linux/securebits.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8116734Z   HOSTCC  scripts/mod/modpost.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8147026Z   HOSTCC  scripts/mod/sumversion.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8176746Z   HDRINST usr/include/linux/futex.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8300025Z   HDRINST usr/include/linux/l2tp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8443885Z   HDRINST usr/include/linux/userfaultfd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8597024Z   HDRINST usr/include/linux/sockios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8726879Z   HDRINST usr/include/linux/dcbnl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8783943Z   HOSTCC  scripts/mod/symsearch.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.8886936Z   HDRINST usr/include/linux/mroute.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9006782Z   HDRINST usr/include/linux/kd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9126676Z   HDRINST usr/include/linux/ip.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9286908Z   HDRINST usr/include/linux/vboxguest.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9436816Z   HDRINST usr/include/linux/fsmap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9586722Z   HDRINST usr/include/linux/can.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9706663Z   HDRINST usr/include/linux/jffs2.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9846989Z   HDRINST usr/include/linux/dm-ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:23.9932531Z   HDRINST usr/include/linux/mount.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0043036Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_ipv6header.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0156811Z   UPD     scripts/mod/devicetable-offsets.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0187012Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_srh.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0187756Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_rt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0296857Z   HOSTCC  scripts/mod/file2alias.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0326910Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_HL.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0396796Z   HDRINST usr/include/linux/netfilter_ipv6/ip6_tables.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0537538Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_hl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0543975Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_LOG.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0653963Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_ah.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0676905Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_frag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0802679Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_REJECT.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0810471Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_opts.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0934035Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_NPT.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.0953830Z   HDRINST usr/include/linux/netfilter_ipv6/ip6t_mh.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1068046Z   HDRINST usr/include/linux/ptrace.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1126833Z   HDRINST usr/include/linux/nexthop.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1246807Z   HDRINST usr/include/linux/amt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1247573Z   HDRINST usr/include/linux/firewire-constants.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1355221Z   HDRINST usr/include/linux/dm-log-userspace.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1366836Z   HDRINST usr/include/linux/fsl_mc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1491083Z   HDRINST usr/include/linux/input-event-codes.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1546818Z   HDRINST usr/include/linux/btrfs_tree.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1766869Z   HDRINST usr/include/linux/tipc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1767873Z   HDRINST usr/include/linux/pcitest.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1900510Z   HDRINST usr/include/linux/ax25.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.1926332Z   HDRINST usr/include/linux/time_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2056959Z   HDRINST usr/include/linux/cryptouser.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2076708Z   HDRINST usr/include/linux/prctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2216955Z   HDRINST usr/include/linux/if_phonet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2246724Z   HDRINST usr/include/linux/gfs2_ondisk.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2336718Z   HDRINST usr/include/linux/if_cablemodem.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2406865Z   HDRINST usr/include/linux/llc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2487000Z   HDRINST usr/include/linux/netfilter_bridge/ebt_arpreply.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2576828Z   HDRINST usr/include/linux/netfilter_bridge/ebt_limit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2657913Z   HDRINST usr/include/linux/netfilter_bridge/ebtables.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2696950Z   HDRINST usr/include/linux/netfilter_bridge/ebt_nflog.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2816910Z   HDRINST usr/include/linux/netfilter_bridge/ebt_pkttype.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2827284Z   HDRINST usr/include/linux/netfilter_bridge/ebt_arp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2966886Z   HDRINST usr/include/linux/netfilter_bridge/ebt_mark_t.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.2976925Z   HDRINST usr/include/linux/netfilter_bridge/ebt_ip6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3075880Z   HDRINST usr/include/linux/netfilter_bridge/ebt_mark_m.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3112650Z   HDRINST usr/include/linux/netfilter_bridge/ebt_802_3.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3248612Z   HDRINST usr/include/linux/netfilter_bridge/ebt_log.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3249565Z   HDRINST usr/include/linux/netfilter_bridge/ebt_among.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3386927Z   HDRINST usr/include/linux/netfilter_bridge/ebt_redirect.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3388555Z   HDRINST usr/include/linux/netfilter_bridge/ebt_vlan.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3516889Z   HDRINST usr/include/linux/netfilter_bridge/ebt_nat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3527744Z   HDRINST usr/include/linux/netfilter_bridge/ebt_ip.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3602545Z   HDRINST usr/include/linux/netfilter_bridge/ebt_stp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3628294Z   HDRINST usr/include/linux/binfmts.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3756873Z   HDRINST usr/include/linux/joystick.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3766029Z   HDRINST usr/include/linux/thermal.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3871568Z   HDRINST usr/include/linux/virtio_mem.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.3906844Z   HDRINST usr/include/linux/netdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4016689Z   HDRINST usr/include/linux/signal.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4033655Z   HDRINST usr/include/linux/userio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4146818Z   HDRINST usr/include/linux/omapfb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4147869Z   HDRINST usr/include/linux/nl80211.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4253159Z   HDRINST usr/include/linux/am437x-vpfe.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4376738Z   HDRINST usr/include/linux/atmsvc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4546969Z   HDRINST usr/include/linux/fb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4707016Z   HDRINST usr/include/linux/auto_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4816716Z   HDRINST usr/include/linux/cn_proc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4868280Z   HDRINST usr/include/linux/dlm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4943944Z   HDRINST usr/include/linux/netfilter/xt_tcpmss.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.4985379Z   HDRINST usr/include/linux/netfilter/xt_addrtype.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5036849Z   HDRINST usr/include/linux/netfilter/xt_ecn.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5096558Z   HDRINST usr/include/linux/netfilter/xt_LED.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5116682Z   HDRINST usr/include/linux/netfilter/xt_SYNPROXY.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5128053Z   HDRINST usr/include/linux/netfilter/xt_pkttype.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5221298Z   HDRINST usr/include/linux/netfilter/xt_l2tp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5254936Z   HDRINST usr/include/linux/netfilter/xt_realm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5277022Z   HDRINST usr/include/linux/netfilter/xt_set.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5337005Z   HDRINST usr/include/linux/netfilter/xt_AUDIT.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5354333Z   HDRINST usr/include/linux/netfilter/nf_log.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5381620Z   HOSTLD  scripts/mod/modpost
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5405143Z   HDRINST usr/include/linux/netfilter/xt_osf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5454179Z   HDRINST usr/include/linux/netfilter/xt_TCPOPTSTRIP.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5470554Z   HDRINST usr/include/linux/netfilter/xt_physdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5523088Z   HDRINST usr/include/linux/netfilter/xt_DSCP.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5579609Z   HDRINST usr/include/linux/netfilter/xt_CONNMARK.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5593936Z   HDRINST usr/include/linux/netfilter/xt_TCPMSS.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5656785Z   HDRINST usr/include/linux/netfilter/nfnetlink_conntrack.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5684522Z   HDRINST usr/include/linux/netfilter/xt_iprange.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5776951Z   HDRINST usr/include/linux/netfilter/nfnetlink_acct.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5797310Z   HDRINST usr/include/linux/netfilter/nfnetlink_hook.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5829198Z   HDRINST usr/include/linux/netfilter/nf_conntrack_common.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5879916Z   HDRINST usr/include/linux/netfilter/xt_conntrack.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5913146Z   HDRINST usr/include/linux/netfilter/xt_owner.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5937624Z   HDRINST usr/include/linux/netfilter/xt_devgroup.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.5987310Z   HDRINST usr/include/linux/netfilter/xt_RATEEST.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6023198Z   CC      kernel/bounds.s
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6056873Z   HDRINST usr/include/linux/netfilter/xt_connbytes.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6089721Z   CHKSHA1 /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/atomic/atomic-arch-fallback.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6121427Z   UPD     include/generated/timeconst.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6151178Z   HDRINST usr/include/linux/netfilter/xt_connmark.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6160744Z   CHKSHA1 /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/atomic/atomic-instrumented.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6233199Z   HDRINST usr/include/linux/netfilter/xt_socket.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6287252Z   HDRINST usr/include/linux/netfilter/xt_bpf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6288336Z   HDRINST usr/include/linux/netfilter/xt_quota.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6347167Z   CHKSHA1 /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/atomic/atomic-long.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6391937Z   HDRINST usr/include/linux/netfilter/xt_NFLOG.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6392851Z   HDRINST usr/include/linux/netfilter/x_tables.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6451071Z   HDRINST usr/include/linux/netfilter/xt_u32.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6499464Z   HDRINST usr/include/linux/netfilter/xt_cpu.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6556840Z   HDRINST usr/include/linux/netfilter/nf_conntrack_ftp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6586749Z   HDRINST usr/include/linux/netfilter/xt_connlabel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6636873Z   HDRINST usr/include/linux/netfilter/nf_tables_compat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6666855Z   HDRINST usr/include/linux/netfilter/nf_nat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6667963Z   HDRINST usr/include/linux/netfilter/nfnetlink_compat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6707835Z   HDRINST usr/include/linux/netfilter/xt_time.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6762803Z   HDRINST usr/include/linux/netfilter/xt_dccp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6807034Z   HDRINST usr/include/linux/netfilter/xt_MARK.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6826729Z   HDRINST usr/include/linux/netfilter/xt_comment.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6877288Z   HDRINST usr/include/linux/netfilter/xt_NFQUEUE.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6930182Z   HDRINST usr/include/linux/netfilter/nfnetlink_cttimeout.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6934975Z   HDRINST usr/include/linux/netfilter/xt_esp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.6981405Z   HDRINST usr/include/linux/netfilter/xt_length.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7066973Z   HDRINST usr/include/linux/netfilter/xt_limit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7077713Z   HDRINST usr/include/linux/netfilter/nf_synproxy.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7097174Z   HDRINST usr/include/linux/netfilter/ipset/ip_set_hash.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7157138Z   HDRINST usr/include/linux/netfilter/ipset/ip_set_bitmap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7199439Z   HDRINST usr/include/linux/netfilter/ipset/ip_set.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7229234Z   HDRINST usr/include/linux/netfilter/ipset/ip_set_list.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7265136Z   HDRINST usr/include/linux/netfilter/xt_rateest.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7398065Z   HDRINST usr/include/linux/netfilter/xt_HMARK.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7414913Z   HDRINST usr/include/linux/netfilter/nf_conntrack_tcp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7415879Z   HDRINST usr/include/linux/netfilter/xt_TEE.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7483951Z   HDRINST usr/include/linux/netfilter/nfnetlink_queue.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7484854Z   HDRINST usr/include/linux/netfilter/xt_dscp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7527337Z   HDRINST usr/include/linux/netfilter/xt_CLASSIFY.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7615232Z   HDRINST usr/include/linux/netfilter/nfnetlink_osf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7617698Z   HDRINST usr/include/linux/netfilter/xt_state.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7636970Z   HDRINST usr/include/linux/netfilter/nfnetlink_cthelper.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7728802Z   HDRINST usr/include/linux/netfilter/xt_cluster.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7739901Z   HDRINST usr/include/linux/netfilter/xt_multiport.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7785603Z   HDRINST usr/include/linux/netfilter/nf_conntrack_tuple_common.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7849820Z   HDRINST usr/include/linux/netfilter/xt_nfacct.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7850996Z   HDRINST usr/include/linux/netfilter/xt_ipvs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7895397Z   HDRINST usr/include/linux/netfilter/xt_LOG.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7956897Z   HDRINST usr/include/linux/netfilter/xt_rpfilter.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.7984017Z   HDRINST usr/include/linux/netfilter/xt_helper.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8014845Z   HDRINST usr/include/linux/netfilter/nfnetlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8034762Z   UPD     include/generated/bounds.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8086861Z   HDRINST usr/include/linux/netfilter/xt_IDLETIMER.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8126807Z   CC      arch/arm64/kernel/asm-offsets.s
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8146915Z   HDRINST usr/include/linux/netfilter/xt_mac.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8161347Z   HDRINST usr/include/linux/netfilter/nfnetlink_log.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8216356Z   HDRINST usr/include/linux/netfilter/xt_CHECKSUM.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8217043Z   HDRINST usr/include/linux/netfilter/xt_statistic.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8246694Z   HDRINST usr/include/linux/netfilter/xt_SECMARK.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8296743Z   HDRINST usr/include/linux/netfilter/xt_CONNSECMARK.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8324024Z   HDRINST usr/include/linux/netfilter/xt_tcpudp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8358295Z   HDRINST usr/include/linux/netfilter/nf_conntrack_sctp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8406314Z   HDRINST usr/include/linux/netfilter/xt_ipcomp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8443337Z   HDRINST usr/include/linux/netfilter/xt_connlimit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8494221Z   HDRINST usr/include/linux/netfilter/xt_cgroup.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8520557Z   HDRINST usr/include/linux/netfilter/xt_mark.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8553840Z   HDRINST usr/include/linux/netfilter/xt_sctp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8626947Z   HDRINST usr/include/linux/netfilter/nf_tables.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8645234Z   HDRINST usr/include/linux/netfilter/xt_policy.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8686749Z   HDRINST usr/include/linux/netfilter/xt_recent.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8742132Z   HDRINST usr/include/linux/netfilter/xt_hashlimit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8804223Z   HDRINST usr/include/linux/netfilter/xt_CT.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8893284Z   HDRINST usr/include/linux/netfilter/xt_TPROXY.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8916652Z   HDRINST usr/include/linux/netfilter/xt_string.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8926688Z   HDRINST usr/include/linux/ioam6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.8996037Z   HDRINST usr/include/linux/mmc/ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9017252Z   HDRINST usr/include/linux/vhost_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9044205Z   HDRINST usr/include/linux/vbox_err.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9121744Z   HDRINST usr/include/linux/max2175.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9159637Z   HDRINST usr/include/linux/input.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9191937Z   HDRINST usr/include/linux/if_plip.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9251731Z   HDRINST usr/include/linux/pfrut.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9314028Z   HDRINST usr/include/linux/rio_cm_cdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9356732Z   HDRINST usr/include/linux/fanotify.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9387164Z   HDRINST usr/include/linux/posix_acl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9427773Z   HDRINST usr/include/linux/kcmp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9489243Z   HDRINST usr/include/linux/ppp-ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9514039Z   HDRINST usr/include/linux/um_timetravel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9567496Z   HDRINST usr/include/linux/taskstats.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9636921Z   HDRINST usr/include/linux/v4l2-subdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9641583Z   HDRINST usr/include/linux/nfsacl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9698436Z   HDRINST usr/include/linux/kdev_t.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9739423Z   HDRINST usr/include/linux/route.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9762305Z   HDRINST usr/include/linux/loop.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9831847Z   HDRINST usr/include/linux/toshiba.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9866751Z   HDRINST usr/include/linux/i2o-dev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9871950Z   HDRINST usr/include/linux/ndctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:24.9980281Z   HDRINST usr/include/linux/incrementalfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0011946Z   HDRINST usr/include/linux/reiserfs_xattr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0027473Z   HDRINST usr/include/linux/cfm_bridge.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0123551Z   HDRINST usr/include/linux/nfs_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0157331Z   HDRINST usr/include/linux/fuse.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0172698Z   HDRINST usr/include/linux/virtio_crypto.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0223087Z   HDRINST usr/include/linux/mroute6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0312434Z   HDRINST usr/include/linux/libc-compat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0354301Z   HDRINST usr/include/linux/usb/charger.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0381478Z   HDRINST usr/include/linux/usb/cdc-wdm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0452087Z   HDRINST usr/include/linux/usb/video.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0478379Z   HDRINST usr/include/linux/usb/functionfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0525204Z   HDRINST usr/include/linux/usb/gadgetfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0614035Z   HDRINST usr/include/linux/usb/g_printer.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0645628Z   HDRINST usr/include/linux/usb/cdc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0647349Z   HDRINST usr/include/linux/usb/ch9.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0746930Z   HDRINST usr/include/linux/usb/g_uvc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0826996Z   HDRINST usr/include/linux/usb/android_accessory.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0886750Z   HDRINST usr/include/linux/usb/raw_gadget.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0887343Z   HDRINST usr/include/linux/usb/tmc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0940746Z   HDRINST usr/include/linux/usb/ch11.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.0985569Z   HDRINST usr/include/linux/usb/audio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1029111Z   HDRINST usr/include/linux/usb/midi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1073055Z   HDRINST usr/include/linux/dlm_device.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1178503Z   HDRINST usr/include/linux/nfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1179464Z   HDRINST usr/include/linux/v4l2-common.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1191595Z   HDRINST usr/include/linux/personality.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1283941Z   HDRINST usr/include/linux/if_pppox.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1295914Z   HDRINST usr/include/linux/atm_zatm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1336686Z   HDRINST usr/include/linux/aio_abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1435475Z   HDRINST usr/include/linux/lirc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1452949Z   HDRINST usr/include/linux/close_range.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1457637Z   HDRINST usr/include/linux/nilfs2_ondisk.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1557996Z   HDRINST usr/include/linux/tipc_config.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1575302Z   HDRINST usr/include/linux/virtio_console.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1629784Z   HDRINST usr/include/linux/ipc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1736802Z   HDRINST usr/include/linux/atmsap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1737720Z   HDRINST usr/include/linux/kcov.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1756000Z   HDRINST usr/include/linux/tipc_sockets_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1847967Z   HDRINST usr/include/linux/genetlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1895349Z   HDRINST usr/include/linux/hid.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1896762Z   HDRINST usr/include/linux/openvswitch.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1985456Z   HDRINST usr/include/linux/vfio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.1986531Z   HDRINST usr/include/linux/seg6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2096581Z   HDRINST usr/include/linux/sunrpc/debug.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2156791Z   HDRINST usr/include/linux/byteorder/little_endian.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2211242Z   HDRINST usr/include/linux/byteorder/big_endian.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2263006Z   HDRINST usr/include/linux/gzvm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2274952Z   HDRINST usr/include/linux/can/j1939.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2356919Z   HDRINST usr/include/linux/can/vxcan.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2405788Z   HDRINST usr/include/linux/can/gw.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2429647Z   HDRINST usr/include/linux/can/bcm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2448837Z   HDRINST usr/include/linux/can/isotp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2554963Z   HDRINST usr/include/linux/can/raw.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2564163Z   HDRINST usr/include/linux/can/error.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2571539Z   HDRINST usr/include/linux/can/netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2689064Z   HDRINST usr/include/linux/mtio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2712802Z   HDRINST usr/include/linux/dlm_plock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2736330Z   HDRINST usr/include/linux/ipsec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2802122Z   HDRINST usr/include/linux/ioam6_iptunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2852282Z   HDRINST usr/include/linux/vfio_zdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2867193Z   HDRINST usr/include/linux/wireguard.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2931334Z   HDRINST usr/include/linux/mpls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.2979095Z   HDRINST usr/include/linux/net_tstamp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3013017Z   HDRINST usr/include/linux/if_bonding.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3066697Z   HDRINST usr/include/linux/atmlec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3130550Z   HDRINST usr/include/linux/virtio_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3143557Z   HDRINST usr/include/linux/dvb/dmx.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3176612Z   HDRINST usr/include/linux/dvb/net.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3257404Z   HDRINST usr/include/linux/dvb/video.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3296724Z   HDRINST usr/include/linux/dvb/version.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3309756Z   HDRINST usr/include/linux/dvb/osd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3386559Z   HDRINST usr/include/linux/dvb/frontend.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3409320Z   HDRINST usr/include/linux/dvb/audio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3446911Z   HDRINST usr/include/linux/dvb/ca.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3525830Z   HDRINST usr/include/linux/if_arp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3571817Z   HDRINST usr/include/linux/media-bus-format.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3606698Z   HDRINST usr/include/linux/parport.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3661896Z   HDRINST usr/include/linux/kernelcapi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3711302Z   HDRINST usr/include/linux/isst_if.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3731645Z   HDRINST usr/include/linux/misc/bcm_vk.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3783618Z   HDRINST usr/include/linux/seg6_iptunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3876854Z   HDRINST usr/include/linux/if_ltalk.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3882726Z   HDRINST usr/include/linux/pfkeyv2.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3914399Z   HDRINST usr/include/linux/ext4.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.3978336Z   HDRINST usr/include/linux/map_to_14segment.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4086631Z   HDRINST usr/include/linux/kcm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4116660Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_ttl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4146583Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_ecn.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4149868Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_ah.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4159329Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_LOG.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4225337Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_REJECT.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4254784Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_ECN.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4282492Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_TTL.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4347654Z   HDRINST usr/include/linux/netfilter_ipv4/ipt_CLUSTERIP.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4369830Z   HDRINST usr/include/linux/netfilter_ipv4/ip_tables.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4413560Z   HDRINST usr/include/linux/vsockmon.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4474080Z   HDRINST usr/include/linux/unistd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4503957Z   HDRINST usr/include/linux/tc_act/tc_gate.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4551219Z   HDRINST usr/include/linux/tc_act/tc_pedit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4571327Z   HDRINST usr/include/linux/tc_act/tc_tunnel_key.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4609551Z   HDRINST usr/include/linux/tc_act/tc_sample.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4664567Z   HDRINST usr/include/linux/tc_act/tc_skbedit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4717310Z   HDRINST usr/include/linux/tc_act/tc_bpf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4733219Z   HDRINST usr/include/linux/tc_act/tc_csum.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4788375Z   HDRINST usr/include/linux/tc_act/tc_mirred.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4827333Z   HDRINST usr/include/linux/tc_act/tc_nat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4865540Z   HDRINST usr/include/linux/tc_act/tc_gact.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4926734Z   HDRINST usr/include/linux/tc_act/tc_ct.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4957095Z   HDRINST usr/include/linux/tc_act/tc_mpls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.4975635Z   HDRINST usr/include/linux/tc_act/tc_vlan.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5036757Z   HDRINST usr/include/linux/tc_act/tc_skbmod.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5103411Z   HDRINST usr/include/linux/tc_act/tc_ctinfo.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5112257Z   HDRINST usr/include/linux/tc_act/tc_connmark.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5132901Z   HDRINST usr/include/linux/tc_act/tc_defact.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5226836Z   HDRINST usr/include/linux/tc_act/tc_ife.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5247098Z   HDRINST usr/include/linux/tc_act/tc_ipt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5261124Z   HDRINST usr/include/linux/matroxfb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5363953Z   HDRINST usr/include/linux/ife.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5386942Z   HDRINST usr/include/linux/auto_dev-ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5416974Z   HDRINST usr/include/linux/errqueue.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5516733Z   HDRINST usr/include/linux/zorro.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5557079Z   HDRINST usr/include/linux/selinux_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5564482Z   HDRINST usr/include/linux/uvcvideo.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5609756Z   HDRINST usr/include/linux/udp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5653799Z   HDRINST usr/include/linux/fsi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5667150Z   HDRINST usr/include/linux/chio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5751966Z   HDRINST usr/include/linux/xdp_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5758586Z   HDRINST usr/include/linux/affs_hardblocks.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5827820Z   HDRINST usr/include/linux/bt-bmc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5873809Z   HDRINST usr/include/linux/ncsi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5889281Z   HDRINST usr/include/linux/netfilter_bridge.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5951981Z   HDRINST usr/include/linux/if_hippi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.5993691Z   HDRINST usr/include/linux/rose.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6016691Z   HDRINST usr/include/linux/timerfd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6103391Z   HDRINST usr/include/linux/bfs_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6137613Z   HDRINST usr/include/linux/hpet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6146906Z   HDRINST usr/include/linux/uhid.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6235830Z   HDRINST usr/include/linux/kvm_para.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6257074Z   HDRINST usr/include/linux/vm_sockets.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6292634Z   HDRINST usr/include/linux/virtio_rng.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6347169Z   HDRINST usr/include/linux/ppp-comp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6409886Z   HDRINST usr/include/linux/netlink_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6466957Z   HDRINST usr/include/linux/types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6506882Z   HDRINST usr/include/linux/gameport.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6562729Z   HDRINST usr/include/linux/batadv_packet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6588302Z   HDRINST usr/include/linux/atmioc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6629024Z   HDRINST usr/include/linux/atm_tcp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6722191Z   HDRINST usr/include/linux/netfilter_ipv4.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6724088Z   HDRINST usr/include/linux/iommu.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6742546Z   HDRINST usr/include/linux/signalfd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6844929Z   HDRINST usr/include/linux/cifs/cifs_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6871868Z   HDRINST usr/include/linux/cifs/cifs_mount.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6877943Z   HDRINST usr/include/linux/hdlc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.6975671Z   HDRINST usr/include/linux/fiemap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7007133Z   HDRINST usr/include/linux/elf-em.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7008106Z   HDRINST usr/include/linux/cciss_defs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7104981Z   HDRINST usr/include/linux/ipv6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7131908Z   HDRINST usr/include/linux/devlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7132705Z   HDRINST usr/include/linux/nfs_idmap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7235530Z   HDRINST usr/include/linux/membarrier.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7287242Z   HDRINST usr/include/linux/fsl_hypervisor.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7288397Z   HDRINST usr/include/linux/rpl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7365730Z   HDRINST usr/include/linux/pr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7411808Z   HDRINST usr/include/linux/utime.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7418452Z   HDRINST usr/include/linux/atmapi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7546829Z   HDRINST usr/include/linux/string.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7547871Z   HDRINST usr/include/linux/fsverity.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7558734Z   HDRINST usr/include/linux/rtnetlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7623442Z   HDRINST usr/include/linux/scc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7669335Z   HDRINST usr/include/linux/soundcard.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7694425Z   HDRINST usr/include/linux/kernel-page-flags.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7782981Z   HDRINST usr/include/linux/stm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7807292Z   HDRINST usr/include/linux/ptp_clock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7906731Z   HDRINST usr/include/linux/socket.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7918130Z   HDRINST usr/include/linux/auxvec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.7928481Z   HDRINST usr/include/linux/wmi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8037130Z   HDRINST usr/include/linux/virtio_gpu.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8059623Z   HDRINST usr/include/linux/blkpg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8086974Z   HDRINST usr/include/linux/udmabuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8160660Z   HDRINST usr/include/linux/if_infiniband.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8194172Z   HDRINST usr/include/linux/coda.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8195112Z   HDRINST usr/include/linux/fd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8296738Z   HDRINST usr/include/linux/if_arcnet.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8335176Z   HDRINST usr/include/linux/capi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8367324Z   HDRINST usr/include/linux/spi/spi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8398137Z   HDRINST usr/include/linux/spi/spidev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8474601Z   HDRINST usr/include/linux/atm_nicstar.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8488015Z   HDRINST usr/include/linux/i8k.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8527382Z   HDRINST usr/include/linux/udf_fs_i.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8594795Z   HDRINST usr/include/linux/fscrypt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8615527Z   HDRINST usr/include/linux/nbd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8636629Z   HDRINST usr/include/linux/nfs4_mount.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8713317Z   HDRINST usr/include/linux/falloc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8745751Z   HDRINST usr/include/linux/wwan.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8754918Z   HDRINST usr/include/linux/wireless.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8867046Z   HDRINST usr/include/linux/watch_queue.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8868161Z   HDRINST usr/include/linux/erspan.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8969782Z   HDRINST usr/include/linux/atmbr2684.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.8996853Z   HDRINST usr/include/linux/phantom.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9026700Z   HDRINST usr/include/linux/kfd_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9110289Z   HDRINST usr/include/linux/romfs_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9136837Z   HDRINST usr/include/linux/blkzoned.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9226827Z   HDRINST usr/include/linux/ppp_defs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9237149Z   HDRINST usr/include/linux/sched.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9263173Z   HDRINST usr/include/linux/dccp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9350533Z   HDRINST usr/include/linux/virtio_ids.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9378220Z   HDRINST usr/include/linux/rtc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9415459Z   HDRINST usr/include/linux/virtio_input.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9486805Z   HDRINST usr/include/linux/fcntl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9499526Z   HDRINST usr/include/linux/fou.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9537011Z   HDRINST usr/include/linux/memfd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9599685Z   HDRINST usr/include/linux/vduse.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9624797Z   HDRINST usr/include/linux/hdreg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9638721Z   HDRINST usr/include/linux/watchdog.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9731457Z   HDRINST usr/include/linux/nvme_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9786608Z   HDRINST usr/include/linux/netconf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9820202Z   HDRINST usr/include/linux/if_pppol2tp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9849241Z   HDRINST usr/include/linux/rxrpc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9891447Z   HDRINST usr/include/linux/virtio_config.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9972723Z   HDRINST usr/include/linux/efs_fs_sb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:25.9973641Z   HDRINST usr/include/linux/net_namespace.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0038121Z   HDRINST usr/include/linux/sed-opal.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0086570Z   HDRINST usr/include/linux/virtio_gpio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0101528Z   HDRINST usr/include/linux/cycx_cfm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0181358Z   HDRINST usr/include/linux/virtio_pcidev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0206766Z   HDRINST usr/include/linux/atm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0216660Z   HDRINST usr/include/linux/ioprio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0321613Z   HDRINST usr/include/linux/ila.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0324904Z   HDRINST usr/include/linux/map_to_7segment.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0348285Z   HDRINST usr/include/linux/ipmi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0463028Z   HDRINST usr/include/linux/virtio_net.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0501248Z   HDRINST usr/include/linux/if_x25.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0502153Z   HDRINST usr/include/linux/videodev2.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0593387Z   HDRINST usr/include/linux/tipc_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0606811Z   HDRINST usr/include/linux/net_dropmon.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0737258Z   HDRINST usr/include/linux/virtio_blk.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0738434Z   HDRINST usr/include/linux/keyboard.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0843650Z   HDRINST usr/include/linux/mmtimer.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0895010Z   HDRINST usr/include/linux/ipmi_ssif_bmc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0932383Z   HDRINST usr/include/linux/sysinfo.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.0966723Z   HDRINST usr/include/linux/nbd-netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1017788Z   HDRINST usr/include/linux/v4l2-mediabus.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1056794Z   HDRINST usr/include/linux/iommufd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1103385Z   HDRINST usr/include/linux/fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1136019Z   HDRINST usr/include/linux/smiapp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1196686Z   HDRINST usr/include/linux/in6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1245139Z   HDRINST usr/include/linux/utsname.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1260010Z   HDRINST usr/include/linux/loadpin.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1337500Z   HDRINST usr/include/linux/btrfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1349685Z   HDRINST usr/include/linux/dm-user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1386783Z   HDRINST usr/include/linux/ultrasound.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1457989Z   HDRINST usr/include/linux/landlock.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1523662Z   HDRINST usr/include/linux/poll.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1575458Z   HDRINST usr/include/linux/cachefiles.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1586833Z   HDRINST usr/include/linux/nfsd/stats.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1657051Z   HDRINST usr/include/linux/nfsd/cld.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1698752Z   HDRINST usr/include/linux/nfsd/export.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1709590Z   HDRINST usr/include/linux/nfsd/debug.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1789711Z   HDRINST usr/include/linux/time.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1819357Z   HDRINST usr/include/linux/virtio_pci.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1834559Z   HDRINST usr/include/linux/filter.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1926751Z   HDRINST usr/include/linux/nfs_mount.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1943506Z   HDRINST usr/include/linux/tty_flags.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.1969256Z   HDRINST usr/include/linux/posix_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2092261Z   HDRINST usr/include/linux/const.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2115578Z   HDRINST usr/include/linux/handshake.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2122886Z   HDRINST usr/include/linux/mei_uuid.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2220785Z   HDRINST usr/include/linux/cuda.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2233881Z   HDRINST usr/include/linux/if_bridge.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2234602Z   HDRINST usr/include/linux/rio_mport_cdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2331088Z   HDRINST usr/include/linux/trace_mmap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2393620Z   HDRINST usr/include/linux/seccomp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2416583Z   HDRINST usr/include/linux/media.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2439596Z   HDRINST usr/include/linux/cgroupstats.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2451521Z   UPD     include/generated/asm-offsets.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2493901Z   CALL    /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/scripts/checksyscalls.sh
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2512331Z   HDRINST usr/include/linux/nilfs2_api.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2575793Z   HDRINST usr/include/linux/bpqether.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2590555Z   HDRINST usr/include/linux/atmppp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2696836Z   HDRINST usr/include/linux/adb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2736704Z   HDRINST usr/include/linux/apm_bios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2748150Z   HDRINST usr/include/linux/hdlcdrv.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2808630Z   HDRINST usr/include/linux/virtio_9p.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2866808Z   HDRINST usr/include/linux/ppdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2878036Z   HDRINST usr/include/linux/reboot.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2933742Z   HDRINST usr/include/linux/netfilter_ipv6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2941622Z   HDRINST usr/include/linux/if_tun.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.2979641Z   HDRINST usr/include/linux/virtio_scmi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3010440Z   HDRINST usr/include/linux/scif_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3061426Z   HDRINST usr/include/linux/tls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3082099Z   HDRINST usr/include/linux/inotify.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3146717Z   HDRINST usr/include/linux/un.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3216882Z   HDRINST usr/include/linux/tcp_metrics.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3221231Z   LDS     arch/arm64/kernel/vdso/vdso.lds
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3222027Z   HDRINST usr/include/linux/iio/events.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3244543Z   HDRINST usr/include/linux/iio/buffer.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3302713Z   CC      arch/arm64/kernel/vdso/vgettimeofday.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3308258Z   HDRINST usr/include/linux/iio/types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3340162Z   HDRINST usr/include/linux/firewire-cdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3447061Z   AS      arch/arm64/kernel/vdso/note.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3557800Z   HDRINST usr/include/linux/edd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3578135Z   AS      arch/arm64/kernel/vdso/sigreturn.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3759355Z   HDRINST usr/include/linux/times.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3866488Z   HDRINST usr/include/linux/aspeed-video.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.3984617Z   HDRINST usr/include/linux/cec-funcs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4197358Z   HDRINST usr/include/linux/quota.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4297263Z   HDRINST usr/include/linux/cec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4511191Z   HDRINST usr/include/linux/auto_fs4.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4555876Z   HDRINST usr/include/linux/batman_adv.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4637035Z   HDRINST usr/include/linux/virtio_ring.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4706666Z   HDRINST usr/include/linux/sonypi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4789592Z   HDRINST usr/include/linux/ipv6_route.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4836686Z   HDRINST usr/include/linux/agpgart.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4871735Z   HDRINST usr/include/linux/v4l2-dv-timings.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4896795Z   HDRINST usr/include/linux/serial_core.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.4996826Z   HDRINST usr/include/linux/comedi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5017946Z   HDRINST usr/include/linux/audit.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5082245Z   HDRINST usr/include/linux/icmpv6.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5183132Z   HDRINST usr/include/linux/ivtvfb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5224225Z   HDRINST usr/include/linux/kvm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5253572Z   HDRINST usr/include/linux/caif/caif_socket.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5311192Z   HDRINST usr/include/linux/caif/if_caif.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5376468Z   HDRINST usr/include/linux/capability.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5424687Z   HDRINST usr/include/linux/if_alg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5516078Z   HDRINST usr/include/linux/atm_he.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5537403Z   HDRINST usr/include/linux/major.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5551520Z   HDRINST usr/include/linux/hsi/hsi_char.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5625890Z   HDRINST usr/include/linux/hsi/cs-protocol.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5640336Z   HDRINST usr/include/linux/pktcdvd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5651619Z   HDRINST usr/include/linux/atm_eni.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5737003Z   HDRINST usr/include/linux/ip6_tunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5746491Z   HDRINST usr/include/linux/usbip.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5760042Z   HDRINST usr/include/linux/cyclades.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5838507Z   HDRINST usr/include/linux/omap3isp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5876278Z   HDRINST usr/include/linux/limits.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5876841Z   HDRINST usr/include/linux/vdpa.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5953791Z   HDRINST usr/include/linux/cciss_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5961674Z   HDRINST usr/include/linux/vhost.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.5968806Z   HDRINST usr/include/linux/bcm933xx_hcs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6055403Z   HDRINST usr/include/linux/baycom.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6065742Z   HDRINST usr/include/linux/i2c-dev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6088372Z   HDRINST usr/include/linux/wait.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6153548Z   HDRINST usr/include/linux/coff.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6173811Z   HDRINST usr/include/linux/rpmsg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6201592Z   HDRINST usr/include/linux/dqblk_xfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6286015Z   HDRINST usr/include/linux/resource.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6313693Z   HDRINST usr/include/linux/virtio_mmio.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6341223Z   HDRINST usr/include/linux/snmp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6413636Z   HDRINST usr/include/linux/unix_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6423864Z   HDRINST usr/include/linux/btf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6490744Z   HDRINST usr/include/linux/smc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6513283Z   LD      arch/arm64/kernel/vdso/vdso.so.dbg
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6576810Z   HDRINST usr/include/linux/gtp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6586869Z   HDRINST usr/include/linux/bpf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6646818Z   HDRINST usr/include/linux/errno.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6656873Z   HDRINST usr/include/linux/cxl_mem.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6732967Z   HDRINST usr/include/linux/blktrace_api.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6768532Z   HDRINST usr/include/linux/qnx4_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6855924Z   HDRINST usr/include/linux/cdrom.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.6890649Z   HDRINST usr/include/linux/rds.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7007706Z   HDRINST usr/include/linux/fadvise.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7018635Z   HDRINST usr/include/linux/stddef.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7102441Z   HDRINST usr/include/linux/ip_vs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7117209Z   HDRINST usr/include/linux/if_tunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7207657Z   HDRINST usr/include/linux/virtio_bt.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7245410Z   HDRINST usr/include/linux/surface_aggregator/dtx.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7300626Z   HDRINST usr/include/linux/surface_aggregator/cdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7359401Z   HDRINST usr/include/linux/rseq.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7366541Z   HDRINST usr/include/linux/module.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7418386Z   HDRINST usr/include/linux/aspeed-p2a-ctrl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7478823Z   HDRINST usr/include/linux/if_team.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7496871Z   HDRINST usr/include/linux/lwtunnel.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7528017Z   HDRINST usr/include/linux/kfd_sysfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7583648Z   HDRINST usr/include/linux/user_events.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7593943Z   HDRINST usr/include/linux/sock_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7650409Z   HDRINST usr/include/linux/atalk.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7685926Z   HDRINST usr/include/linux/vtpm_proxy.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7702431Z   HDRINST usr/include/linux/pg.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7752060Z   HDRINST usr/include/linux/nfs2.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7801130Z   HDRINST usr/include/linux/tty.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7811602Z   HDRINST usr/include/linux/pps.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7860483Z   HDRINST usr/include/linux/if_vlan.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7919798Z   HDRINST usr/include/linux/pci.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7968024Z   HDRINST usr/include/linux/msdos_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.7996935Z   HDRINST usr/include/linux/io_uring.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8026779Z   HDRINST usr/include/linux/vmcore.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8103928Z   HDRINST usr/include/linux/elf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8148260Z   HDRINST usr/include/linux/android/binder.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8166843Z   HDRINST usr/include/linux/android/binderfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8240916Z   HDRINST usr/include/linux/xilinx-v4l2-controls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8244388Z   HDRINST usr/include/linux/atmdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8287532Z   HDRINST usr/include/linux/xfrm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8342822Z   HDRINST usr/include/linux/nfc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8358645Z   HDRINST usr/include/linux/netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8422032Z   HDRINST usr/include/linux/inet_diag.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8464978Z   HDRINST usr/include/linux/if_ether.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8480682Z   HDRINST usr/include/linux/i2c.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8531355Z   HDRINST usr/include/linux/virtio_snd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8589360Z   HDRINST usr/include/linux/mei.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8593646Z   HDRINST usr/include/linux/reiserfs_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8641124Z   HDRINST usr/include/linux/sched/types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8690435Z   HDRINST usr/include/linux/if_eql.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8695145Z   HDRINST usr/include/misc/fastrpc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8749626Z   HDRINST usr/include/misc/cxl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8796482Z   HDRINST usr/include/misc/pvpanic.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8799754Z   HDRINST usr/include/misc/xilinx_sdfec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8848064Z   HDRINST usr/include/misc/uacce/hisi_qm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8906592Z   HDRINST usr/include/misc/uacce/uacce.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8951101Z   VDSOSYM include/generated/vdso-offsets.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8956732Z   HDRINST usr/include/misc/ocxl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.8976929Z   HDRINST usr/include/mtd/mtd-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9036985Z   OBJCOPY arch/arm64/kernel/vdso/vdso.so
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9049525Z   HDRINST usr/include/mtd/inftl-user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9104186Z   HDRINST usr/include/mtd/mtd-user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9143526Z   HDRINST usr/include/mtd/ubi-user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9176581Z   HDRINST usr/include/mtd/nftl-user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9207692Z   HDRINST usr/include/rdma/rdma_user_rxe.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9273640Z   HDRINST usr/include/rdma/erdma-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9317508Z   HDRINST usr/include/rdma/efa-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9336398Z   HDRINST usr/include/rdma/mlx5-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9368709Z   HDRINST usr/include/rdma/mlx5_user_ioctl_verbs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9427861Z   HDRINST usr/include/rdma/irdma-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9483828Z   HDRINST usr/include/rdma/bnxt_re-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9506856Z   HDRINST usr/include/rdma/qedr-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9586656Z   HDRINST usr/include/rdma/rdma_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9606050Z   HDRINST usr/include/rdma/mlx5_user_ioctl_cmds.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9625560Z   HDRINST usr/include/rdma/rdma_user_ioctl_cmds.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9707271Z   HDRINST usr/include/rdma/ib_user_verbs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9735255Z   HDRINST usr/include/rdma/cxgb4-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9742011Z   HDRINST usr/include/rdma/mthca-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9854375Z   HDRINST usr/include/rdma/vmw_pvrdma-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9869887Z   HDRINST usr/include/rdma/ib_user_sa.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9898871Z   HDRINST usr/include/rdma/rvt-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9956954Z   HDRINST usr/include/rdma/hns-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:26.9979250Z   HDRINST usr/include/rdma/ib_user_mad.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0012393Z   HDRINST usr/include/rdma/ocrdma-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0101095Z   HDRINST usr/include/rdma/ib_user_ioctl_verbs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0106670Z   HDRINST usr/include/rdma/ib_user_ioctl_cmds.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0134114Z   HDRINST usr/include/rdma/siw-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0221013Z   HDRINST usr/include/rdma/hfi/hfi1_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0225387Z   HDRINST usr/include/rdma/hfi/hfi1_user.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0255232Z   HDRINST usr/include/rdma/rdma_user_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0347856Z   HDRINST usr/include/rdma/rdma_user_cm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0359896Z   HDRINST usr/include/rdma/mana-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0364884Z   HDRINST usr/include/rdma/mlx4-abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0452130Z   HDRINST usr/include/scsi/scsi_netlink.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0465193Z   HDRINST usr/include/scsi/scsi_bsg_fc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0483647Z   HDRINST usr/include/scsi/scsi_netlink_fc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0553576Z   HDRINST usr/include/scsi/fc/fc_els.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0589052Z   HDRINST usr/include/scsi/fc/fc_ns.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0600817Z   HDRINST usr/include/scsi/fc/fc_gs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0703391Z   HDRINST usr/include/scsi/fc/fc_fs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0746604Z   HDRINST usr/include/scsi/cxlflash_ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0777096Z   HDRINST usr/include/scsi/scsi_bsg_ufs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0842782Z   HDRINST usr/include/scsi/scsi_bsg_mpi3mr.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0863274Z   HDRINST usr/include/sound/sb16_csp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0896792Z   HDRINST usr/include/sound/hdspm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.0990892Z   HDRINST usr/include/sound/usb_stream.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1005289Z   HDRINST usr/include/sound/tlv.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1024877Z   HDRINST usr/include/sound/asequencer.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1117024Z   HDRINST usr/include/sound/emu10k1.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1136807Z   HDRINST usr/include/sound/snd_sst_tokens.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1198982Z   HDRINST usr/include/sound/compress_params.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1286842Z   HDRINST usr/include/sound/asoc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1287677Z   HDRINST usr/include/sound/sof/header.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1343840Z   HDRINST usr/include/sound/sof/fw.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1396709Z   HDRINST usr/include/sound/sof/abi.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1426973Z   HDRINST usr/include/sound/sof/tokens.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1452772Z   HDRINST usr/include/sound/asound.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1538156Z   HDRINST usr/include/sound/compress_offload.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1565169Z   HDRINST usr/include/sound/skl-tplg-interface.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1663373Z   HDRINST usr/include/sound/hdsp.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1703094Z   HDRINST usr/include/sound/sfnt_info.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1722425Z   HDRINST usr/include/sound/asound_fm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1804680Z   HDRINST usr/include/sound/snd_ar_tokens.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1824607Z   HDRINST usr/include/sound/intel/avs/tokens.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1842008Z   HDRINST usr/include/sound/firewire.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1951598Z   HDRINST usr/include/video/edid.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1952541Z   HDRINST usr/include/video/sisfb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.1991055Z   HDRINST usr/include/video/uvesafb.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2040000Z   HDRINST usr/include/xen/gntalloc.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2075937Z   HDRINST usr/include/xen/evtchn.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2116743Z   HDRINST usr/include/xen/privcmd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2148779Z   HDRINST usr/include/xen/gntdev.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2215428Z   HDRINST usr/include/linux/version.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2387169Z   HDRINST usr/include/asm/byteorder.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2406961Z   HDRINST usr/include/asm/sigcontext.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2419434Z   HDRINST usr/include/asm/perf_regs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2500384Z   HDRINST usr/include/asm/setup.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2505159Z   HDRINST usr/include/asm/mman.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2531565Z   HDRINST usr/include/asm/param.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2575337Z   LDS     arch/arm64/kernel/vdso32/vdso.lds
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2601588Z   CC32    arch/arm64/kernel/vdso32/note.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2615892Z   HDRINST usr/include/asm/bpf_perf_event.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2651346Z   CC32    arch/arm64/kernel/vdso32/vgettimeofday.o
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2744535Z   HDRINST usr/include/asm/ptrace.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2907565Z   HDRINST usr/include/asm/bitsperlong.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2948962Z   HDRINST usr/include/asm/signal.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.2996770Z   HDRINST usr/include/asm/statfs.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3066888Z   HDRINST usr/include/asm/ucontext.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3111825Z   HDRINST usr/include/asm/sve_context.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3120281Z   HOSTCC  arch/arm64/kernel/vdso32/../../../arm/vdso/vdsomunge
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3187074Z   HDRINST usr/include/asm/unistd.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3223995Z   HDRINST usr/include/asm/auxvec.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3306847Z   HDRINST usr/include/asm/fcntl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3356893Z   HDRINST usr/include/asm/posix_types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3459572Z   HDRINST usr/include/asm/kvm.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3460490Z   HDRINST usr/include/asm/hwcap.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3577095Z   HDRINST usr/include/asm/termios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3616851Z   HDRINST usr/include/asm/ioctl.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3696814Z   HDRINST usr/include/asm/swab.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3746866Z   HDRINST usr/include/asm/stat.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3822069Z   HDRINST usr/include/asm/sockios.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3861206Z   HDRINST usr/include/asm/termbits.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.3971960Z   HDRINST usr/include/asm/msgbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4027837Z   HDRINST usr/include/asm/siginfo.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4087277Z   HDRINST usr/include/asm/sembuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4130509Z   HDRINST usr/include/asm/ioctls.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4186842Z   HDRINST usr/include/asm/kvm_para.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4240811Z   HDRINST usr/include/asm/types.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4302568Z   HDRINST usr/include/asm/socket.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4341305Z   HDRINST usr/include/asm/shmbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4389802Z   HDRINST usr/include/asm/poll.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4422916Z   HDRINST usr/include/asm/resource.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4436935Z   HDRINST usr/include/asm/errno.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.4482143Z   HDRINST usr/include/asm/ipcbuf.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.5279123Z   LD32    arch/arm64/kernel/vdso32/vdso.so.raw
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.5638165Z   MUNGE   arch/arm64/kernel/vdso32/vdso.so.dbg
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.5734466Z   VDSOSYM include/generated/vdso32-offsets.h
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.5754747Z   OBJCOPY arch/arm64/kernel/vdso32/vdso.so
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.5940895Z   LDS     scripts/module.lds
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.6199382Z make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+compile	Prepare pinned ACK on runner	2026-11-30T20:47:27.6200937Z make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+compile	Compile all haptic and waveform objects	﻿2026-11-30T20:47:27.6247477Z ##[group]Run cp -a drivers/aw8697 kernel/drivers/aw8697-everpal
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6247970Z ^[[36;1mcp -a drivers/aw8697 kernel/drivers/aw8697-everpal^[[0m
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6248630Z ^[[36;1mmake -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 W=1 -j4 M=drivers/aw8697-everpal aw8697-haptic.o 2>&1 | tee aw8697-compile.log^[[0m
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6249450Z ^[[36;1mecho 'Object compilation only. Full module link, CFI and hardware tests remain required.' > STATUS.txt^[[0m
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6290445Z shell: /usr/bin/bash -e {0}
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6290855Z ##[endgroup]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6380512Z make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:27.6412988Z make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.3404526Z   CC [M]  drivers/aw8697-everpal/aw8697.o
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.3417344Z   CC [M]  drivers/aw8697-everpal/ringbuffer.o
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7516715Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/ringbuffer.c:31:9: error: no previous prototype for function 'get_free_size' [-Werror,-Wmissing-prototypes]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7518016Z    31 | int32_t get_free_size(int32_t tail, int32_t head)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7518378Z       |         ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7823086Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/ringbuffer.c:31:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7825214Z    31 | int32_t get_free_size(int32_t tail, int32_t head)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7826437Z       | ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7827109Z       | static 
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7912550Z 1 error generated.
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7972963Z make[3]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/scripts/Makefile.build:243: drivers/aw8697-everpal/ringbuffer.o] Error 1
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:28.7974267Z make[3]: *** Waiting for unfinished jobs....
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2499871Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:411:46: error: use of undeclared identifier 'FW_ACTION_HOTPLUG'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2501012Z   411 |         return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG,
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2501523Z       |                                                     ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2680881Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:549:46: error: use of undeclared identifier 'FW_ACTION_HOTPLUG'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2682272Z   549 |         return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG,
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2682914Z       |                                                     ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2703349Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:799:43: error: format specifies type 'char *' but the argument has type 'unsigned char' [-Werror,-Wformat]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2704626Z   799 |                         pr_debug("%s: comp gain limit is %d ", comp_gain);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2705155Z       |                                   ~~                           ^~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2705668Z       |                                   %c
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2707641Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:582:35: note: expanded from macro 'pr_debug'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2708935Z   582 |         printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2709555Z       |                                  ~~~     ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2710711Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:455:60: note: expanded from macro 'printk'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2711804Z   455 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2712337Z       |                                                     ~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2713197Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:427:19: note: expanded from macro 'printk_index_wrap'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2714549Z   427 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2714963Z       |                         ~~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2715923Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:799:38: error: more '%' conversions than data arguments [-Werror,-Wformat-insufficient-args]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2717412Z   799 |                         pr_debug("%s: comp gain limit is %d ", comp_gain);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2717867Z       |                                                          ~^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2718619Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:582:27: note: expanded from macro 'pr_debug'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2719405Z   582 |         printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2719783Z       |                                  ^~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2720478Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:345:21: note: expanded from macro 'pr_fmt'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2721191Z   345 | #define pr_fmt(fmt) fmt
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2721462Z       |                     ^~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2722108Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:455:53: note: expanded from macro 'printk'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2722943Z   455 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2723421Z       |                                                     ^~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2724204Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:427:11: note: expanded from macro 'printk_index_wrap'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2724964Z   427 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2725286Z       |                         ^~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2734044Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:1170:6: error: variable 'ret' set but not used [-Werror,-Wunused-but-set-variable]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2734804Z  1170 |         int ret = 0;
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2735021Z       |             ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2737765Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:1198:6: error: variable 'ret' set but not used [-Werror,-Wunused-but-set-variable]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2738671Z  1198 |         int ret = 0;
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2738879Z       |             ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2740741Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:1250:6: error: variable 'ret' set but not used [-Werror,-Wunused-but-set-variable]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2741602Z  1250 |         int ret = 0;
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2741813Z       |             ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2826033Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:2213:6: error: no previous prototype for function 'aw8697_load_calib_f0_data' [-Werror,-Wmissing-prototypes]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2828333Z  2213 | void aw8697_load_calib_f0_data(struct aw8697 *aw8697, unsigned int f0)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2828890Z       |      ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2829855Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:2213:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2831008Z  2213 | void aw8697_load_calib_f0_data(struct aw8697 *aw8697, unsigned int f0)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2831444Z       | ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2831646Z       | static 
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2953219Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:3295:44: error: format specifies type 'char *' but the argument has type 'unsigned char' [-Werror,-Wformat]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2955464Z  3295 |                         pr_debug("%s: comp level limit is %d ", comp_level);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2956444Z       |                                   ~~                            ^~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2957078Z       |                                   %c
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2958084Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:582:35: note: expanded from macro 'pr_debug'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2958894Z   582 |         printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2959533Z       |                                  ~~~     ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2960274Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:455:60: note: expanded from macro 'printk'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2961139Z   455 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2961639Z       |                                                     ~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2962459Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:427:19: note: expanded from macro 'printk_index_wrap'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2963333Z   427 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2963757Z       |                         ~~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2964650Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:3295:39: error: more '%' conversions than data arguments [-Werror,-Wformat-insufficient-args]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2965516Z  3295 |                         pr_debug("%s: comp level limit is %d ", comp_level);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2965878Z       |                                                           ~^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2966741Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:582:27: note: expanded from macro 'pr_debug'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2967380Z   582 |         printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2967687Z       |                                  ^~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2968265Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:345:21: note: expanded from macro 'pr_fmt'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2968855Z   345 | #define pr_fmt(fmt) fmt
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2969081Z       |                     ^~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2969596Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:455:53: note: expanded from macro 'printk'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2970266Z   455 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2970654Z       |                                                     ^~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2971277Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:427:11: note: expanded from macro 'printk_index_wrap'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2971946Z   427 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.2972282Z       |                         ^~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3198989Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:3414:9: error: call to undeclared function 'pinctrl_select_state'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3200790Z  3414 |                         rc = pinctrl_select_state(aw8697->aw8697_pinctrl,
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3201306Z       |                              ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3205616Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:3440:6: error: variable 'rc' set but not used [-Werror,-Wunused-but-set-variable]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3207073Z  3440 |         int rc = select_pin_ctl(aw8697, "aw8697_reset_active");
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3207469Z       |             ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3263272Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4112:45: error: format specifies type 'int' but the argument has type 'size_t' (aka 'unsigned long') [-Werror,-Wformat]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3265696Z  4112 |         pr_debug(" write szie %d, period size %d", count, period_size);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3266696Z       |                               ~~                   ^~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3267071Z       |                               %zu
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3267842Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:582:35: note: expanded from macro 'pr_debug'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3268708Z   582 |         printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3269338Z       |                                  ~~~     ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3270134Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:455:60: note: expanded from macro 'printk'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3271060Z   455 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3271589Z       |                                                     ~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3272463Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:427:19: note: expanded from macro 'printk_index_wrap'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3273371Z   427 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3273817Z       |                         ~~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3274907Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4112:52: error: format specifies type 'int' but the argument has type 'unsigned long' [-Werror,-Wformat]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3275944Z  4112 |         pr_debug(" write szie %d, period size %d", count, period_size);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3276647Z       |                                               ~~          ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3277166Z       |                                               %lu
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3277791Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:582:35: note: expanded from macro 'pr_debug'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3278437Z   582 |         printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3278768Z       |                                  ~~~     ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3279357Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:455:60: note: expanded from macro 'printk'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3280031Z   455 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3280429Z       |                                                     ~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3281065Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/printk.h:427:19: note: expanded from macro 'printk_index_wrap'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3281740Z   427 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3282073Z       |                         ~~~~    ^~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3508056Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4759:27: error: call to undeclared function 'devm_pinctrl_get'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3509544Z  4759 |         aw8697->aw8697_pinctrl = devm_pinctrl_get(&i2c->dev);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3509967Z       |                                  ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3544334Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4759:27: note: did you mean 'of_pinctrl_get'?
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3546939Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/include/linux/pinctrl/pinctrl.h:230:28: note: 'of_pinctrl_get' declared here
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3547787Z   230 | extern struct pinctrl_dev *of_pinctrl_get(struct device_node *np);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3548212Z       |                            ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3552262Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4759:25: error: incompatible integer to pointer conversion assigning to 'struct pinctrl *' from 'int' [-Wint-conversion]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3553600Z  4759 |         aw8697->aw8697_pinctrl = devm_pinctrl_get(&i2c->dev);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3554000Z       |                                ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3737673Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4774:4: error: call to undeclared function 'pinctrl_lookup_state'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3739391Z  4774 |                         pinctrl_lookup_state(aw8697->aw8697_pinctrl, n);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3739820Z       |                         ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3741037Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/aw8697-everpal/aw8697.c:4773:25: error: incompatible integer to pointer conversion initializing 'struct pinctrl_state *' with an expression of type 'int' [-Wint-conversion]
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3742310Z  4773 |                 struct pinctrl_state *state =
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3742674Z       |                                       ^
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3743084Z  4774 |                         pinctrl_lookup_state(aw8697->aw8697_pinctrl, n);
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3743544Z       |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3794245Z 18 errors generated.
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3884580Z make[3]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/scripts/Makefile.build:243: drivers/aw8697-everpal/aw8697.o] Error 1
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3888005Z make[2]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/Makefile:1965: drivers/aw8697-everpal] Error 2
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3890998Z make[1]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/Makefile:252: __sub-make] Error 2
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3892048Z make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3893026Z make: *** [Makefile:252: __sub-make] Error 2
+compile	Compile all haptic and waveform objects	2026-11-30T20:47:29.3894198Z make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+compile	Preserve compiler diagnostics	﻿2026-11-30T20:47:29.3985384Z ##[group]Run actions/upload-artifact@v4
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3985717Z with:
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3985910Z   name: aw8697-compile-1
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3986434Z   path: aw8697-compile.log
+compile	Preserve compiler diagnostics	STATUS.txt
+compile	Preserve compiler diagnostics	
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3986720Z   if-no-files-found: warn
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3986962Z   compression-level: 6
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3987169Z   overwrite: false
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3987377Z   include-hidden-files: false
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.3987602Z ##[endgroup]
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5653637Z (node:10897) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5654959Z (Use `node --trace-deprecation ...` to show where the warning was created)
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5724053Z Multiple search paths detected. Calculating the least common ancestor of all paths
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5726016Z The least common ancestor is /home/runner/work/everpal-6.6-porting/everpal-6.6-porting. This will be the root directory of the artifact
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5727532Z With the provided path, there will be 2 files uploaded
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5728472Z Artifact name is valid!
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.5728870Z Root directory input is valid!
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.8768868Z Beginning upload of artifact content to blob storage
+compile	Preserve compiler diagnostics	2026-11-30T20:47:29.9015101Z (node:10897) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.0601020Z Uploaded bytes 2112
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.1095345Z Finished uploading artifact content to blob storage!
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.1097034Z SHA256 digest of uploaded artifact zip is d3ecd5f3ee87cb3efcc330a551b316dfc79ae48ed9eab736849a8a173bedbb1d
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.1099215Z Finalizing artifact upload
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.4847326Z Artifact aw8697-compile-1.zip successfully finalized. Artifact ID 15422656076
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.4848278Z Artifact aw8697-compile-1 has been successfully uploaded! Final size is 2112 bytes. Artifact ID is 15422656076
+compile	Preserve compiler diagnostics	2026-11-30T20:47:30.4855360Z Artifact download URL: https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46509620060/artifacts/15422656076
+compile	Post Run actions/checkout@v4	﻿2026-11-30T20:47:30.5083266Z Post job cleanup.
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6016597Z [command]/usr/bin/git version
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6059870Z git version 2.56.1
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6101061Z Temporarily overriding HOME='/home/runner/work/_temp/e197d497-ebc6-4892-bf22-be92fe25eae4' before making global git config changes
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6102692Z Adding repository directory to the temporary git global config as a safe directory
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6106626Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/everpal-6.6-porting/everpal-6.6-porting
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6147780Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6191105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6485074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6515826Z http.https://github.com/.extraheader
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6537224Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6599551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6871291Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+compile	Post Run actions/checkout@v4	2026-11-30T20:47:30.6911760Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+compile	Complete job	﻿2026-11-30T20:47:30.7375995Z Cleaning up orphan processes
+compile	Complete job	2026-11-30T20:47:30.7857962Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
