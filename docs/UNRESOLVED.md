@@ -47,6 +47,15 @@ diagnostics. The core build log has 37 Kconfig warning lines. The full inventory
 is `evidence/bsp-diagnostics-8/build-warnings.json`; review and fix substantive
 source defects without suppressing their diagnostics.
 
+Staged display corrections address all seven run-9 missing-format-argument
+sites and an unbraced guard that unconditionally rejects valid auto-mode
+commands. Five actual-source host checks pass, including failing original-source
+controls. A separate CCU correction releases parsed node references on both
+lookup outcomes; three host checks pass, preserving the returned device
+reference. Full ARM64 validation remains pending. Other warnings, display
+runtime behavior and CCU consumer/device lifetime remain open. See
+[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).
+
 ## MODULE-001: export ownership and loadable module set
 
 Follow-up run 46556786530 again passes kernel/core compilation and all 666
@@ -69,13 +78,23 @@ The separate GT9886/common-TUI collision exposes missing unregister/lifetime
 and error-propagation contracts and remains unfixed. See
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md). Run-9 counts above remain historical.
 
+The normal/MSSV CCU modules claim identical OF compatibles; the existing MSSV
+IPC-send body returns success without transport and is not accepted as working
+everpal functionality. LPM v1/v2 register different callback layouts under
+the same export name, and the legacy MT6833 Kconfig dependency does not match
+its build gate. These require source/ELF consumer and real Kconfig review;
+neither CRC matching nor renaming alone resolves the ownership contracts.
+[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) preserves the pinned source findings.
+
 Establish actual board requirements, preserve every required function and
 resolve shared/global export ownership and ABI differences in real sources.
 Prove any platform-alternative packaging decisions from hardware/source evidence;
 do not discard required drivers, substitute stubs or suppress diagnostics.
 Retain module ELF/dependency/signature evidence and validate actual loading
 before packaging. modules.order records build order, not a verified device
-load sequence. No new build or completion watcher is pending.
+load sequence. Run 46564880244 is the corrected Goodix/ELF diagnostic; its
+completion watcher is pending. That run predates the additional display/CCU
+safety patches above.
 
 ## BOARD-001: board device trees
 

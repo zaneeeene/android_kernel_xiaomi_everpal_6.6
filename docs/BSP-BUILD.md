@@ -1,5 +1,16 @@
 # MT6833 diagnostic build evidence
 
+## Additional display and CCU safety checks
+
+The next tooling revision also applies `bsp-display-safety.patch` and
+`bsp-ccu-node-lifetime.patch`. Five actual-source display checks and three CCU
+lifetime checks pass, including original-source negative controls. These
+patches preserve configurations, implementations and export interfaces; they
+repair a valid-command rejection, seven malformed logs and parsed-node leaks.
+[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) records exact scope and remaining
+runtime/provider hazards. Full ARM64 validation is pending; the already
+dispatched run 46564880244 uses tooling `b467945` and predates these additions.
+
 ## Staged ownership correction and ELF capture
 
 The next tooling revision applies bsp-legacy-goodix-exports.patch in the

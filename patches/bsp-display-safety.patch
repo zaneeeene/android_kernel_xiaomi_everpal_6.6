@@ -1,0 +1,69 @@
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
+@@ -1306,7 +1306,7 @@ static void disp_aal_dre3_reset_to_linear(struct mtk_ddp_comp *comp, int check)
+ 			/* write each block dre curve */
+ 			if (!disp_aal_dre3_write_linear_curve(aal_data,
+ 				dre3_gain, blk_x, blk_y, dre_blk_x_num, check)) {
+-				AALERR("%s write_linear_curve error\n");
++				AALERR("write_linear_curve error\n");
+ 				return;
+ 			}
+ 		}
+@@ -1314,7 +1314,7 @@ static void disp_aal_dre3_reset_to_linear(struct mtk_ddp_comp *comp, int check)
+ 	/* write each block dre curve last point */
+ 	if (!disp_aal_dre3_write_linear_curve16(aal_data,
+ 		dre3_gain, dre_blk_x_num, dre_blk_y_num, check))
+-		AALERR("%s write_linear_curve16 error\n");
++		AALERR("write_linear_curve16 error\n");
+ }
+ 
+ static void disp_aal_init_dre3_curve(struct mtk_ddp_comp *comp)
+diff --git a/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c b/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
+--- a/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
++++ b/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
+@@ -785,8 +785,8 @@
+ 						p_oplus_adfr_params->test_te.last_timestamp, current_timestamp,
+ 						temp_refresh_rate, p_oplus_adfr_params->test_te.refresh_rate);
+ 
+ 			if ((h_skew == STANDARD_ADFR) || (h_skew == STANDARD_MFR)) {
+-				ADFR_INFO("fps:%u,h_skew:%u,auto_mode:%u,sa_min_fps:%u,sw_fps:%u,fakeframe:%u,idle_mode:%u\n",
++				ADFR_INFO("fps:%u,h_skew:%u,auto_mode:%u,sa_min_fps:%u,sw_fps:%u,idle_mode:%u\n",
+ 							refresh_rate,
+ 							h_skew,
+ 							p_oplus_adfr_params->auto_mode,
+@@ -981,17 +981,18 @@ int oplus_adfr_send_auto_mode_dcs(struct drm_crtc *crtc, bool enable)
+ 		ADFR_WARN("ignore %s when power is off", __func__);
+ 		return -1;
+ 	}
+-	if (!(comp && comp->funcs && comp->funcs->io_cmd))
++	if (!(comp && comp->funcs && comp->funcs->io_cmd)) {
+ 		ADFR_ERR("Invalid mtk_ddp_comp pointer");
+ 		return -1;
++	}
+ 
+ 	ADFR_DEBUG("start\n");
+ 
+ 	if (enable) {
+-		ADFR_INFO("ctrl:%d auto on\n");
++		ADFR_INFO("auto on\n");
+ 		OPLUS_ADFR_TRACE_INT("p_oplus_adfr_params->auto_mode_cmd|%d", OPLUS_ADFR_AUTO_ON);
+ 	} else {
+-		ADFR_INFO("ctrl:%d auto off\n");
++		ADFR_INFO("auto off\n");
+ 		OPLUS_ADFR_TRACE_INT("p_oplus_adfr_params->auto_mode_cmd|%d", OPLUS_ADFR_AUTO_OFF);
+ 	}
+ 
+@@ -1606,10 +1607,10 @@ int oplus_adfr_send_multite(void *drm_crtc, bool enable)
+ 	ADFR_DEBUG("start\n");
+ 
+ 	if (enable) {
+-		ADFR_WARN("ctrl:%d multite on\n");
++		ADFR_WARN("multite on\n");
+ 		OPLUS_ADFR_TRACE_INT("oplus_adfr_multite_cmd|%d", 1);
+ 	} else {
+-		ADFR_WARN("ctrl:%d multite off\n");
++		ADFR_WARN("multite off\n");
+ 		OPLUS_ADFR_TRACE_INT("oplus_adfr_multite_cmd|%d", 0);
+ 	}
+ 

@@ -10,6 +10,13 @@ hardware evidence.
 
 ## Completed checks
 
+Additional source-backed display and CCU lifetime repairs pass five and three
+host checks respectively. They restore the valid auto-mode command path,
+correct seven malformed log calls and balance parsed CCU node references in
+both implementations. Full ARM64 validation of these additional patches is
+pending. [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) also records the inherited
+MSSV no-op IPC body and the unresolved CCU/LPM ownership/configuration hazards.
+
 The next source correction isolates all thirteen legacy GT9896S exports from
 the current driver's ABI without disabling either implementation. Five host
 source/macro/notifier checks and five ELF-parser/capture checks pass. The

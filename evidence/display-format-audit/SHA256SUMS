@@ -1,0 +1,6 @@
+74fb07a334575f279ae2cac1ebda5c068b4fe177040ce9ff4611efee4fc61943  bsp/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
+e33c14b0da06cdb970ccf796fe15d203a25e3c908e0c23af5897b2a4c49065bd  bsp/sources.json
+eee010c8a914ed80a9503080ed7ade2f2b5f0eee2654c54369f18280b4358f49  bsp/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
+a9e84474d581d6bbe77a06866fb6a363b6edf84ef60ae22d98c9ea52719fb498  bsp/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.h
+72915eb9d0f96aba4f78d653238dc9f73483028e187f6492f5a87ba856e5fd69  host-checks.log
+de78135dc0138338f33897fb853af0f614f913d701547b32ecf2450046e00b65  host-compiler.txt
