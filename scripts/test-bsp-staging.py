@@ -75,6 +75,15 @@ class StagingChecks(unittest.TestCase):
             if path.is_file():
                 self.assertEqual((kernel / 'drivers/input/misc/aw8697-everpal' / path.name).read_bytes(),
                                  path.read_bytes())
+        overlay_kconfig = (kernel / 'drivers/input/misc/aw8697-everpal/Kconfig').read_text()
+        overlay_makefile = (kernel / 'drivers/input/misc/aw8697-everpal/Makefile').read_text()
+        self.assertIn('config EVERPAL_AW8697_HAPTIC', overlay_kconfig)
+        self.assertNotIn('config AW8697_HAPTIC', overlay_kconfig)
+        self.assertIn('CONFIG_EVERPAL_AW8697_HAPTIC', overlay_makefile)
+        self.assertNotIn('CONFIG_AW8697_HAPTIC)', overlay_makefile)
+        root_makefile = (kernel / 'drivers/input/misc/Makefile').read_text()
+        self.assertIn('obj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/', root_makefile)
+        self.assertNotIn('obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/', root_makefile)
         # A normal push must be a fast-forward from the pre-existing branch.
         self.git('-C', str(kernel), 'push', 'staging', 'mt6833-bsp')
         tip = self.git('-C', str(kernel), 'rev-parse', 'HEAD').stdout.strip()

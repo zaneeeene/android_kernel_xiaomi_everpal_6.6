@@ -62,15 +62,19 @@ the independent GT9886/common-TUI ownership/lifetime blocker.
 - The adapted haptic source is available in the full kernel fork on branch
   [`everpal-aw8697`](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/tree/everpal-aw8697),
   initial commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
-  `drivers/input/misc/aw8697-everpal`. It is staged for external module
-  validation. The import orchestration now copies this source into the
-  disposable `mt6833-bsp` checkout and wires its Kconfig/Kbuild entry, so the
-  next staging import will compile it as part of the BSP. The current staging
-  branch remains the earlier source-only import until that workflow is rerun.
+   `drivers/input/misc/aw8697-everpal`. Import run
+   [46643697578](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46643697578)
+   successfully published it into `mt6833-bsp` at
+   `3c7b9b1363bd19be99d8178244fad165c2207060`, preserving the prior staging
+   parent. The integrated tree uses `CONFIG_EVERPAL_AW8697_HAPTIC`; the
+   provider-enabled diagnostic configuration turns off the separate vendor
+   AW8697 implementation to avoid two drivers claiming the same DT compatible.
+   Compile, ELF, runtime and hardware validation remain open.
   Allocation fixes were subsequently published at
   `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat module build passed.
-- The required-config checker accepts complete coverage and rejects a missing
-  haptic symbol or disabled SC8551 symbol. This checks configuration only.
+- The required-config checker accepts the explicit everpal haptic replacement
+  and rejects a missing replacement or disabled SC8551 symbol. This checks
+  configuration only.
 - [BSP diagnostic run 46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870)
   completed configuration and compiled the kernel Image and core modules.
   Its overall result failed: required everpal coverage is incomplete, and the

@@ -30,8 +30,9 @@ cat > "$kernel/everpal/README.md" <<'EOF'
 MT6833 source drop, imported with original attribution on the pinned ACK/ALPS
 history, plus the separately audited AW8697 6.6 source integration. This is
 not an everpal kernel and has no passing device validation. OPPO board drivers
-and generic vendor configurations are retained for audit; no required driver
-has been disabled to obtain a build.
+and generic vendor configurations are retained for audit. The diagnostic
+configuration selects the audited AW8697 implementation instead of the
+vendor implementation; it does not claim runtime equivalence.
 
 Tracking, hardware evidence and CI: https://github.com/zaneeeene/everpal-6.6-porting
 EOF

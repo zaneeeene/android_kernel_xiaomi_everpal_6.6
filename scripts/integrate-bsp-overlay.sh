@@ -29,9 +29,9 @@ if source not in text:
     path.write_text(head + f'\n\n{source}\n' + sep + tail)
 PY
 
-if ! grep -Fqx 'obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/' \
+if ! grep -Fqx 'obj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/' \
         "$kernel/drivers/input/misc/Makefile"; then
-    printf '\nobj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/\n' \
+    printf '\nobj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/\n' \
         >> "$kernel/drivers/input/misc/Makefile"
 fi
 

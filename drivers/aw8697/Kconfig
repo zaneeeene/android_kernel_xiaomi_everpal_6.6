@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-config AW8697_HAPTIC
+config EVERPAL_AW8697_HAPTIC
 	tristate "Awinic AW8697 haptics for Xiaomi everpal"
 	depends on I2C && INPUT
 	help

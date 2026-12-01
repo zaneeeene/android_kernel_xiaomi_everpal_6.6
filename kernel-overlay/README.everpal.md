@@ -21,7 +21,9 @@ required-everpal coverage and separate MediaTek device-module compilation.
 Audited build corrections, exact runner evidence and outstanding camera/sensor
 ABI work are recorded in the companion repository's docs/BSP-BUILD.md. The
 everpal-aw8697 branch separately stages the same attributed haptic module with
-passing compile/link evidence and unresolved runtime blockers; the BSP import
-now wires its Kconfig and Kbuild entry for integrated compilation.
+passing compile/link evidence and unresolved runtime blockers. The BSP import
+wires it under `CONFIG_EVERPAL_AW8697_HAPTIC`; the diagnostic configuration
+turns off the vendor AW8697 implementation so both drivers cannot claim the
+same DT compatible.
 
 No ready-to-flash everpal 6.6 release is available.
