@@ -23,18 +23,45 @@ jobs:
           git init kernel
           git -C kernel config user.name Zane
           git -C kernel config user.email 182174286+zaneeeene@users.noreply.github.com
-          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
-          revision=$(python3 -c 'import json; print(json.load(open("porting/sources.lock.json"))["ack"]["revision"])')
-          git -C kernel fetch --filter=blob:none --depth=1 origin "$revision"
-          git -C kernel checkout -b mt6833-bsp FETCH_HEAD
-          bash porting/scripts/import-bsp.sh kernel 2>&1 | tee import.log
+          git -C kernel remote add staging "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code staging refs/heads/mt6833-bsp >/dev/null 2>&1; then
+            git -C kernel fetch --filter=blob:none --depth=1 staging refs/heads/mt6833-bsp
+            git -C kernel checkout -b mt6833-bsp FETCH_HEAD
+            bash porting/scripts/integrate-bsp-overlay.sh kernel
+            git -C kernel add everpal drivers/input/misc/aw8697-everpal \
+              drivers/input/misc/Kconfig drivers/input/misc/Makefile
+            if ! git -C kernel diff --cached --quiet; then
+              git -C kernel commit -m 'everpal: integrate audited AW8697 source'
+            fi
+          else
+            git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+            revision=$(python3 -c 'import json; print(json.load(open("porting/sources.lock.json"))["ack"]["revision"])')
+            git -C kernel fetch --filter=blob:none --depth=1 origin "$revision"
+            git -C kernel checkout -b mt6833-bsp FETCH_HEAD
+            bash porting/scripts/import-bsp.sh kernel 2>&1 | tee import.log
+          fi
           git -C kernel log -5 --format=fuller > provenance.txt
       - name: Publish BSP staging branch to this fork
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh auth setup-git
-          git -C kernel push "https://github.com/${GITHUB_REPOSITORY}.git" mt6833-bsp:refs/heads/mt6833-bsp
+          run: |
+            gh auth setup-git
+          target="https://github.com/${GITHUB_REPOSITORY}.git"
+          if ! git -C kernel push "$target" mt6833-bsp:refs/heads/mt6833-bsp; then
+            # Another manual dispatch may have published a newer staging tip.
+            # Rebase this one overlay commit onto that tip and retry; never
+            # replace a diverged remote branch with a forced update.
+            git -C kernel fetch --filter=blob:none --depth=2 staging refs/heads/mt6833-bsp
+            remote_tip=$(git -C kernel rev-parse FETCH_HEAD)
+            if git -C kernel merge-base --is-ancestor mt6833-bsp "$remote_tip"; then
+              git -C kernel reset --hard "$remote_tip"
+            elif git -C kernel merge-base --is-ancestor "$remote_tip" mt6833-bsp; then
+              :
+            else
+              git -C kernel rebase "$remote_tip" mt6833-bsp
+            fi
+            git -C kernel push "$target" mt6833-bsp:refs/heads/mt6833-bsp
+          fi
       - name: Save provenance and diagnostic logs
         if: always()
         uses: actions/upload-artifact@v4

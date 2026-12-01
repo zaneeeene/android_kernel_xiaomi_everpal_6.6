@@ -45,8 +45,16 @@ ARM64 compilation of this correction was reached by run 12; actual ELF
 inspection was blocked only by the collector path assumption and the harmless
 internal `./` component. Run 13
 ([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46581449430))
-is queued with the canonical-path collector and the same source-backed safety
-patches. Its workflow head is `dd248d153366f0144469a2e9796d5d4b554919df`.
+completed with the canonical-path collector and the same source-backed safety
+patches. Its phase results are coverage 1, kernel/core modules 0, device
+modules 0, and Image present. The collector reached actual linked module
+inspection but stopped on a legitimate repeated non-critical ELF section name
+(`.rela.text`) before writing the final report/archive. Compact diagnostics are
+retained in `evidence/bsp-diagnostics-13/`; the failed collector log is not
+ELF/load evidence. A follow-up parser revision now permits repeated relocation
+section names while continuing to reject duplicate `.symtab`, `.modinfo` and
+`__versions` tables; its seven host regression tests pass. The ten required
+everpal coverage mismatches remain unchanged.
 
 Run 12 ([46573654427](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46573654427))
 completed the same provider diagnostic with the display and CCU lifetime

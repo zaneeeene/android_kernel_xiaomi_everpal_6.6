@@ -101,7 +101,14 @@ inspection on an over-strict rejection of one internal `./` component in
 `modules.order`; the corrected collector canonicalizes that component. The
 156-name/seven-CRC-conflict counts in MODULE-EXPORTS.md describe run 9. No
 reduction is claimed from host macro fixtures or from the run-12 link alone.
-Run 13 is queued for actual ELF inspection.
+Run 13 ([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46581449430))
+reached actual ELF inspection after compiling all 666 device modules, but its
+collector stopped on a repeated non-critical `.rela.text` section name. The
+compact failure evidence is under `evidence/bsp-diagnostics-13/`; no Goodix
+ELF contract result was emitted. The parser now accepts repeated relocation
+section names and the local regression suite has seven passing tests. A follow-up
+ARM64 run is still required before the current/legacy Goodix ELF contract can
+be reported.
 
 ## GT9886 and the common TUI dispatcher remain unresolved
 

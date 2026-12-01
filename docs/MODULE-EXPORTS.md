@@ -137,4 +137,11 @@ lifetime corrections documented in [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).
 Run 12 exposed an over-strict path check on one vendor `modules.order` entry
 containing an internal `./`; the corrected collector canonicalizes that harmless
 component and still rejects traversal, absolute and escaped paths.
-Run 13 is queued to execute the corrected collector against the ARM64 output.
+Run 13 ([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46581449430))
+completed the ARM64 links and reached the corrected collector, but the parser
+stopped on a repeated non-critical `.rela.text` section name before producing
+`module-evidence-audit.json` or a final module archive. Therefore the run-9
+counts remain the latest complete ownership measurement. The parser now allows
+repeated relocation names and rejects duplicate critical metadata sections;
+seven local ELF tests pass. No new ownership or loadability claim is made until
+that parser is exercised on a complete ARM64 capture.

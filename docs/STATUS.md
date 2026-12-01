@@ -31,8 +31,13 @@ and copies their bytes unchanged into evidence, while retaining traversal and
 escape checks. Required-everpal coverage remains fatal; run-9 counts below
 remain historical measurements. No ELF file was inspected in run 12.
 Run 13 ([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46581449430))
-is queued with the canonical-path collector and the same source-backed safety
-patches.
+completed the same source-backed build and reached both successful compilation
+phases. Required coverage failed as before. Its collector reached real module
+ELF inspection but stopped on a repeated non-critical `.rela.text` section
+name; no final ELF ownership report or module archive was produced. Compact
+evidence is retained under `evidence/bsp-diagnostics-13/`. The parser fix and
+regression tests for duplicate relocation and metadata-section names pass
+locally; a new CI run is needed for actual report generation.
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the changed legacy module ABI and
 the independent GT9886/common-TUI ownership/lifetime blocker.
 

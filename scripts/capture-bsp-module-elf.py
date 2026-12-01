@@ -60,9 +60,19 @@ def inspect_elf(data):
 
     names = section_bytes(sections[names_index])
     named = {}
+    unique_names = {'.symtab', '.modinfo', '__versions'}
     for row in sections[1:]:
         name = cstring(names, row[0])
-        require(name not in named, 'Duplicate ELF section name: ' + name)
+        # ELF does not require section names to be unique.  Relocation
+        # sections emitted by the Android toolchain can legitimately share a
+        # name, while the sections consumed below must have one unambiguous
+        # instance.  Keep the first non-critical section and reject duplicate
+        # metadata tables instead of treating harmless .rela.* names as
+        # malformed modules.
+        if name in named:
+            require(name not in unique_names,
+                    'Duplicate critical ELF section name: ' + name)
+            continue
         named[name] = row
     require('.symtab' in named and '.modinfo' in named, 'Module lacks symtab or modinfo')
     symtab = named['.symtab']

@@ -83,6 +83,44 @@ static const struct version versions[] __attribute__((used,section("__versions")
         self.assertEqual(report['signature']['signature_length'], len(sig))
         self.assertFalse(report['signature']['cryptographically_verified'])
 
+    def test_duplicate_noncritical_section_names_are_allowed(self):
+        data = bytearray(self.data)
+        table = struct.unpack_from('<Q', data, 40)[0]
+        size, count, names_index = struct.unpack_from('<HHH', data, 58)
+        sections = [struct.unpack_from('<IIQQQQIIQQ', data, table + index * size)
+                    for index in range(count)]
+        names_row = sections[names_index]
+        names = data[names_row[4]:names_row[4] + names_row[5]]
+        rela_text = names.find(b'.rela.text\0')
+        rela_eh = next((index for index, row in enumerate(sections)
+                        if names.find(b'\0', row[0]) != -1 and
+                        names[row[0]:names.find(b'\0', row[0])] == b'.rela.eh_frame'), None)
+        self.assertGreaterEqual(rela_text, 0)
+        self.assertIsNotNone(rela_eh)
+        struct.pack_into('<I', data, table + rela_eh * size, rela_text)
+        report = capture.inspect_elf(bytes(data))
+        self.assertIn('driver', report['exported_symbols'])
+
+    def test_duplicate_critical_metadata_sections_are_rejected(self):
+        table = struct.unpack_from('<Q', self.data, 40)[0]
+        size, count, names_index = struct.unpack_from('<HHH', self.data, 58)
+        sections = [struct.unpack_from('<IIQQQQIIQQ', self.data, table + index * size)
+                    for index in range(count)]
+        names_row = sections[names_index]
+        names = self.data[names_row[4]:names_row[4] + names_row[5]]
+        section_names = [capture.cstring(names, row[0]) for row in sections]
+
+        for critical_name in ('.symtab', '.modinfo', '__versions'):
+            with self.subTest(section=critical_name):
+                data = bytearray(self.data)
+                critical_index = section_names.index(critical_name)
+                duplicate_index = next(index for index, name in enumerate(section_names)
+                                       if index not in (0, critical_index) and name != critical_name)
+                struct.pack_into('<I', data, table + duplicate_index * size,
+                                 sections[critical_index][0])
+                with self.assertRaisesRegex(ValueError, 'Duplicate critical ELF section name'):
+                    capture.inspect_elf(bytes(data))
+
     def test_truncated_wrong_class_and_big_endian_fail_closed(self):
         for data in (b'', self.data[:63], self.data[:-12],
                      self.data[:4] + b'\x01' + self.data[5:],
