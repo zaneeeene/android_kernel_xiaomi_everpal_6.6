@@ -19,10 +19,13 @@ paths, malformed camera build rules and missing sensor identifiers are tracked
 in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
 [PROVENANCE.md](PROVENANCE.md). No complete BSP or everpal device result has
 passed yet. Run 46531919152 cleared the camera/Nanohub compilation failures and
-reached device-module modpost. It still fails on OPPO project-info dependencies
-and a GPIO unload-section mismatch. The genuine project provider depends on
-OPPO CDT/DT properties; its charging-policy use must be mapped to everpal with
-source evidence. Do not replace those dependencies with constant project IDs.
+reached device-module modpost. Run 46536694329 cleared the GPIO unload-section
+mismatch and exposed 20 unresolved references across six symbols: four OPPO
+project-info functions and two SIA audio helpers. The audio provider traversal
+fix passes host make checks but awaits full module validation. The genuine
+project provider depends on OPPO CDT/DT properties; its charging-policy use must
+be mapped to everpal with source evidence. Do not replace those dependencies
+with constant project IDs.
 
 ## BOARD-001: board device trees
 

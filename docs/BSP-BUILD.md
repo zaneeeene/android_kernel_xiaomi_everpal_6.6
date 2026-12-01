@@ -140,9 +140,40 @@ Pinned source files and exact blob identities are preserved under
 `evidence/bsp-modpost-audit/`. The patch applies cleanly to those exact source
 files; full runner validation is
 [run 46536694329](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46536694329)
-at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`. Its completion
-watcher is active and its result remains pending. No driver selection was
-removed and no project-info stub was added.
+at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`. The GPIO section
+warning disappeared. Kernel Image/core modules passed again; coverage failed
+with the same ten mismatches and device modules failed at modpost. Expanded
+reporting exposes 20 unresolved symbol/module pairs across six unique symbols:
+the four project-info functions above plus soc_codec_conf_sia91xx and
+soc_codec_conf_sipa. No reports were suppressed. Full logs/configuration/patches
+and a parsed reference list are preserved in `evidence/bsp-diagnostics-6/`, with
+the Actions step log alongside it. No driver selection was removed and no
+project-info stub was added.
+
+## Audio provider traversal
+
+The two additional audio helpers are real exported functions in
+`vendor/oplus/kernel/audio/codecs/sia91xx_v3.1.0/sipa_aux_dev_if.c`. The diagnostic
+config selects SND_SOC_SIA91XX_V3_1_0=m but leaves OPLUS_MTK_AUDIO_EXT unset.
+The device-module codecs Makefile gates the entire audio/ directory on the
+extension option, so Kbuild never reaches the independently selected amplifier.
+The inner audio Kbuild already gates individual codecs on their own options and
+gates the extension's mtk/ directory on OPLUS_MTK_AUDIO_EXT.
+
+`patches/bsp-audio-traversal.patch` traverses audio/ unconditionally and retains
+all inner selection gates. It does not enable the extension or change any
+amplifier selection. The extended host check follows the actual three-level
+make path: it reproduces the missing provider with the old parent rule, reaches
+snd-soc-sipa and its sipa_aux_dev_if.o with the fix regardless of the extension
+option, and verifies that a disabled codec stays disabled. All four platform
+tests pass; see `evidence/bsp-audio-traversal-host-check.log`.
+
+Source blobs and manifests are preserved in `evidence/bsp-audio-audit/`. Full
+Android-clang compilation of the newly reachable amplifier is still pending and
+may expose API/compiler/link failures. SIA91xx is part of the imported diagnostic
+configuration; these results do not establish everpal SIA8109 support, stock
+bindings, calibration or safe playback. The separate SIA81xx option remains
+unset, so required-everpal audio coverage remains incomplete.
 
 ## Open integration blockers
 

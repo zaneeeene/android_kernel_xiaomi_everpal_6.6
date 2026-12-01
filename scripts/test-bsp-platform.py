@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check pinned BSP camera selection and Nanohub event dispatch on the host.
+"""Check pinned BSP camera/audio selection and Nanohub dispatch on the host.
 
 These checks exercise actual source excerpts and GNU make; they do not establish
 ARM64 compilation, firmware compatibility or device behavior.
@@ -26,6 +26,8 @@ class PlatformChecks(unittest.TestCase):
         shutil.copytree(ROOT / 'evidence/bsp-compile-inputs', self.tree,
                         dirs_exist_ok=True)
         shutil.copytree(ROOT / 'evidence/bsp-platform-audit/bsp', self.tree,
+                        dirs_exist_ok=True)
+        shutil.copytree(ROOT / 'evidence/bsp-audio-audit', self.tree,
                         dirs_exist_ok=True)
         subprocess.run(['git', 'init', '-q', str(self.tree)], check=True)
         for name in ('bsp-build-paths.patch', 'bsp-nanohub-feature-guards.patch'):
@@ -123,6 +125,52 @@ check:
         for path in ('camera_hw_mt6833/imgsensor_cfg_table.c',
                      'seninf_mt6833/seninf_impl.c'):
             self.assertTrue((self.tree / CAMERA / path).is_file())
+
+    def audio_objects(self, extension, codec):
+        """Follow the actual three-level make path for the selected SIA codec."""
+        codecs = self.tree / DM / 'sound/soc/codecs/Makefile'
+        audio = self.tree / 'vendor/oplus/kernel/audio'
+        program = f'''srctree := {self.tree}
+DEVICE_MODULES_PATH := {self.tree / DM}
+CONFIG_OPLUS_MTK_AUDIO_EXT := {extension}
+CONFIG_SND_SOC_SIA91XX_V3_1_0 := {codec}
+include {codecs}
+ifneq ($(filter audio/,$(obj-y) $(obj-m)),)
+obj-y :=
+obj-m :=
+include {audio / 'Kbuild'}
+ifneq ($(filter codecs/sia91xx_v3.1.0/,$(obj-y) $(obj-m)),)
+obj-y :=
+obj-m :=
+include {audio / 'codecs/sia91xx_v3.1.0/Makefile'}
+$(info REACHED_SIA_OBJECTS=$(obj-m))
+$(info SIA_COMPONENTS=$(snd-soc-sipa-objs))
+endif
+endif
+.PHONY: check
+check:
+\t@:
+'''
+        result = subprocess.run(['make', '--no-print-directory', '-f', '-', 'check'],
+                                input=program, cwd=self.tree, text=True,
+                                capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def test_selected_audio_provider_survives_disabled_extension(self):
+        # Reproduce the actual diagnostic config: codec=m, extension unset.
+        self.assertNotIn('REACHED_SIA_OBJECTS=', self.audio_objects('', 'm'))
+        patch = str(ROOT / 'patches/bsp-audio-traversal.patch')
+        subprocess.run(['git', 'apply', '--check', patch], cwd=self.tree, check=True)
+        subprocess.run(['git', 'apply', patch], cwd=self.tree, check=True)
+        for extension in ('', 'm', 'y'):
+            with self.subTest(extension=extension):
+                result = self.audio_objects(extension, 'm')
+                self.assertIn('REACHED_SIA_OBJECTS=snd-soc-sipa.o snd-soc-sipa-tuning.o',
+                              result)
+                self.assertIn('sipa_aux_dev_if.o', result)
+        # Traversal must still obey the codec's own disabled option.
+        self.assertNotIn('REACHED_SIA_OBJECTS=', self.audio_objects('', ''))
 
 
 if __name__ == '__main__':
