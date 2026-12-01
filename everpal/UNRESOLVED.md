@@ -41,6 +41,11 @@ reproduces unsigned PCB/engineering error returns for missing OPPO data,
 is_project(0) matching unknown project state, optional-feature carry-over and
 repeated initialization after required-property failures. Provider OF-node
 release, concurrency and procfs lifetime remain unresolved.
+The successful diagnostic device build also retains 211 compiler warning lines,
+including seven missing-format-argument and thirteen excessive-stack-frame
+diagnostics. The core build log has 37 Kconfig warning lines. The full inventory
+is `evidence/bsp-diagnostics-8/build-warnings.json`; review and fix substantive
+source defects without suppressing their diagnostics.
 
 ## BOARD-001: board device trees
 
