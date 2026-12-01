@@ -100,10 +100,19 @@ all runtime/load blockers remain open. Run 12 included the additional
 display/CCU safety patches and reached all device links, but its collector
 rejected one legitimate internal `./` path before ELF inspection. Neither
 coverage nor hardware validation is inferred from that build.
-Run 13's corrected collector is covered by local regression tests. The
-provider-enabled follow-up diagnostic is running against the published
-integrated staging tree; neither coverage, ELF ownership, loading or hardware
-validation is inferred until its artifacts are inspected.
+Provider-enabled run 46651294667 completed the Image/core-module phase and all
+664 device-module links, but the ten required-everpal coverage mismatches remain.
+Its retained 784-module archive passes a corrected offline ELF replay, including
+export/CRC agreement and the Goodix symbol-isolation contract. A separate audit
+found 143 multiply owned export names across 68 module pairs, three differing
+CRCs and 152 ambiguous imports; no signature trailers were present. Those
+counts expose unresolved load-set ownership, not permission to choose or drop
+drivers. Run 46671115926 completed the fixed collector, source-blob verification
+and ownership audit in CI. Image/core and all 664 device-module links passed;
+the same ten fatal coverage mismatches remain. Its 784-module capture confirms
+the above collision/import/signature counts. Compact evidence is preserved in
+`evidence/bsp-diagnostics-24/`. Required hardware coverage, module loading and
+hardware validation remain open.
 
 ## BOARD-001: board device trees
 
@@ -138,6 +147,17 @@ direct Novatek global state and recovery hooks. Port the hooks with locking,
 suspend/resume, ESD recovery and Xiaomi display-feature ABI intact. Implement
 and build GT9886, GT9896S and NT36672C variant support; do not select Camellia's
 FT8722 or assume its panel timings, bias sequencing or firmware are suitable.
+Pinned source and actual-Kbuild checks now establish that the stock NT36672C
+uses SPI1/`novatek,NVT-ts-spi`; BSP `NT36672C_I2C` is an I2C/`mediatek,cap_touch`
+implementation and is not an accepted replacement. The stock Xiaomi touch
+feature bridge is being ported with real ioctl and palm-sensor callbacks,
+fault handling, reference-counted open-file lifetime and callback unregister.
+Its host checks pass with sanitizers; run `46691437141` also passes real ARM64
+compilation, modpost and linking of the bridge. BSP integration and the complete
+SPI client, firmware, panel hooks and board DT remain open. An initial stock
+SPI transfer-bound/count repair passes sanitizer checks and original-source
+controls, but is not yet integrated into a complete 6.6 controller port. See
+[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
 ## POWER-001: charging, fuel gauge and battery authentication
 
