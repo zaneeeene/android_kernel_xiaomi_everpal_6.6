@@ -1,0 +1,103 @@
+{
+  "run": 46544992849,
+  "orchestration": "32d72a466a27235d871937b40bb8d0dd5bba18c0",
+  "phase_results": {
+    "everpal_coverage": 1,
+    "kernel_image_and_core_modules": 0,
+    "device_modules": 2,
+    "image_present": true
+  },
+  "unresolved_references": [
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mt6379-chg.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mtk_battery_manager.ko"
+    },
+    {
+      "symbol": "get_project",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko"
+    },
+    {
+      "symbol": "get_project",
+      "module": "kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko"
+    },
+    {
+      "symbol": "get_PCB_Version",
+      "module": "kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/input/keyboard/mtk-kpd.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mediatek-drm.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/eccci/ccci_md_all.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/flashlight/flashlight.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/imgsensor_isp6s_mon.ko"
+    },
+    {
+      "symbol": "get_PCB_Version",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/imgsensor_isp6s_mon.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/thermal/thermal_monitor.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/wl2868c.ko"
+    },
+    {
+      "symbol": "get_PCB_Version",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/wl2868c.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/fan53870.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/DIO8018.ko"
+    }
+  ],
+  "symbols": [
+    "get_PCB_Version",
+    "get_eng_version",
+    "get_project",
+    "is_project"
+  ],
+  "reference_count": 18,
+  "section_warnings": 0,
+  "resolved_since_previous_run": [
+    {
+      "symbol": "soc_codec_conf_sia91xx",
+      "module": "kernel_device_modules-6.6/sound/soc/mediatek/mt6991/mt6991-mt6681.ko"
+    },
+    {
+      "symbol": "soc_codec_conf_sipa",
+      "module": "kernel_device_modules-6.6/sound/soc/mediatek/mt6833/mt6833-mt6359p.ko"
+    }
+  ],
+  "sia_composite_objects_compiled": true
+}

@@ -169,14 +169,58 @@ option, and verifies that a disabled codec stays disabled. All four platform
 tests pass; see `evidence/bsp-audio-traversal-host-check.log`.
 
 Source blobs and manifests are preserved in `evidence/bsp-audio-audit/`. Full
-Android-clang compilation of the newly reachable amplifier is being checked by
+Android-clang compilation of the newly reachable amplifier was checked by
 [run 46544992849](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46544992849)
-at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`; a completion
-watcher is active. Its result is pending and may expose API/compiler/link
-failures. SIA91xx is part of the imported diagnostic
+at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`. The SIA sources,
+including sipa_aux_dev_if.o, and both snd-soc-sipa composite objects compile.
+The two audio-symbol errors disappear. Device-module modpost still fails with
+18 references across the four OPPO project-info symbols; no diagnostics are
+suppressed. Kernel/core modules pass, coverage fails with the same ten
+mismatches, device modules exit 2 and Image is present. Full logs/configuration,
+repair patches, run metadata, hashes and the parsed reference comparison are
+preserved under `evidence/bsp-diagnostics-7/`, with the Actions log alongside it.
+This run does not complete device-module linking. SIA91xx is part of the imported diagnostic
 configuration; these results do not establish everpal SIA8109 support, stock
 bindings, calibration or safe playback. The separate SIA81xx option remains
 unset, so required-everpal audio coverage remains incomplete.
+
+## Optional genuine OPPO boot-provider diagnostic
+
+Follow-up tracing found a second, newer provider at
+`vendor/oplus/kernel/boot/oplus_projectinfo/mtk/oplus_project.c`. Unlike the
+older system/oplus_project copy discussed above, its parent boot/ directory
+is already reached from the external device-module Kbuild through the repaired
+drivers/soc/oplus/boot link. Its Makefile selects the MTK source as the composite
+module oplus_bsp_boot_projectinfo when OPLUS_FEATURE_OPROJECT=m. The provider
+exports all four missing functions and references serial_no and build_variant.
+The real boot/cmdline_parser/oplusboot.c and buildvariant.c export those arrays;
+their selection options are also unset in run 46544992849.
+
+`configs/mt6833-project-provider-diagnostic.config` selects precisely those
+three existing modules. This fragment is **opt-in**, via BSP_PROJECT_PROVIDER=1
+or the workflow's project_provider input. The default diagnostic configuration
+is unchanged. The build records diagnostic-mode.json and requires all three
+requested options to resolve to m before compiling. Coverage and missing-symbol
+checks remain fatal. No provider body, project ID, PCB value, engineering-mode
+value or OPPO DT property is fabricated. This is a compile/link experiment;
+even a passing link would not validate everpal project detection or policy.
+
+`scripts/test-bsp-project-provider.py` checks preserved source blob identities
+and follows the actual root Kbuild, boot Makefile, composite-provider Makefile
+and parser Makefile using GNU make. All three host tests pass: disabled features
+select none of these modules, and the opt-in fragment selects the MTK composite
+plus its two genuine parser dependencies. Results are in
+`evidence/bsp-project-provider-host-check.log`. Full Android compilation of
+this optional mode is not yet validated.
+
+The newer provider still reads OPPO OCDT properties from an oplus_project node.
+Its module-parameter parsers do not establish Xiaomi boot-argument mapping.
+Charging/thermal policy, missing-node behavior, initialization ordering,
+procfs lifetime and hardware remain open. These modules are not approved for
+everpal packaging or loading. Preserved boot sources and blob identities are in
+`evidence/bsp-modpost-audit/`. The boot/Kconfig entry is a symlink; its evidence
+file stores the exact link blob, because the GitHub Contents endpoint returns
+dereferenced text while retaining the symlink's SHA.
 
 ## Open integration blockers
 

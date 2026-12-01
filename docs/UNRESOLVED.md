@@ -21,9 +21,13 @@ in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
 passed yet. Run 46531919152 cleared the camera/Nanohub compilation failures and
 reached device-module modpost. Run 46536694329 cleared the GPIO unload-section
 mismatch and exposed 20 unresolved references across six symbols: four OPPO
-project-info functions and two SIA audio helpers. The audio provider traversal
-fix passes host make checks but awaits full module validation. The genuine
-project provider depends on OPPO CDT/DT properties; its charging-policy use must
+project-info functions and two SIA audio helpers. Run 46544992849 compiles the
+newly reachable SIA sources and composite objects and clears both audio-symbol
+errors; modpost still fails on 18 references to the four project-info functions.
+An opt-in build mode selects the genuine newer boot/oplus_projectinfo MTK
+provider and its serial-number/build-variant parser dependencies. Actual-source
+host checks pass; complete Android compilation/linkage of this mode is pending.
+The genuine project provider depends on OPPO CDT/DT properties; its charging-policy use must
 be mapped to everpal with source evidence. Do not replace those dependencies
 with constant project IDs.
 

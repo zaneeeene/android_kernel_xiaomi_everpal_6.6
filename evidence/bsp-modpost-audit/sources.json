@@ -497,6 +497,81 @@
       "symlink_blob": "28c8c5efdc9914ca73783778adc3618f523d62a0",
       "target": "../oplus_charger.c",
       "resolved_path": "vendor/oplus/kernel/charger/oplus_charger.c"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/Makefile",
+      "blob": "dc136863de556f630b2de4e4c969c08713f44a99"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/Kconfig",
+      "blob": "5576bc3307a2d476594ae1e0b17f46fcf839a113"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/buildvariant.c",
+      "blob": "a1955fe2f3111aa036219f7c14e9886b74ef42da"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/oplusboot.c",
+      "blob": "ebfe73bb9fdad23ea41415855644d203d695946a"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/system/oplus_project.h",
+      "blob": "b53036fae5aecd29652aea7019fa6c311374d219"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/include/oplus_project_data_ocdt.h",
+      "blob": "93e96020d39a24395fb9b2d91badf18531e11683"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/include/oplus_project.h",
+      "blob": "9587022f68bd6aa5f10a5f5c0ebd11f2a82b5cf9"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/Makefile",
+      "blob": "f520cf79ec660bc5fd3d8b664854b4b73fe16c36"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/Kconfig",
+      "blob": "dfbb1b32286acf63ad00ebbf1d6e11179ec3dffb",
+      "type": "symlink",
+      "target": "kconfig_file/Kconfig_mtk",
+      "evidence_storage": "regular file containing exact Git symlink blob, not dereferenced target"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/oplus_projectinfo/Makefile",
+      "blob": "1b91eebeecd41c42988d26f9b7c0823746d65744"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/oplus_projectinfo/Kconfig",
+      "blob": "f7a2479056903427890d6a086579eaccbe386e70"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/oplus_projectinfo/mtk/oplus_project.c",
+      "blob": "b2b985abc616994e9154f40a4839cbe5ec3cbcbb"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/include/oplus_project.h",
+      "blob": "c0b3430b2d094d6d2f318f53c8bad837fbde409f"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/include/oplus_project_data_ocdt.h",
+      "blob": "32d33de8b38a8447afebe2778859d5edd3ede45b"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/Makefile",
+      "blob": "25343aeeb347ab001a381632e9054bb60293f724"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/Kconfig",
+      "blob": "5545bf59d4ea9a8da60655b137da1713ff8a7339"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/buildvariant.c",
+      "blob": "a1955fe2f3111aa036219f7c14e9886b74ef42da"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/oplusboot.c",
+      "blob": "9061c519e20e80e9361b76a8b28a08c7b27ef0b8"
     }
   ]
 }

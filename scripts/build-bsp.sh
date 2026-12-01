@@ -10,6 +10,22 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 dm=kernel_device_modules-6.6
 jobs=${JOBS:-4}
 [[ $jobs =~ ^[1-9][0-9]*$ ]] || exit 2
+project_provider=${BSP_PROJECT_PROVIDER:-0}
+[[ $project_provider == 0 || $project_provider == 1 ]] || exit 2
+fragments=("$root/configs/mt6833-diagnostic.config")
+if [[ $project_provider == 1 ]]; then
+    fragments+=("$root/configs/mt6833-project-provider-diagnostic.config")
+fi
+python3 - "$out" "$project_provider" <<'PY'
+import json
+from pathlib import Path
+import sys
+mode = {'oppo_project_provider_diagnostic': sys.argv[2] == '1',
+        'everpal_policy_validated': False,
+        'packaging_or_loading_validated': False}
+(Path(sys.argv[1]) / 'diagnostic-mode.json').write_text(
+    json.dumps(mode, indent=2) + '\n')
+PY
 args=(-C "$kernel" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1
       KCONFIG_EXT_PREFIX="$dm/" DEVICE_MODULES_REL_DIR="$dm"
        DEVICE_MODULES_PATH="$kernel/$dm"
@@ -30,10 +46,21 @@ bash "$kernel/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" \
     "$kernel/$dm/kernel/configs/mt6833_overlay.config" \
     "$kernel/$dm/kernel/configs/sign.config" \
     "$kernel/$dm/kernel/configs/userdebug.config" \
-    "$root/configs/mt6833-diagnostic.config" 2>&1 | tee -a "$out/config.log"
+    "${fragments[@]}" 2>&1 | tee -a "$out/config.log"
 cp "$out/.config" "$out/requested.config"
 make "${args[@]}" olddefconfig 2>&1 | tee -a "$out/config.log"
 cp "$out/.config" "$out/resolved.config"
+if [[ $project_provider == 1 ]]; then
+    python3 - "$out/resolved.config" <<'PY'
+from pathlib import Path
+import sys
+lines = set(Path(sys.argv[1]).read_text().splitlines())
+for name in ('OPROJECT', 'OPLUSBOOT', 'BUILDVARIANT'):
+    required = 'CONFIG_OPLUS_FEATURE_' + name + '=m'
+    if required not in lines:
+        raise SystemExit('Provider diagnostic selection did not resolve: ' + required)
+PY
+fi
 status=0
 coverage_status=0
 kernel_status=0
