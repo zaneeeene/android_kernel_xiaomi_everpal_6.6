@@ -144,7 +144,10 @@ publication, removes shared free-space scratch state and waits on actual space
 or forced exit. Serial checks pass. A new actual-source C11/pthread test passes
 4 MiB of patterned concurrent transfers with an advisory-size observer and
 coordinated blocked-writer space/cancellation wakeups. Full Android module
-validation of these changes is pending. The single-producer/single-consumer
+validation of these changes is
+[run 46552269407](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46552269407)
+at tooling revision `1f8325dc7befb5dfac0c56ab93661c7139a41ff3`, pending with
+one completion watcher active. The single-producer/single-consumer
 contract still needs enforcement across sysfs writers, reset and remove;
 firmware/open-file lifetime, prefill, underrun and ioctl work remain unresolved.
 
