@@ -34,9 +34,12 @@ i2c3. Preserve both variants. Stock references <evergreen/cust.dtsi>, but the
 published R source tree has no such file: establish the intended equivalent
 from the newer listed Xiaomi trees and compare DWS pin definitions. The stock
 overlay syntax and 4.14 phandles cannot simply be appended to a 6.6 DTB.
-The stock evergreen DWS source has now been found under `dws/mt6853`; its 24
-setting differences from evergo are recorded in [BOARD.md](BOARD.md). The missing
-generated include and 6.6 binding conversion still need to be resolved.
+The stock evergreen DWS source has been found under `dws/mt6853`; its 24
+setting differences from evergo are recorded in [BOARD.md](BOARD.md). A pinned
+reference generator reproduces published evergo/cust.dtsi exactly except its
+timestamp comment, and both board includes have now been regenerated as legacy
+evidence. The 6.6 binding conversion, DT compilation and hardware verification
+still need to be resolved; these generated files are not integrated into 6.6.
 Audit reserved memory, TEE/ATF ABI, clocks, pinctrl, regulators, UFS, DTBO symbols,
 and bootloader-provided properties before first boot.
 

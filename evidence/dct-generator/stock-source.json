@@ -1,0 +1,6 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "path": "arch/arm64/boot/dts/mediatek/evergo/cust.dtsi",
+  "blob": "5a01b9317cd8a79172b4cf11c871ef38f1be7954"
+}

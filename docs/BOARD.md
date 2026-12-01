@@ -39,6 +39,37 @@ python3 scripts/compare-dws.py \
 ```
 
 `evidence/evergo-evergreen-dws-diff.json` includes the exact input SHA-256 hashes
-and every changed setting. This is source evidence, not a reconstructed DTSI
-or validated 6.6 device tree. Generator provenance, regenerated output comparison,
-6.6 DT compilation and hardware pin-state verification remain open.
+and every changed setting.
+
+## Reproduced legacy generated includes
+
+The pinned reference generator at Mashopy/android_tools_dct revision
+`a2d4ad51dcac2fa5ed64b64c00a4ff15efbb7b14` recognizes MT6833 and includes its
+chip configuration. Its source/config subset is preserved, with original
+headers and exact Git blob hashes, under `evidence/dct-generator/source/`.
+This reference's DrvGen 3.5.160809 output for stock evergo.dws matches Xiaomi's
+published evergo/cust.dtsi **byte for byte except the timestamp comment**.
+That establishes output equivalence for this input; it does not prove which
+generator checkout Xiaomi originally used.
+
+`scripts/reproduce-board-dtsi.py` checks all generator, chip/common config,
+DWS and published-output blob identities before executing verified temporary
+copies. It requires the exact evergo comparison to pass, then writes the two
+board outputs, sanitized logs, hashes and their diff. Reproduce it with:
+
+```sh
+TMPDIR=<temporary-directory> python3 scripts/reproduce-board-dtsi.py
+```
+
+Outputs are in `evidence/dct-generator/generated/`. The banner timestamp is
+explicitly fixed to 1970-01-01 for deterministic evidence; it is not a source
+date or a claim of original generation. The generated evergreen/cust.dtsi now
+provides the missing legacy include as an evidence artifact. Its differences
+from regenerated evergo move the NFC node from i2c3 to i2c7 and update the nine
+pin-initialization entries for GPIOs 23–26, 88, 103/104 and 111/112, matching the
+preserved DWS board differences.
+
+These files retain the stock 4.14 format, including the legacy GPIO-init tuples.
+They are not installed into the 6.6 tree. MT6833 binding/function checks,
+conversion of legacy initialization and device nodes, complete 6.6 DT
+compilation and hardware pin-state verification remain open.

@@ -169,8 +169,11 @@ option, and verifies that a disabled codec stays disabled. All four platform
 tests pass; see `evidence/bsp-audio-traversal-host-check.log`.
 
 Source blobs and manifests are preserved in `evidence/bsp-audio-audit/`. Full
-Android-clang compilation of the newly reachable amplifier is still pending and
-may expose API/compiler/link failures. SIA91xx is part of the imported diagnostic
+Android-clang compilation of the newly reachable amplifier is being checked by
+[run 46544992849](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46544992849)
+at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`; a completion
+watcher is active. Its result is pending and may expose API/compiler/link
+failures. SIA91xx is part of the imported diagnostic
 configuration; these results do not establish everpal SIA8109 support, stock
 bindings, calibration or safe playback. The separate SIA81xx option remains
 unset, so required-everpal audio coverage remains incomplete.

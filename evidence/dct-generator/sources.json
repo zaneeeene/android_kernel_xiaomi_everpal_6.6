@@ -1,0 +1,212 @@
+{
+  "repository": "Mashopy/android_tools_dct",
+  "revision": "a2d4ad51dcac2fa5ed64b64c00a4ff15efbb7b14",
+  "selection": "All Python sources, PMIC/common configs and MT6833/MT6853 chip configs; unrelated chip configs omitted.",
+  "files": [
+    {
+      "path": "DrvGen.py",
+      "sha": "1b3677700c0e16bc14626953ef3cee0312633288",
+      "size": 8616
+    },
+    {
+      "path": "README.md",
+      "sha": "1dbab28710163cf16517997202592515abdfe190",
+      "size": 658
+    },
+    {
+      "path": "config/MT6833.fig",
+      "sha": "993b8bc71e02680ced0ffabc0bda2a0d0b1d4b24",
+      "size": 57064
+    },
+    {
+      "path": "config/MT6853.fig",
+      "sha": "1fa5da104941b3911cae5670cb30d48ef6967e62",
+      "size": 60237
+    },
+    {
+      "path": "config/PMIC_MT6335PMUMP.cmp",
+      "sha": "1acb3a47ee17b9502e6fc903ef6ffca6b2b1ae33",
+      "size": 1042
+    },
+    {
+      "path": "config/PMIC_MT6350PMUMP.cmp",
+      "sha": "00692159051161ca13f79a227694645a6a973ddc",
+      "size": 1348
+    },
+    {
+      "path": "config/PMIC_MT6351PMUMP.cmp",
+      "sha": "5177a0be983662251a0755e4fb7766ee5b9d5ee2",
+      "size": 785
+    },
+    {
+      "path": "config/PMIC_MT6353PMUMP.cmp",
+      "sha": "4b721ecbe2f6bb26c9c14ae428b67fda70ae5c0c",
+      "size": 642
+    },
+    {
+      "path": "config/PMIC_MT6355PMUMP.cmp",
+      "sha": "847578400fc10313987fd1d8d4d151b026fb2745",
+      "size": 774
+    },
+    {
+      "path": "config/PMIC_MT6356PMUMP.cmp",
+      "sha": "42130b9ed519d3c22d7cdb4ad2afa758b751326d",
+      "size": 629
+    },
+    {
+      "path": "config/PMIC_MT6357PMUMP.cmp",
+      "sha": "494af0320cf1193b9214e338973c48bc6998fc4c",
+      "size": 629
+    },
+    {
+      "path": "config/PMIC_MT6358PMUMP.cmp",
+      "sha": "972550b49fb3fd9c130d7300496b8cdf56118c02",
+      "size": 701
+    },
+    {
+      "path": "config/PMIC_MT6359PMUMP.cmp",
+      "sha": "025fbe83fcef30805dd434701b62f3975ce2150f",
+      "size": 331
+    },
+    {
+      "path": "config/PMIC_NCPMUMP.cmp",
+      "sha": "4e48b25cfab18e59cede8ed34d3703a4835ab5e2",
+      "size": 247
+    },
+    {
+      "path": "config/YuSu.cmp",
+      "sha": "4b7e53990e2ab485922c41208412b3103b6f2c9d",
+      "size": 20195
+    },
+    {
+      "path": "data/ClkData.py",
+      "sha": "0284a0d75e66c777e5323085920bf7b1d60a955f",
+      "size": 4443
+    },
+    {
+      "path": "data/EintData.py",
+      "sha": "3d25ee3f2905c6b2bc1f437b667fcc963852c877",
+      "size": 4453
+    },
+    {
+      "path": "data/GpioData.py",
+      "sha": "fb426ee99c46ff1c023618c1f98f52a491086f05",
+      "size": 4974
+    },
+    {
+      "path": "data/I2cData.py",
+      "sha": "9acbf87a7903835ed4b194f78714c7984dc1196f",
+      "size": 3121
+    },
+    {
+      "path": "data/KpdData.py",
+      "sha": "08e4d9937d12333088cba5f81e678fe81c9c5c3b",
+      "size": 5029
+    },
+    {
+      "path": "data/Md1EintData.py",
+      "sha": "d6d2f7abc800887618f9c779810d6cd0272344a4",
+      "size": 3429
+    },
+    {
+      "path": "data/PmicData.py",
+      "sha": "a84ecc14017e893d3fe9d685bab2b66b51596377",
+      "size": 2758
+    },
+    {
+      "path": "data/PowerData.py",
+      "sha": "6a61b6fe9340b699c40852aba63d7941b338ef7b",
+      "size": 2426
+    },
+    {
+      "path": "data/RfioData.py",
+      "sha": "87d954848da5869ce5e02418d5118fb46be6faab",
+      "size": 3627
+    },
+    {
+      "path": "data/__init__.py",
+      "sha": "bf9467d35dfd32afc7a59101cba115223041caab",
+      "size": 2186
+    },
+    {
+      "path": "obj/AdcObj.py",
+      "sha": "88abbb6e92422df2c9809008552c18ac8d41e51d",
+      "size": 5042
+    },
+    {
+      "path": "obj/ChipObj.py",
+      "sha": "85bfb7a95871ecc36499cddfeb63bbe337f0a84c",
+      "size": 21051
+    },
+    {
+      "path": "obj/ClkObj.py",
+      "sha": "c6dd3998024e5fdd439ed390133529af6ffe7ac8",
+      "size": 34162
+    },
+    {
+      "path": "obj/EintObj.py",
+      "sha": "66374ec4cddb60fda949b956b06846bec3b8d08a",
+      "size": 21675
+    },
+    {
+      "path": "obj/GpioObj.py",
+      "sha": "f2ce44eba2fd98de2d42c258375736d6ccb1f510",
+      "size": 34001
+    },
+    {
+      "path": "obj/I2cObj.py",
+      "sha": "7900a9e0ba4567647927fdf2ef0ff3d5ba729fe9",
+      "size": 11268
+    },
+    {
+      "path": "obj/KpdObj.py",
+      "sha": "19e401d2a7d568e35d4504bffb286490f22084e0",
+      "size": 18246
+    },
+    {
+      "path": "obj/Md1EintObj.py",
+      "sha": "fb57cf1579c6ef6fa1667d29435b40a9e32a4896",
+      "size": 11673
+    },
+    {
+      "path": "obj/ModuleObj.py",
+      "sha": "5fe1246f6476eefd21b690dee6d09d0ec3236650",
+      "size": 6256
+    },
+    {
+      "path": "obj/PmicObj.py",
+      "sha": "60f0eb9d223524ea6d49c46955c88390ee17df77",
+      "size": 11003
+    },
+    {
+      "path": "obj/PowerObj.py",
+      "sha": "87dd1b1366984d0ad708ca740c95ef96f9cbeaa1",
+      "size": 4163
+    },
+    {
+      "path": "obj/RfioObj.py",
+      "sha": "f1c1c7e20c1f25f1d487e5140a179b5c3ecdcb45",
+      "size": 5687
+    },
+    {
+      "path": "obj/__init__.py",
+      "sha": "bf9467d35dfd32afc7a59101cba115223041caab",
+      "size": 2186
+    },
+    {
+      "path": "utility/__init__.py",
+      "sha": "bf9467d35dfd32afc7a59101cba115223041caab",
+      "size": 2186
+    },
+    {
+      "path": "utility/util.py",
+      "sha": "f411de010b1c17a9bde64c09f9efd90b786801e2",
+      "size": 2836
+    },
+    {
+      "path": "utility/version.py",
+      "sha": "b69eeba05bcad29153bf6e5205c0ace3ee37f76e",
+      "size": 2280
+    }
+  ]
+}
