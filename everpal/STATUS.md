@@ -140,7 +140,10 @@ that check nor a generic ACK build establishes an everpal kernel.
    The pinned reference generator now reproduces the published evergo include
    exactly except its timestamp and regenerates evergreen from its own DWS.
    [BOARD.md](BOARD.md) records provenance, reproducible checks and the remaining
-   binding/DT/hardware validation. No generated include is integrated into 6.6.
+   binding/DT/hardware validation. All 189 legacy muxes per board match both
+   pinned 6.6 binding and runtime function names. Bias/direction/output handling,
+   ownership, initialization order and omitted GPIO65–76 still need review.
+   No generated include is integrated into 6.6.
 4. Continue the board/subsystem work in [UNRESOLVED.md](UNRESOLVED.md).
 
 No everpal 6.6 boot, runtime test, flashable image or release is available.

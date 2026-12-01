@@ -73,3 +73,29 @@ These files retain the stock 4.14 format, including the legacy GPIO-init tuples.
 They are not installed into the 6.6 tree. MT6833 binding/function checks,
 conversion of legacy initialization and device nodes, complete 6.6 DT
 compilation and hardware pin-state verification remain open.
+
+## 6.6 mux identity audit
+
+Pinned BSP import `7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6` contains both
+`include/dt-bindings/pinctrl/mt6833-pinfunc.h` and the driver's
+`drivers/pinctrl/mediatek/pinctrl-mtk-mt6833.h` under kernel_device_modules-6.6.
+`scripts/audit-board-pinmux.py` verifies their preserved source identities,
+checks regenerated board hashes, and compares every legacy pin/mode pair with
+both the binding macro and the actual runtime function name. All 189 entries
+on each board match. Source copies, manifests, full mappings and check output
+are preserved under `evidence/pinctrl-audit/`.
+
+| GPIO | Evergo function | Evergreen function |
+| --- | --- | --- |
+| 23–26 | JTCK/JTMS/JTDI/JTDO_SEL1 | SPI0_CLK/CSB/MO/MI |
+| 88 | GPIO88 | GPIO88; pull setting differs |
+| 103/104 | SCL3/SDA3 | SCP_SCL1/SCP_SDA1 |
+| 111/112 | DAP_SONIC_SWCK/PWM_0 | SCL7/SDA7 |
+
+GPIO65–76 have runtime driver descriptors but no legacy initialization tuples
+in either generated board file. The generator supports GPIO_INIT_NO_COVER;
+preserve these omissions until ownership and boot handoff are established.
+No defaults were added for omitted pins. Mux identity does not establish the
+semantics or safety of the other legacy pin settings, or prove that
+any 6.6 driver consumes gpio_init_default. The existing pinctrl sources alone
+are insufficient for a complete board integration.
