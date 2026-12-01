@@ -81,7 +81,17 @@ focus modules accompany the compact diagnostics artifact. vmlinux is not
 retained by this change. No loading or signature-verification claim follows.
 
 Host output is in `evidence/touch-export-audit/host-checks.log` and
-`elf-parser-checks.log`. ARM64 verification of this patch is pending the next
+`elf-parser-checks.log`. Run 46564420653 passed the five touch checks and the
+synthetic ARM64 capture/archive check, then stopped at the host fixture's
+overly narrow undefined-symbol expectation: GCC on x86 also emits
+_GLOBAL_OFFSET_TABLE_. The parser preserved that symbol correctly. The test
+now compares the entire import inventory with independent nm output and
+still requires the explicit strong and weak fixture imports. The workflow
+also creates/logs the host-check artifact before executing checks. This run
+did not compile the kernel or produce module artifacts; its failure log is
+preserved in `evidence/bsp-diagnostics-46564420653.log`.
+
+ARM64 verification of this patch is pending the corrected follow-up
 run; the 156-name/seven-CRC-conflict counts in MODULE-EXPORTS.md describe run 9.
 No reduction is claimed from host macro fixtures.
 

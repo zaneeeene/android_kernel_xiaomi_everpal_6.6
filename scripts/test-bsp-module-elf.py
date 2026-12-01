@@ -54,8 +54,17 @@ static const struct version versions[] __attribute__((used,section("__versions")
 
     def test_compiler_elf_imports_exports_versions_and_metadata(self):
         report = capture.inspect_elf(self.data)
-        self.assertEqual(report['undefined_symbols'],
-                         {'strong_import': 'global', 'weak_import': 'weak'})
+        result = subprocess.run(['nm', '--undefined-only', '--format=posix',
+                                 str(self.tree / 'fixture.o')], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        expected = {}
+        for line in result.stdout.splitlines():
+            name, kind, *_ = line.split()
+            self.assertIn(kind, ('U', 'w', 'v'))
+            expected[name] = 'weak' if kind in ('w', 'v') else 'global'
+        self.assertEqual(report['undefined_symbols'], expected)
+        self.assertEqual(report['undefined_symbols']['strong_import'], 'global')
+        self.assertEqual(report['undefined_symbols']['weak_import'], 'weak')
         self.assertEqual(report['exported_symbols'], ['driver'])
         self.assertEqual(report['export_crcs'], {'driver': '0xaabbccdd'})
         self.assertIn('driver', report['defined_global_symbols'])

@@ -38,11 +38,11 @@ jobs:
         env:
           TMPDIR: ${{ runner.temp }}
         run: |
-          python3 porting/scripts/test-bsp-platform.py
-          python3 porting/scripts/test-bsp-project-provider.py
-          python3 porting/scripts/test-bsp-touch-exports.py
-          python3 porting/scripts/test-bsp-module-elf.py
           mkdir -p out/mt6833
+          python3 porting/scripts/test-bsp-platform.py 2>&1 | tee out/mt6833/platform-host-check.log
+          python3 porting/scripts/test-bsp-project-provider.py 2>&1 | tee out/mt6833/project-provider-host-check.log
+          python3 porting/scripts/test-bsp-touch-exports.py 2>&1 | tee out/mt6833/touch-export-host-check.log
+          python3 porting/scripts/test-bsp-module-elf.py 2>&1 | tee out/mt6833/module-elf-host-check.log
           python3 porting/scripts/audit-project-provider-policy.py | tee out/mt6833/project-provider-policy-check.log
           cp porting/evidence/project-policy-audit/provider-policy-report.json out/mt6833/project-provider-policy-report.json
           python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
@@ -58,12 +58,13 @@ jobs:
           tar -xzf toolchain/clang.tar.gz -C toolchain
           echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
       - name: Compile published BSP configuration and audit everpal coverage
+        id: bsp-build
         env:
           JOBS: '4'
           BSP_PROJECT_PROVIDER: ${{ inputs.project_provider && '1' || '0' }}
         run: bash porting/scripts/build-bsp.sh kernel out/mt6833
       - name: Inspect actual linked module ELF and preserve unmodified binaries
-        if: always()
+        if: always() && steps.bsp-build.outcome != 'skipped'
         run: |
           python3 porting/scripts/capture-bsp-module-elf.py out/mt6833 --source-tree kernel --archive 2>&1 | tee out/mt6833/module-elf-check.log
       - name: Preserve resolved configuration and compiler failures
@@ -84,7 +85,7 @@ jobs:
             out/mt6833/kernel_device_modules-6.6/modules.order
             out/mt6833/elf-focus/**/*.ko
       - name: Retain Image and unmodified linked modules
-        if: always()
+        if: always() && steps.bsp-build.outcome != 'skipped'
         uses: actions/upload-artifact@v4
         with:
           name: mt6833-linked-elf-${{ github.run_number }}

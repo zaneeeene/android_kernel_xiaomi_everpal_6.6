@@ -5,6 +5,6 @@ test_signature_trailer_is_reported_without_trust_claim (__main__.ModuleElfChecks
 test_truncated_wrong_class_and_big_endian_fail_closed (__main__.ModuleElfChecks.test_truncated_wrong_class_and_big_endian_fail_closed) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.591s
+Ran 5 tests in 1.769s
 
 OK
