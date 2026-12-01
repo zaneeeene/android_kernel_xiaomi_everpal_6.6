@@ -40,6 +40,10 @@ class StagingChecks(unittest.TestCase):
         (misc / 'Makefile').write_text(
             'obj-y += existing/\n'
             'obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/\n')
+        touch = self.seed / 'drivers/input/touchscreen'
+        touch.mkdir(parents=True)
+        (touch / 'Kconfig').write_text('if INPUT_TOUCHSCREEN\n\nendif\n')
+        (touch / 'Makefile').write_text('obj-y += existing-touch/\n')
         (self.seed / 'vendor-source').write_text('preserve this source and its history\n')
         self.git('-C', str(self.seed), 'add', '.')
         self.git('-C', str(self.seed), 'commit', '-qm', 'Existing attributed BSP fixture')
@@ -71,8 +75,11 @@ class StagingChecks(unittest.TestCase):
                          self.parent)
         changed = self.git('-C', str(kernel), 'diff', '--name-only', 'HEAD^', 'HEAD').stdout.splitlines()
         for path in changed:
-            self.assertTrue(path.startswith(('everpal/', 'drivers/input/misc/aw8697-everpal/')) or
-                            path in ('drivers/input/misc/Kconfig', 'drivers/input/misc/Makefile'), path)
+            self.assertTrue(path.startswith(('everpal/', 'drivers/input/misc/aw8697-everpal/',
+                                             'drivers/input/touchscreen/xiaomi-everpal/')) or
+                            path in ('drivers/input/misc/Kconfig', 'drivers/input/misc/Makefile',
+                                     'drivers/input/touchscreen/Kconfig',
+                                     'drivers/input/touchscreen/Makefile'), path)
         self.assertEqual((kernel / 'vendor-source').read_text(),
                          (self.seed / 'vendor-source').read_text())
         for path in (ROOT / 'drivers/aw8697').iterdir():
@@ -88,6 +95,16 @@ class StagingChecks(unittest.TestCase):
         root_makefile = (kernel / 'drivers/input/misc/Makefile').read_text()
         self.assertIn('obj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/', root_makefile)
         self.assertNotIn('obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/', root_makefile)
+        for path in (ROOT / 'drivers/xiaomi-touch').iterdir():
+            if path.is_file():
+                self.assertEqual((kernel / 'drivers/input/touchscreen/xiaomi-everpal' /
+                                  path.name).read_bytes(), path.read_bytes())
+        self.assertIn('source "drivers/input/touchscreen/xiaomi-everpal/Kconfig"',
+                      (kernel / 'drivers/input/touchscreen/Kconfig').read_text())
+        touch_makefile = (kernel / 'drivers/input/touchscreen/Makefile').read_text()
+        self.assertIn('obj-y += existing-touch/', touch_makefile)
+        self.assertIn('obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += xiaomi-everpal/',
+                      touch_makefile)
         # A normal push must be a fast-forward from the pre-existing branch.
         self.git('-C', str(kernel), 'push', 'staging', 'mt6833-bsp')
         tip = self.git('-C', str(kernel), 'rev-parse', 'HEAD').stdout.strip()
@@ -126,6 +143,27 @@ class StagingChecks(unittest.TestCase):
             text = (ROOT / workflow).read_text()
             self.assertIn('CONFIG_EVERPAL_AW8697_HAPTIC=m', text)
             self.assertNotIn('CONFIG_AW8697_HAPTIC=m', text)
+
+    def test_touch_bridge_kbuild_follows_real_tristate_gates(self):
+        work, result = self.assemble('touch-gates')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        touch = work / 'kernel/drivers/input/touchscreen'
+        for selection in ('n', 'm', 'y'):
+            for path, name in ((touch, 'xiaomi-everpal/'),
+                               (touch / 'xiaomi-everpal', 'xiaomi_touch.o')):
+                with self.subTest(selection=selection, path=str(path)):
+                    wrapper = work / 'Makefile'
+                    wrapper.write_text(
+                        f'CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE := {selection}\n'
+                        f'include {path / "Makefile"}\n'
+                        '$(info BUILTIN=$(obj-y))\n$(info MODULES=$(obj-m))\n'
+                        '.PHONY: all\nall:; @:\n')
+                    out = subprocess.run(['make', '--no-print-directory', '-f', str(wrapper)],
+                                         cwd=work, text=True, capture_output=True, check=True)
+                    rows = dict(line.split('=', 1) for line in out.stdout.splitlines()
+                                if line.startswith(('BUILTIN=', 'MODULES=')))
+                    self.assertEqual(name in rows['BUILTIN'].split(), selection == 'y')
+                    self.assertEqual(name in rows['MODULES'].split(), selection == 'm')
 
 
 if __name__ == '__main__':

@@ -22,8 +22,16 @@ with AddressSanitizer/UndefinedBehaviorSanitizer, covering nine actual-source
 ABI/error/lifetime/concurrency scenarios and two original-ioctl failure controls.
 Its six-int userspace ioctl layout and palm-sensor sysfs interface are retained.
 Client lifecycle and class-access source APIs are documented in
-[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md). The first real ARM64 module build is
-pending; this source is not yet integrated into BSP coverage or a board DT.
+[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md). Real ARM64 module run `46691437141`
+passed compilation, modpost and linking at source `4170b464b8a79b5727702d7ce5f32991f9a0f32e`.
+The retained module's four exports and CRCs independently match its symbol
+table. Full BSP integration and board-DT validation remain pending.
+
+An initial stock SPI bounds/transfer-count patch now passes three sanitizer
+checks, including eight transport scenarios and four original-source failure
+controls. It prevents zero/oversize buffer accesses and treats short transfers
+as errors. The complete SPI driver/API/lifecycle port remains open; this patch
+alone is not an integrated touchscreen driver.
 
 ## Completed checks
 

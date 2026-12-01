@@ -99,7 +99,57 @@ passing ACK baseline configuration, exported symbols and Android clang
 r510928. It builds the real ARM64 bridge through compilation, fatal modpost
 and module linking, then retains the unmodified `.ko`, symbols, ELF inspection,
 SHA-256 hash and logs. This is a module validation step; it does not integrate
-the stock SPI controller or DT into the BSP. Its first run is pending.
+the stock SPI controller or DT into the BSP.
+
+The first run, `46691437141`, passed all phases at orchestration revision
+`4170b464b8a79b5727702d7ce5f32991f9a0f32e`. The unmodified ARM64 module is
+226,600 bytes with SHA-256
+`38852b0385b5169e393f423de782b9b4d2817441cff1b65564f3c1c666be1829`.
+Independent local ELF parsing confirms AArch64, the four intended exports and
+their exact Module.symvers CRCs. It records 32 undefined kernel imports and no
+appended signature trailer. Modpost resolves the imports against the pinned
+baseline. BTF generation was skipped because vmlinux was unavailable. Exact
+module bytes, run metadata, compiler, logs, export table, inspection and hashes
+are retained under `evidence/xiaomi-touch-module-link-1/`. No module was loaded.
+
+The tested staging overlay now installs this exact source under
+`drivers/input/touchscreen/xiaomi-everpal/`, adds its native Kconfig/Makefile
+entries and selects the real provider in the diagnostic fragment. Four staging
+checks preserve existing history/source, prove idempotence and remote-error
+rejection, and exercise both Kbuild levels with `y`, `m` and `n`. Full BSP
+validation of that integration is pending.
+
+## Stock SPI transport prerequisite repair
+
+The complete pinned SPI/firmware/manufacturing source and shared headers, plus
+the hardware-info provider dependency, are preserved under
+`evidence/nt36672c-spi-port/`. The manifest records eleven original source
+blobs and their byte sizes. These are source evidence, not an installed driver.
+
+`patches/stock-nt36672c-spi-bounds.patch` is an initial source repair against that
+exact SPI driver. Stock allocates a 64,514-byte transmit buffer and a 2,048-byte
+receive buffer, but its helper accepts unchecked lengths; reads also add a
+dummy byte. Zero length underflows the read-copy count, and oversized reads or
+writes can exceed the allocated buffers. The repair rejects null/zero/oversize
+requests before masking the caller's command or touching driver buffers,
+reserves the dummy byte and rejects a successful SPI status with an incomplete
+actual transfer count. It preserves five-attempt error handling and copies
+receive payload only after a complete transfer.
+
+Three sanitizer-enabled actual-source checks cover preserved allocations/blob
+identities, eight valid/boundary/error/retry/short-transfer scenarios, and four
+original-source failure controls. Reproduce with:
+
+```sh
+EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' \
+TMPDIR=<temporary-directory> python3 scripts/test-nt36672c-spi.py
+```
+
+These fixtures apply the real patch to the exact stock file, compile its actual
+transport functions with the original buffer constants and use guarded mock SPI
+services. They do not validate SPI-controller hardware or global `ts` lifetime
+against concurrent removal. The patch is not yet integrated into a full 6.6 SPI
+driver; procfs, file I/O, display/provider and lifecycle adaptation remain open.
 
 ## Remaining work
 

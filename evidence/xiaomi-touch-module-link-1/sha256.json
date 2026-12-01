@@ -1,0 +1,15 @@
+{
+  "STATUS.txt": "49517910b8d33c1582f75094be379442de22ae6fb74ecf2db9d048f63c21245e",
+  "baseline-run.json": "7f94bf904e0c2c8e26bc06386bc95714256008ba0f351998302e1680b8339bb0",
+  "compiler.txt": "b69d5aca8b8ca3d41cdf45e568e895de139b2f52c739297ec52b4a57d16fefff",
+  "elf-verification.json": "14fb56d6074156688c9460f36045037b2252ad4e6577d3c3c22340c1703b67e7",
+  "orchestration-revision.txt": "7d96e0917bd5378e22a77a4564dbbea7299197d47a7e85fd35b2b6af7d3b2631",
+  "out/drivers/xiaomi-touch-everpal/Module.symvers": "8c5247ec37a931b2581aa8830cf63d7207431b9f429aeb68cb3a67f21494f8b1",
+  "out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko": "38852b0385b5169e393f423de782b9b4d2817441cff1b65564f3c1c666be1829",
+  "run.json": "0353ed009a42e7d3f77271e23efee4b92fc697359e4ec934c125c70f5e203454",
+  "touch-transport-check.log": "2da020d6474c0a21a704619eb506bfe7ceb91badcfbfc7f1e431b50c98781cd0",
+  "xiaomi-touch-host-check.log": "8f837d73e72d0b3a00a5c3540d6e12f99e8d0650a5f2fc2d43629699b1e10cb1",
+  "xiaomi-touch-module-elf.txt": "93db9e8c0f1057b139fd6bcfd6e5a9fba4ece58b7721b49f146d8f49777b69e2",
+  "xiaomi-touch-module.log": "40997b98759535740d557e8121c126590e9b0bba4ebed4a66e5f1040ac9bc8d8",
+  "xiaomi-touch-module.sha256": "b36d2581ebbc00ea1a5c530e6321a07f8a865e1a4a80c5dfbc621317cfcc8ddc"
+}

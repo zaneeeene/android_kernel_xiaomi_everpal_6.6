@@ -152,8 +152,11 @@ uses SPI1/`novatek,NVT-ts-spi`; BSP `NT36672C_I2C` is an I2C/`mediatek,cap_touch
 implementation and is not an accepted replacement. The stock Xiaomi touch
 feature bridge is being ported with real ioctl and palm-sensor callbacks,
 fault handling, reference-counted open-file lifetime and callback unregister.
-Its host checks pass with sanitizers; real ARM64 validation and integration of
-the complete SPI client, firmware, panel hooks and board DT remain open. See
+Its host checks pass with sanitizers; run `46691437141` also passes real ARM64
+compilation, modpost and linking of the bridge. BSP integration and the complete
+SPI client, firmware, panel hooks and board DT remain open. An initial stock
+SPI transfer-bound/count repair passes sanitizer checks and original-source
+controls, but is not yet integrated into a complete 6.6 controller port. See
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
 ## POWER-001: charging, fuel gauge and battery authentication

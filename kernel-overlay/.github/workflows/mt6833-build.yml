@@ -43,12 +43,20 @@ jobs:
           python3 porting/scripts/test-bsp-project-provider.py 2>&1 | tee out/mt6833/project-provider-host-check.log
           python3 porting/scripts/test-bsp-touch-exports.py 2>&1 | tee out/mt6833/touch-export-host-check.log
           python3 porting/scripts/test-bsp-module-elf.py 2>&1 | tee out/mt6833/module-elf-host-check.log
+          python3 porting/scripts/test-bsp-module-source.py 2>&1 | tee out/mt6833/module-source-host-check.log
+          python3 porting/scripts/test-bsp-module-evidence.py 2>&1 | tee out/mt6833/module-evidence-host-check.log
           python3 porting/scripts/test-bsp-display-safety.py 2>&1 | tee out/mt6833/display-safety-host-check.log
           python3 porting/scripts/test-bsp-ccu-lifetime.py 2>&1 | tee out/mt6833/ccu-lifetime-host-check.log
           python3 porting/scripts/audit-project-provider-policy.py | tee out/mt6833/project-provider-policy-check.log
           cp porting/evidence/project-policy-audit/provider-policy-report.json out/mt6833/project-provider-policy-report.json
           python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
           cmp porting/evidence/bsp-platform-audit/sensor-enum-comparison.json sensor-enum-comparison.json
+          python3 porting/scripts/test-bsp-staging.py 2>&1 | tee out/mt6833/staging-host-check.log
+          python3 porting/scripts/test-bsp-touch-transport.py 2>&1 | tee out/mt6833/touch-transport-host-check.log
+          EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' python3 porting/scripts/test-xiaomi-touch.py 2>&1 | tee out/mt6833/xiaomi-touch-host-check.log
+          EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' python3 porting/scripts/test-nt36672c-spi.py 2>&1 | tee out/mt6833/nt36672c-spi-host-check.log
+      - name: Verify pinned module-loader sources
+        run: python3 porting/scripts/verify-bsp-module-source.py kernel out/mt6833/source-verification.json
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -69,6 +77,9 @@ jobs:
         if: always() && steps.bsp-build.outcome != 'skipped'
         run: |
           python3 porting/scripts/capture-bsp-module-elf.py out/mt6833 --source-tree kernel --archive 2>&1 | tee out/mt6833/module-elf-check.log
+      - name: Audit linked module ownership and preserve warning inventory
+        if: always() && steps.bsp-build.outcome != 'skipped'
+        run: python3 porting/scripts/audit-bsp-module-evidence.py out/mt6833 --write-reports 2>&1 | tee out/mt6833/module-evidence-audit.log
       - name: Preserve resolved configuration and compiler failures
         if: always()
         uses: actions/upload-artifact@v4

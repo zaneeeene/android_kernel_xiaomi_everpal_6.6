@@ -39,5 +39,7 @@ EOF
 
 bash "$root/scripts/integrate-bsp-overlay.sh" "$kernel"
 git -C "$kernel" add everpal drivers/input/misc/aw8697-everpal \
-    drivers/input/misc/Kconfig drivers/input/misc/Makefile
+  drivers/input/misc/Kconfig drivers/input/misc/Makefile \
+  drivers/input/touchscreen/xiaomi-everpal \
+  drivers/input/touchscreen/Kconfig drivers/input/touchscreen/Makefile
 git -C "$kernel" commit -m 'everpal: record MT6833 BSP provenance and unresolved bring-up work'
