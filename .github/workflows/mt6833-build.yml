@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: 2eaa64bd78ca9b7626b7210d18c378343b123e19
+           ref: 7e5b4df
           path: porting
           persist-credentials: false
       - name: Check pinned platform corrections
