@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: 737cc066412b7051a70aee582584cbf3080883b5
+          ref: 82d919de530a4a56824bbf2fcc5267076587e03f
           path: porting
           persist-credentials: false
       - name: Assemble attributed BSP history (runner only)
@@ -54,7 +54,7 @@ jobs:
             git -C kernel fetch --filter=blob:none --depth=2 staging refs/heads/mt6833-bsp
             remote_tip=$(git -C kernel rev-parse FETCH_HEAD)
             if git -C kernel merge-base --is-ancestor mt6833-bsp "$remote_tip"; then
-              git -C kernel reset --hard "$remote_tip"
+              git -C kernel merge --ff-only "$remote_tip"
             elif git -C kernel merge-base --is-ancestor "$remote_tip" mt6833-bsp; then
               :
             else
