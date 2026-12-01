@@ -34,13 +34,18 @@
   "oppo_kernel_provenance": {
     "url": "https://github.com/oppo-source/android_kernel_oppo_mt6833.git",
     "branch": "oppo/mt6833_v_15.0.0",
-    "status": "revision resolved independently; full subtree equivalence audit pending",
+    "status": "kernel content and modes audited against Santi BSP import; original tools entries match, tools/bazel added; see docs/PROVENANCE.md",
     "revision": "90ec041f3559aa0900f08d54e01d871392bb2f18",
     "tree": "96357121f75bf99b50798ff86ede163f96c1c2fd"
   },
+  "dct_reference": {
+    "url": "https://github.com/Mashopy/android_tools_dct.git",
+    "revision": "a2d4ad51dcac2fa5ed64b64c00a4ff15efbb7b14",
+    "status": "verified source/config subset reproduces published stock evergo cust.dtsi exactly except banner timestamp; legacy evidence only; see docs/BOARD.md"
+  },
   "oppo_modules_provenance": {
     "url": "https://github.com/oppo-source/android_kernel_modules_oppo_mt6833.git",
-    "status": "revision resolved independently; full subtree equivalence audit pending",
+    "status": "MediaTek device modules and 23 resolved vendor module targets match Santi BSP import; OPPO build-support differences documented in docs/PROVENANCE.md",
     "revision": "fd665efc22338844f8331b71eb3c775f563029f9",
     "tree": "437551bf0fd802011a4760cb0d53960cad5dd35a"
   }

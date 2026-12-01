@@ -11,6 +11,97 @@ identified from stock configuration and device tree, then checked after
 olddefconfig. Keep failing compiler diagnostics; do not disable failing drivers
 to make a green build. Build all selected modules, GPU and connectivity stacks,
 and verify symbol dependencies and signatures before packaging.
+The unchanged generic ACK Image/modules and the adapted AW8697 full module
+link have passed; the latter used CONFIG_CFI_CLANG=y. BSP run 46518787870 passed
+configuration and the kernel Image/core-module phase after audited link repairs,
+then failed required-everpal coverage and device-module compilation. Header
+paths, malformed camera build rules and missing sensor identifiers are tracked
+in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
+[PROVENANCE.md](PROVENANCE.md). These earlier runs did not complete the selected
+BSP device-module links. Run 46531919152 cleared the camera/Nanohub compilation failures and
+reached device-module modpost. Run 46536694329 cleared the GPIO unload-section
+mismatch and exposed 20 unresolved references across six symbols: four OPPO
+project-info functions and two SIA audio helpers. Run 46544992849 compiles the
+newly reachable SIA sources and composite objects and clears both audio-symbol
+errors; modpost still fails on 18 references to the four project-info functions.
+An opt-in build mode selects the genuine newer boot/oplus_projectinfo MTK
+provider and its serial-number/build-variant parser dependencies. Actual-source
+host checks pass. Run 46550901160 passed kernel/core compilation and all 666
+selected device-module links, clearing the 18 project-info unresolved references.
+Its overall result remains failure: required-everpal coverage has the same ten
+mismatches. Evidence is preserved under `evidence/bsp-diagnostics-8/` and in the
+adjacent Actions log; complete device-module binaries/symbol tables were not
+retained by that artifact. This diagnostic pass does not establish an everpal
+hardware build, module loading or boot. The genuine project provider depends
+on OPPO CDT/DT properties; its charging-policy use must
+be mapped to everpal with source evidence. Do not replace those dependencies
+with constant project IDs.
+The actual-source policy audit in [PROJECT-POLICY.md](PROJECT-POLICY.md)
+reproduces unsigned PCB/engineering error returns for missing OPPO data,
+is_project(0) matching unknown project state, optional-feature carry-over and
+repeated initialization after required-property failures. Provider OF-node
+release, concurrency and procfs lifetime remain unresolved.
+The successful diagnostic device build also retains 211 compiler warning lines,
+including seven missing-format-argument and thirteen excessive-stack-frame
+diagnostics. The core build log has 37 Kconfig warning lines. The full inventory
+is `evidence/bsp-diagnostics-8/build-warnings.json`; review and fix substantive
+source defects without suppressing their diagnostics.
+
+Staged display corrections address all seven run-9 missing-format-argument
+sites and an unbraced guard that unconditionally rejects valid auto-mode
+commands. Five actual-source host checks pass, including failing original-source
+controls. A separate CCU correction releases parsed node references on both
+lookup outcomes; three host checks pass, preserving the returned device
+reference. Full ARM64 validation remains pending. Other warnings, display
+runtime behavior and CCU consumer/device lifetime remain open. See
+[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).
+
+## MODULE-001: export ownership and loadable module set
+
+Follow-up run 46556786530 again passes kernel/core compilation and all 666
+selected device-module links, with the same ten fatal coverage mismatches.
+Its inspected artifact now preserves the separate device symbol/build-order
+tables and host policy-audit results in `evidence/bsp-diagnostics-9/`.
+The 4,741 device export records contain 156 multiply exported names across
+69 conflicting module pairs, including seven names with different CRCs.
+There is no root/core versus device export-name overlap. The pinned external
+modpost rules can permit distinct non-vmlinux owners, but the runtime loader
+rejects a duplicate export already present in another module. These modules
+have not been validated as a loadable set. [MODULE-EXPORTS.md](MODULE-EXPORTS.md)
+records all owners, CRCs, verified source checks and reproducible strict audit.
+
+A staged source patch gives the legacy GT9896S driver's thirteen exports their
+own names through its shared header, preserving both implementations and the
+current driver's names. Host checks pass; the next ARM64/actual-ELF check is
+pending. External legacy consumers must rebuild against the matching header.
+The separate GT9886/common-TUI collision exposes missing unregister/lifetime
+and error-propagation contracts and remains unfixed. See
+[TOUCH-EXPORTS.md](TOUCH-EXPORTS.md). Run-9 counts above remain historical.
+
+The normal/MSSV CCU modules claim identical OF compatibles; the existing MSSV
+IPC-send body returns success without transport and is not accepted as working
+everpal functionality. LPM v1/v2 register different callback layouts under
+the same export name, and the legacy MT6833 Kconfig dependency does not match
+its build gate. These require source/ELF consumer and real Kconfig review;
+neither CRC matching nor renaming alone resolves the ownership contracts.
+[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) preserves the pinned source findings.
+
+Establish actual board requirements, preserve every required function and
+resolve shared/global export ownership and ABI differences in real sources.
+Prove any platform-alternative packaging decisions from hardware/source evidence;
+do not discard required drivers, substitute stubs or suppress diagnostics.
+Retain module ELF/dependency/signature evidence and validate actual loading
+before packaging. modules.order records build order, not a verified device
+load sequence. Run 46564880244 reached Image/core-module and all 666
+device-module links, but its ELF collector assumed external modules were under
+`O=out`; the corrected collector now accepts exact source-checkout paths from
+modules.order and copies bytes unchanged before auditing. Required coverage and
+all runtime/load blockers remain open. Run 12 included the additional
+display/CCU safety patches and reached all device links, but its collector
+rejected one legitimate internal `./` path before ELF inspection. Neither
+coverage nor hardware validation is inferred from that build.
+Run 13 is queued with the corrected collector; neither coverage nor hardware
+validation is inferred from that diagnostic build.
 
 ## BOARD-001: board device trees
 
@@ -19,6 +110,21 @@ i2c3. Preserve both variants. Stock references <evergreen/cust.dtsi>, but the
 published R source tree has no such file: establish the intended equivalent
 from the newer listed Xiaomi trees and compare DWS pin definitions. The stock
 overlay syntax and 4.14 phandles cannot simply be appended to a 6.6 DTB.
+The stock evergreen DWS source has been found under `dws/mt6853`; its 24
+setting differences from evergo are recorded in [BOARD.md](BOARD.md). A pinned
+reference generator reproduces published evergo/cust.dtsi exactly except its
+timestamp comment, and both board includes have now been regenerated as legacy
+evidence. The 6.6 binding conversion, DT compilation and hardware verification
+still need to be resolved; these generated files are not integrated into 6.6.
+The mux audit matches all 189 legacy entries per board against 6.6 binding and
+runtime function names, but does not validate bias, direction, output levels,
+ownership or boot sequencing. Omitted GPIO65–76 have no new defaults assigned.
+An actual-source generic parser/MTK setter check demonstrates that a mechanical
+input-enable plus input-schmitt-disable conversion sets output direction for
+nine input-designated entries per board (GPIO42, 95/96, 162/163, 188–191).
+The generic parser's property order makes DTS text reordering ineffective.
+Resolve independent direction/Schmitt behavior and identify the legacy tuple
+consumer and boot handoff before integrating converted states.
 Audit reserved memory, TEE/ATF ABI, clocks, pinctrl, regulators, UFS, DTBO symbols,
 and bootloader-provided properties before first boot.
 
@@ -39,6 +145,10 @@ the board's battery profiles. Port Maxim DS28E16 and Xiaomi one-wire handling.
 Camellia's QC2-only policy and 100k NTC values are not everpal evidence.
 Validate cold/hot rejection, high-temperature reduction, power-off charging,
 unplug, recharge, capacity and suspend on real hardware.
+Pinned stock sources and GNU make controls show that CHARGER_SC8551 also
+selects pd_policy_manager.o, which discovers either SC8551 or LN8000 supplies.
+Preserve both required pump drivers, their supply-name ABI and the shared stock
+PD/JEITA policy during the 6.6 port; an OPPO provider link does not implement it.
 
 ## CAMERA-001: sensors, calibration and legacy vendor ABI
 
@@ -52,8 +162,10 @@ layouts, compat ioctl and buffer-lifetime rules required by stock camera HALs.
 Camellia HEAD unconditionally builds drivers/misc/camellia_stubs. It exports
 constant project/PCB identification, success-returning device registration,
 ENODEV camera PMIC helpers and empty camera charging-state callbacks. The
-evidence copy is not integrated into this kernel. Trace each caller, preserve
-real board behavior, and resolve cross-module dependencies. An unrelated OPPO
+evidence copy is not integrated into the current staging branch. The audited
+AW8697 source is now wired into the next disposable BSP import, but it does not
+make the board port complete. Trace each caller, preserve real board behavior,
+and resolve cross-module dependencies. An unrelated OPPO
 PMIC path may only be excluded after board evidence proves it is absent;
 required everpal functions need real implementations. Audit other vendor
 placeholders too; identifying this module is not an exhaustive stub audit.
@@ -65,6 +177,19 @@ verify routing, calls, capture, headset, FM and offload. Port AW8697 haptics,
 including firmware, calibration, interrupts and all expected userspace controls.
 Verify Goodix/FPC fingerprint variant detection and trusted-world interaction.
 
+AW8697 source/API work and compiler evidence are tracked in [AW8697.md](AW8697.md).
+The first object CI run was falsely green because a pipeline hid compiler
+errors; it must not be counted as a successful compile. Stock misc ioctl
+commands are unimplemented, and firmware/open-file/timer/work lifetime and
+ringbuffer concurrency remain release blockers. Acquire/release publication and
+local occupancy calculations now pass serial and single-producer/single-consumer
+pthread checks, including blocked-writer wakeups and 4 MiB of patterned transfer.
+Run 46552269407 passed host suites, Android compilation, modpost and module
+linking for that follow-up; multiwriter/reset/remove
+serialization and a cancellation-completion handshake are still absent.
+Do not load this driver on
+hardware until those paths have been corrected and verified.
+
 ## RUNTIME-001: remaining shared platform coverage
 
 Validate CPU/GPU DVFS, thermal protection, modem/VoLTE, connac1x Wi-Fi/BT/GPS/FM,
@@ -72,6 +197,11 @@ SCP sensors, UFS/RPMB, encryption, USB, NFC/eSE, IR, video codecs, DRM/Widevine,
 SELinux enforcing, suspend/resume, wake sources and long-term stability on
 stock and each target port ROM. 4.14 vendor modules are not ABI-compatible
 with 6.6; rebuild from source and establish correct early loading order.
+The pinned BSP and stock sensor headers also differ in OIS, secondary gyro,
+elliptic-fusion and sensor limits; the BSP lacks stock's secondary SAR type.
+The Nanohub compile-guard correction preserves optional feature definitions but
+does not establish SCP/HAL event ABI compatibility. See [BSP-BUILD.md](BSP-BUILD.md)
+and its reproducible comparison before enabling runtime sensor testing.
 
 ## RELEASE-001
 
