@@ -155,10 +155,18 @@ fault handling, reference-counted open-file lifetime and callback unregister.
 Its host checks pass with sanitizers; run `46691437141` also passes real ARM64
 compilation, modpost and linking of the bridge. Its exact source is now
 integrated at staging `90d36c202436b76a981af879832a8bf0f5e51291`; full BSP run
-`46695355098` is active with fatal coverage and all existing ELF checks retained.
+`46695355098` passed Image/core and all 664 device-module builds. ELF capture
+checked 785 modules, while nine required-everpal coverage mismatches remain
+fatal and module ownership/loading blockers are unchanged.
 The complete SPI client, firmware, panel hooks and board DT remain open. An initial stock
 SPI transfer-bound/count repair passes sanitizer checks and original-source
-controls, but is not yet integrated into a complete 6.6 controller port. See
+controls, but is not yet integrated into a complete 6.6 controller port. The
+continuation sources under `drivers/nt36672c/` now include that correction,
+proc_ops conversion and bounded diagnostic output with actual append offsets.
+Four ASan/UBSan host tests pass, including original-source failure controls;
+full ARM64 support-object compilation and combined module linking remain open.
+Proc removal/global-state lifetime and concurrent manufacturing access still
+need repair before integration or loading. See
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
 ## POWER-001: charging, fuel gauge and battery authentication

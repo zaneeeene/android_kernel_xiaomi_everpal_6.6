@@ -27,9 +27,14 @@ passed compilation, modpost and linking at source `4170b464b8a79b5727702d7ce5f32
 The retained module's four exports and CRCs independently match its symbol
 table. Import run `46694658011` published the byte-identical provider into
 `mt6833-bsp` at `90d36c202436b76a981af879832a8bf0f5e51291`, preserving the
-prior staging parent. Provider-enabled full BSP run `46695355098` is active
-with orchestration `4ce1489957800c462e96138777ff803a8447e438`; its outcome and
-resolved coverage are pending. Board-DT, module-loading and hardware validation
+prior staging parent. Provider-enabled full BSP run `46695355098` completed
+with orchestration `4ce1489957800c462e96138777ff803a8447e438`. Image/core modules
+and all 664 device modules passed compilation/linking. The bridge clears its
+coverage mismatch; nine required-everpal mismatches remain fatal. ELF capture
+checked 785 modules with matching export/CRC records. There are still 143
+multiply owned export names, three differing CRCs, 152 ambiguous imports and no
+signature trailers. Evidence is retained in `evidence/bsp-diagnostics-27/`.
+Board-DT, module-loading and hardware validation
 remain open. Publication and independent source read-back are recorded in
 `evidence/xiaomi-touch-bsp-staging.json`.
 
@@ -38,6 +43,19 @@ checks, including eight transport scenarios and four original-source failure
 controls. It prevents zero/oversize buffer accesses and treats short transfers
 as errors. The complete SPI driver/API/lifecycle port remains open; this patch
 alone is not an integrated touchscreen driver.
+
+Continuation source under `drivers/nt36672c/` now contains the complete pinned
+SPI/firmware/manufacturing source and unchanged hardware-limit headers. Fifteen
+proc callback tables use 6.6 proc_ops without changing callbacks, endpoints or
+modes. Diagnostic writes use kernel_write with partial-write/error handling.
+CSV formatting supports full signed readings with bounded row storage and
+actual append offsets; the legacy 16 KiB overflow and seven-byte field overlap
+are removed. Four host tests pass with ASan/UBSan, covering 16 CSV scenarios
+across zero/three touch keys, three enabled-dump scenarios, endpoint preservation
+and three original-source failure controls. The optional firmware dump remains
+disabled by default. Real ARM64 support-object compilation is pending. Main
+controller/provider/display lifecycle, combined module link and BSP integration
+remain open; see [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
 The current device reports `evergreen`, `mt6833`, `arm64-v8a` and kernel
 `4.14.357-Aqua` through read-only properties/uname. This is a running baseline,

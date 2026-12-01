@@ -127,8 +127,14 @@ points and the existing unresolved-work metadata. No vendor implementation or
 previous source history was replaced. Publication/source receipts are in
 `evidence/xiaomi-touch-bsp-staging.json` and the adjacent import/workflow reports.
 Provider-enabled full BSP run `46695355098` uses orchestration
-`4ce1489957800c462e96138777ff803a8447e438`; its compilation, ELF and coverage
-results are pending. The required coverage gate remains fatal.
+`4ce1489957800c462e96138777ff803a8447e438`. Image/core modules and all 664 device
+modules passed compilation/linking, including the bridge. The fatal coverage
+gate now reports nine mismatches instead of ten. ELF capture checked 785
+modules and found no export/CRC table mismatch; the separate ownership audit
+still reports 143 multiply owned names, three differing CRCs and 152 ambiguous
+imports. No signature trailer or validated load set exists. Compact evidence,
+including the resolved config, phase results, logs and source verification,
+is retained under `evidence/bsp-diagnostics-27/`.
 
 ## Stock SPI transport prerequisite repair
 
@@ -161,6 +167,49 @@ transport functions with the original buffer constants and use guarded mock SPI
 services. They do not validate SPI-controller hardware or global `ts` lifetime
 against concurrent removal. The patch is not yet integrated into a full 6.6 SPI
 driver; procfs, file I/O, display/provider and lifecycle adaptation remain open.
+
+## 6.6 diagnostic API continuation
+
+`drivers/nt36672c/` preserves the complete stock driver and its three shared
+headers as the working SPI port. It incorporates the transfer correction above
+and converts all fifteen proc callback tables to proc_ops while preserving
+every callback, endpoint definition and mode. The shared memory-map and
+manufacturing-limit headers remain byte-identical to stock.
+
+The manufacturing CSV writer uses kernel_write and a row-sized allocation.
+It retains minimum-width-five decimal fields, comma/space separators, CRLF rows
+and the stock key row when configured. Values wider than five characters no
+longer overlap adjacent readings. All callers pass advancing loff_t offsets,
+so pen/noise tables append after actual bytes instead of assuming seven-byte
+fields. Partial writes complete in a loop; zero-progress and negative writes,
+allocation/open and close errors fail explicitly. A new file truncates prior
+contents, and a failed write may leave a partial diagnostic file.
+
+The optional firmware dump uses the same write loop and checks page selection,
+SPI reads, pathname length and the receive-buffer limit including dummy bytes.
+The erroneous sizeof(pointer) capacity check is replaced with the real buffer
+constant. Its disabled stock default is retained; host tests exercise its body.
+Legacy gettimeofday/set_fs calls are removed. CSV filename timestamps retain
+wall-clock microseconds through ktime_get_real_ns. Both manufacturing-criteria
+snprintf calls now use the actual 32-byte destination size.
+
+Reproduce the four host tests:
+
+```sh
+EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' \
+TMPDIR=<temporary-directory> python3 scripts/test-nt36672c-io.py
+```
+
+They compile actual diagnostic functions with host-only service fixtures and
+cover 16 CSV scenarios across zero/three touch keys, three dump scenarios and
+all preserved proc definitions. Controls confirm ordinary stock CSV output and
+reproduce signed-value corruption, large-matrix overflow and partial-write
+loss in the original source. These mocks are not kernel implementations.
+The Xiaomi bridge workflow additionally compiles all three complete support
+translation units with the pinned ACK config/Android clang; its result is
+pending. Main-controller compilation, combined-module modpost/link and BSP
+integration are still open. Proc callback conversion alone does not solve
+removal/global-buffer lifetime or concurrent manufacturing requests.
 
 ## Remaining work
 

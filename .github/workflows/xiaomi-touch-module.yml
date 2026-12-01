@@ -1,4 +1,4 @@
-name: Xiaomi touch bridge module link
+name: Xiaomi touch bridge and NT36672C support objects
 on:
   workflow_dispatch:
     inputs:
@@ -28,6 +28,11 @@ jobs:
         env:
           TMPDIR: ${{ runner.temp }}
         run: python3 scripts/test-bsp-touch-transport.py 2>&1 | tee touch-transport-check.log
+      - name: Check NT36672C diagnostic file paths with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-io.py 2>&1 | tee nt36672c-io-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,6 +94,18 @@ jobs:
           sha256sum "$module" > xiaomi-touch-module.sha256
           git rev-parse HEAD > orchestration-revision.txt
           echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, module signatures, loading and hardware validation remain unverified.' > STATUS.txt
+      - name: Compile real NT36672C firmware, procfs and manufacturing objects
+        run: |
+          cp -a drivers/nt36672c kernel/drivers/nt36672c-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/nt36672c-everpal nt36xxx_fw_update.o nt36xxx_ext_proc.o nt36xxx_mp_ctrlram.o 2>&1 | tee nt36672c-objects.log
+          for object in nt36xxx_fw_update nt36xxx_ext_proc nt36xxx_mp_ctrlram; do
+            path="out/drivers/nt36672c-everpal/$object.o"
+            test -s "$path"
+            llvm-readelf --wide --file-header --symbols "$path" > "$object-elf.txt"
+            grep -q 'AArch64' "$object-elf.txt"
+            sha256sum "$path" >> nt36672c-objects.sha256
+          done
+          echo 'NT36672C: SUPPORT OBJECT COMPILATION ONLY. Main controller, combined-module modpost/link, provider/display lifecycle, DT and runtime remain unverified.' >> STATUS.txt
       - name: Save module and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,6 +114,10 @@ jobs:
           path: |
             xiaomi-touch-host-check.log
             touch-transport-check.log
+            nt36672c-io-host-check.log
+            nt36672c-objects.log
+            nt36672c-objects.sha256
+            nt36xxx*-elf.txt
             xiaomi-touch-module.log
             xiaomi-touch-module-elf.txt
             xiaomi-touch-module.sha256
@@ -106,3 +127,4 @@ jobs:
             STATUS.txt
             out/drivers/xiaomi-touch-everpal/Module.symvers
             out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko
+            out/drivers/nt36672c-everpal/*.o
