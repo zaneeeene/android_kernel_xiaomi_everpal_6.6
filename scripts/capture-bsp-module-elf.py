@@ -196,12 +196,16 @@ def capture(out, source_tree=None, archive=False):
     focus_providers = {row['provider'] for name in focus_names for row in owners.get(name, [])}
     order = (out / DEVICE / 'modules.order').read_text().splitlines()
     require(order and len(order) == len(set(order)), 'Missing or duplicate device build order')
-    require(all(name.startswith(DEVICE + '/') and name.endswith('.o') for name in order),
+    require(all(name.startswith(DEVICE + '/') and name.endswith('.o') and
+                not Path(name).is_absolute() and '..' not in Path(name).parts and
+                Path(name).as_posix() == name for name in order),
             'Unexpected device build-order path')
     expected = {name[:-2] + '.ko' for name in order}
     core_order = (out / 'modules.order').read_text().splitlines()
     require(len(core_order) == len(set(core_order)) and all(
-        name.endswith('.o') and not name.startswith(DEVICE + '/') for name in core_order),
+        name.endswith('.o') and not Path(name).is_absolute() and
+        '..' not in Path(name).parts and Path(name).as_posix() == name and
+        not name.startswith(DEVICE + '/') for name in core_order),
         'Unexpected or duplicate core build-order path')
     expected_core = {name[:-2] + '.ko' for name in core_order}
     paths = sorted(out.rglob('*.ko'))
@@ -223,7 +227,12 @@ def capture(out, source_tree=None, archive=False):
             require(resolved.is_relative_to(source_tree),
                     'Linked source-tree module escapes checkout: ' + relative)
             target = out / relative
+            require(target.resolve(strict=False).is_relative_to(out),
+                    'Evidence module path escapes output tree: ' + relative)
             target.parent.mkdir(parents=True, exist_ok=True)
+            require(target.parent.resolve(strict=True).is_relative_to(out) and
+                    not target.is_symlink(),
+                    'Evidence module path escapes output tree: ' + relative)
             shutil.copyfile(source_module, target)
             paths.append(target)
             origins[relative] = 'source_tree_copy'
