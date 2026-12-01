@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: 1d94527e5acb946886a98054a5f18ba107104a3e
+          ref: a6d8c279d7abfb45524f668b03a4ebf6ddefb105
           path: porting
           persist-credentials: false
       - name: Check safe staging integration
