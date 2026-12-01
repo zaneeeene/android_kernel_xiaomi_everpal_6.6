@@ -118,6 +118,11 @@ not the complete linked module binaries or device-module symbol table.
 Real project-info policy and Xiaomi boot-argument mapping remain open; no OPPO
 project constants or DT values were invented. [BSP-BUILD.md](BSP-BUILD.md)
 records the selection and limitations. No completion watcher remains for this run.
+An actual-source policy audit now reproduces missing-node/property fallbacks,
+unsigned error values and optional-feature carry-over in thirteen host scenarios.
+Three stock charger Makefile controls also confirm that SC8551 selects the PD
+policy manager used for LN8000 fallback. [PROJECT-POLICY.md](PROJECT-POLICY.md)
+records the evidence and the still-unmapped everpal identity/charging contract.
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 

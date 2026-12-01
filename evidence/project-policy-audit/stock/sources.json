@@ -1,0 +1,26 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "files": [
+    {
+      "path": "drivers/power/supply/mediatek/charger/Kconfig",
+      "blob": "63f85f3f9c323cd2e03b516a9a4953771e6cfb75"
+    },
+    {
+      "path": "drivers/power/supply/mediatek/charger/Makefile",
+      "blob": "bbdc6b55fbb7dbf7dad0669a6128c218b4abe131"
+    },
+    {
+      "path": "drivers/power/supply/mediatek/charger/mtk_charger.c",
+      "blob": "13edbbd97e63ff1ca9310725903dc2164947357c"
+    },
+    {
+      "path": "drivers/power/supply/mediatek/charger/pd_policy_manager.c",
+      "blob": "81a8755d8e4c331a394231889af28daf0259082b"
+    },
+    {
+      "path": "drivers/power/supply/mediatek/charger/mtk_charger_intf.h",
+      "blob": "7bab2c0fcf7b859aab8373425426dc09a01783e9"
+    }
+  ]
+}

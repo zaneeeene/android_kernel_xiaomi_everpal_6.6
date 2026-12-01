@@ -40,6 +40,9 @@ jobs:
         run: |
           python3 porting/scripts/test-bsp-platform.py
           python3 porting/scripts/test-bsp-project-provider.py
+          mkdir -p out/mt6833
+          python3 porting/scripts/audit-project-provider-policy.py | tee out/mt6833/project-provider-policy-check.log
+          cp porting/evidence/project-policy-audit/provider-policy-report.json out/mt6833/project-provider-policy-report.json
           python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
           cmp porting/evidence/bsp-platform-audit/sensor-enum-comparison.json sensor-enum-comparison.json
       - name: Install dependencies
@@ -71,3 +74,5 @@ jobs:
             out/mt6833/*.patch
             out/mt6833/Module.symvers
             out/mt6833/modules.order
+            out/mt6833/kernel_device_modules-6.6/Module.symvers
+            out/mt6833/kernel_device_modules-6.6/modules.order

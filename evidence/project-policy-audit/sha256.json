@@ -1,0 +1,14 @@
+{
+  "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/DIO8018.c": "0738cae808cf73598aee723ee11e9fc93c8b4da00b708eb8358c9f3e20416a36",
+  "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/fan53870.c": "a5d16ffc6ea3ed587101ce53801dbb1d91c1f05904515fe37ae868ca263fed70",
+  "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/wl2868c.c": "b8fdd00d9cf6d001f12ad36b80d085586d6a8e6a93eb3721154e252ede0e5bef",
+  "provider-policy-check.log": "37e25fed208ae873bb8271b90dabf664f1763e1bdf02fe97f6c72989a1f6c2ff",
+  "provider-policy-report.json": "985abbf23cb20f042f2c6792c5f12971cbf52bfba0829d95d57ac468bdd9589d",
+  "sources.json": "dffc9147a6f1020167de767c963ffea2c395628012d9fd23bee41a46fa68233c",
+  "stock/drivers/power/supply/mediatek/charger/Kconfig": "2cdba7fc3f63b1ffdb91a7684e93ad1999dc74b3245de6c57e720eecb618b7a3",
+  "stock/drivers/power/supply/mediatek/charger/Makefile": "b6ce3622a54c64e240b69833bec0d54237c2e4752cdd297049510f52376471a5",
+  "stock/drivers/power/supply/mediatek/charger/mtk_charger.c": "68384540bd99ed0b48a60dcf648ec46bb9b8b9f6cc10a8fbac7722a173c421b2",
+  "stock/drivers/power/supply/mediatek/charger/mtk_charger_intf.h": "be794caf5a38eebfa823c345004041a10bc6748dc947e8a97c4628e900edbc80",
+  "stock/drivers/power/supply/mediatek/charger/pd_policy_manager.c": "7b46130a9b5580b7e6fcb375ab4157c8740fd78691a668c2b903721286e65e70",
+  "stock/sources.json": "c1ca6b445d161439d1cddeb4b527ea6ba25c37e68461413c788c96435faff07c"
+}

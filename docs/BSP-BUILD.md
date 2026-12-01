@@ -245,6 +245,13 @@ The 666 count comes from distinct completed LD [M] .ko records in the preserved
 device build log, not from that core modules.order. No watcher remains active
 for this completed run.
 
+The next workflow revision also retains the separate
+kernel_device_modules-6.6/Module.symvers and modules.order, plus the host
+policy-audit log/report. This artifact correction does not change driver
+selection, provider source, fatal coverage or build-phase checks. Collection
+of those extra files requires a subsequent runner build; run 46550901160
+cannot retroactively supply files its artifact omitted.
+
 The newer provider still reads OPPO OCDT properties from an oplus_project node.
 Its module-parameter parsers do not establish Xiaomi boot-argument mapping.
 Charging/thermal policy, missing-node behavior, initialization ordering,
@@ -253,6 +260,14 @@ everpal packaging or loading. Preserved boot sources and blob identities are in
 `evidence/bsp-modpost-audit/`. The boot/Kconfig entry is a symlink; its evidence
 file stores the exact link blob, because the GitHub Contents endpoint returns
 dereferenced text while retaining the symlink's SHA.
+
+[PROJECT-POLICY.md](PROJECT-POLICY.md) records the subsequent actual-source
+fault-injection audit. Missing OPPO data yields project zero and unsigned PCB/
+engineering errors; eight required properties block publication, while a
+missing optional feature can repeat the previous feature byte. Thirteen host
+scenarios reproduce those existing behaviors. Three stock Kbuild controls and
+pinned charger sources establish the SC8551/LN8000 shared-policy selection
+contract. None supplies an everpal-to-OPPO identity mapping or runtime approval.
 
 ## Open integration blockers
 

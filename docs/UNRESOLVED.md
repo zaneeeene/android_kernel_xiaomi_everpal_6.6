@@ -36,6 +36,11 @@ hardware build, module loading or boot. The genuine project provider depends
 on OPPO CDT/DT properties; its charging-policy use must
 be mapped to everpal with source evidence. Do not replace those dependencies
 with constant project IDs.
+The actual-source policy audit in [PROJECT-POLICY.md](PROJECT-POLICY.md)
+reproduces unsigned PCB/engineering error returns for missing OPPO data,
+is_project(0) matching unknown project state, optional-feature carry-over and
+repeated initialization after required-property failures. Provider OF-node
+release, concurrency and procfs lifetime remain unresolved.
 
 ## BOARD-001: board device trees
 
@@ -79,6 +84,10 @@ the board's battery profiles. Port Maxim DS28E16 and Xiaomi one-wire handling.
 Camellia's QC2-only policy and 100k NTC values are not everpal evidence.
 Validate cold/hot rejection, high-temperature reduction, power-off charging,
 unplug, recharge, capacity and suspend on real hardware.
+Pinned stock sources and GNU make controls show that CHARGER_SC8551 also
+selects pd_policy_manager.o, which discovers either SC8551 or LN8000 supplies.
+Preserve both required pump drivers, their supply-name ABI and the shared stock
+PD/JEITA policy during the 6.6 port; an OPPO provider link does not implement it.
 
 ## CAMERA-001: sensors, calibration and legacy vendor ABI
 
