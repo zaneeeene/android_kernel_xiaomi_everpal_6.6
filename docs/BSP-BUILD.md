@@ -2,7 +2,7 @@
 
 ## Additional display and CCU safety checks
 
-The next tooling revision also applies `bsp-display-safety.patch` and
+Tooling revision `c3f7fb5` adds `bsp-display-safety.patch` and
 `bsp-ccu-node-lifetime.patch`. Five actual-source display checks and three CCU
 lifetime checks pass, including original-source negative controls. These
 patches preserve configurations, implementations and export interfaces; they
@@ -10,6 +10,8 @@ repair a valid-command rejection, seven malformed logs and parsed-node leaks.
 [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) records exact scope and remaining
 runtime/provider hazards. Full ARM64 validation is pending; the already
 dispatched run 46564880244 uses tooling `b467945` and predates these additions.
+Run 11 has passed host checks and remains in the compile phase; the next
+diagnostic will use these additional corrections after run 11 is inspected.
 
 ## Staged ownership correction and ELF capture
 

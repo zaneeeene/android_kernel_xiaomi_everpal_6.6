@@ -4,8 +4,8 @@
 
 A source-backed patch isolates all thirteen legacy GT9896S exports through
 its own header while retaining both drivers and their implementations. Five
-host source/macro/notifier checks pass; full ARM64 verification remains
-pending. The next diagnostic also captures actual ELF imports, version CRCs,
+host source/macro/notifier checks pass. BSP run 11 is testing this patch on
+ARM64 and capturing actual ELF imports, version CRCs,
 dependencies, signature trailers and unmodified binaries. See
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) for the changed module ABI, exact scope and
 the separate unresolved GT9886/common-TUI lifetime conflict. Counts below
@@ -127,4 +127,6 @@ compatible interfaces. Then validate actual module ELF imports, dependencies,
 signatures, vendor ABI, loading and unload/probe behavior. Retained modules.order
 is a build-order record, not a validated device load sequence. Charging-policy
 mapping, required-everpal coverage, device boot and hardware testing remain
-independent blockers. No follow-up run or completion watcher remains pending.
+independent blockers. BSP run 11 currently has its completion watcher active;
+it predates the additional display and CCU lifetime corrections documented in
+[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).

@@ -17,13 +17,13 @@ both implementations. Full ARM64 validation of these additional patches is
 pending. [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) also records the inherited
 MSSV no-op IPC body and the unresolved CCU/LPM ownership/configuration hazards.
 
-The next source correction isolates all thirteen legacy GT9896S exports from
-the current driver's ABI without disabling either implementation. Five host
-source/macro/notifier checks and five ELF-parser/capture checks pass. The
-diagnostic workflow now checks actual module ELF exports/CRCs against both
-symbol tables and retains imports, dependencies, signature trailers, exact
-module binaries and Image. Full ARM64 validation of these changes is pending;
-the completed run-9 counts below are unchanged historical measurements.
+The legacy GT9896S correction isolates all thirteen exports from the current
+driver ABI without disabling either implementation. Five host source/macro/
+notifier checks and five ELF-parser/capture checks pass. BSP run 11 is testing
+this patch against ARM64 output; it also validates actual module ELF exports/
+CRCs against both symbol tables and retains imports, dependencies, signatures,
+exact module binaries and Image. Full result inspection is pending. The
+completed run-9 counts below are unchanged historical measurements.
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the changed legacy module ABI and
 the independent GT9886/common-TUI ownership/lifetime blocker.
 
@@ -155,7 +155,8 @@ loader rejects simultaneous duplicate export ownership; link success does not
 establish a loadable set. Source/configuration/patches and selected modules
 match the previous run. [MODULE-EXPORTS.md](MODULE-EXPORTS.md) records the
 collision inventory, source checks and limitations. Evidence is preserved in
-`evidence/bsp-diagnostics-9/`; no completion watcher or build remains pending.
+  `evidence/bsp-diagnostics-9/`. At that point no completion watcher or build
+  was pending; BSP run 11 is now active.
 
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
