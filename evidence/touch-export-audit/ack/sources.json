@@ -1,0 +1,26 @@
+{
+  "repository": "aosp-mirror/kernel_common",
+  "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+  "files": [
+    {
+      "path": "include/linux/export.h",
+      "blob": "9911508a9604fb048c2587730520331ac621fd80"
+    },
+    {
+      "path": "include/linux/module.h",
+      "blob": "b6f51eb07586e8fd09b762c222948438f588ecab"
+    },
+    {
+      "path": "include/linux/module_signature.h",
+      "blob": "7eb4b00381aca5610c171ca132001fbc10c66d84"
+    },
+    {
+      "path": "include/linux/moduleparam.h",
+      "blob": "962cd41a2cb5aff1dbf16a90f2573d81f064444c"
+    },
+    {
+      "path": "include/linux/export-internal.h",
+      "blob": "5280194777340d56e2439d193a3bef277fd8db15"
+    }
+  ]
+}

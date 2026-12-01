@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Check ELF extraction on real compiler output and malformed binary inputs."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import tarfile
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location('capture_elf', ROOT / 'scripts/capture-bsp-module-elf.py')
+capture = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(capture)
+
+
+class ModuleElfChecks(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(
+            prefix='everpal-elf-', dir=os.environ.get('TMPDIR'))
+        self.addCleanup(self.directory.cleanup)
+        self.tree = Path(self.directory.name)
+        include = self.tree / 'include/linux'
+        include.mkdir(parents=True)
+        (include / 'compiler.h').write_text('')
+        (include / 'types.h').write_text('')
+        (include / 'export-internal.h').write_bytes(
+            (ROOT / 'evidence/touch-export-audit/ack/include/linux/export-internal.h').read_bytes())
+        source = self.tree / 'fixture.c'
+        source.write_text('''#include <linux/export-internal.h>
+extern int strong_import(void);
+extern int weak_import(void) __attribute__((weak));
+int driver(void) { return strong_import() + (weak_import ? weak_import() : 0); }
+static const char name[] __attribute__((used,section(".modinfo"))) = "name=fixture";
+static const char deps[] __attribute__((used,section(".modinfo"))) = "depends=provider_a,provider_b";
+static const char version[] __attribute__((used,section(".modinfo"))) = "vermagic=6.6 test";
+static const char license[] __attribute__((used,section(".modinfo"))) = "license=GPL";
+KSYMTAB_FUNC(driver, "", "");
+SYMBOL_CRC(driver, 0xaabbccdd, "");
+struct version { unsigned long crc; char name[56]; };
+static const struct version versions[] __attribute__((used,section("__versions"))) = {
+    {0x12345678, "strong_import"}, {0x9abcdef0, "module_layout"}
+};
+''')
+        result = subprocess.run(['cc', '-Wall', '-Wextra', '-Werror', '-DCONFIG_64BIT=1',
+                                 '-DCONFIG_HAVE_ARCH_PREL32_RELOCATIONS=1',
+                                 '-I', str(include.parent), '-c', str(source),
+                                 '-o', str(self.tree / 'fixture.o')], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.data = (self.tree / 'fixture.o').read_bytes()
+
+    def test_compiler_elf_imports_exports_versions_and_metadata(self):
+        report = capture.inspect_elf(self.data)
+        self.assertEqual(report['undefined_symbols'],
+                         {'strong_import': 'global', 'weak_import': 'weak'})
+        self.assertEqual(report['exported_symbols'], ['driver'])
+        self.assertEqual(report['export_crcs'], {'driver': '0xaabbccdd'})
+        self.assertIn('driver', report['defined_global_symbols'])
+        self.assertEqual(report['import_versions'],
+                         {'strong_import': '0x12345678', 'module_layout': '0x9abcdef0'})
+        self.assertEqual(report['modinfo']['depends'], ['provider_a,provider_b'])
+        self.assertEqual(report['modinfo']['vermagic'], ['6.6 test'])
+        self.assertFalse(report['signature']['trailer_present'])
+
+    def test_signature_trailer_is_reported_without_trust_claim(self):
+        sig = b'fixture signature bytes'
+        trailer = struct.pack('>BBBBB3xI', 0, 0, 2, 0, 0, len(sig))
+        data = self.data + sig + trailer + b'~Module signature appended~\n'
+        report = capture.inspect_elf(data)
+        self.assertTrue(report['signature']['trailer_present'])
+        self.assertEqual(report['signature']['signature_length'], len(sig))
+        self.assertFalse(report['signature']['cryptographically_verified'])
+
+    def test_truncated_wrong_class_and_big_endian_fail_closed(self):
+        for data in (b'', self.data[:63], self.data[:-12],
+                     self.data[:4] + b'\x01' + self.data[5:],
+                     self.data[:5] + b'\x02' + self.data[6:]):
+            with self.subTest(size=len(data)):
+                with self.assertRaises(ValueError):
+                    capture.inspect_elf(data)
+
+    def test_invalid_section_table_and_signature_lengths_fail_closed(self):
+        invalid = bytearray(self.data)
+        struct.pack_into('<Q', invalid, 40, len(invalid) + 1)
+        with self.assertRaises(ValueError):
+            capture.inspect_elf(bytes(invalid))
+        invalid_sig = self.data + struct.pack('>BBBBB3xI', 0, 0, 2, 0, 0, 0xffffffff)
+        with self.assertRaises(ValueError):
+            capture.inspect_elf(invalid_sig + b'~Module signature appended~\n')
+
+    def test_complete_capture_retains_exact_arm64_modules_and_rejects_missing_file(self):
+        out = self.tree / 'out'
+        device = out / capture.DEVICE
+        device.mkdir(parents=True)
+        aliases = dict(re.findall(r'^\+#define (\w+) (legacy_gt9896s_\w+)$',
+                                 (ROOT / 'patches/bsp-legacy-goodix-exports.patch').read_text(), re.M))
+        previous = json.loads((ROOT / 'evidence/bsp-diagnostics-9/module-evidence-audit.json').read_text())
+        current_path = capture.TOUCH + 'GT9896S/gt9896s'
+        legacy_path = capture.TOUCH + 'legacy_gt9896s/legacy_gt9896s'
+        crcs = {item['symbol']: owner['crc']
+                for item in previous['export_collisions'] for owner in item['owners']
+                if owner['provider'] == current_path}
+        (out / 'Module.symvers').write_text('0x00000001\tfixture_core\tvmlinux\tEXPORT_SYMBOL\t\n')
+        (out / 'modules.order').write_text('')
+        rows, order = [], []
+        for legacy, provider in ((False, current_path), (True, legacy_path)):
+            name = provider.rsplit('/', 1)[1]
+            program = '#include <linux/export-internal.h>\n'
+            program += (f'static const char n[] __attribute__((used,section(".modinfo"))) = "name={name}";\n'
+                        'static const char v[] __attribute__((used,section(".modinfo"))) = "vermagic=6.6 fixture";\n')
+            for old, new in aliases.items():
+                symbol = new if legacy else old
+                program += f'int {symbol};\nKSYMTAB_DATA({symbol}, "", "");\n'
+                program += f'SYMBOL_CRC({symbol}, {crcs[old]}, "");\n'
+                rows.append(f'{crcs[old]}\t{symbol}\t{provider}\tEXPORT_SYMBOL\t\n')
+            source = self.tree / (name + '.c')
+            source.write_text(program)
+            target = out / (provider + '.ko')
+            target.parent.mkdir(parents=True)
+            result = subprocess.run(['clang', '--target=aarch64-linux-gnu', '-c',
+                                     '-DCONFIG_64BIT=1', '-DCONFIG_HAVE_ARCH_PREL32_RELOCATIONS=1',
+                                     '-I', str(self.tree / 'include'), str(source), '-o', str(target)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            order.append(provider + '.o')
+        (device / 'Module.symvers').write_text(''.join(rows))
+        (device / 'modules.order').write_text('\n'.join(order) + '\n')
+        report = capture.capture(out, archive=True)
+        self.assertTrue(report['goodix_contract']['passed'])
+        self.assertEqual(report['device_module_count'], 2)
+        self.assertEqual(report['elf_export_table_mismatches'], [])
+        with tarfile.open(out / 'linked-modules.tar.gz') as archive:
+            self.assertEqual(set(archive.getnames()), {item[:-2] + '.ko' for item in order})
+            for item in archive.getmembers():
+                self.assertEqual(archive.extractfile(item).read(), (out / item.name).read_bytes())
+        (out / (legacy_path + '.ko')).unlink()
+        with self.assertRaisesRegex(ValueError, 'linked device ELF file is missing'):
+            capture.capture(out)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

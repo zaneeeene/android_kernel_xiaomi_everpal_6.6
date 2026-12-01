@@ -1,5 +1,27 @@
 # MT6833 diagnostic build evidence
 
+## Staged ownership correction and ELF capture
+
+The next tooling revision applies bsp-legacy-goodix-exports.patch in the
+disposable runner checkout after the existing repairs. It isolates thirteen
+legacy GT9896S symbols while retaining both current and legacy modules and
+their implementation bodies. Five host source/export-macro/notifier checks
+pass; five ELF parser/capture checks also pass, including exact-byte archive
+retention of two synthetic ARM64 fixtures and rejection of a missing module.
+[TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the ABI change and limitations.
+
+After compilation, a separate always-run step extracts actual ELF imports,
+export CRCs, modversions, dependency metadata and signature trailers. It
+verifies actual exports/CRCs against the retained symbol tables and checks
+the distinct Goodix families plus unchanged current-driver CRCs. All unmodified
+linked .ko files are archived separately with Image and System.map. Compact
+diagnostics retain the report, source-consumer scan and focus module files.
+No module is stripped or loaded, and no signature is cryptographically
+validated. vmlinux is not retained. Failure to capture expected modules or to
+satisfy the Goodix/ELF contract is fatal to this inspection step; existing
+compilation and required-everpal coverage failures remain fatal independently.
+ARM64 verification of this correction is pending the next run.
+
 ## Run 46518787870
 
 [Run 46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870)

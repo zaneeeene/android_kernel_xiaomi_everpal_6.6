@@ -1,0 +1,124 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "tree": "af383976563e2d8bd2a24770fe18187a9625d823",
+  "entries": [
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9eda3e84932a0584ae669ff4bafeaee3867368f5",
+      "size": 1307,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/9eda3e84932a0584ae669ff4bafeaee3867368f5"
+    },
+    {
+      "path": "build_tag.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c20cf919b02b24df2a28c304e4b4c17f83a18bf",
+      "size": 767,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/6c20cf919b02b24df2a28c304e4b4c17f83a18bf"
+    },
+    {
+      "path": "inc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b9fddc7a996f4419d09da379e5f7287756d748c",
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/trees/4b9fddc7a996f4419d09da379e5f7287756d748c"
+    },
+    {
+      "path": "inc/dciTui.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbae1bd01ac9387146d15728631c4352b16c8ac7",
+      "size": 5086,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/bbae1bd01ac9387146d15728631c4352b16c8ac7"
+    },
+    {
+      "path": "inc/t-base-tui.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36e2bb34542298f5c2ab4430f62d60414536fc2b",
+      "size": 1224,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/36e2bb34542298f5c2ab4430f62d60414536fc2b"
+    },
+    {
+      "path": "main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f26713c85ab5c124f82ae6d03665e06ff70417b3",
+      "size": 5810,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/f26713c85ab5c124f82ae6d03665e06ff70417b3"
+    },
+    {
+      "path": "public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5e0ffae59aa0213b91f2cbb250300487502ef676",
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/trees/5e0ffae59aa0213b91f2cbb250300487502ef676"
+    },
+    {
+      "path": "public/tui_ioctl.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8529190cdd7ce0ea55d5a7bf1a9e3f8b72aaef7",
+      "size": 3282,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/e8529190cdd7ce0ea55d5a7bf1a9e3f8b72aaef7"
+    },
+    {
+      "path": "tlcTui.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42127d94c2311f8d348fe37b6b5835784adb728d",
+      "size": 13913,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/42127d94c2311f8d348fe37b6b5835784adb728d"
+    },
+    {
+      "path": "tlcTui.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c01b097c7fb5f249ae52c5508cc00ad685c0527d",
+      "size": 1838,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/c01b097c7fb5f249ae52c5508cc00ad685c0527d"
+    },
+    {
+      "path": "trustedui.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2693af64086c3e68df26c93887118ca5c5ede4bd",
+      "size": 2766,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/2693af64086c3e68df26c93887118ca5c5ede4bd"
+    },
+    {
+      "path": "tui-hal.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dca2a6ce99bd571044c0f9185af41f0702328ee",
+      "size": 7017,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/3dca2a6ce99bd571044c0f9185af41f0702328ee"
+    },
+    {
+      "path": "tui-hal.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "387052768952ac426fbdd24d02475b0f7f787783",
+      "size": 5308,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/387052768952ac426fbdd24d02475b0f7f787783"
+    },
+    {
+      "path": "tui-hal_mt.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daebd441e41ec168b2857f243429b240d6c9e70c",
+      "size": 10015,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/daebd441e41ec168b2857f243429b240d6c9e70c"
+    },
+    {
+      "path": "tui-hal_mt.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5887b9ddb4be65ae75adea3cb4cd82cb67de06",
+      "size": 278,
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/blobs/fc5887b9ddb4be65ae75adea3cb4cd82cb67de06"
+    }
+  ]
+}

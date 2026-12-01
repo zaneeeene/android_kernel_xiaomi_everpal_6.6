@@ -61,6 +61,14 @@ rejects a duplicate export already present in another module. These modules
 have not been validated as a loadable set. [MODULE-EXPORTS.md](MODULE-EXPORTS.md)
 records all owners, CRCs, verified source checks and reproducible strict audit.
 
+A staged source patch gives the legacy GT9896S driver's thirteen exports their
+own names through its shared header, preserving both implementations and the
+current driver's names. Host checks pass; the next ARM64/actual-ELF check is
+pending. External legacy consumers must rebuild against the matching header.
+The separate GT9886/common-TUI collision exposes missing unregister/lifetime
+and error-propagation contracts and remains unfixed. See
+[TOUCH-EXPORTS.md](TOUCH-EXPORTS.md). Run-9 counts above remain historical.
+
 Establish actual board requirements, preserve every required function and
 resolve shared/global export ownership and ABI differences in real sources.
 Prove any platform-alternative packaging decisions from hardware/source evidence;

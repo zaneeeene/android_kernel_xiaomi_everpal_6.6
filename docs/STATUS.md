@@ -10,6 +10,16 @@ hardware evidence.
 
 ## Completed checks
 
+The next source correction isolates all thirteen legacy GT9896S exports from
+the current driver's ABI without disabling either implementation. Five host
+source/macro/notifier checks and five ELF-parser/capture checks pass. The
+diagnostic workflow now checks actual module ELF exports/CRCs against both
+symbol tables and retains imports, dependencies, signature trailers, exact
+module binaries and Image. Full ARM64 validation of these changes is pending;
+the completed run-9 counts below are unchanged historical measurements.
+[TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the changed legacy module ABI and
+the independent GT9886/common-TUI ownership/lifetime blocker.
+
 - Generic ACK [run 46508538746](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46508538746)
   passed the unchanged GKI Image and modules build with pinned Android clang
   r510928. Artifact `ack-baseline-1` contains configuration, compiler identity,

@@ -1,0 +1,1581 @@
+{
+  "scope": "Pinned retained touch and Trustonic TlcTui subset, not the complete kernel",
+  "aliases": {
+    "ts_core_for_tui": "legacy_gt9896s_ts_core_for_tui",
+    "gt9896s_register_ext_module": "legacy_gt9896s_register_ext_module",
+    "gt9896s_unregister_ext_module": "legacy_gt9896s_unregister_ext_module",
+    "gt9896s_get_default_ktype": "legacy_gt9896s_get_default_ktype",
+    "gt9896s_get_default_kobj": "legacy_gt9896s_get_default_kobj",
+    "gt9896s_msg_printf": "legacy_gt9896s_msg_printf",
+    "gt9896s_ts_register_notifier": "legacy_gt9896s_ts_register_notifier",
+    "gt9896s_ts_unregister_notifier": "legacy_gt9896s_ts_unregister_notifier",
+    "gt9896s_ts_blocking_notify": "legacy_gt9896s_ts_blocking_notify",
+    "gt9896s_ts_irq_enable": "legacy_gt9896s_ts_irq_enable",
+    "gt9896s_tui_flag": "legacy_gt9896s_tui_flag",
+    "gt9896s_tpd_enter_tui": "legacy_gt9896s_tpd_enter_tui",
+    "gt9896s_tpd_exit_tui": "legacy_gt9896s_tpd_exit_tui"
+  },
+  "references": [
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_tpd.c",
+      "line": 1369,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "int tpd_enter_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_tpd.c",
+      "line": 1378,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "int tpd_exit_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_tpd_common.h",
+      "line": 291,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "extern void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void));"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_control.c",
+      "line": 624,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "\t\t\t\tregister_tpd_tui_request(gt1151_tpd_enter_tui, gt1151_tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_core.c",
+      "line": 2182,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "\t\tregister_tpd_tui_request(gt9886_tpd_enter_tui, gt9886_tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_core.h",
+      "line": 757,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "extern void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void));"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_tui.c",
+      "line": 55,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "int tpd_enter_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_tui.c",
+      "line": 65,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "EXPORT_SYMBOL(tpd_enter_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_tui.c",
+      "line": 67,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "int tpd_exit_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_tui.c",
+      "line": 80,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "EXPORT_SYMBOL(tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_ts_core.c",
+      "line": 2613,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "\t\t\t\tregister_tpd_tui_request(tpd_gt9895_enter_tui,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_ts_core.h",
+      "line": 739,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "extern void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void));"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_cfg_bin.c",
+      "line": 218,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_CFG_BIN_FAILED, &r);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_cfg_bin.c",
+      "line": 220,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_CFG_BIN_SUCCESS, &r);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1157,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\t\tgt9896s_register_ext_module(&gt9896s_fwu_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1165,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\tgt9896s_ts_blocking_notify(NOTIFY_FWUPDATE_START, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1191,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "\tgt9896s_unregister_ext_module(&gt9896s_fwu_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1195,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_FWUPDATE_FAILED, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1198,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_FWUPDATE_SUCCESS, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1420,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "\tktype = gt9896s_get_default_ktype();"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "line": 1629,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\treturn gt9896s_register_ext_module(&gt9896s_fwu_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 64,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "struct gt9896s_ts_core *ts_core_for_tui;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 65,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(ts_core_for_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 159,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": " * gt9896s_register_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 165,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "int gt9896s_register_ext_module(struct gt9896s_ext_module *module)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 177,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\tts_info(\"gt9896s_register_ext_module IN\");"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 181,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\tts_info(\"gt9896s_register_ext_module OUT\");"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 185,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_register_ext_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 188,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": " * gt9896s_unregister_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 194,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "int gt9896s_unregister_ext_module(struct gt9896s_ext_module *module)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 240,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_unregister_ext_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 308,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "struct kobj_type *gt9896s_get_default_ktype(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 312,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_get_default_ktype);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 314,
+      "symbols": [
+        "gt9896s_get_default_kobj"
+      ],
+      "text": "struct kobject *gt9896s_get_default_kobj(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 323,
+      "symbols": [
+        "gt9896s_get_default_kobj"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_get_default_kobj);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 332,
+      "symbols": [
+        "gt9896s_msg_printf"
+      ],
+      "text": "void gt9896s_msg_printf(const char *fmt, ...)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 347,
+      "symbols": [
+        "gt9896s_msg_printf"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_msg_printf);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 726,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(core_data, en);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1030,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "int gt9896s_ts_register_notifier(struct notifier_block *nb)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1034,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_ts_register_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1041,
+      "symbols": [
+        "gt9896s_ts_unregister_notifier"
+      ],
+      "text": "int gt9896s_ts_unregister_notifier(struct notifier_block *nb)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1045,
+      "symbols": [
+        "gt9896s_ts_unregister_notifier"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_ts_unregister_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1051,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "int gt9896s_ts_blocking_notify(enum ts_notify_event evt, void *v)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1059,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_ts_blocking_notify);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1264,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": " * gt9896s_ts_irq_enable - Enable/Disable a irq"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1269,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "int gt9896s_ts_irq_enable(struct gt9896s_ts_core *core_data,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1286,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_ts_irq_enable);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 1862,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "\tgt9896s_ts_register_notifier(&ts_esd->esd_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2006,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2024,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2048,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\tgt9896s_ts_blocking_notify(NOTIFY_SUSPEND, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2073,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(core_data, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2186,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(core_data, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2193,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\tgt9896s_ts_blocking_notify(NOTIFY_RESUME, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2220,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\t\t\t\tif (!atomic_read(&gt9896s_tui_flag))"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2230,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\t\t\t\tif (!atomic_read(&gt9896s_tui_flag))"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2475,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tts_core_for_tui = core_data;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2480,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "\tgt9896s_ts_register_notifier(&core_data->ts_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2510,
+      "symbols": [
+        "gt9896s_tpd_enter_tui",
+        "register_tpd_tui_request"
+      ],
+      "text": "\t\t\t\tregister_tpd_tui_request(gt9896s_tpd_enter_tui,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "line": 2511,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "\t\t\t\t\t\tgt9896s_tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 750,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": " * gt9896s_register_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 756,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "int gt9896s_register_ext_module(struct gt9896s_ext_module *module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 759,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": " * gt9896s_unregister_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 765,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "int gt9896s_unregister_ext_module(struct gt9896s_ext_module *module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 768,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": " * gt9896s_ts_irq_enable - Enable/Disable a irq"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 774,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "int gt9896s_ts_irq_enable(struct gt9896s_ts_core *core_data, bool enable);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 776,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "struct kobj_type *gt9896s_get_default_ktype(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 782,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "int gt9896s_ts_blocking_notify(enum ts_notify_event evt, void *v);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 803,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "int gt9896s_ts_register_notifier(struct notifier_block *nb);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 808,
+      "symbols": [
+        "gt9896s_msg_printf"
+      ],
+      "text": "void gt9896s_msg_printf(const char *fmt, ...);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 826,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "extern void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void));"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 827,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "extern atomic_t gt9896s_tui_flag;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 828,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "extern struct gt9896s_ts_core *ts_core_for_tui;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 831,
+      "symbols": [
+        "gt9896s_tpd_enter_tui"
+      ],
+      "text": "extern int gt9896s_tpd_enter_tui(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "line": 832,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "extern int gt9896s_tpd_exit_tui(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "line": 353,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\t\t\tgt9896s_ts_irq_enable(dev->ts_core, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "line": 359,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\t\t\tgt9896s_ts_irq_enable(dev->ts_core, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "line": 371,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\t\tgt9896s_ts_blocking_notify(NOTIFY_ESD_OFF, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "line": 373,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\t\tgt9896s_ts_blocking_notify(NOTIFY_ESD_ON, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "line": 480,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\tret = gt9896s_register_ext_module(&gt9896s_tools_dev->module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "line": 492,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "\tret = gt9896s_unregister_ext_module(&gt9896s_tools_dev->module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 23,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "atomic_t gt9896s_tui_flag = ATOMIC_INIT(0);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 24,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_tui_flag);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 26,
+      "symbols": [
+        "gt9896s_tpd_enter_tui"
+      ],
+      "text": "int gt9896s_tpd_enter_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 32,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tts_core_for_tui->ts_event.touch_data.touch_num = 0;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 33,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_report_finger(ts_core_for_tui->input_dev,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 34,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\t\t&ts_core_for_tui->ts_event.touch_data);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 36,
+      "symbols": [
+        "gt9896s_ts_irq_enable",
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core_for_tui, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 38,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tmt_spi_enable_master_clk(ts_core_for_tui->ts_dev->spi_dev);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 40,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\tatomic_set(&gt9896s_tui_flag, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 44,
+      "symbols": [
+        "gt9896s_tpd_enter_tui"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_tpd_enter_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 46,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "int gt9896s_tpd_exit_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 52,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tmt_spi_disable_master_clk(ts_core_for_tui->ts_dev->spi_dev);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 54,
+      "symbols": [
+        "gt9896s_ts_irq_enable",
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core_for_tui, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 56,
+      "symbols": [
+        "gt9896s_ts_irq_enable",
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core_for_tui, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 58,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\tatomic_set(&gt9896s_tui_flag, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "line": 62,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_tpd.c",
+      "line": 1341,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "int tpd_enter_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_tpd.c",
+      "line": 1350,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "int tpd_exit_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_cfg_bin.c",
+      "line": 218,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_CFG_BIN_FAILED, &r);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_cfg_bin.c",
+      "line": 220,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_CFG_BIN_SUCCESS, &r);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1157,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\t\tgt9896s_register_ext_module(&gt9896s_fwu_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1165,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\tgt9896s_ts_blocking_notify(NOTIFY_FWUPDATE_START, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1191,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "\tgt9896s_unregister_ext_module(&gt9896s_fwu_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1195,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_FWUPDATE_FAILED, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1198,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\tgt9896s_ts_blocking_notify(NOTIFY_FWUPDATE_SUCCESS, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1420,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "\tktype = gt9896s_get_default_ktype();"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "line": 1626,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\treturn gt9896s_register_ext_module(&gt9896s_fwu_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 64,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "struct gt9896s_ts_core *ts_core_for_tui;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 65,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(ts_core_for_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 159,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": " * gt9896s_register_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 165,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "int gt9896s_register_ext_module(struct gt9896s_ext_module *module)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 177,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\tts_info(\"gt9896s_register_ext_module IN\");"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 181,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\tts_info(\"gt9896s_register_ext_module OUT\");"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 185,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_register_ext_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 188,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": " * gt9896s_unregister_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 194,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "int gt9896s_unregister_ext_module(struct gt9896s_ext_module *module)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 240,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_unregister_ext_module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 308,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "struct kobj_type *gt9896s_get_default_ktype(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 312,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_get_default_ktype);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 314,
+      "symbols": [
+        "gt9896s_get_default_kobj"
+      ],
+      "text": "struct kobject *gt9896s_get_default_kobj(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 323,
+      "symbols": [
+        "gt9896s_get_default_kobj"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_get_default_kobj);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 332,
+      "symbols": [
+        "gt9896s_msg_printf"
+      ],
+      "text": "void gt9896s_msg_printf(const char *fmt, ...)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 347,
+      "symbols": [
+        "gt9896s_msg_printf"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_msg_printf);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 726,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(core_data, en);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1030,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "int gt9896s_ts_register_notifier(struct notifier_block *nb)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1034,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_ts_register_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1041,
+      "symbols": [
+        "gt9896s_ts_unregister_notifier"
+      ],
+      "text": "int gt9896s_ts_unregister_notifier(struct notifier_block *nb)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1045,
+      "symbols": [
+        "gt9896s_ts_unregister_notifier"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_ts_unregister_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1051,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "int gt9896s_ts_blocking_notify(enum ts_notify_event evt, void *v)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1059,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_ts_blocking_notify);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1264,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": " * gt9896s_ts_irq_enable - Enable/Disable a irq"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1269,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "int gt9896s_ts_irq_enable(struct gt9896s_ts_core *core_data,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1286,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_ts_irq_enable);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 1862,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "\tgt9896s_ts_register_notifier(&ts_esd->esd_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2006,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2024,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2048,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\tgt9896s_ts_blocking_notify(NOTIFY_SUSPEND, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2073,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(core_data, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2186,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(core_data, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2193,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\tgt9896s_ts_blocking_notify(NOTIFY_RESUME, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2220,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\t\t\t\tif (!atomic_read(&gt9896s_tui_flag))"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2230,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\t\t\t\tif (!atomic_read(&gt9896s_tui_flag))"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2475,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tts_core_for_tui = core_data;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2480,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "\tgt9896s_ts_register_notifier(&core_data->ts_notifier);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2510,
+      "symbols": [
+        "gt9896s_tpd_enter_tui",
+        "register_tpd_tui_request"
+      ],
+      "text": "\t\t\t\tregister_tpd_tui_request(gt9896s_tpd_enter_tui,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "line": 2511,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "\t\t\t\t\t\tgt9896s_tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 752,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": " * gt9896s_register_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 758,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "int gt9896s_register_ext_module(struct gt9896s_ext_module *module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 761,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": " * gt9896s_unregister_ext_module - interface for external module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 767,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "int gt9896s_unregister_ext_module(struct gt9896s_ext_module *module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 770,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": " * gt9896s_ts_irq_enable - Enable/Disable a irq"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 776,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "int gt9896s_ts_irq_enable(struct gt9896s_ts_core *core_data, bool enable);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 778,
+      "symbols": [
+        "gt9896s_get_default_ktype"
+      ],
+      "text": "struct kobj_type *gt9896s_get_default_ktype(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 784,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "int gt9896s_ts_blocking_notify(enum ts_notify_event evt, void *v);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 805,
+      "symbols": [
+        "gt9896s_ts_register_notifier"
+      ],
+      "text": "int gt9896s_ts_register_notifier(struct notifier_block *nb);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 810,
+      "symbols": [
+        "gt9896s_msg_printf"
+      ],
+      "text": "void gt9896s_msg_printf(const char *fmt, ...);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 828,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "extern void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void));"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 829,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "extern atomic_t gt9896s_tui_flag;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 830,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "extern struct gt9896s_ts_core *ts_core_for_tui;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 833,
+      "symbols": [
+        "gt9896s_tpd_enter_tui"
+      ],
+      "text": "extern int gt9896s_tpd_enter_tui(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "line": 834,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "extern int gt9896s_tpd_exit_tui(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "line": 353,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\t\t\tgt9896s_ts_irq_enable(dev->ts_core, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "line": 359,
+      "symbols": [
+        "gt9896s_ts_irq_enable"
+      ],
+      "text": "\t\t\tgt9896s_ts_irq_enable(dev->ts_core, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "line": 371,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\t\tgt9896s_ts_blocking_notify(NOTIFY_ESD_OFF, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "line": 373,
+      "symbols": [
+        "gt9896s_ts_blocking_notify"
+      ],
+      "text": "\t\t\tgt9896s_ts_blocking_notify(NOTIFY_ESD_ON, NULL);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "line": 480,
+      "symbols": [
+        "gt9896s_register_ext_module"
+      ],
+      "text": "\tret = gt9896s_register_ext_module(&gt9896s_tools_dev->module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "line": 492,
+      "symbols": [
+        "gt9896s_unregister_ext_module"
+      ],
+      "text": "\tret = gt9896s_unregister_ext_module(&gt9896s_tools_dev->module);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 23,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "atomic_t gt9896s_tui_flag = ATOMIC_INIT(0);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 24,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "EXPORT_SYMBOL_GPL(gt9896s_tui_flag);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 26,
+      "symbols": [
+        "gt9896s_tpd_enter_tui"
+      ],
+      "text": "int gt9896s_tpd_enter_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 32,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tts_core_for_tui->ts_event.touch_data.touch_num = 0;"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 33,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_report_finger(ts_core_for_tui->input_dev,"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 34,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\t\t&ts_core_for_tui->ts_event.touch_data);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 36,
+      "symbols": [
+        "gt9896s_ts_irq_enable",
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core_for_tui, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 38,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tmt_spi_enable_master_clk(ts_core_for_tui->ts_dev->spi_dev);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 40,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\tatomic_set(&gt9896s_tui_flag, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 44,
+      "symbols": [
+        "gt9896s_tpd_enter_tui"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_tpd_enter_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 46,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "int gt9896s_tpd_exit_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 52,
+      "symbols": [
+        "ts_core_for_tui"
+      ],
+      "text": "\tmt_spi_disable_master_clk(ts_core_for_tui->ts_dev->spi_dev);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 54,
+      "symbols": [
+        "gt9896s_ts_irq_enable",
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core_for_tui, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 56,
+      "symbols": [
+        "gt9896s_ts_irq_enable",
+        "ts_core_for_tui"
+      ],
+      "text": "\tgt9896s_ts_irq_enable(ts_core_for_tui, true);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 58,
+      "symbols": [
+        "gt9896s_tui_flag"
+      ],
+      "text": "\tatomic_set(&gt9896s_tui_flag, false);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "line": 62,
+      "symbols": [
+        "gt9896s_tpd_exit_tui"
+      ],
+      "text": "EXPORT_SYMBOL(gt9896s_tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "line": 11,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void))"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "line": 17,
+      "symbols": [
+        "register_tpd_tui_request"
+      ],
+      "text": "EXPORT_SYMBOL(register_tpd_tui_request);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "line": 18,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "int tpd_enter_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "line": 30,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "EXPORT_SYMBOL(tpd_enter_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "line": 31,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "int tpd_exit_tui(void)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "line": 43,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "EXPORT_SYMBOL(tpd_exit_tui);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal_mt.c",
+      "line": 278,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "\ttpd_enter_tui();"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal_mt.c",
+      "line": 325,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "\ttpd_exit_tui();"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal_mt.h",
+      "line": 9,
+      "symbols": [
+        "tpd_enter_tui"
+      ],
+      "text": "extern int tpd_enter_tui(void);"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal_mt.h",
+      "line": 10,
+      "symbols": [
+        "tpd_exit_tui"
+      ],
+      "text": "extern int tpd_exit_tui(void);"
+    }
+  ],
+  "hardware_validated": false
+}

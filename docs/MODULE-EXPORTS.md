@@ -1,5 +1,16 @@
 # Device-module export ownership
 
+## Staged touch ownership correction
+
+A source-backed patch isolates all thirteen legacy GT9896S exports through
+its own header while retaining both drivers and their implementations. Five
+host source/macro/notifier checks pass; full ARM64 verification remains
+pending. The next diagnostic also captures actual ELF imports, version CRCs,
+dependencies, signature trailers and unmodified binaries. See
+[TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) for the changed module ABI, exact scope and
+the separate unresolved GT9886/common-TUI lifetime conflict. Counts below
+remain measurements of the unmodified export families in completed run 9.
+
 ## Completed metadata follow-up
 
 [Run 46556786530](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46556786530)

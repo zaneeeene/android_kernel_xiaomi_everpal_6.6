@@ -1,0 +1,710 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "revision": "4d671a384c087dd68f83b20ea251570c43b4ef27",
+  "files": [
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_one/gt9xx_driver.c",
+      "blob": "2bbfb95156d76dc438ad5e573b961317c874e933"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_one/tpd1.h",
+      "blob": "b71cc35a12068f24d00b98d6252d9a04e12b38d7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_one/tpd1_gt9xx_common.h",
+      "blob": "07aeb7c340ed0f5e9f1a334415108c5795ca907e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_one/tpd_button.c",
+      "blob": "bb6664de708155e26d27f577b160677d33d1d045"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_one/tpd_control.c",
+      "blob": "8c858ab7464294aed9ed2542fb63a6d9eb23d062"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_two/gt9xx_driver.c",
+      "blob": "942f2672c239a5eb9455d0a7763d33965c27df44"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_two/tpd2.h",
+      "blob": "55bb124a4333decb1e6ac4f785725cf0579a6960"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_two/tpd2_gt9xx_common.h",
+      "blob": "58a66949998c8469e2f89897743b999e6685bb5d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_two/tpd_button.c",
+      "blob": "6aa11e4b38addad400317be8083578dec228c480"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/BoTai_Multi_Touch/BoTai_touch_two/tpd_control.c",
+      "blob": "462904c1bf17168660b9e3fc026a61711f180263"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_generic.c",
+      "blob": "42e793dd3ef1edf27435258fe3e7030969a328de"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_tools.c",
+      "blob": "e4713281c4c12efc9c02d02baeba8191c4dba75d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_tpd.c",
+      "blob": "1be2645bbf5a6a5e09d89f1f49f174fcfa0e1838"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_tpd_common.h",
+      "blob": "e6edd07024595d9f9056b2f0d78adff4cdf632cb"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1x_update.c",
+      "blob": "3594f1946fc207432394e307aed2d0b1f67d78cb"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/met_ftrace_touch.h",
+      "blob": "e7b8cab11c4d85733a169b5c5b25347151726b72"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd.h",
+      "blob": "2f4708d7de8d56960d7b61fdad6a4dd422fac145"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_button.c",
+      "blob": "e7f4f04ead254ddd542bfd94f837e5462a4f61bb"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_control.c",
+      "blob": "51770e5da7b1f3b53310e0801d4dd561dbc8f333"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_debug.c",
+      "blob": "0e5b42bdbbcfed26dc62cd2c12456f2c8f9b8962"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_debug.h",
+      "blob": "2c2ef75e594589f1cc4627bf5dd6c38a10db5a34"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_default.c",
+      "blob": "e32367942cc81be03d1748f3a368bc3363b0af3e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_default.h",
+      "blob": "d961b0a1f075f86cbf45cdc9b9ece66f6d1a0dc7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_misc.c",
+      "blob": "102dfeec4dc475b00cb9f5d981d026f186c5eb2d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/tpd_setting.c",
+      "blob": "b347bc0a67535af2f48896cd1cdbb348dafde237"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/Makefile",
+      "blob": "d7178e6a62d0ab1bf2e44e309426278240f05863"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_cfg_bin.c",
+      "blob": "d1743a247bd8ef101d4b614b768a09041444c1ef"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_cfg_bin.h",
+      "blob": "4debc9a58c3fda15cf1026d9de43c338a979483b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_default_fw.h",
+      "blob": "54abacbfef4405c096913cf9f8de075b2f6dae21"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_gtx8_update.c",
+      "blob": "b2bc76943e194a28e444a80c1a57b46ef886065b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_core.c",
+      "blob": "ef938a3a27bf3f4d6c034d92921a41c1a9a77506"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_core.h",
+      "blob": "07c7f8b07ddfa12f79a8d850929cd8fd9d72fd39"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_i2c.c",
+      "blob": "0303475993cf35fa4159954ca31898dc79dfbffc"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_tools.c",
+      "blob": "660356db8488ce5846421cffe8164b367bf18285"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/goodix_ts_tui.c",
+      "blob": "0c80f0da0ec16f8f33a1a32b55a68e7d6c828e76"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_brl_fwupdate.c",
+      "blob": "e1b3a1df1724ff28c0525e87797e78998301b726"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_brl_hw.c",
+      "blob": "0e39dc3b33cb245e527961110abdd9cd73c37f65"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_brl_spi.c",
+      "blob": "5abfe223192436fbdd9edd4fd9b5953b6c8606ca"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_cfg_bin.c",
+      "blob": "bef9529346a1798f8f98d102807af3cb859901c0"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_ts_core.c",
+      "blob": "8bdae41a7f329b1a336a5aca75e37a95207c7241"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_ts_core.h",
+      "blob": "ab1c72034395aec9a40c0b41571686fc5986a0e3"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_ts_tui.c",
+      "blob": "eb7227000bbee9ea78947148fd52545aa961988b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9895/goodix_ts_utils.c",
+      "blob": "dcd69d201efd23640ace82f765dadd81ef5deb21"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/Makefile",
+      "blob": "b4f8b265237cdec18928b6244ce80282976fb85f"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_cfg_bin.c",
+      "blob": "adfa8592014c84e025c434791d2ef76f9bef95e1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_cfg_bin.h",
+      "blob": "3c1fbf32ddc9e214152c75d513f3a825da90cf72"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_default_fw.h",
+      "blob": "256f21051a5ca0819469776350a92eb3d44e56da"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_gtx8_update.c",
+      "blob": "11418b5d42c9c9529b121ca2e53c0d9cb61e0c29"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.c",
+      "blob": "0d123e9f1e27ddf625f98ef1d9a8f40a0e0fa1e7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_core.h",
+      "blob": "5185a569c9ff1bad959b11d02c64ed24b9171d60"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_spi.c",
+      "blob": "ff82f22867f683e9586157d47b9ba40b2227256b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tools.c",
+      "blob": "2255f093cea282e443d1c2e1c743d32de9b59846"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/goodix_ts_tui.c",
+      "blob": "657884448c5cbea0954e119d56a0ac6d24fe092e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_brl_fwupdate.c",
+      "blob": "c58733fc5cb75aacca54851ace9ce77ef6b90d42"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_brl_hw.c",
+      "blob": "b2f7b7453a8803c83b08956161714c559c62673e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_brl_i2c.c",
+      "blob": "79d5c34c851e2478ec727405023627364e98e236"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_brl_spi.c",
+      "blob": "215d5f8bb150a5ae0961a4d8cd9654f50c23af32"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_cfg_bin.c",
+      "blob": "fa27255f2cc872e17d2729f9c542cf5c1aea2936"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_ts_core.c",
+      "blob": "0aec8dc866b6c5c07b24363e41ab449c2141c40d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_ts_core.h",
+      "blob": "4e22c8bd40a95034cfb086b282f881e031fe4dca"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_ts_gesture.c",
+      "blob": "2bf7b21835af11ee12740dacc043f011b0027691"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_ts_inspect.c",
+      "blob": "dbb7207664d6ad3c2f1abda149f94f35f2810630"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_ts_tools.c",
+      "blob": "75570c8836d6e9d030017dd9425fb366e73c0254"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/goodix_ts_utils.c",
+      "blob": "d6353b2685f9b624754bb9219d50a7639d345719"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_generic.c",
+      "blob": "c24c3ce814345c3ba438ee950dc7673a5134e1d9"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_tools.c",
+      "blob": "eddc23c90ac8e638eb52dfacf546b4e0bec34b64"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_tpd.c",
+      "blob": "c0075956cbc4f254a6016c4316cb27769bd6056b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_tpd_common.h",
+      "blob": "ab2c63588bee9a9bb2d2becbd411e6bdd6340de3"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/gt1x_update.c",
+      "blob": "8db7a74c866efb1ec437e8ec5548b2f1004b75c1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/met_ftrace_touch.h",
+      "blob": "e7b8cab11c4d85733a169b5c5b25347151726b72"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd.h",
+      "blob": "3ca1deccb450124a5abbbbc71412306a0864ef29"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_button.c",
+      "blob": "e7f4f04ead254ddd542bfd94f837e5462a4f61bb"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_control.c",
+      "blob": "4cd634db4a4a65634624fdb03bd29543020489dd"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_debug.c",
+      "blob": "403aa4b9fe0c314c129e4b5dff222980c6ef88e1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_debug.h",
+      "blob": "15da9f91a7b8bb5f8d65acb36a5403c63a86a574"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_default.c",
+      "blob": "e32367942cc81be03d1748f3a368bc3363b0af3e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_default.h",
+      "blob": "d961b0a1f075f86cbf45cdc9b9ece66f6d1a0dc7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_misc.c",
+      "blob": "102dfeec4dc475b00cb9f5d981d026f186c5eb2d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/GTP1151/tpd_setting.c",
+      "blob": "b347bc0a67535af2f48896cd1cdbb348dafde237"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_common.h",
+      "blob": "b7820e51269119c1b1a04baaa33250c8782a7665"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_main.c",
+      "blob": "a4f4bb3dda9612d4fe9f7a07d8809932b5adb761"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_platform_init.c",
+      "blob": "0b3eb9ff70bb08be3951d9d573f7c8437eb49189"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_protocol.c",
+      "blob": "09af4a1d250ce4a11b72f52afd805fcb0ad11e2e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_protocol.h",
+      "blob": "dce3797717a6046ea886c31efa5a44dd3b67ab90"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_tool.c",
+      "blob": "4b491678ee585d793e7a301333964fd335976a4c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_ts.h",
+      "blob": "f86421fcc72cab48e8a2959f7d94318ab071335d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_update.c",
+      "blob": "be0647b46d55e98dd241b58e74e0c2d928587789"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_update.h",
+      "blob": "e90192788a686074023793ba4a27730bae42df39"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/met_ftrace_touch.h",
+      "blob": "e7b8cab11c4d85733a169b5c5b25347151726b72"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd.h",
+      "blob": "bf317878e5eee9e43b8f98847ace72b66eaea911"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_button.c",
+      "blob": "1454fdc92c4f379c02f6940639d60d43bfca45b9"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_control.c",
+      "blob": "e6ef3285120ce4c1e0cf2c4a8713b2f3cf96e12a"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_debug.c",
+      "blob": "c0cda913e468fc2af213878023f25a54247e1306"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_debug.h",
+      "blob": "2c2ef75e594589f1cc4627bf5dd6c38a10db5a34"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_default.c",
+      "blob": "e32367942cc81be03d1748f3a368bc3363b0af3e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_default.h",
+      "blob": "d961b0a1f075f86cbf45cdc9b9ece66f6d1a0dc7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_misc.c",
+      "blob": "102dfeec4dc475b00cb9f5d981d026f186c5eb2d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/tpd_setting.c",
+      "blob": "b347bc0a67535af2f48896cd1cdbb348dafde237"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/Kconfig",
+      "blob": "048b3629f486f55131d06c0ec0cf949fea2a6e69"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/Makefile",
+      "blob": "4da46d26c619bf5f10a85d9d7b2c4aa2411867e2"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36532/nt36xxx.c",
+      "blob": "290184257cf9332b6b45d6a13bc85a585f03dfc2"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36532/nt36xxx.h",
+      "blob": "d5bf72f0e8a38263f506e9264299d09f367b03a8"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36532/nt36xxx_ext_proc.c",
+      "blob": "a9ff88a1ea878266bfe0276b01b96f33682f19f1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36532/nt36xxx_fw_update.c",
+      "blob": "0d90ed1b7054fb31e02bea31a212dd8c7d0becfe"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36532/nt36xxx_mem_map.h",
+      "blob": "b2f48face5e6f49b5b581530c903c3a545a76e3a"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/mtk_tpd.c",
+      "blob": "d3d6a8ebfc7538f57b673d813371384b86817de6"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx.c",
+      "blob": "dfed4936a99633e17ffce257345ca6432fa59609"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx.h",
+      "blob": "f16477796af29dd36fa9dd6ba5884f2f7b8438c3"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx_ext_proc.c",
+      "blob": "619ea7ae222cb7bbae3c02ca2cb784f5f2044789"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx_fw_update.c",
+      "blob": "c5ff43502ba7b084eee703faddf5b37a817751a6"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx_mem_map.h",
+      "blob": "ac2b1569f21186a536537eae214178af7b660958"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx_mp_ctrlram.c",
+      "blob": "5ca8fb3696b11c84a6f14e7f7833dccdbb21e62b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx_mp_ctrlram.h",
+      "blob": "b5668a2875a901b94412ca105076c95b70ac35e5"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/tpd.h",
+      "blob": "422c9daae3e2a07962dae977b4cc083b92c2e8d5"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/tpd_button.c",
+      "blob": "1afa4d17ad0f399cb4b889f137318e35072b668f"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/tpd_debug.h",
+      "blob": "198792a21184682f2e8a5b6d54cdc01688db6315"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/tpd_default.h",
+      "blob": "a32de96d8193009689e3615502dbc30bcd639a9c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/tpd_setting.c",
+      "blob": "dd71d060bd0871bb4c7732f05f52b49968ea2534"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_common.h",
+      "blob": "aa0897d3f61fb704f6835074c9b4316c6d78cbaf"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_config.h",
+      "blob": "1c45f74120b25de90b81c9046c756b17d2c16e62"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_core.c",
+      "blob": "d14f45d9cd4d9af0bc791b7768a7ccff05e449fd"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_core.h",
+      "blob": "54880092747181abd4d9901a1e4744ee8871f6d5"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_esdcheck.c",
+      "blob": "1eafcb291f821689b1769b219db6132eb39b5b7e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_ex_fun.c",
+      "blob": "5b79a4930b847e550a95711ef8c9134f6da2ae66"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_ex_mode.c",
+      "blob": "c5e7b491ac8b1ffb251bf6b92a9e17d27414d41c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_flash.c",
+      "blob": "d2608c660706dbfad7e033c4979ed833ec1d2557"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_flash.h",
+      "blob": "a6443a3a9f2eb84bb8c966771f354d354f048cc2"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_gesture.c",
+      "blob": "6a830f100ff289fe128519774e05cf6dc014dcd9"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_i2c.c",
+      "blob": "abdff330fc64c50aa1a8424898c53dd383fb461b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_point_report_check.c",
+      "blob": "3c9ff182bee8d2acda1949774cd578161fc7ad24"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_proximity.c",
+      "blob": "3a03d89bcebdd0c105620af7550300d25feba8b3"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/met_ftrace_touch.h",
+      "blob": "e7b8cab11c4d85733a169b5c5b25347151726b72"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/mtk_tpd.c",
+      "blob": "cc9b72d17ad0edd0d9d314d5ae851fcbd651fd28"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd.h",
+      "blob": "a3230939442478464cbe2c39d7865a0f6186ff11"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_button.c",
+      "blob": "e7f4f04ead254ddd542bfd94f837e5462a4f61bb"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_debug.c",
+      "blob": "0e5b42bdbbcfed26dc62cd2c12456f2c8f9b8962"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_debug.h",
+      "blob": "2c2ef75e594589f1cc4627bf5dd6c38a10db5a34"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_default.c",
+      "blob": "e32367942cc81be03d1748f3a368bc3363b0af3e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_default.h",
+      "blob": "d961b0a1f075f86cbf45cdc9b9ece66f6d1a0dc7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_misc.c",
+      "blob": "102dfeec4dc475b00cb9f5d981d026f186c5eb2d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/tpd_setting.c",
+      "blob": "b347bc0a67535af2f48896cd1cdbb348dafde237"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/gt9xx/goodix_tool.c",
+      "blob": "85c262a167d9c336dffb21e298c2bf386751d57c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/gt9xx/gt9xx.c",
+      "blob": "1d669cc30ccea1e93fff938c9383072c4ca679a7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/gt9xx/gt9xx.h",
+      "blob": "73922919545f1393640137cb433d98360380bf5e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/gt9xx/gt9xx_update.c",
+      "blob": "5b20d79a2a14de62be2758136a6103f6718c3f23"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/Makefile",
+      "blob": "72591a006ea9d5ca357dfa7385ac011338dba074"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_cfg_bin.c",
+      "blob": "af59b563df34864131f1fe8f84dc7281a13cb6ff"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_cfg_bin.h",
+      "blob": "5b4f344fdaf6ccf55e8512c0ed6b1d40c4ae42f6"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_default_fw.h",
+      "blob": "256f21051a5ca0819469776350a92eb3d44e56da"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_gtx8_update.c",
+      "blob": "ddb4015090fca7e9a1f7f3af46d7fb943293c2ca"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.c",
+      "blob": "bab55bf7bdf3a1a2aeb4d8148293793d4f745407"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h",
+      "blob": "5a593fbd1847c8a51a3ca0e199b7d656079c94c6"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_spi.c",
+      "blob": "17567a12912be37f32d976ce7c0e3082d3be7fd1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tools.c",
+      "blob": "2255f093cea282e443d1c2e1c743d32de9b59846"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_tui.c",
+      "blob": "657884448c5cbea0954e119d56a0ac6d24fe092e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96789/synaptics_dsx.h",
+      "blob": "56fe12edc11b1933e4ae012bf561558e668a3c30"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96789/synaptics_dsx_core.c",
+      "blob": "50a77ffe34a9143d7dd334d8a973962dad01eedd"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96789/synaptics_dsx_core.h",
+      "blob": "3007df2b4413eec3463df91185966088413db1a1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96789/synaptics_dsx_i2c.c",
+      "blob": "cd083f02a4cf5247251332e9627d4159ef043d8e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/synaptics_dsx.h",
+      "blob": "cc3c98e0768059e74196738a9b58bebd86dabd8b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/synaptics_dsx_core.c",
+      "blob": "f0f1f563b623b48c9c1501f35a0ea9324d2d61ee"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/synaptics_dsx_core.h",
+      "blob": "42bde748e8ebd43a7234627a245d8e7f444b3639"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/synaptics_dsx_i2c.c",
+      "blob": "92fd81b11412a127d125852a5ac3f7a169a5d55e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common.c",
+      "blob": "b5db1be2437fb8cd2ad65468e947ad95294180ab"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/build_tag.h",
+      "blob": "6c20cf919b02b24df2a28c304e4b4c17f83a18bf"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/inc/dciTui.h",
+      "blob": "bbae1bd01ac9387146d15728631c4352b16c8ac7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/inc/t-base-tui.h",
+      "blob": "36e2bb34542298f5c2ab4430f62d60414536fc2b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/main.c",
+      "blob": "f26713c85ab5c124f82ae6d03665e06ff70417b3"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/public/tui_ioctl.h",
+      "blob": "e8529190cdd7ce0ea55d5a7bf1a9e3f8b72aaef7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tlcTui.c",
+      "blob": "42127d94c2311f8d348fe37b6b5835784adb728d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tlcTui.h",
+      "blob": "c01b097c7fb5f249ae52c5508cc00ad685c0527d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/trustedui.c",
+      "blob": "2693af64086c3e68df26c93887118ca5c5ede4bd"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal.c",
+      "blob": "3dca2a6ce99bd571044c0f9185af41f0702328ee"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal.h",
+      "blob": "387052768952ac426fbdd24d02475b0f7f787783"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal_mt.c",
+      "blob": "daebd441e41ec168b2857f243429b240d6c9e70c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/tee/gud/600/TlcTui/tui-hal_mt.h",
+      "blob": "fc5887b9ddb4be65ae75adea3cb4cd82cb67de06"
+    }
+  ]
+}
