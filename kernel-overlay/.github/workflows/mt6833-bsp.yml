@@ -54,7 +54,7 @@ jobs:
             git -C kernel fetch --filter=blob:none --depth=2 staging refs/heads/mt6833-bsp
             remote_tip=$(git -C kernel rev-parse FETCH_HEAD)
             if git -C kernel merge-base --is-ancestor mt6833-bsp "$remote_tip"; then
-              git -C kernel reset --hard "$remote_tip"
+              git -C kernel merge --ff-only "$remote_tip"
             elif git -C kernel merge-base --is-ancestor "$remote_tip" mt6833-bsp; then
               :
             else

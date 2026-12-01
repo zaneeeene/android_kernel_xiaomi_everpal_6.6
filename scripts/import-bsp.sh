@@ -36,7 +36,7 @@ has been disabled to obtain a build.
 Tracking, hardware evidence and CI: https://github.com/zaneeeene/everpal-6.6-porting
 EOF
 
-"$root/scripts/integrate-bsp-overlay.sh" "$kernel"
+bash "$root/scripts/integrate-bsp-overlay.sh" "$kernel"
 git -C "$kernel" add everpal drivers/input/misc/aw8697-everpal \
     drivers/input/misc/Kconfig drivers/input/misc/Makefile
 git -C "$kernel" commit -m 'everpal: record MT6833 BSP provenance and unresolved bring-up work'
