@@ -82,7 +82,7 @@ result remains **failure**: modpost found unresolved symbols and a section
 mismatch, and the required-everpal coverage check still failed. Evidence is
 preserved under `evidence/bsp-diagnostics-5/` and in the adjacent Actions log.
 Phase results are coverage 1, kernel/core modules 0, device modules 2, Image
-present. A complete device-module link has not passed.
+present. That run did not complete device-module linking.
 
 Further investigation preserved pinned source excerpts and blob IDs under
 `evidence/bsp-platform-audit/`, with a source manifest in sources.json.
@@ -203,7 +203,7 @@ is unchanged. The build records diagnostic-mode.json and requires all three
 requested options to resolve to m before compiling. Coverage and missing-symbol
 checks remain fatal. No provider body, project ID, PCB value, engineering-mode
 value or OPPO DT property is fabricated. This is a compile/link experiment;
-even a passing link would not validate everpal project detection or policy.
+its passing link does not validate everpal project detection or policy.
 
 `scripts/test-bsp-project-provider.py` checks preserved source blob identities
 and follows the actual root Kbuild, boot Makefile, composite-provider Makefile
@@ -211,12 +211,39 @@ and parser Makefile using GNU make. All three host tests pass: disabled features
 select none of these modules, and the opt-in fragment selects the MTK composite
 plus its two genuine parser dependencies. Results are in
 `evidence/bsp-project-provider-host-check.log`. Full Android compilation of
-this optional mode is being checked by
+this optional mode was checked by
 [run 46550901160](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46550901160)
 at orchestration `04bb23a82e506889a2cd942c689c147d2471b446`, with
 project_provider=true. The workflow commit is
-`a300cb1f68e5189363c6a680c7479b01d2bf6f09`. One completion watcher is active;
-the result is pending. This run is not yet validation of compilation or linking.
+`a300cb1f68e5189363c6a680c7479b01d2bf6f09`. Both compilation/link phases
+**passed**. The workflow's overall result is **failure**, solely because the
+required-everpal coverage phase remains fatal.
+
+| Phase | Result |
+| --- | --- |
+| Required-everpal coverage | Exit 1: unchanged ten hardware/list mismatches |
+| Kernel Image and core modules | Exit 0; Image present |
+| Selected BSP device modules | Exit 0; 666 distinct .ko link records |
+| Project provider and parser modules | All three compile and link |
+| Previous project-info unresolved references | All 18 references across four symbols clear |
+
+The device-module log has no compiler errors, modpost warnings, section warnings
+or suppressed unresolved reports. It records links for oplusboot.ko,
+buildvariant.ko and oplus_bsp_boot_projectinfo.ko. Compared with run 46544992849,
+the resolved configuration changes only OPLUS_FEATURE_OPLUSBOOT,
+OPLUS_FEATURE_BUILDVARIANT and OPLUS_FEATURE_OPROJECT from unset to m.
+The default mode and hardware requirements are unchanged.
+
+Exact configurations, repair patches, compiler/build logs, phase results,
+diagnostic flags, linked-module list, configuration delta, reference comparison,
+run metadata and SHA-256 manifest are preserved under
+`evidence/bsp-diagnostics-8/`. The failed-step Actions log is
+`evidence/bsp-diagnostics-46550901160.log`. The existing artifact captures
+the root/core Module.symvers and modules.order; it does not retain the separate
+device-module symbol table, complete device-module order or linked .ko binaries.
+The 666 count comes from distinct completed LD [M] .ko records in the preserved
+device build log, not from that core modules.order. No watcher remains active
+for this completed run.
 
 The newer provider still reads OPPO OCDT properties from an oplus_project node.
 Its module-parameter parsers do not establish Xiaomi boot-argument mapping.
@@ -241,8 +268,9 @@ dereferenced text while retaining the symlink's SHA.
 - Camera selector checks establish source selection, not everpal sensor, EEPROM,
   power sequence, GPIO, firmware or HAL compatibility. The actual everpal camera
   variants still require implementation and validation.
-- The camera-selector and Nanohub changes may expose further API, warning or
-  linkage failures. Host checks alone do not validate the complete modules.
+- The imported diagnostic configuration now completes the kernel/core and
+  selected device-module build phases. Exact everpal hardware selections can
+  expose additional API, warning or linkage failures and require new builds.
 - Vendor, GPU and connectivity coverage, full module symbols/signatures and
   actual everpal device trees remain incomplete.
 

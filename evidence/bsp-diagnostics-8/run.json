@@ -1,0 +1,11 @@
+{
+  "id": 46550901160,
+  "head_sha": "a300cb1f68e5189363c6a680c7479b01d2bf6f09",
+  "head_branch": "everpal-6.6",
+  "run_number": 8,
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-01T01:08:18Z",
+  "updated_at": "2026-12-01T01:37:35Z",
+  "html_url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46550901160"
+}

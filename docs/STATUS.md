@@ -98,18 +98,26 @@ at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`: SIA sources and
 composite objects compile and both audio-symbol errors disappear. Kernel/core
 modules pass; coverage still fails and device-module modpost now reports 18
 references across the four project-info symbols. Exact evidence is preserved
-in `evidence/bsp-diagnostics-7/`. Complete module linking has not passed.
+in `evidence/bsp-diagnostics-7/`. That run did not complete device-module linking.
 
 The newer genuine boot/oplus_projectinfo MTK provider is already reachable by
 the external Kbuild. A separate opt-in fragment selects that provider and its
 real serial-number/build-variant parser dependencies for compile/link diagnosis.
 Three actual-source host make/identity checks pass. Full Android compilation
-of the optional mode is being checked by
+of the optional mode passed in
 [run 46550901160](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46550901160)
-at orchestration `04bb23a82e506889a2cd942c689c147d2471b446`. It is pending,
-with one completion watcher active. Real project-info policy and Xiaomi
-boot-argument mapping remain open; no OPPO project constants or DT values were
-invented. [BSP-BUILD.md](BSP-BUILD.md) records the selection and limitations.
+at orchestration `04bb23a82e506889a2cd942c689c147d2471b446`. Kernel/core
+modules and all 666 selected device-module links passed, including the genuine
+provider and both parsers. All 18 previous project-info unresolved references
+cleared. The resolved configuration changes only the three intended selections.
+The overall workflow still **failed** because required-everpal coverage reports
+the same ten mismatches. Exact logs, configurations, patches, module-link list,
+run metadata and hashes are preserved in `evidence/bsp-diagnostics-8/`, with the
+Actions failed-step log alongside it. The artifact retains build evidence,
+not the complete linked module binaries or device-module symbol table.
+Real project-info policy and Xiaomi boot-argument mapping remain open; no OPPO
+project constants or DT values were invented. [BSP-BUILD.md](BSP-BUILD.md)
+records the selection and limitations. No completion watcher remains for this run.
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 
@@ -159,8 +167,10 @@ that check nor a generic ACK build establishes an everpal kernel.
 
 ## Next actions
 
-1. Preserve ACK/BSP compiler diagnostics and fix failures without disabling
-   required functionality. Build and link vendor, GPU and connectivity modules.
+1. Preserve the completed diagnostic build evidence, map genuine everpal
+   project/revision and charging policy, and resolve the ten hardware-coverage
+   mismatches without disabling required functionality. Complete vendor, GPU
+   and connectivity coverage and validate device-module dependencies/signatures.
 2. Complete AW8697 firmware/open-file/remove lifetime, misc ioctl ABI and
    ringbuffer synchronization before hardware use; repeat module-link validation
    after driver changes, then verify loading, signatures and runtime CFI behavior.
