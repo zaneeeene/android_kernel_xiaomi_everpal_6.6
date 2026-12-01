@@ -1,0 +1,4633 @@
+{
+  "phase_results": {
+    "everpal_coverage": 1,
+    "kernel_image_and_core_modules": 0,
+    "device_modules": 0,
+    "image_present": true
+  },
+  "diagnostic_mode": {
+    "oppo_project_provider_diagnostic": true,
+    "everpal_policy_validated": false,
+    "packaging_or_loading_validated": false
+  },
+  "source_revision": "4d671a384c087dd68f83b20ea251570c43b4ef27",
+  "linked_device_module_count": 666,
+  "device_build_order_count": 666,
+  "device_export_row_count": 4741,
+  "device_unique_export_names": 4550,
+  "core_export_row_count": 16593,
+  "core_unique_export_names": 16593,
+  "core_device_shared_export_names": [],
+  "colliding_symbol_name_count": 156,
+  "colliding_symbol_names_with_different_crcs": 7,
+  "colliding_module_pair_count": 69,
+  "export_collisions": [
+    {
+      "symbol": "__SCK__tp_func_SPM__resource_req_0",
+      "owners": [
+        {
+          "crc": "0x7475c695",
+          "symbol": "__SCK__tp_func_SPM__resource_req_0",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7475c695",
+          "symbol": "__SCK__tp_func_SPM__resource_req_0",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "__SCK__tp_func_lpm_trace",
+      "owners": [
+        {
+          "crc": "0xe22b1e21",
+          "symbol": "__SCK__tp_func_lpm_trace",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xe22b1e21",
+          "symbol": "__SCK__tp_func_lpm_trace",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "__traceiter_SPM__resource_req_0",
+      "owners": [
+        {
+          "crc": "0xcbc42e90",
+          "symbol": "__traceiter_SPM__resource_req_0",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xcbc42e90",
+          "symbol": "__traceiter_SPM__resource_req_0",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "__traceiter_lpm_trace",
+      "owners": [
+        {
+          "crc": "0x38c81276",
+          "symbol": "__traceiter_lpm_trace",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x38c81276",
+          "symbol": "__traceiter_lpm_trace",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "__tracepoint_SPM__resource_req_0",
+      "owners": [
+        {
+          "crc": "0xb276dc30",
+          "symbol": "__tracepoint_SPM__resource_req_0",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xb276dc30",
+          "symbol": "__tracepoint_SPM__resource_req_0",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "__tracepoint_lpm_trace",
+      "owners": [
+        {
+          "crc": "0x5a681312",
+          "symbol": "__tracepoint_lpm_trace",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x5a681312",
+          "symbol": "__tracepoint_lpm_trace",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "accdet_read_audio_res",
+      "owners": [
+        {
+          "crc": "0x3746acd8",
+          "symbol": "accdet_read_audio_res",
+          "provider": "kernel_device_modules-6.6/sound/soc/codecs/mt6357-accdet",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3746acd8",
+          "symbol": "accdet_read_audio_res",
+          "provider": "kernel_device_modules-6.6/sound/soc/codecs/mt6359p-accdet",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "after_md_sleep_status",
+      "owners": [
+        {
+          "crc": "0x632e9e90",
+          "symbol": "after_md_sleep_status",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x632e9e90",
+          "symbol": "after_md_sleep_status",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "before_md_sleep_status",
+      "owners": [
+        {
+          "crc": "0x256c3603",
+          "symbol": "before_md_sleep_status",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x256c3603",
+          "symbol": "before_md_sleep_status",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "cur_md_sleep_status",
+      "owners": [
+        {
+          "crc": "0x314f26e7",
+          "symbol": "cur_md_sleep_status",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x314f26e7",
+          "symbol": "cur_md_sleep_status",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "get_md_sleep_time",
+      "owners": [
+        {
+          "crc": "0x690f478a",
+          "symbol": "get_md_sleep_time",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x690f478a",
+          "symbol": "get_md_sleep_time",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_get_default_kobj",
+      "owners": [
+        {
+          "crc": "0xb1f8b0a0",
+          "symbol": "gt9896s_get_default_kobj",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xb1f8b0a0",
+          "symbol": "gt9896s_get_default_kobj",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_get_default_ktype",
+      "owners": [
+        {
+          "crc": "0x56c296b6",
+          "symbol": "gt9896s_get_default_ktype",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x56c296b6",
+          "symbol": "gt9896s_get_default_ktype",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_msg_printf",
+      "owners": [
+        {
+          "crc": "0x62fd3cba",
+          "symbol": "gt9896s_msg_printf",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x62fd3cba",
+          "symbol": "gt9896s_msg_printf",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_register_ext_module",
+      "owners": [
+        {
+          "crc": "0xd468397d",
+          "symbol": "gt9896s_register_ext_module",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x0a39c455",
+          "symbol": "gt9896s_register_ext_module",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_tpd_enter_tui",
+      "owners": [
+        {
+          "crc": "0x0406e426",
+          "symbol": "gt9896s_tpd_enter_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x0406e426",
+          "symbol": "gt9896s_tpd_enter_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_tpd_exit_tui",
+      "owners": [
+        {
+          "crc": "0xadb0a2b6",
+          "symbol": "gt9896s_tpd_exit_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xadb0a2b6",
+          "symbol": "gt9896s_tpd_exit_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_ts_blocking_notify",
+      "owners": [
+        {
+          "crc": "0xdf1ada3b",
+          "symbol": "gt9896s_ts_blocking_notify",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xdf1ada3b",
+          "symbol": "gt9896s_ts_blocking_notify",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_ts_irq_enable",
+      "owners": [
+        {
+          "crc": "0xbd34fb8d",
+          "symbol": "gt9896s_ts_irq_enable",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf6dcdf8f",
+          "symbol": "gt9896s_ts_irq_enable",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_ts_register_notifier",
+      "owners": [
+        {
+          "crc": "0x1dad98d9",
+          "symbol": "gt9896s_ts_register_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x1dad98d9",
+          "symbol": "gt9896s_ts_register_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_ts_unregister_notifier",
+      "owners": [
+        {
+          "crc": "0x49243f62",
+          "symbol": "gt9896s_ts_unregister_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x49243f62",
+          "symbol": "gt9896s_ts_unregister_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_tui_flag",
+      "owners": [
+        {
+          "crc": "0x1f172320",
+          "symbol": "gt9896s_tui_flag",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x1f172320",
+          "symbol": "gt9896s_tui_flag",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "gt9896s_unregister_ext_module",
+      "owners": [
+        {
+          "crc": "0x2ae41e1c",
+          "symbol": "gt9896s_unregister_ext_module",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xe753a15e",
+          "symbol": "gt9896s_unregister_ext_module",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "init_scp",
+      "owners": [
+        {
+          "crc": "0xd979b5e3",
+          "symbol": "init_scp",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/mtk-scpsys",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd979b5e3",
+          "symbol": "init_scp",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/scpsys-dummy",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "is_md_sleep_info_valid",
+      "owners": [
+        {
+          "crc": "0x5f4506c2",
+          "symbol": "is_md_sleep_info_valid",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x5f4506c2",
+          "symbol": "is_md_sleep_info_valid",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "log_md_sleep_info",
+      "owners": [
+        {
+          "crc": "0x3af92941",
+          "symbol": "log_md_sleep_info",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3af92941",
+          "symbol": "log_md_sleep_info",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_callee_get_impl",
+      "owners": [
+        {
+          "crc": "0x84dad270",
+          "symbol": "lpm_callee_get_impl",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x84dad270",
+          "symbol": "lpm_callee_get_impl",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_callee_put_impl",
+      "owners": [
+        {
+          "crc": "0xc5e76030",
+          "symbol": "lpm_callee_put_impl",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xc5e76030",
+          "symbol": "lpm_callee_put_impl",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_callee_registry",
+      "owners": [
+        {
+          "crc": "0xfbf4008c",
+          "symbol": "lpm_callee_registry",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xfbf4008c",
+          "symbol": "lpm_callee_registry",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_callee_unregistry",
+      "owners": [
+        {
+          "crc": "0x4f05e3eb",
+          "symbol": "lpm_callee_unregistry",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4f05e3eb",
+          "symbol": "lpm_callee_unregistry",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_cpuidle_fs_deinit",
+      "owners": [
+        {
+          "crc": "0xdca31a84",
+          "symbol": "lpm_cpuidle_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xdca31a84",
+          "symbol": "lpm_cpuidle_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xdca31a84",
+          "symbol": "lpm_cpuidle_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_cpuidle_fs_init",
+      "owners": [
+        {
+          "crc": "0x7061173d",
+          "symbol": "lpm_cpuidle_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7061173d",
+          "symbol": "lpm_cpuidle_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7061173d",
+          "symbol": "lpm_cpuidle_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_common_fs_exit",
+      "owners": [
+        {
+          "crc": "0x9c25b4ec",
+          "symbol": "lpm_dbg_common_fs_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x9c25b4ec",
+          "symbol": "lpm_dbg_common_fs_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x9c25b4ec",
+          "symbol": "lpm_dbg_common_fs_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_common_fs_init",
+      "owners": [
+        {
+          "crc": "0x426cfd21",
+          "symbol": "lpm_dbg_common_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x426cfd21",
+          "symbol": "lpm_dbg_common_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x426cfd21",
+          "symbol": "lpm_dbg_common_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_deinit",
+      "owners": [
+        {
+          "crc": "0x3166d535",
+          "symbol": "lpm_dbg_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3166d535",
+          "symbol": "lpm_dbg_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_init",
+      "owners": [
+        {
+          "crc": "0x3b6e26b2",
+          "symbol": "lpm_dbg_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3b6e26b2",
+          "symbol": "lpm_dbg_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_plat_ops_register",
+      "owners": [
+        {
+          "crc": "0x53424dc1",
+          "symbol": "lpm_dbg_plat_ops_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x5e4aaffb",
+          "symbol": "lpm_dbg_plat_ops_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x53424dc1",
+          "symbol": "lpm_dbg_plat_ops_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_pm_exit",
+      "owners": [
+        {
+          "crc": "0xd7d71da8",
+          "symbol": "lpm_dbg_pm_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd7d71da8",
+          "symbol": "lpm_dbg_pm_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd7d71da8",
+          "symbol": "lpm_dbg_pm_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_dbg_pm_init",
+      "owners": [
+        {
+          "crc": "0x293b7ef1",
+          "symbol": "lpm_dbg_pm_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x293b7ef1",
+          "symbol": "lpm_dbg_pm_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x293b7ef1",
+          "symbol": "lpm_dbg_pm_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_hwreq_fs_deinit",
+      "owners": [
+        {
+          "crc": "0x524b79c8",
+          "symbol": "lpm_hwreq_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x524b79c8",
+          "symbol": "lpm_hwreq_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_hwreq_fs_init",
+      "owners": [
+        {
+          "crc": "0x4f10a908",
+          "symbol": "lpm_hwreq_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4f10a908",
+          "symbol": "lpm_hwreq_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_irqremain_get",
+      "owners": [
+        {
+          "crc": "0xb0ba6ecb",
+          "symbol": "lpm_irqremain_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xb0ba6ecb",
+          "symbol": "lpm_irqremain_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_irqremain_list_release",
+      "owners": [
+        {
+          "crc": "0x031d56ae",
+          "symbol": "lpm_irqremain_list_release",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x031d56ae",
+          "symbol": "lpm_irqremain_list_release",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_irqremain_put",
+      "owners": [
+        {
+          "crc": "0xf606cdec",
+          "symbol": "lpm_irqremain_put",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf606cdec",
+          "symbol": "lpm_irqremain_put",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_issuer_register",
+      "owners": [
+        {
+          "crc": "0xa6a6d090",
+          "symbol": "lpm_issuer_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa6a6d090",
+          "symbol": "lpm_issuer_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_issuer_unregister",
+      "owners": [
+        {
+          "crc": "0x7d1acc00",
+          "symbol": "lpm_issuer_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7d1acc00",
+          "symbol": "lpm_issuer_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_logger_deinit",
+      "owners": [
+        {
+          "crc": "0x917c43bc",
+          "symbol": "lpm_logger_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x917c43bc",
+          "symbol": "lpm_logger_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x917c43bc",
+          "symbol": "lpm_logger_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_logger_init",
+      "owners": [
+        {
+          "crc": "0x551e175b",
+          "symbol": "lpm_logger_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x551e175b",
+          "symbol": "lpm_logger_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x551e175b",
+          "symbol": "lpm_logger_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_model_register",
+      "owners": [
+        {
+          "crc": "0xcef47338",
+          "symbol": "lpm_model_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xcef47338",
+          "symbol": "lpm_model_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_model_unregister",
+      "owners": [
+        {
+          "crc": "0x246fd075",
+          "symbol": "lpm_model_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x246fd075",
+          "symbol": "lpm_model_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_notifier_register",
+      "owners": [
+        {
+          "crc": "0xa7f924e5",
+          "symbol": "lpm_notifier_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa7f924e5",
+          "symbol": "lpm_notifier_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_notifier_unregister",
+      "owners": [
+        {
+          "crc": "0xdbf15485",
+          "symbol": "lpm_notifier_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xdbf15485",
+          "symbol": "lpm_notifier_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_platform_trace_get",
+      "owners": [
+        {
+          "crc": "0x79b80d2c",
+          "symbol": "lpm_platform_trace_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x79b80d2c",
+          "symbol": "lpm_platform_trace_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_pwr_gs_common_deinit",
+      "owners": [
+        {
+          "crc": "0xbd772355",
+          "symbol": "lpm_pwr_gs_common_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xbd772355",
+          "symbol": "lpm_pwr_gs_common_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_pwr_gs_common_init",
+      "owners": [
+        {
+          "crc": "0x865c7ee9",
+          "symbol": "lpm_pwr_gs_common_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x865c7ee9",
+          "symbol": "lpm_pwr_gs_common_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_pwr_gs_compare",
+      "owners": [
+        {
+          "crc": "0xa6b8679f",
+          "symbol": "lpm_pwr_gs_compare",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa6b8679f",
+          "symbol": "lpm_pwr_gs_compare",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_pwr_gs_compare_by_type",
+      "owners": [
+        {
+          "crc": "0xf25fa57a",
+          "symbol": "lpm_pwr_gs_compare_by_type",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf25fa57a",
+          "symbol": "lpm_pwr_gs_compare_by_type",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_pwr_gs_compare_init",
+      "owners": [
+        {
+          "crc": "0xbc167051",
+          "symbol": "lpm_pwr_gs_compare_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xbc167051",
+          "symbol": "lpm_pwr_gs_compare_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_rc_fs_deinit",
+      "owners": [
+        {
+          "crc": "0x6dfb3eb5",
+          "symbol": "lpm_rc_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x6dfb3eb5",
+          "symbol": "lpm_rc_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x6dfb3eb5",
+          "symbol": "lpm_rc_fs_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_rc_fs_init",
+      "owners": [
+        {
+          "crc": "0x0ee71ccf",
+          "symbol": "lpm_rc_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x0ee71ccf",
+          "symbol": "lpm_rc_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x0ee71ccf",
+          "symbol": "lpm_rc_fs_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_spm_base",
+      "owners": [
+        {
+          "crc": "0x42337187",
+          "symbol": "lpm_spm_base",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x42337187",
+          "symbol": "lpm_spm_base",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x42337187",
+          "symbol": "lpm_spm_base",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_suspend_registry",
+      "owners": [
+        {
+          "crc": "0xee638774",
+          "symbol": "lpm_suspend_registry",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xee638774",
+          "symbol": "lpm_suspend_registry",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "lpm_suspend_type_get",
+      "owners": [
+        {
+          "crc": "0x822c124d",
+          "symbol": "lpm_suspend_type_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x822c124d",
+          "symbol": "lpm_suspend_type_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_close_device",
+      "owners": [
+        {
+          "crc": "0x2f8bb241",
+          "symbol": "mc_close_device",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2f8bb241",
+          "symbol": "mc_close_device",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_close_session",
+      "owners": [
+        {
+          "crc": "0x93ece8a6",
+          "symbol": "mc_close_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x93ece8a6",
+          "symbol": "mc_close_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_free_wsm",
+      "owners": [
+        {
+          "crc": "0x5169a022",
+          "symbol": "mc_free_wsm",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x5169a022",
+          "symbol": "mc_free_wsm",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_get_session_error_code",
+      "owners": [
+        {
+          "crc": "0xb3a82501",
+          "symbol": "mc_get_session_error_code",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xb3a82501",
+          "symbol": "mc_get_session_error_code",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_malloc_wsm",
+      "owners": [
+        {
+          "crc": "0x7f8bf4a2",
+          "symbol": "mc_malloc_wsm",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7f8bf4a2",
+          "symbol": "mc_malloc_wsm",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_map",
+      "owners": [
+        {
+          "crc": "0xc7ca0c16",
+          "symbol": "mc_map",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xc7ca0c16",
+          "symbol": "mc_map",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_notify",
+      "owners": [
+        {
+          "crc": "0x3a1d7202",
+          "symbol": "mc_notify",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3a1d7202",
+          "symbol": "mc_notify",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_open_device",
+      "owners": [
+        {
+          "crc": "0x491a681a",
+          "symbol": "mc_open_device",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x491a681a",
+          "symbol": "mc_open_device",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_open_session",
+      "owners": [
+        {
+          "crc": "0x46a33093",
+          "symbol": "mc_open_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x46a33093",
+          "symbol": "mc_open_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_open_trustlet",
+      "owners": [
+        {
+          "crc": "0x78d5dd08",
+          "symbol": "mc_open_trustlet",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x78d5dd08",
+          "symbol": "mc_open_trustlet",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_unmap",
+      "owners": [
+        {
+          "crc": "0x825a9267",
+          "symbol": "mc_unmap",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x825a9267",
+          "symbol": "mc_unmap",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mc_wait_notification",
+      "owners": [
+        {
+          "crc": "0xfff10950",
+          "symbol": "mc_wait_notification",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xfff10950",
+          "symbol": "mc_wait_notification",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mdp_dpc_register",
+      "owners": [
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf944e4e5",
+          "symbol": "mdp_dpc_register",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mdp_set_resource_callback",
+      "owners": [
+        {
+          "crc": "0x2811d5f8",
+          "symbol": "mdp_set_resource_callback",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/cmdq_helper_inf",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2811d5f8",
+          "symbol": "mdp_set_resource_callback",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mmdebug_is_init_done",
+      "owners": [
+        {
+          "crc": "0x99e11c5a",
+          "symbol": "mmdebug_is_init_done",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x99e11c5a",
+          "symbol": "mmdebug_is_init_done",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp-stub",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_ccu_da_to_va",
+      "owners": [
+        {
+          "crc": "0x04fadda2",
+          "symbol": "mtk_ccu_da_to_va",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xb8e1ed95",
+          "symbol": "mtk_ccu_da_to_va",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_mssv",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_ccu_get_pdev",
+      "owners": [
+        {
+          "crc": "0x55737e6a",
+          "symbol": "mtk_ccu_get_pdev",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x67c046b4",
+          "symbol": "mtk_ccu_get_pdev",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_mssv",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_ccu_rproc_ipc_send",
+      "owners": [
+        {
+          "crc": "0xad89444f",
+          "symbol": "mtk_ccu_rproc_ipc_send",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xad89444f",
+          "symbol": "mtk_ccu_rproc_ipc_send",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_mssv",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_status_exit",
+      "owners": [
+        {
+          "crc": "0xf91851fe",
+          "symbol": "mtk_cpuidle_status_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf91851fe",
+          "symbol": "mtk_cpuidle_status_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf91851fe",
+          "symbol": "mtk_cpuidle_status_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_status_init",
+      "owners": [
+        {
+          "crc": "0xf98190ae",
+          "symbol": "mtk_cpuidle_status_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf98190ae",
+          "symbol": "mtk_cpuidle_status_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf98190ae",
+          "symbol": "mtk_cpuidle_status_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_entry_node_add",
+      "owners": [
+        {
+          "crc": "0xa55169a3",
+          "symbol": "mtk_cpuidle_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa55169a3",
+          "symbol": "mtk_cpuidle_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_entry_node_remove",
+      "owners": [
+        {
+          "crc": "0x9f8a8ff9",
+          "symbol": "mtk_cpuidle_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x9f8a8ff9",
+          "symbol": "mtk_cpuidle_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_entry_root_get",
+      "owners": [
+        {
+          "crc": "0xa520f61d",
+          "symbol": "mtk_cpuidle_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa520f61d",
+          "symbol": "mtk_cpuidle_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_remove",
+      "owners": [
+        {
+          "crc": "0x699fa051",
+          "symbol": "mtk_cpuidle_sysfs_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x699fa051",
+          "symbol": "mtk_cpuidle_sysfs_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_root_entry_create",
+      "owners": [
+        {
+          "crc": "0xe93acd86",
+          "symbol": "mtk_cpuidle_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xe93acd86",
+          "symbol": "mtk_cpuidle_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_sub_entry_add",
+      "owners": [
+        {
+          "crc": "0x58cb358f",
+          "symbol": "mtk_cpuidle_sysfs_sub_entry_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x58cb358f",
+          "symbol": "mtk_cpuidle_sysfs_sub_entry_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpuidle_sysfs_sub_entry_node_add",
+      "owners": [
+        {
+          "crc": "0xbd0884bb",
+          "symbol": "mtk_cpuidle_sysfs_sub_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xbd0884bb",
+          "symbol": "mtk_cpuidle_sysfs_sub_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpupm_dbg_exit",
+      "owners": [
+        {
+          "crc": "0xd899a911",
+          "symbol": "mtk_cpupm_dbg_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd899a911",
+          "symbol": "mtk_cpupm_dbg_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd899a911",
+          "symbol": "mtk_cpupm_dbg_exit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_cpupm_dbg_init",
+      "owners": [
+        {
+          "crc": "0x4221fde6",
+          "symbol": "mtk_cpupm_dbg_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4221fde6",
+          "symbol": "mtk_cpupm_dbg_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4221fde6",
+          "symbol": "mtk_cpupm_dbg_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lp_sysfs_entry_func_create",
+      "owners": [
+        {
+          "crc": "0x55067d21",
+          "symbol": "mtk_lp_sysfs_entry_func_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x55067d21",
+          "symbol": "mtk_lp_sysfs_entry_func_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lp_sysfs_entry_func_group_create",
+      "owners": [
+        {
+          "crc": "0x0ca656fe",
+          "symbol": "mtk_lp_sysfs_entry_func_group_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x0ca656fe",
+          "symbol": "mtk_lp_sysfs_entry_func_group_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lp_sysfs_entry_func_node_add",
+      "owners": [
+        {
+          "crc": "0x7c5ba4c8",
+          "symbol": "mtk_lp_sysfs_entry_func_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7c5ba4c8",
+          "symbol": "mtk_lp_sysfs_entry_func_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lp_sysfs_entry_func_node_remove",
+      "owners": [
+        {
+          "crc": "0xa53fb20e",
+          "symbol": "mtk_lp_sysfs_entry_func_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa53fb20e",
+          "symbol": "mtk_lp_sysfs_entry_func_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_entry_node_add",
+      "owners": [
+        {
+          "crc": "0x3ece7ae7",
+          "symbol": "mtk_lpm_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3ece7ae7",
+          "symbol": "mtk_lpm_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_entry_node_remove",
+      "owners": [
+        {
+          "crc": "0x12d88946",
+          "symbol": "mtk_lpm_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x12d88946",
+          "symbol": "mtk_lpm_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_entry_root_get",
+      "owners": [
+        {
+          "crc": "0xff2bbc02",
+          "symbol": "mtk_lpm_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xff2bbc02",
+          "symbol": "mtk_lpm_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_remove",
+      "owners": [
+        {
+          "crc": "0x04f00888",
+          "symbol": "mtk_lpm_sysfs_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x04f00888",
+          "symbol": "mtk_lpm_sysfs_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_root_entry_create",
+      "owners": [
+        {
+          "crc": "0xef93aa82",
+          "symbol": "mtk_lpm_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xef93aa82",
+          "symbol": "mtk_lpm_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_sub_entry_add",
+      "owners": [
+        {
+          "crc": "0x12c27859",
+          "symbol": "mtk_lpm_sysfs_sub_entry_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x12c27859",
+          "symbol": "mtk_lpm_sysfs_sub_entry_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_lpm_sysfs_sub_entry_node_add",
+      "owners": [
+        {
+          "crc": "0x09bd7da0",
+          "symbol": "mtk_lpm_sysfs_sub_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x09bd7da0",
+          "symbol": "mtk_lpm_sysfs_sub_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_mmdebug_status_dump_register_notifier",
+      "owners": [
+        {
+          "crc": "0x4ccb7338",
+          "symbol": "mtk_mmdebug_status_dump_register_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4ccb7338",
+          "symbol": "mtk_mmdebug_status_dump_register_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp-stub",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_register_power_domains",
+      "owners": [
+        {
+          "crc": "0x54fbdb36",
+          "symbol": "mtk_register_power_domains",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/mtk-scpsys",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x54fbdb36",
+          "symbol": "mtk_register_power_domains",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/scpsys-dummy",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": true,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_spm_sysfs_entry_node_add",
+      "owners": [
+        {
+          "crc": "0xda472c36",
+          "symbol": "mtk_spm_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xda472c36",
+          "symbol": "mtk_spm_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_spm_sysfs_entry_node_remove",
+      "owners": [
+        {
+          "crc": "0x47f4cc99",
+          "symbol": "mtk_spm_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x47f4cc99",
+          "symbol": "mtk_spm_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_spm_sysfs_entry_root_get",
+      "owners": [
+        {
+          "crc": "0xd6484cb5",
+          "symbol": "mtk_spm_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd6484cb5",
+          "symbol": "mtk_spm_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_spm_sysfs_root_entry_create",
+      "owners": [
+        {
+          "crc": "0x653b329e",
+          "symbol": "mtk_spm_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x653b329e",
+          "symbol": "mtk_spm_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_suspend_sysfs_entry_node_add",
+      "owners": [
+        {
+          "crc": "0xa5cd22db",
+          "symbol": "mtk_suspend_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa5cd22db",
+          "symbol": "mtk_suspend_sysfs_entry_node_add",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_suspend_sysfs_entry_node_remove",
+      "owners": [
+        {
+          "crc": "0x41657e44",
+          "symbol": "mtk_suspend_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x41657e44",
+          "symbol": "mtk_suspend_sysfs_entry_node_remove",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_suspend_sysfs_entry_root_get",
+      "owners": [
+        {
+          "crc": "0xf14f8ef0",
+          "symbol": "mtk_suspend_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf14f8ef0",
+          "symbol": "mtk_suspend_sysfs_entry_root_get",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "mtk_suspend_sysfs_root_entry_create",
+      "owners": [
+        {
+          "crc": "0x81ec4014",
+          "symbol": "mtk_suspend_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x81ec4014",
+          "symbol": "mtk_suspend_sysfs_root_entry_create",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "oplus_notify_hvdcp_detect_stat",
+      "owners": [
+        {
+          "crc": "0xdd690afd",
+          "symbol": "oplus_notify_hvdcp_detect_stat",
+          "provider": "kernel_device_modules-6.6/drivers/power/supply/mt6360_pmu_chg",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xdd690afd",
+          "symbol": "oplus_notify_hvdcp_detect_stat",
+          "provider": "kernel_device_modules-6.6/drivers/power/supply/mt6379-chg",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "register_apu_callback",
+      "owners": [
+        {
+          "crc": "0x12ea8b75",
+          "symbol": "register_apu_callback",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/mtk-scpsys",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x12ea8b75",
+          "symbol": "register_apu_callback",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/scpsys-dummy",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "register_devapc_vio_callback",
+      "owners": [
+        {
+          "crc": "0x766260f3",
+          "symbol": "register_devapc_vio_callback",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x766260f3",
+          "symbol": "register_devapc_vio_callback",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x766260f3",
+          "symbol": "register_devapc_vio_callback",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6761",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x766260f3",
+          "symbol": "register_devapc_vio_callback",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6765",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "register_scpsys_notifier",
+      "owners": [
+        {
+          "crc": "0xf011b5ad",
+          "symbol": "register_scpsys_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/mtk-scpsys",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf011b5ad",
+          "symbol": "register_scpsys_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/scpsys-dummy",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "rproc_bootx",
+      "owners": [
+        {
+          "crc": "0x374b0824",
+          "symbol": "rproc_bootx",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x374b0824",
+          "symbol": "rproc_bootx",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_mssv",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "rproc_shutdownx",
+      "owners": [
+        {
+          "crc": "0xc77184e0",
+          "symbol": "rproc_shutdownx",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xc77184e0",
+          "symbol": "rproc_shutdownx",
+          "provider": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_mssv",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "spm_cond_deinit",
+      "owners": [
+        {
+          "crc": "0x42b9e4ab",
+          "symbol": "spm_cond_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x42b9e4ab",
+          "symbol": "spm_cond_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x42b9e4ab",
+          "symbol": "spm_cond_deinit",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "spm_cond_init",
+      "owners": [
+        {
+          "crc": "0x4935b29b",
+          "symbol": "spm_cond_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4935b29b",
+          "symbol": "spm_cond_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4935b29b",
+          "symbol": "spm_cond_init",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_allocate_shared_memory",
+      "owners": [
+        {
+          "crc": "0x5a4d53ec",
+          "symbol": "teec_allocate_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x5a4d53ec",
+          "symbol": "teec_allocate_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_close_session",
+      "owners": [
+        {
+          "crc": "0x3c2be607",
+          "symbol": "teec_close_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3c2be607",
+          "symbol": "teec_close_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_finalize_context",
+      "owners": [
+        {
+          "crc": "0xbab5fb69",
+          "symbol": "teec_finalize_context",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xbab5fb69",
+          "symbol": "teec_finalize_context",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_initialize_context",
+      "owners": [
+        {
+          "crc": "0x616044b3",
+          "symbol": "teec_initialize_context",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x616044b3",
+          "symbol": "teec_initialize_context",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_invoke_command",
+      "owners": [
+        {
+          "crc": "0x01eb7c1b",
+          "symbol": "teec_invoke_command",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x01eb7c1b",
+          "symbol": "teec_invoke_command",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_open_session",
+      "owners": [
+        {
+          "crc": "0x3e78947b",
+          "symbol": "teec_open_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x3e78947b",
+          "symbol": "teec_open_session",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_register_shared_memory",
+      "owners": [
+        {
+          "crc": "0xebbb1cad",
+          "symbol": "teec_register_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xebbb1cad",
+          "symbol": "teec_register_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_release_shared_memory",
+      "owners": [
+        {
+          "crc": "0xf7165c3c",
+          "symbol": "teec_release_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf7165c3c",
+          "symbol": "teec_release_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_request_cancellation",
+      "owners": [
+        {
+          "crc": "0x65018172",
+          "symbol": "teec_request_cancellation",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x65018172",
+          "symbol": "teec_request_cancellation",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "teec_tt_lend_shared_memory",
+      "owners": [
+        {
+          "crc": "0x8a0995e6",
+          "symbol": "teec_tt_lend_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x8a0995e6",
+          "symbol": "teec_tt_lend_shared_memory",
+          "provider": "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_enable_em_log",
+      "owners": [
+        {
+          "crc": "0xa8f9f1a9",
+          "symbol": "tpd_enable_em_log",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa8f9f1a9",
+          "symbol": "tpd_enable_em_log",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa8f9f1a9",
+          "symbol": "tpd_enable_em_log",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_enter_tui",
+      "owners": [
+        {
+          "crc": "0xb9c86047",
+          "symbol": "tpd_enter_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/gt9886",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xb9c86047",
+          "symbol": "tpd_enter_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_exit_tui",
+      "owners": [
+        {
+          "crc": "0xdec6df46",
+          "symbol": "tpd_exit_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/gt9886",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xdec6df46",
+          "symbol": "tpd_exit_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_log_exit",
+      "owners": [
+        {
+          "crc": "0x2f8afbbb",
+          "symbol": "tpd_log_exit",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2f8afbbb",
+          "symbol": "tpd_log_exit",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2f8afbbb",
+          "symbol": "tpd_log_exit",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_log_init",
+      "owners": [
+        {
+          "crc": "0xd689aa19",
+          "symbol": "tpd_log_init",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd689aa19",
+          "symbol": "tpd_log_init",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd689aa19",
+          "symbol": "tpd_log_init",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_switch_multiple_mode",
+      "owners": [
+        {
+          "crc": "0x27594337",
+          "symbol": "tpd_switch_multiple_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x27594337",
+          "symbol": "tpd_switch_multiple_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x27594337",
+          "symbol": "tpd_switch_multiple_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_switch_normal_mode",
+      "owners": [
+        {
+          "crc": "0x2f2e5f88",
+          "symbol": "tpd_switch_normal_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2f2e5f88",
+          "symbol": "tpd_switch_normal_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2f2e5f88",
+          "symbol": "tpd_switch_normal_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_switch_single_mode",
+      "owners": [
+        {
+          "crc": "0x66f31dcc",
+          "symbol": "tpd_switch_single_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x66f31dcc",
+          "symbol": "tpd_switch_single_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x66f31dcc",
+          "symbol": "tpd_switch_single_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "tpd_switch_sleep_mode",
+      "owners": [
+        {
+          "crc": "0x4bad96d9",
+          "symbol": "tpd_switch_sleep_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4bad96d9",
+          "symbol": "tpd_switch_sleep_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x4bad96d9",
+          "symbol": "tpd_switch_sleep_mode",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ts_core_for_tui",
+      "owners": [
+        {
+          "crc": "0x6048c6de",
+          "symbol": "ts_core_for_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x7706161a",
+          "symbol": "ts_core_for_tui",
+          "provider": "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": true,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mb_get_info",
+      "owners": [
+        {
+          "crc": "0xcd679de2",
+          "symbol": "ufs_mb_get_info",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xcd679de2",
+          "symbol": "ufs_mb_get_info",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mb_init",
+      "owners": [
+        {
+          "crc": "0x8a173ad6",
+          "symbol": "ufs_mb_init",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x8a173ad6",
+          "symbol": "ufs_mb_init",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mb_queue_error",
+      "owners": [
+        {
+          "crc": "0xd4210b82",
+          "symbol": "ufs_mb_queue_error",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd4210b82",
+          "symbol": "ufs_mb_queue_error",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mb_register",
+      "owners": [
+        {
+          "crc": "0xfb118a4e",
+          "symbol": "ufs_mb_register",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xfb118a4e",
+          "symbol": "ufs_mb_register",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mb_unregister",
+      "owners": [
+        {
+          "crc": "0xe768ae6c",
+          "symbol": "ufs_mb_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xe768ae6c",
+          "symbol": "ufs_mb_unregister",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_btag_compl_command",
+      "owners": [
+        {
+          "crc": "0x53fdf5f4",
+          "symbol": "ufs_mtk_btag_compl_command",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x53fdf5f4",
+          "symbol": "ufs_mtk_btag_compl_command",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_btag_exit",
+      "owners": [
+        {
+          "crc": "0xc26764ba",
+          "symbol": "ufs_mtk_btag_exit",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xc26764ba",
+          "symbol": "ufs_mtk_btag_exit",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_btag_init",
+      "owners": [
+        {
+          "crc": "0xf8256cef",
+          "symbol": "ufs_mtk_btag_init",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xf8256cef",
+          "symbol": "ufs_mtk_btag_init",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_btag_send_command",
+      "owners": [
+        {
+          "crc": "0xa401bda3",
+          "symbol": "ufs_mtk_btag_send_command",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xa401bda3",
+          "symbol": "ufs_mtk_btag_send_command",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_init_sysfs",
+      "owners": [
+        {
+          "crc": "0x48542ce2",
+          "symbol": "ufs_mtk_init_sysfs",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x48542ce2",
+          "symbol": "ufs_mtk_init_sysfs",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_remove_sysfs",
+      "owners": [
+        {
+          "crc": "0x9ea4b0e7",
+          "symbol": "ufs_mtk_remove_sysfs",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x9ea4b0e7",
+          "symbol": "ufs_mtk_remove_sysfs",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_rpmb_get_raw_dev",
+      "owners": [
+        {
+          "crc": "0xc6970db5",
+          "symbol": "ufs_mtk_rpmb_get_raw_dev",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xc6970db5",
+          "symbol": "ufs_mtk_rpmb_get_raw_dev",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "ufs_mtk_rpmb_init",
+      "owners": [
+        {
+          "crc": "0x39b5bd9b",
+          "symbol": "ufs_mtk_rpmb_init",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x39b5bd9b",
+          "symbol": "ufs_mtk_rpmb_init",
+          "provider": "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "unregister_scpsys_notifier",
+      "owners": [
+        {
+          "crc": "0xd54b91a4",
+          "symbol": "unregister_scpsys_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/mtk-scpsys",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xd54b91a4",
+          "symbol": "unregister_scpsys_notifier",
+          "provider": "kernel_device_modules-6.6/drivers/soc/mediatek/scpsys-dummy",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    },
+    {
+      "symbol": "vmm_isp_ctrl_notify",
+      "owners": [
+        {
+          "crc": "0xac52a4dd",
+          "symbol": "vmm_isp_ctrl_notify",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt6991",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        },
+        {
+          "crc": "0xac52a4dd",
+          "symbol": "vmm_isp_ctrl_notify",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/vmm/mtk-vmm-notifier",
+          "export_type": "EXPORT_SYMBOL_GPL",
+          "namespace": ""
+        }
+      ],
+      "different_crcs": false,
+      "different_export_types": false,
+      "different_namespaces": false
+    }
+  ],
+  "module_pair_collisions": [
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+        "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c"
+      ],
+      "symbols": [
+        "tpd_enable_em_log",
+        "tpd_log_exit",
+        "tpd_log_init",
+        "tpd_switch_multiple_mode",
+        "tpd_switch_normal_mode",
+        "tpd_switch_single_mode",
+        "tpd_switch_sleep_mode"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/input/touchscreen/GT1151/gt1151",
+        "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch"
+      ],
+      "symbols": [
+        "tpd_enable_em_log",
+        "tpd_log_exit",
+        "tpd_log_init",
+        "tpd_switch_multiple_mode",
+        "tpd_switch_normal_mode",
+        "tpd_switch_single_mode",
+        "tpd_switch_sleep_mode"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/input/touchscreen/GT9886/gt9886",
+        "kernel_device_modules-6.6/drivers/input/touchscreen/tui-common"
+      ],
+      "symbols": [
+        "tpd_enter_tui",
+        "tpd_exit_tui"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/input/touchscreen/GT9896S/gt9896s",
+        "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s"
+      ],
+      "symbols": [
+        "gt9896s_get_default_kobj",
+        "gt9896s_get_default_ktype",
+        "gt9896s_msg_printf",
+        "gt9896s_register_ext_module",
+        "gt9896s_tpd_enter_tui",
+        "gt9896s_tpd_exit_tui",
+        "gt9896s_ts_blocking_notify",
+        "gt9896s_ts_irq_enable",
+        "gt9896s_ts_register_notifier",
+        "gt9896s_ts_unregister_notifier",
+        "gt9896s_tui_flag",
+        "gt9896s_unregister_ext_module",
+        "ts_core_for_tui"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/ilitek_i2c",
+        "kernel_device_modules-6.6/drivers/input/touchscreen/focaltech_touch/focaltech_touch"
+      ],
+      "symbols": [
+        "tpd_enable_em_log",
+        "tpd_log_exit",
+        "tpd_log_init",
+        "tpd_switch_multiple_mode",
+        "tpd_switch_normal_mode",
+        "tpd_switch_single_mode",
+        "tpd_switch_sleep_mode"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2"
+      ],
+      "symbols": [
+        "after_md_sleep_status",
+        "before_md_sleep_status",
+        "cur_md_sleep_status",
+        "get_md_sleep_time",
+        "is_md_sleep_info_valid",
+        "log_md_sleep_info",
+        "lpm_cpuidle_fs_deinit",
+        "lpm_cpuidle_fs_init",
+        "lpm_dbg_common_fs_exit",
+        "lpm_dbg_common_fs_init",
+        "lpm_dbg_plat_ops_register",
+        "lpm_dbg_pm_exit",
+        "lpm_dbg_pm_init",
+        "lpm_hwreq_fs_deinit",
+        "lpm_hwreq_fs_init",
+        "lpm_logger_deinit",
+        "lpm_logger_init",
+        "lpm_rc_fs_deinit",
+        "lpm_rc_fs_init",
+        "lpm_spm_base",
+        "mtk_cpuidle_status_exit",
+        "mtk_cpuidle_status_init",
+        "mtk_cpupm_dbg_exit",
+        "mtk_cpupm_dbg_init",
+        "spm_cond_deinit",
+        "spm_cond_init"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/mtk-lpm-dbg-common-v1",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy"
+      ],
+      "symbols": [
+        "lpm_cpuidle_fs_deinit",
+        "lpm_cpuidle_fs_init",
+        "lpm_dbg_common_fs_exit",
+        "lpm_dbg_common_fs_init",
+        "lpm_dbg_deinit",
+        "lpm_dbg_init",
+        "lpm_dbg_plat_ops_register",
+        "lpm_dbg_pm_exit",
+        "lpm_dbg_pm_init",
+        "lpm_logger_deinit",
+        "lpm_logger_init",
+        "lpm_pwr_gs_common_deinit",
+        "lpm_pwr_gs_common_init",
+        "lpm_pwr_gs_compare",
+        "lpm_pwr_gs_compare_by_type",
+        "lpm_pwr_gs_compare_init",
+        "lpm_rc_fs_deinit",
+        "lpm_rc_fs_init",
+        "lpm_spm_base",
+        "mtk_cpuidle_status_exit",
+        "mtk_cpuidle_status_init",
+        "mtk_cpupm_dbg_exit",
+        "mtk_cpupm_dbg_init",
+        "spm_cond_deinit",
+        "spm_cond_init"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/mtk-lpm-dbg-common-v2",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/mtk-lpm-dbg-common-v1-legacy"
+      ],
+      "symbols": [
+        "lpm_cpuidle_fs_deinit",
+        "lpm_cpuidle_fs_init",
+        "lpm_dbg_common_fs_exit",
+        "lpm_dbg_common_fs_init",
+        "lpm_dbg_plat_ops_register",
+        "lpm_dbg_pm_exit",
+        "lpm_dbg_pm_init",
+        "lpm_logger_deinit",
+        "lpm_logger_init",
+        "lpm_rc_fs_deinit",
+        "lpm_rc_fs_init",
+        "lpm_spm_base",
+        "mtk_cpuidle_status_exit",
+        "mtk_cpuidle_status_init",
+        "mtk_cpupm_dbg_exit",
+        "mtk_cpupm_dbg_init",
+        "spm_cond_deinit",
+        "spm_cond_init"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/mtk-lpm",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/mtk-lpm-legacy"
+      ],
+      "symbols": [
+        "__SCK__tp_func_SPM__resource_req_0",
+        "__SCK__tp_func_lpm_trace",
+        "__traceiter_SPM__resource_req_0",
+        "__traceiter_lpm_trace",
+        "__tracepoint_SPM__resource_req_0",
+        "__tracepoint_lpm_trace",
+        "lpm_callee_get_impl",
+        "lpm_callee_put_impl",
+        "lpm_callee_registry",
+        "lpm_callee_unregistry",
+        "lpm_irqremain_get",
+        "lpm_irqremain_list_release",
+        "lpm_irqremain_put",
+        "lpm_issuer_register",
+        "lpm_issuer_unregister",
+        "lpm_model_register",
+        "lpm_model_unregister",
+        "lpm_notifier_register",
+        "lpm_notifier_unregister",
+        "lpm_platform_trace_get",
+        "lpm_suspend_registry",
+        "lpm_suspend_type_get",
+        "mtk_cpuidle_sysfs_entry_node_add",
+        "mtk_cpuidle_sysfs_entry_node_remove",
+        "mtk_cpuidle_sysfs_entry_root_get",
+        "mtk_cpuidle_sysfs_remove",
+        "mtk_cpuidle_sysfs_root_entry_create",
+        "mtk_cpuidle_sysfs_sub_entry_add",
+        "mtk_cpuidle_sysfs_sub_entry_node_add",
+        "mtk_lp_sysfs_entry_func_create",
+        "mtk_lp_sysfs_entry_func_group_create",
+        "mtk_lp_sysfs_entry_func_node_add",
+        "mtk_lp_sysfs_entry_func_node_remove",
+        "mtk_lpm_sysfs_entry_node_add",
+        "mtk_lpm_sysfs_entry_node_remove",
+        "mtk_lpm_sysfs_entry_root_get",
+        "mtk_lpm_sysfs_remove",
+        "mtk_lpm_sysfs_root_entry_create",
+        "mtk_lpm_sysfs_sub_entry_add",
+        "mtk_lpm_sysfs_sub_entry_node_add",
+        "mtk_spm_sysfs_entry_node_add",
+        "mtk_spm_sysfs_entry_node_remove",
+        "mtk_spm_sysfs_entry_root_get",
+        "mtk_spm_sysfs_root_entry_create",
+        "mtk_suspend_sysfs_entry_node_add",
+        "mtk_suspend_sysfs_entry_node_remove",
+        "mtk_suspend_sysfs_entry_root_get",
+        "mtk_suspend_sysfs_root_entry_create"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/cmdq_helper_inf",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy"
+      ],
+      "symbols": [
+        "mdp_set_resource_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6761",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6765",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6768",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6781",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6833",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6853",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6877",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6893",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_mt6991"
+      ],
+      "symbols": [
+        "mdp_dpc_register"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp-stub"
+      ],
+      "symbols": [
+        "mmdebug_is_init_done",
+        "mtk_mmdebug_status_dump_register_notifier"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/misc/mediatek/vmm/mtk-vmm-notifier",
+        "kernel_device_modules-6.6/drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt6991"
+      ],
+      "symbols": [
+        "vmm_isp_ctrl_notify"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/power/supply/mt6360_pmu_chg",
+        "kernel_device_modules-6.6/drivers/power/supply/mt6379-chg"
+      ],
+      "symbols": [
+        "oplus_notify_hvdcp_detect_stat"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu",
+        "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_mssv"
+      ],
+      "symbols": [
+        "mtk_ccu_da_to_va",
+        "mtk_ccu_get_pdev",
+        "mtk_ccu_rproc_ipc_send",
+        "rproc_bootx",
+        "rproc_shutdownx"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common-legacy"
+      ],
+      "symbols": [
+        "register_devapc_vio_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6761"
+      ],
+      "symbols": [
+        "register_devapc_vio_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6765"
+      ],
+      "symbols": [
+        "register_devapc_vio_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common-legacy",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6761"
+      ],
+      "symbols": [
+        "register_devapc_vio_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-common-legacy",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6765"
+      ],
+      "symbols": [
+        "register_devapc_vio_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6761",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/devapc/device-apc-mt6765"
+      ],
+      "symbols": [
+        "register_devapc_vio_callback"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/soc/mediatek/mtk-scpsys",
+        "kernel_device_modules-6.6/drivers/soc/mediatek/scpsys-dummy"
+      ],
+      "symbols": [
+        "init_scp",
+        "mtk_register_power_domains",
+        "register_apu_callback",
+        "register_scpsys_notifier",
+        "unregister_scpsys_notifier"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule",
+        "kernel_device_modules-6.6/drivers/tee/gud/600/MobiCoreDriver/mcDrvModule-ffa"
+      ],
+      "symbols": [
+        "mc_close_device",
+        "mc_close_session",
+        "mc_free_wsm",
+        "mc_get_session_error_code",
+        "mc_malloc_wsm",
+        "mc_map",
+        "mc_notify",
+        "mc_open_device",
+        "mc_open_session",
+        "mc_open_trustlet",
+        "mc_unmap",
+        "mc_wait_notification",
+        "teec_allocate_shared_memory",
+        "teec_close_session",
+        "teec_finalize_context",
+        "teec_initialize_context",
+        "teec_invoke_command",
+        "teec_open_session",
+        "teec_register_shared_memory",
+        "teec_release_shared_memory",
+        "teec_request_cancellation",
+        "teec_tt_lend_shared_memory"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod",
+        "kernel_device_modules-6.6/drivers/ufs/vendor/ufs-mediatek-mod-ise"
+      ],
+      "symbols": [
+        "ufs_mb_get_info",
+        "ufs_mb_init",
+        "ufs_mb_queue_error",
+        "ufs_mb_register",
+        "ufs_mb_unregister",
+        "ufs_mtk_btag_compl_command",
+        "ufs_mtk_btag_exit",
+        "ufs_mtk_btag_init",
+        "ufs_mtk_btag_send_command",
+        "ufs_mtk_init_sysfs",
+        "ufs_mtk_remove_sysfs",
+        "ufs_mtk_rpmb_get_raw_dev",
+        "ufs_mtk_rpmb_init"
+      ]
+    },
+    {
+      "providers": [
+        "kernel_device_modules-6.6/sound/soc/codecs/mt6357-accdet",
+        "kernel_device_modules-6.6/sound/soc/codecs/mt6359p-accdet"
+      ],
+      "symbols": [
+        "accdet_read_audio_res"
+      ]
+    }
+  ],
+  "genuine_provider_and_parser_exports": [
+    {
+      "crc": "0x5a239a4c",
+      "symbol": "get_project",
+      "provider": "kernel_device_modules-6.6/drivers/soc/oplus/boot/oplus_projectinfo/oplus_bsp_boot_projectinfo",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    },
+    {
+      "crc": "0x7e9fc81a",
+      "symbol": "is_project",
+      "provider": "kernel_device_modules-6.6/drivers/soc/oplus/boot/oplus_projectinfo/oplus_bsp_boot_projectinfo",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    },
+    {
+      "crc": "0xf9c9bb3f",
+      "symbol": "get_PCB_Version",
+      "provider": "kernel_device_modules-6.6/drivers/soc/oplus/boot/oplus_projectinfo/oplus_bsp_boot_projectinfo",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    },
+    {
+      "crc": "0x32c694dc",
+      "symbol": "get_eng_version",
+      "provider": "kernel_device_modules-6.6/drivers/soc/oplus/boot/oplus_projectinfo/oplus_bsp_boot_projectinfo",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    },
+    {
+      "crc": "0xbed0f51f",
+      "symbol": "serial_no",
+      "provider": "kernel_device_modules-6.6/drivers/soc/oplus/boot/cmdline_parser/oplusboot",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    },
+    {
+      "crc": "0x7b592b8d",
+      "symbol": "build_variant",
+      "provider": "kernel_device_modules-6.6/drivers/soc/oplus/boot/cmdline_parser/buildvariant",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    }
+  ],
+  "device_error_or_modpost_warning_lines": [],
+  "coverage_mismatch_count": 10,
+  "policy_audit_matches_preserved_host_report": true,
+  "warning_line_counts": {
+    "build-kernel.log": 37,
+    "build-device-modules.log": 211
+  },
+  "artifact_scope": {
+    "core_symbol_table": true,
+    "device_symbol_table": true,
+    "device_build_order": true,
+    "retained_device_module_binary_count": 0,
+    "all_linked_device_modules_retained": false
+  },
+  "pinned_ack_export_checks": {
+    "repository": "aosp-mirror/kernel_common",
+    "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+    "files": [
+      {
+        "path": "scripts/mod/modpost.c",
+        "blob": "4d14c430a72b52931bd815aace207f42995d7f13"
+      },
+      {
+        "path": "kernel/module/main.c",
+        "blob": "1c00810b3a6e28ae3c461af229cccc4b03bef528"
+      }
+    ],
+    "source_locations": {
+      "scripts/mod/modpost.c": {
+        "if (s && (!external_module || s->module->is_vmlinux || s->module == mod))": 376,
+        "exported twice. Previous export was in": 377
+      },
+      "kernel/module/main.c": {
+        "static int verify_exported_symbols(struct module *mod)": 1343,
+        "if (find_symbol(&fsa))": 1369,
+        "exports duplicate symbol": 1370,
+        "return -ENOEXEC;": 1010,
+        "err = verify_exported_symbols(mod);": 2771
+      }
+    },
+    "bsp_source_verification": {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "4d671a384c087dd68f83b20ea251570c43b4ef27",
+      "matching_files": [
+        "scripts/mod/modpost.c",
+        "kernel/module/main.c"
+      ],
+      "note": "Both unpatched file blobs match the ACK pin; build-repairs.patch only changes MAX_UNRESOLVED_REPORTS in modpost.c"
+    },
+    "interpretation": [
+      "External modpost does not reject duplicate exports owned by different non-vmlinux modules",
+      "The loader rejects a duplicate export found in the running kernel or another module",
+      "This is pinned-source inspection, not module loading or hardware validation"
+    ]
+  },
+  "load_set_validated": false,
+  "limitations": [
+    "Link success and retained tables are not proof of package or module loadability",
+    "modules.order records build order and is not a validated device load order",
+    "Module ELF imports, dependencies, actual linked ABI, signatures and loading are unvalidated",
+    "CRC differences identify conflicting export records, not a complete type/implementation audit",
+    "A same-CRC duplicate still needs distinct module ownership; it is not safe for simultaneous loading",
+    "No driver is excluded, disabled, replaced or assigned to everpal hardware by this audit",
+    "No charging-policy mapping, device boot or hardware functionality is validated"
+  ],
+  "identical_to_previous": {
+    "source-revision.txt": true,
+    "resolved.config": true,
+    "requested.config": true,
+    "compiler.txt": true,
+    "layout-repairs.patch": true,
+    "build-repairs.patch": true,
+    "everpal-coverage.log": true,
+    "Module.symvers": true,
+    "modules.order": true
+  },
+  "linked_device_module_set_matches_previous": true
+}

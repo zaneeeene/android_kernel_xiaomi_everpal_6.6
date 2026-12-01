@@ -1,0 +1,5 @@
+{
+  "ack/kernel/module/main.c": "d9a7a71d3524190442605dcaee73a3bf67edd46452dde01113b480fdbd124bb7",
+  "ack/scripts/mod/modpost.c": "6c738cbe154818141fc681ec58979c54a7f61bc24108a14be2d92d272e69e0a5",
+  "ack/sources.json": "33e1f62a81a6d63000b1bec6277e4dfa7e00d522fc2b5fed93e8f8956ab2a426"
+}
