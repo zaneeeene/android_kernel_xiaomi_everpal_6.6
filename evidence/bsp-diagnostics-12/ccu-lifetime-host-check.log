@@ -1,0 +1,8 @@
+test_both_real_functions_balance_node_refs_and_preserve_device_handoff (__main__.CcuLifetimeChecks.test_both_real_functions_balance_node_refs_and_preserve_device_handoff) ... ok
+test_original_functions_leak_the_successful_phandle_reference (__main__.CcuLifetimeChecks.test_original_functions_leak_the_successful_phandle_reference) ... ok
+test_pinned_source_identities_and_exact_scope (__main__.CcuLifetimeChecks.test_pinned_source_identities_and_exact_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.182s
+
+OK

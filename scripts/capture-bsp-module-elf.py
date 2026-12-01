@@ -152,6 +152,25 @@ def symbol_tables(out):
     return owners
 
 
+def build_order(path, prefix=None):
+    """Read Kbuild paths, accepting harmless internal './' components."""
+    rows = path.read_text().splitlines()
+    normalized = []
+    for name in rows:
+        parts = name.split('/')
+        require(name and not name.startswith('/') and '\\' not in name and
+                '..' not in parts and all(part for part in parts if part != '.'),
+                'Malformed build-order path: ' + repr(name))
+        canonical = '/'.join(part for part in parts if part != '.')
+        require(canonical.endswith('.o') and
+                (prefix is None or canonical.startswith(prefix)),
+                'Unexpected build-order path: ' + name)
+        normalized.append(canonical)
+    require(len(normalized) == len(set(normalized)),
+            'Duplicate canonical build-order path')
+    return normalized
+
+
 def goodix_contract(modules, owners, aliases):
     by_path = {row['path'].removesuffix('.ko'): row for row in modules}
     current = by_path.get(TOUCH + 'GT9896S/gt9896s')
@@ -194,19 +213,12 @@ def capture(out, source_tree=None, archive=False):
     focus_names |= {name for name, rows in owners.items()
                     if len({row['crc'] for row in rows}) > 1}
     focus_providers = {row['provider'] for name in focus_names for row in owners.get(name, [])}
-    order = (out / DEVICE / 'modules.order').read_text().splitlines()
-    require(order and len(order) == len(set(order)), 'Missing or duplicate device build order')
-    require(all(name.startswith(DEVICE + '/') and name.endswith('.o') and
-                not Path(name).is_absolute() and '..' not in Path(name).parts and
-                Path(name).as_posix() == name for name in order),
-            'Unexpected device build-order path')
+    order = build_order(out / DEVICE / 'modules.order', DEVICE + '/')
+    require(order, 'Missing device build order')
     expected = {name[:-2] + '.ko' for name in order}
-    core_order = (out / 'modules.order').read_text().splitlines()
-    require(len(core_order) == len(set(core_order)) and all(
-        name.endswith('.o') and not Path(name).is_absolute() and
-        '..' not in Path(name).parts and Path(name).as_posix() == name and
-        not name.startswith(DEVICE + '/') for name in core_order),
-        'Unexpected or duplicate core build-order path')
+    core_order = build_order(out / 'modules.order')
+    require(all(not name.startswith(DEVICE + '/') for name in core_order),
+            'Unexpected core build-order path')
     expected_core = {name[:-2] + '.ko' for name in core_order}
     paths = sorted(out.rglob('*.ko'))
     paths = [path for path in paths if 'elf-focus' not in path.relative_to(out).parts]

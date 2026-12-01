@@ -1,0 +1,10 @@
+test_compiler_elf_imports_exports_versions_and_metadata (__main__.ModuleElfChecks.test_compiler_elf_imports_exports_versions_and_metadata) ... ok
+test_complete_capture_retains_exact_arm64_modules_and_rejects_missing_file (__main__.ModuleElfChecks.test_complete_capture_retains_exact_arm64_modules_and_rejects_missing_file) ... ok
+test_invalid_section_table_and_signature_lengths_fail_closed (__main__.ModuleElfChecks.test_invalid_section_table_and_signature_lengths_fail_closed) ... ok
+test_signature_trailer_is_reported_without_trust_claim (__main__.ModuleElfChecks.test_signature_trailer_is_reported_without_trust_claim) ... ok
+test_truncated_wrong_class_and_big_endian_fail_closed (__main__.ModuleElfChecks.test_truncated_wrong_class_and_big_endian_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.121s
+
+OK

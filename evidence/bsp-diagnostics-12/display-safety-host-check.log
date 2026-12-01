@@ -1,0 +1,10 @@
+test_actual_auto_mode_guards_command_paths_and_allocation_failure (__main__.DisplaySafetyChecks.test_actual_auto_mode_guards_command_paths_and_allocation_failure) ... ok
+test_all_seven_log_calls_compile_and_preserve_values (__main__.DisplaySafetyChecks.test_all_seven_log_calls_compile_and_preserve_values) ... ok
+test_source_identities_and_exact_patch_scope (__main__.DisplaySafetyChecks.test_source_identities_and_exact_patch_scope) ... ok
+test_unmodified_auto_mode_rejects_valid_command_path (__main__.DisplaySafetyChecks.test_unmodified_auto_mode_rejects_valid_command_path) ... ok
+test_unmodified_log_calls_fail_format_check (__main__.DisplaySafetyChecks.test_unmodified_log_calls_fail_format_check) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.331s
+
+OK

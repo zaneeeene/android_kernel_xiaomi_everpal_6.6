@@ -168,9 +168,13 @@ static const struct version versions[] __attribute__((used,section("__versions")
             relative = provider + '.ko'
             self.assertEqual((out / relative).read_bytes(), (source_tree / relative).read_bytes())
         (device / 'modules.order').write_text('kernel_device_modules-6.6/../../outside.o\n')
-        with self.assertRaisesRegex(ValueError, 'Unexpected device build-order path'):
+        with self.assertRaisesRegex(ValueError, 'Malformed build-order path'):
             capture.capture(out, source_tree=source_tree)
-        (device / 'modules.order').write_text('\n'.join(order) + '\n')
+        (device / 'modules.order').write_text(
+            order[0].replace('drivers/input/', 'drivers/input/./') + '\n' +
+            '\n'.join(order[1:]) + '\n')
+        report = capture.capture(out, source_tree=source_tree, archive=True)
+        self.assertEqual(report['device_module_count'], 2)
         (out / (legacy_path + '.ko')).unlink()
         with self.assertRaisesRegex(ValueError, 'linked core/device ELF file is missing'):
             capture.capture(out)

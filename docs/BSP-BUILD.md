@@ -8,7 +8,8 @@ lifetime checks pass, including original-source negative controls. These
 patches preserve configurations, implementations and export interfaces; they
 repair a valid-command rejection, seven malformed logs and parsed-node leaks.
 [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) records exact scope and remaining
-runtime/provider hazards. Full ARM64 validation is pending; the already
+runtime/provider hazards. ARM64 compilation of these patches passed in run 12;
+the already
 dispatched run 46564880244 uses tooling `b467945` and predates these additions.
 Run 11 completed its ARM64 Image/core-module and 666 device-module link
 phases, but required-everpal coverage still failed. Its ELF collector then
@@ -40,17 +41,21 @@ No module is stripped or loaded, and no signature is cryptographically
 validated. vmlinux is not retained. Failure to capture expected modules or to
 satisfy the Goodix/ELF contract is fatal to this inspection step; existing
 compilation and required-everpal coverage failures remain fatal independently.
-ARM64 verification of this correction was reached by run 11; actual ELF
-inspection was blocked only by the collector path assumption. Run 12 is testing
-the corrected collector.
+ARM64 compilation of this correction was reached by run 12; actual ELF
+inspection was blocked only by the collector path assumption and the harmless
+internal `./` component. The corrected collector is ready for the next run.
 
 Run 12 ([46573654427](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46573654427))
-is now compiling the same provider diagnostic with the corrected collector,
-display safety and CCU lifetime patches; its workflow head is
-`a9987f511bba7fb99f48e00f526a243901927e44` and it pins tooling `0c53e08`.
-This run can validate compilation and ELF/export contracts, not everpal
-coverage, module loading, boot or hardware operation. A completion watcher is
-active.
+completed the same provider diagnostic with the display and CCU lifetime
+patches. It reached the Image/core-module phase and all 666 device-module
+links, but the collector rejected the legitimate order entry
+`kernel_device_modules-6.6/drivers/dma-buf/heaps/./mm_boost_pool/oplus_boost_pool_mtk.o`.
+This was an over-strict path check; it did not inspect any ELF file. The next
+collector accepts internal `./` components after canonicalization while still
+rejecting traversal and escaped paths. Run 12's compact diagnostics are in
+`evidence/bsp-diagnostics-12/`; its Image and System.map remain in the remote
+Actions artifact. Compilation and ELF/export contracts remain separate from
+everpal coverage, module loading, boot and hardware operation.
 
 ## Run 46518787870
 

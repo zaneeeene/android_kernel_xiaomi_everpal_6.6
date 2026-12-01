@@ -23,11 +23,13 @@ notifier checks and five ELF-parser/capture checks pass. BSP run 11 reached
 ARM64 Image/core-module and all 666 device-module links, but its ELF collector
 expected external modules under `O=out` while the vendor Kbuild emitted them
 under the source checkout. Run 12 ([46573654427](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46573654427))
-is now compiling with the corrected collector and the display/CCU safety
-patches. The collector accepts only exact modules.order paths from the source
-checkout and copies those unmodified bytes into evidence before applying the
-same checks. Required-everpal coverage remains fatal; run-9 counts below
-remain historical measurements.
+compiled the display/CCU safety patches, reached Image/core-module and all 666
+device-module links, but its collector rejected one legitimate internal `./`
+component in `modules.order` before ELF inspection. The corrected collector
+canonicalizes only that harmless component, accepts exact source-checkout paths
+and copies their bytes unchanged into evidence, while retaining traversal and
+escape checks. Required-everpal coverage remains fatal; run-9 counts below
+remain historical measurements. No ELF file was inspected in run 12.
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the changed legacy module ABI and
 the independent GT9886/common-TUI ownership/lifetime blocker.
 

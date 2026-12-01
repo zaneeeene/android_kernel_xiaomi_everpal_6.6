@@ -4,8 +4,8 @@
 
 A source-backed patch isolates all thirteen legacy GT9896S exports through
 its own header while retaining both drivers and their implementations. Five
-host source/macro/notifier checks pass. BSP run 11 is testing this patch on
-ARM64 and capturing actual ELF imports, version CRCs,
+host source/macro/notifier checks pass. BSP run 12 compiled this patch on ARM64
+and linked all 666 selected device modules; actual ELF imports, version CRCs,
 dependencies, signature trailers and unmodified binaries. See
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) for the changed module ABI, exact scope and
 the separate unresolved GT9886/common-TUI lifetime conflict. Counts below
@@ -128,7 +128,12 @@ signatures, vendor ABI, loading and unload/probe behavior. Retained modules.orde
 is a build-order record, not a validated device load sequence. Charging-policy
 mapping, required-everpal coverage, device boot and hardware testing remain
 independent blockers. Run 11 reached all device-module links but its collector
-assumed the vendor external-module outputs were under `O=out`. Active run 12
+assumed the vendor external-module outputs were under `O=out`. Run 12 also
+reached all links, then stopped on one internal `./` path before ELF inspection.
+The corrected collector
 copies only exact modules.order entries from the runner source tree, without
 modifying their bytes, before inspection. It also includes the display and CCU
 lifetime corrections documented in [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).
+Run 12 exposed an over-strict path check on one vendor `modules.order` entry
+containing an internal `./`; the corrected collector canonicalizes that harmless
+component and still rejects traversal, absolute and escaped paths.
