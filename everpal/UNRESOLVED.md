@@ -17,8 +17,8 @@ configuration and the kernel Image/core-module phase after audited link repairs,
 then failed required-everpal coverage and device-module compilation. Header
 paths, malformed camera build rules and missing sensor identifiers are tracked
 in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
-[PROVENANCE.md](PROVENANCE.md). No complete BSP or everpal device result has
-passed yet. Run 46531919152 cleared the camera/Nanohub compilation failures and
+[PROVENANCE.md](PROVENANCE.md). These earlier runs did not complete the selected
+BSP device-module links. Run 46531919152 cleared the camera/Nanohub compilation failures and
 reached device-module modpost. Run 46536694329 cleared the GPIO unload-section
 mismatch and exposed 20 unresolved references across six symbols: four OPPO
 project-info functions and two SIA audio helpers. Run 46544992849 compiles the
@@ -26,10 +26,21 @@ newly reachable SIA sources and composite objects and clears both audio-symbol
 errors; modpost still fails on 18 references to the four project-info functions.
 An opt-in build mode selects the genuine newer boot/oplus_projectinfo MTK
 provider and its serial-number/build-variant parser dependencies. Actual-source
-host checks pass; complete Android compilation/linkage of this mode is pending.
-The genuine project provider depends on OPPO CDT/DT properties; its charging-policy use must
+host checks pass. Run 46550901160 passed kernel/core compilation and all 666
+selected device-module links, clearing the 18 project-info unresolved references.
+Its overall result remains failure: required-everpal coverage has the same ten
+mismatches. Evidence is preserved under `evidence/bsp-diagnostics-8/` and in the
+adjacent Actions log; complete device-module binaries/symbol tables were not
+retained by that artifact. This diagnostic pass does not establish an everpal
+hardware build, module loading or boot. The genuine project provider depends
+on OPPO CDT/DT properties; its charging-policy use must
 be mapped to everpal with source evidence. Do not replace those dependencies
 with constant project IDs.
+The actual-source policy audit in [PROJECT-POLICY.md](PROJECT-POLICY.md)
+reproduces unsigned PCB/engineering error returns for missing OPPO data,
+is_project(0) matching unknown project state, optional-feature carry-over and
+repeated initialization after required-property failures. Provider OF-node
+release, concurrency and procfs lifetime remain unresolved.
 
 ## BOARD-001: board device trees
 
@@ -73,6 +84,10 @@ the board's battery profiles. Port Maxim DS28E16 and Xiaomi one-wire handling.
 Camellia's QC2-only policy and 100k NTC values are not everpal evidence.
 Validate cold/hot rejection, high-temperature reduction, power-off charging,
 unplug, recharge, capacity and suspend on real hardware.
+Pinned stock sources and GNU make controls show that CHARGER_SC8551 also
+selects pd_policy_manager.o, which discovers either SC8551 or LN8000 supplies.
+Preserve both required pump drivers, their supply-name ABI and the shared stock
+PD/JEITA policy during the 6.6 port; an OPPO provider link does not implement it.
 
 ## CAMERA-001: sensors, calibration and legacy vendor ABI
 
