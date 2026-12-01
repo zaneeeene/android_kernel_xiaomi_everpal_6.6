@@ -25,13 +25,24 @@ Client lifecycle and class-access source APIs are documented in
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md). Real ARM64 module run `46691437141`
 passed compilation, modpost and linking at source `4170b464b8a79b5727702d7ce5f32991f9a0f32e`.
 The retained module's four exports and CRCs independently match its symbol
-table. Full BSP integration and board-DT validation remain pending.
+table. Import run `46694658011` published the byte-identical provider into
+`mt6833-bsp` at `90d36c202436b76a981af879832a8bf0f5e51291`, preserving the
+prior staging parent. Provider-enabled full BSP run `46695355098` is active
+with orchestration `4ce1489957800c462e96138777ff803a8447e438`; its outcome and
+resolved coverage are pending. Board-DT, module-loading and hardware validation
+remain open. Publication and independent source read-back are recorded in
+`evidence/xiaomi-touch-bsp-staging.json`.
 
 An initial stock SPI bounds/transfer-count patch now passes three sanitizer
 checks, including eight transport scenarios and four original-source failure
 controls. It prevents zero/oversize buffer accesses and treats short transfers
 as errors. The complete SPI driver/API/lifecycle port remains open; this patch
 alone is not an integrated touchscreen driver.
+
+The current device reports `evergreen`, `mt6833`, `arm64-v8a` and kernel
+`4.14.357-Aqua` through read-only properties/uname. This is a running baseline,
+not the port. Unprivileged reads of the live DT model/compatible were denied;
+no privileged action was attempted. See `evidence/device-runtime-baseline.json`.
 
 ## Completed checks
 

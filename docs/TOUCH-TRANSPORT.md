@@ -116,8 +116,19 @@ The tested staging overlay now installs this exact source under
 `drivers/input/touchscreen/xiaomi-everpal/`, adds its native Kconfig/Makefile
 entries and selects the real provider in the diagnostic fragment. Four staging
 checks preserve existing history/source, prove idempotence and remote-error
-rejection, and exercise both Kbuild levels with `y`, `m` and `n`. Full BSP
-validation of that integration is pending.
+rejection, and exercise both Kbuild levels with `y`, `m` and `n`.
+
+Import run `46694658011` passed and published this integration at staging
+`90d36c202436b76a981af879832a8bf0f5e51291`, whose sole parent is the previous
+`5e3f885c2782977c95641a6e654a52851c0afc97`. Independent GitHub source read-back
+matches all four provider files byte for byte against the passed standalone
+source. The seven changed paths are those files, the two touchscreen entry
+points and the existing unresolved-work metadata. No vendor implementation or
+previous source history was replaced. Publication/source receipts are in
+`evidence/xiaomi-touch-bsp-staging.json` and the adjacent import/workflow reports.
+Provider-enabled full BSP run `46695355098` uses orchestration
+`4ce1489957800c462e96138777ff803a8447e438`; its compilation, ELF and coverage
+results are pending. The required coverage gate remains fatal.
 
 ## Stock SPI transport prerequisite repair
 

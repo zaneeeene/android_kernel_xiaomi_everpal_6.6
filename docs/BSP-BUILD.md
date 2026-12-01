@@ -113,6 +113,34 @@ claiming to contain its complete per-module inventory. The full report is in
 `mt6833-diagnostics-24`; unmodified Image/modules remain in `mt6833-linked-elf-24`.
 There is no pending run or completion watcher for run 46671115926.
 
+## Xiaomi touch-feature bridge integration
+
+Standalone ARM64 run `46691437141` passes actual bridge compilation, fatal
+modpost, module linking and ELF inspection against the exact successful ACK
+baseline and Android clang r510928. `evidence/xiaomi-touch-module-link-1/`
+retains unmodified module bytes, symbols, source/run identity, host checks and
+hashes. The bridge implements the stock ioctl/palm-sensor interfaces; it does
+not supply the missing NT36672C SPI controller or board nodes.
+
+Import run `46694658011` passes the history/idempotence/selection checks and
+publishes the byte-identical provider plus native touchscreen Kconfig/Kbuild
+entries at `90d36c202436b76a981af879832a8bf0f5e51291`. Its sole parent is the
+previous staging revision. Independent source read-back verifies all four
+provider files and the exact seven-path commit scope, preserved in
+`evidence/xiaomi-touch-bsp-staging.json`. The diagnostic fragment now selects
+this real implementation; none of the required-target acceptance entries is
+removed or weakened.
+
+Provider-enabled full BSP run `46695355098` is active with porting revision
+`4ce1489957800c462e96138777ff803a8447e438` and workflow revision
+`3850cc6e78c31feb6e797b462175322639b0ee9a`. It retains source-blob verification,
+fatal coverage, actual ELF capture and ownership/warning audits, and adds the
+bridge, SPI prerequisite and staging host checks. Full compilation, resolved
+coverage and ELF outcomes for this integration are pending. Earlier ten-entry
+counts above remain the last measured coverage results until this run finishes.
+See [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md) for the actual source changes and
+remaining client/DT/runtime requirements.
+
 ## Run 46518787870
 
 [Run 46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870)

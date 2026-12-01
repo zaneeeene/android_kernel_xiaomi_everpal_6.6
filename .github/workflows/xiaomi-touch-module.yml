@@ -88,7 +88,7 @@ jobs:
           grep -q 'update_palm_sensor_value' xiaomi-touch-module-elf.txt
           sha256sum "$module" > xiaomi-touch-module.sha256
           git rev-parse HEAD > orchestration-revision.txt
-          echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, loading and hardware validation remain open. No release or device installation is authorized by this evidence.' > STATUS.txt
+          echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, module signatures, loading and hardware validation remain unverified.' > STATUS.txt
       - name: Save module and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
