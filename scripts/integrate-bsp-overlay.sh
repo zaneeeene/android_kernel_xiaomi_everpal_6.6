@@ -29,11 +29,19 @@ if source not in text:
     path.write_text(head + f'\n\n{source}\n' + sep + tail)
 PY
 
-if ! grep -Fqx 'obj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/' \
-        "$kernel/drivers/input/misc/Makefile"; then
-    printf '\nobj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/\n' \
-        >> "$kernel/drivers/input/misc/Makefile"
-fi
+python3 - "$kernel/drivers/input/misc/Makefile" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+legacy = 'obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/'
+current = 'obj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/'
+lines = [line for line in path.read_text().splitlines()
+         if line.strip() != legacy]
+if current not in lines:
+    lines.append(current)
+path.write_text('\n'.join(lines).rstrip() + '\n')
+PY
 
 # Keep the branch metadata current without changing any vendor source.
 mkdir -p "$kernel/everpal"

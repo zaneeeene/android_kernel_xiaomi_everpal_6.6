@@ -35,7 +35,11 @@ class StagingChecks(unittest.TestCase):
         misc = self.seed / 'drivers/input/misc'
         misc.mkdir(parents=True)
         (misc / 'Kconfig').write_text('if INPUT_MISC\n\nendif\n')
-        (misc / 'Makefile').write_text('obj-y += existing/\n')
+        # Simulate the already-integrated staging branch before the symbol
+        # rename; the overlay must migrate this line, not append beside it.
+        (misc / 'Makefile').write_text(
+            'obj-y += existing/\n'
+            'obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/\n')
         (self.seed / 'vendor-source').write_text('preserve this source and its history\n')
         self.git('-C', str(self.seed), 'add', '.')
         self.git('-C', str(self.seed), 'commit', '-qm', 'Existing attributed BSP fixture')
