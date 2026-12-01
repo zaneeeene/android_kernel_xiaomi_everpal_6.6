@@ -32,7 +32,7 @@ jobs:
       - name: Compile all haptic and waveform objects
         run: |
           cp -a drivers/aw8697 kernel/drivers/aw8697-everpal
-           make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 W=1 -j4 M=drivers/aw8697-everpal CONFIG_AW8697_HAPTIC=m aw8697-haptic.o 2>&1 | tee aw8697-compile.log
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 W=1 -j4 M=drivers/aw8697-everpal CONFIG_EVERPAL_AW8697_HAPTIC=m aw8697-haptic.o 2>&1 | tee aw8697-compile.log
           echo 'Object compilation only. Full module link, CFI and hardware tests remain required.' > STATUS.txt
       - name: Preserve compiler diagnostics
         if: always()

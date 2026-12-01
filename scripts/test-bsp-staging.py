@@ -121,6 +121,11 @@ class StagingChecks(unittest.TestCase):
         self.assertIn('drivers/misc/oplus/vibrator/aw8697_haptic/Kconfig',
                       external_kconfig)
         self.assertIn('drivers/misc/oplus/vibrator/aw8697_haptic/', external_kbuild)
+        for workflow in ('.github/workflows/aw8697-compile.yml',
+                         '.github/workflows/aw8697-module.yml'):
+            text = (ROOT / workflow).read_text()
+            self.assertIn('CONFIG_EVERPAL_AW8697_HAPTIC=m', text)
+            self.assertNotIn('CONFIG_AW8697_HAPTIC=m', text)
 
 
 if __name__ == '__main__':
