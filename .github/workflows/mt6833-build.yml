@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: b467945fc826bff30cd00b3aa7ae8be83ddbfe6c
+          ref: ddf16a9c2a7313779048e15de57f10d67fbe0d6f
           path: porting
           persist-credentials: false
       - name: Check pinned platform corrections
@@ -43,6 +43,8 @@ jobs:
           python3 porting/scripts/test-bsp-project-provider.py 2>&1 | tee out/mt6833/project-provider-host-check.log
           python3 porting/scripts/test-bsp-touch-exports.py 2>&1 | tee out/mt6833/touch-export-host-check.log
           python3 porting/scripts/test-bsp-module-elf.py 2>&1 | tee out/mt6833/module-elf-host-check.log
+          python3 porting/scripts/test-bsp-display-safety.py 2>&1 | tee out/mt6833/display-safety-host-check.log
+          python3 porting/scripts/test-bsp-ccu-lifetime.py 2>&1 | tee out/mt6833/ccu-lifetime-host-check.log
           python3 porting/scripts/audit-project-provider-policy.py | tee out/mt6833/project-provider-policy-check.log
           cp porting/evidence/project-policy-audit/provider-policy-report.json out/mt6833/project-provider-policy-report.json
           python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
