@@ -4,6 +4,7 @@
   "build-device-modules.log": "57e09586bf6067e3ca6bcf5d2cd920e9690c9d83c1aba5d49436f95ec700615d",
   "build-kernel.log": "0ae29ab28147e15e8758cc9895ca6b95d6ed089ae646f2c1c4fb57c2cc7b63fd",
   "build-repairs.patch": "efc10870138557c5f3730114837076f89b5d69282f4896a6af50c93e625fc0d9",
+  "build-warnings.json": "1b8b3da6d11a3311df618651da75ed9b588a2bc406b089794e234a687fcb4f46",
   "compiler.txt": "c99b7d717dfd0c9c794e97cc1c019b27e2cc59081240e0670a7eb9c3467c4262",
   "config.log": "0cb42762515a5f53b05a369de01d6349aa4efc7bdd36eaab50f4462591145e99",
   "configuration-delta.patch": "be238c59d3c525a05a9d9600e9629a3eb12114d3adbf0fc1a8ea797ccd6b8718",
@@ -18,5 +19,5 @@
   "resolved.config": "4aa1575b70ffccc0c404ad32ba21851846206fc0f4df9c8f028d225f19e4f0df",
   "run.json": "ce1dd5be2f2f4ad725573e69f852c195405b67efe0f800289f7408b622792dcf",
   "source-revision.txt": "22899558eb20b0b3169faf5a4ebac61355891577960725e3eb27d8a727864d03",
-  "unresolved-symbols.json": "9582dbadb88687f45fdc2a3edb5a17e64652ba78235e8773b51bdbc41ed936d1"
+  "unresolved-symbols.json": "b628b84f7d446a79d2a4693e82f39271a8483e0265dc94e4ce48c42558e18dfd"
 }

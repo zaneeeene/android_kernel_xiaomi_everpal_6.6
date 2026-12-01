@@ -234,6 +234,13 @@ the resolved configuration changes only OPLUS_FEATURE_OPLUSBOOT,
 OPLUS_FEATURE_BUILDVARIANT and OPLUS_FEATURE_OPROJECT from unset to m.
 The default mode and hardware requirements are unchanged.
 
+These passing phases are not warning-free: build-device-modules.log contains
+211 compiler warning lines, including seven format-insufficient-args and
+thirteen stack-frame-size diagnostics. The core build log contains 37 Kconfig
+warning lines. A complete per-line/category inventory is preserved in
+`evidence/bsp-diagnostics-8/build-warnings.json`. No warning policy was relaxed
+for this diagnostic; these inherited warnings still need source review.
+
 Exact configurations, repair patches, compiler/build logs, phase results,
 diagnostic flags, linked-module list, configuration delta, reference comparison,
 run metadata and SHA-256 manifest are preserved under
@@ -245,12 +252,18 @@ The 666 count comes from distinct completed LD [M] .ko records in the preserved
 device build log, not from that core modules.order. No watcher remains active
 for this completed run.
 
-The next workflow revision also retains the separate
+The published follow-up workflow also retains the separate
 kernel_device_modules-6.6/Module.symvers and modules.order, plus the host
 policy-audit log/report. This artifact correction does not change driver
 selection, provider source, fatal coverage or build-phase checks. Collection
-of those extra files requires a subsequent runner build; run 46550901160
-cannot retroactively supply files its artifact omitted.
+of those extra files is being checked by
+[run 46556786530](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46556786530),
+with project_provider=true, orchestration
+`c469e9f68b2f76b84790ba2f0a4ca0d497cee135` and workflow commit
+`957fe059d9f1b0ac10a7f20bcbbc7f1b99c913b6`. Its result is pending, with one
+completion watcher active. The unchanged ten coverage mismatches remain
+expected and fatal. Run 46550901160 cannot retroactively supply files its
+artifact omitted; the subsequent run is not yet evidence of their retention.
 
 The newer provider still reads OPPO OCDT properties from an oplus_project node.
 Its module-parameter parsers do not establish Xiaomi boot-argument mapping.

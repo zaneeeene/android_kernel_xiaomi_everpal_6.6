@@ -125,5 +125,8 @@
   "actions_failed_step_log": {
     "path": "../bsp-diagnostics-46550901160.log",
     "sha256": "d18e0c4d52068311284c1d56c606197d1dabf37404f5e3678c352017850364ab"
-  }
+  },
+  "warning_inventory": "build-warnings.json",
+  "device_compiler_warning_line_count": 211,
+  "core_kconfig_warning_line_count": 37
 }

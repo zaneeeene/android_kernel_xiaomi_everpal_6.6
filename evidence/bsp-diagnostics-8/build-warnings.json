@@ -1,0 +1,1026 @@
+{
+  "build-kernel.log": {
+    "warning_line_count": 37,
+    "by_option": {
+      "unclassified": 37
+    },
+    "warnings": [
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:5:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:6:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:7:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:8:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:9:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:11:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:12:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:13:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/power/Kconfig:14:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:4:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:5:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:6:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:1:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:2:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:3:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/sensorHub/Kconfig:14:warning: no new line at end of file",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:1:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:2:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:3:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:4:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:9:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:10:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/Kconfig:33:warning: no new line at end of file",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/nanohub/Kconfig:3:warning: ignoring type redefinition of 'NANOHUB' from 'tristate' to 'bool'",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/sound/soc/mediatek/Kconfig:438:warning: ignoring unsupported character '+'",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:1:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:2:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:3:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:4:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:1:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:2:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:3:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor/sensors/pedo_minutehub/Kconfig:4:warning: ignoring unsupported character '",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/Kconfig:19:warning: choice value used outside its choice group",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/Kconfig:22:warning: choice value used outside its choice group",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/Kconfig:25:warning: choice value used outside its choice group",
+        "option": null
+      },
+      {
+        "diagnostic": "kernel_device_modules-6.6/drivers/input/touchscreen/synaptics_dsx_96851/Kconfig:16:warning: choice default symbol 'TOUCHSCREEN_SYNAPTICS_DSX_I2C' is not contained in the choice",
+        "option": null
+      }
+    ]
+  },
+  "build-device-modules.log": {
+    "warning_line_count": 211,
+    "by_option": {
+      "-Wdangling-else": 2,
+      "-Wformat": 73,
+      "-Wformat-extra-args": 1,
+      "-Wformat-insufficient-args": 7,
+      "-Wframe-larger-than": 13,
+      "-Wmacro-redefined": 9,
+      "-Wmisleading-indentation": 1,
+      "-Wmissing-braces": 3,
+      "-Wpointer-integer-compare": 1,
+      "-Wshift-op-parentheses": 7,
+      "-Wswitch": 1,
+      "-Wundefined-internal": 1,
+      "-Wunused-function": 6,
+      "-Wunused-label": 5,
+      "-Wunused-variable": 72,
+      "-Wvisibility": 7,
+      "-Wvla": 2
+    },
+    "warnings": [
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_drv.c:188:30: warning: unused variable 'dma_map_list' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_drv.c:8431:12: warning: unused function 'mtk_drm_get_crtc_id' [-Wunused-function]",
+        "option": "-Wunused-function"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_tdshp.c:806:25: warning: unused variable 'tdshp' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_color.c:1266:25: warning: unused variable 'color' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ccorr.c:95:12: warning: unused variable 'k' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_c3d.c:635:23: warning: unused variable 'c3d_data' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_gamma.c:419:33: warning: unused variable 'primary_data' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c:1133:16: warning: unused variable 'dre3_va' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c:1309:14: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c:1317:12: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c:2587:26: warning: unused variable 'init_dre3' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c:2031:5: warning: stack frame size (2256) exceeds limit (2048) in 'disp_aal_set_param' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c:2559:5: warning: stack frame size (6240) exceeds limit (2048) in 'disp_aal_act_get_hist' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_dither.c:552:34: warning: unused variable 'primary_data' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl.c:681:9: warning: 'CMDQ_EVENT_OVL0_DISP_OVL2_2L_FRAME_DONE' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl.c:682:9: warning: 'CMDQ_EVENT_OVL0_DISP_OVL1_2L_FRAME_DONE' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl.c:683:9: warning: 'CMDQ_EVENT_OVL0_DISP_OVL0_2L_FRAME_DONE' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl.c:944:6: warning: unused variable 'crtc_idx' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_mdp_rsz.c:1062:15: warning: unused variable 'overhead_v' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_wdma.c:2455:25: warning: unused variable 'wdma' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1030:1: warning: unused label 'done_return' [-Wunused-label]",
+        "option": "-Wunused-label"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1316:1: warning: unused label 'done_return' [-Wunused-label]",
+        "option": "-Wunused-label"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1900:1: warning: unused label 'done_return' [-Wunused-label]",
+        "option": "-Wunused-label"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:5971:12: warning: unused variable 'ret' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6022:23: warning: unused variable 'channel_bw_chk' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8031:19: warning: unused variable 'crtc' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8457:27: warning: unused variable 'cur_max_chan_bw' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8680:7: warning: unused variable 'lye_offset' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8680:25: warning: unused variable 'slot_offset' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9137:22: warning: unused variable 'j' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9754:6: warning: unused variable 'k' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9755:16: warning: unused variable 'avg' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9756:16: warning: unused variable 'peak' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9757:15: warning: unused variable 'reg_avg' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9757:24: warning: unused variable 'reg_peak' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12375:12: warning: unused variable 'var2' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12477:15: warning: unused variable 'pass_time' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12477:30: warning: unused variable 'next_te_duration' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15457:12: warning: unused variable 'var2' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17030:3: warning: add explicit braces to avoid dangling else [-Wdangling-else]",
+        "option": "-Wdangling-else"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17657:25: warning: unused variable 'ccorr_data' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:19696:87: warning: comparison between pointer and integer ('bool' (aka '_Bool') and 'void *') [-Wpointer-integer-compare]",
+        "option": "-Wpointer-integer-compare"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:193:13: warning: function 'mmqos_hrt_dump' has internal linkage but is not defined [-Wundefined-internal]",
+        "option": "-Wundefined-internal"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_ddp.c:7858:19: warning: suggest braces around initialization of subobject [-Wmissing-braces]",
+        "option": "-Wmissing-braces"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_ddp.c:7865:19: warning: suggest braces around initialization of subobject [-Wmissing-braces]",
+        "option": "-Wmissing-braces"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_ddp.c:8004:19: warning: suggest braces around initialization of subobject [-Wmissing-braces]",
+        "option": "-Wmissing-braces"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_ddp.c:13020:14: warning: unused function 'ddp_signal_1_mt6781' [-Wunused-function]",
+        "option": "-Wunused-function"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dsi.c:1983:73: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dsi.c:2425:24: warning: unused variable 'panel_ext' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dsi.c:4023:16: warning: unused variable 'offset' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dsi.c:13752:69: warning: format specifies type 'long' but the argument has type 'unsigned int' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.c:5034:27: warning: unused variable 'priv' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.c:6063:21: warning: unused variable 'k' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1799:49: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1799:49: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1799:49: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1812:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1812:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1812:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1816:40: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1816:40: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1816:40: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1864:18: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1864:18: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1864:18: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1871:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1871:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1871:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1875:39: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1875:39: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1875:39: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1910:18: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1910:18: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1910:18: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1916:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1916:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1916:45: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1920:39: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1920:39: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:1920:39: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:3534:26: warning: unused variable 'priv' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:4334:25: warning: unused variable 'ret' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:4338:22: warning: unused variable 'mml_ctx' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_layering_rule_base.c:4390:19: warning: unused variable 'crtcx' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_assert.c:563:1: warning: unused label 'err_DAL_Print' [-Wunused-label]",
+        "option": "-Wunused-label"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_pmqos.c:569:10: warning: enumeration values 'CHANNEL_SRT_RW' and 'CHANNEL_HRT_RW' not handled in switch [-Wswitch]",
+        "option": "-Wswitch"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_dsc.c:33:9: warning: 'MIN' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_dsc.c:277:5: warning: unused variable 'dsc_cap' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_dsc.c:33:9: warning: 'MIN' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_spr.c:2339:5: warning: format specifies type 'unsigned long' but the argument has type 'resource_size_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_spr.c:2339:5: warning: format specifies type 'unsigned long' but the argument has type 'resource_size_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_spr.c:2339:5: warning: format specifies type 'unsigned long' but the argument has type 'resource_size_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:724:9: warning: 'MIN' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:850:3: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]",
+        "option": "-Wmisleading-indentation"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2422:25: warning: unused variable 'oddmr_priv' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2849:50: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2857:50: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2865:50: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2984:31: warning: unused variable 'dmr_cfg_data' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2985:15: warning: unused variable 'postalign_en' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:3166:31: warning: unused variable 'dmr_cfg_data' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:3168:11: warning: unused variable 'value' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:3168:22: warning: unused variable 'mask' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:4981:15: warning: unused variable 'dbv_table_idx' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:4982:15: warning: unused variable 'dbv_node' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:4983:15: warning: unused variable 'fps_table_idx' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:4984:15: warning: unused variable 'fps_node' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:4985:13: warning: unused variable 'addr' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:5078:11: warning: unused variable 'remap_enable' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:6059:15: warning: unused variable 'stash_lead_time' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:6166:15: warning: unused variable 'stash_lead_time' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:7239:15: warning: unused variable 'dmr_bin_index' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:8806:6: warning: unused variable 'i' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:9020:8: warning: unused variable 'table_addr' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:9021:15: warning: unused variable 'j' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10213:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10213:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10213:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10214:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10214:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10214:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10215:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10215:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10215:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10216:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10216:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10216:34: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10231:49: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10231:49: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10231:49: warning: format specifies type 'unsigned long long' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10492:51: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10501:51: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:10510:51: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]",
+        "option": "-Wshift-op-parentheses"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:2127:13: warning: unused function 'mtk_oddmr_spr2rgb_prepare' [-Wunused-function]",
+        "option": "-Wunused-function"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:6945:13: warning: unused function 'mtk_oddmr_dmr_common_init_dual' [-Wunused-function]",
+        "option": "-Wunused-function"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:8876:12: warning: unused function 'mtk_oddmr_reg_tuning_enable' [-Wunused-function]",
+        "option": "-Wunused-function"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_oddmr/mtk_disp_oddmr.c:724:9: warning: 'MIN' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl_exdma.c:3333:29: warning: unused variable 'ovl' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl_exdma.c:4029:28: warning: unused variable 'usage_ovl_fmt' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl_exdma.c:4029:47: warning: unused variable 'usage_ovl_compr' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl_exdma.c:4386:29: warning: unused variable 'ovl' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl_blender.c:292:28: warning: unused variable 'pixel_src' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_ovl_outproc.c:425:1: warning: unused function 'mtk_ovl_outproc_addon_rsz_config' [-Wunused-function]",
+        "option": "-Wunused-function"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_helper.h:144:33: warning: declaration of 'struct device' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dp_intf.c:1131:22: warning: unused variable 'dp_intf' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dp_intf.c:1188:6: warning: unused variable 'dp_vfp_mutex' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dp.c:1498:40: warning: format specifies type 'int' but the argument has type 'const char *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dp.c:1498:55: warning: data argument not used by format string [-Wformat-extra-args]",
+        "option": "-Wformat-extra-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dp_hal.c:1841:3: warning: add explicit braces to avoid dangling else [-Wdangling-else]",
+        "option": "-Wdangling-else"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.h:69:41: warning: declaration of 'struct mtk_plane_state' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.h:71:9: warning: declaration of 'struct drm_framebuffer' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:638:1: warning: unused label 'exit' [-Wunused-label]",
+        "option": "-Wunused-label"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:30:6: warning: stack frame size (2304) exceeds limit (2048) in 'oplus_ddic_dsi_send_cmd' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:95:6: warning: stack frame size (2288) exceeds limit (2048) in 'oplus_ddic_dsi_read_cmd' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:151:6: warning: stack frame size (2288) exceeds limit (2048) in 'oplus_ddic_dsi_read_cmd_without_lock' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:413:5: warning: stack frame size (2176) exceeds limit (2048) in 'oplus_panel_ext_init' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:226:12: warning: stack frame size (2176) exceeds limit (2048) in 'oplus_panel_gamma_compensation' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.c:506:5: warning: stack frame size (2224) exceeds limit (2048) in 'oplus_panel_regs_validate' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:54:9: warning: 'PANEL_TX_MAX_BUF' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:673:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:674:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:675:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:676:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:677:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:678:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:679:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:680:5: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:1484:20: warning: unused variable 'k' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:1643:12: warning: variable length array used [-Wvla]",
+        "option": "-Wvla"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:1659:18: warning: format specifies type 'int' but the argument has type 'unsigned long' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:411:5: warning: stack frame size (2176) exceeds limit (2048) in 'oplus_serial_number_probe' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:1639:16: warning: stack frame size (2208) exceeds limit (2048) in 'oplus_dsi_panel_set_command' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_sysfs_attrs.c:54:9: warning: 'PANEL_TX_MAX_BUF' macro redefined [-Wmacro-redefined]",
+        "option": "-Wmacro-redefined"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_device_ioctl.c:183:5: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_device_ioctl.c:186:40: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_device_ioctl.c:188:38: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_device_ioctl.c:828:14: warning: format specifies type 'char *' but the argument has type 'void *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_onscreenfingerprint.c:1189:61: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_onscreenfingerprint.c:1189:61: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_onscreenfingerprint.c:1540:54: warning: format specifies type 'int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_onscreenfingerprint.c:1540:54: warning: format specifies type 'int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:416:90: warning: format specifies type 'int' but the argument has type 'struct gpio_desc *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:785:7: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:785:52: warning: format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:789:94: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:991:20: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:994:20: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:1609:20: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_adfr.c:1612:20: warning: more '%' conversions than data arguments [-Wformat-insufficient-args]",
+        "option": "-Wformat-insufficient-args"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.h:36:33: warning: declaration of 'struct drm_crtc' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.h:37:49: warning: declaration of 'struct drm_crtc' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.h:39:42: warning: declaration of 'struct mtk_dsi' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_utils.h:42:37: warning: declaration of 'struct mtk_dsi' will not be visible outside of this function [-Wvisibility]",
+        "option": "-Wvisibility"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_display_apollo_brightness.c:118:6: warning: stack frame size (4304) exceeds limit (2048) in 'oplus_printf_backlight_log' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_panel_cmd.c:343:6: warning: stack frame size (2160) exceeds limit (2048) in 'oplus_dsi_panel_print_cmd_lines' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_panel_cmd.c:416:5: warning: stack frame size (2224) exceeds limit (2048) in 'oplus_dsi_panel_send_cmd' [-Wframe-larger-than]",
+        "option": "-Wframe-larger-than"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:211:27: warning: unused variable 'utils' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:433:7: warning: unused variable 'lcm_ver_name' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:486:43: warning: format specifies type 'int' but the argument has type 'struct mipi_dsi_device *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:486:48: warning: format specifies type 'int' but the argument has type 'struct dsi_panel_lcm *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:509:43: warning: format specifies type 'int' but the argument has type 'struct mipi_dsi_device *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:509:48: warning: format specifies type 'int' but the argument has type 'struct dsi_panel_lcm *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:568:47: warning: format specifies type 'int' but the argument has type 'struct mtk_dsi *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_config.c:568:52: warning: format specifies type 'int' but the argument has type 'void *' [-Wformat]",
+        "option": "-Wformat"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:69:20: warning: variable length array used [-Wvla]",
+        "option": "-Wvla"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:58:14: warning: unused variable 'i' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:477:27: warning: unused variable 'ext_param' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:866:27: warning: unused variable 'j' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:870:40: warning: unused variable 'mipi_param' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:957:27: warning: unused variable 'j' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      },
+      {
+        "diagnostic": "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/../../oplus/oplus_dsi_display_parser.c:961:40: warning: unused variable 'crc_param' [-Wunused-variable]",
+        "option": "-Wunused-variable"
+      }
+    ]
+  }
+}
