@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: a6d8c279d7abfb45524f668b03a4ebf6ddefb105
+          ref: 4ce1489957800c462e96138777ff803a8447e438
           path: porting
           persist-credentials: false
       - name: Check pinned platform corrections
@@ -51,6 +51,10 @@ jobs:
           cp porting/evidence/project-policy-audit/provider-policy-report.json out/mt6833/project-provider-policy-report.json
           python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
           cmp porting/evidence/bsp-platform-audit/sensor-enum-comparison.json sensor-enum-comparison.json
+          python3 porting/scripts/test-bsp-staging.py 2>&1 | tee out/mt6833/staging-host-check.log
+          python3 porting/scripts/test-bsp-touch-transport.py 2>&1 | tee out/mt6833/touch-transport-host-check.log
+          EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' python3 porting/scripts/test-xiaomi-touch.py 2>&1 | tee out/mt6833/xiaomi-touch-host-check.log
+          EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' python3 porting/scripts/test-nt36672c-spi.py 2>&1 | tee out/mt6833/nt36672c-spi-host-check.log
       - name: Verify pinned module-loader sources
         run: python3 porting/scripts/verify-bsp-module-source.py kernel out/mt6833/source-verification.json
       - name: Install dependencies

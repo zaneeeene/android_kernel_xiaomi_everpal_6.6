@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: a6d8c279d7abfb45524f668b03a4ebf6ddefb105
+          ref: 4ce1489957800c462e96138777ff803a8447e438
           path: porting
           persist-credentials: false
       - name: Check safe staging integration
@@ -38,9 +38,11 @@ jobs:
             git -C kernel checkout -b mt6833-bsp FETCH_HEAD
             bash porting/scripts/integrate-bsp-overlay.sh kernel
             git -C kernel add everpal drivers/input/misc/aw8697-everpal \
-              drivers/input/misc/Kconfig drivers/input/misc/Makefile
+              drivers/input/misc/Kconfig drivers/input/misc/Makefile \
+              drivers/input/touchscreen/xiaomi-everpal \
+              drivers/input/touchscreen/Kconfig drivers/input/touchscreen/Makefile
             if ! git -C kernel diff --cached --quiet; then
-              git -C kernel commit -m 'everpal: integrate audited AW8697 source'
+              git -C kernel commit -m 'everpal: integrate audited haptic and touch bridge sources'
             fi
           elif [[ $branch_status == 2 ]]; then
             git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
