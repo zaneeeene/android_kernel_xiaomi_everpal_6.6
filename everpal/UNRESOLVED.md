@@ -97,7 +97,12 @@ AW8697 source/API work and compiler evidence are tracked in [AW8697.md](AW8697.m
 The first object CI run was falsely green because a pipeline hid compiler
 errors; it must not be counted as a successful compile. Stock misc ioctl
 commands are unimplemented, and firmware/open-file/timer/work lifetime and
-ringbuffer concurrency remain release blockers. Do not load this driver on
+ringbuffer concurrency remain release blockers. Acquire/release publication and
+local occupancy calculations now pass serial and single-producer/single-consumer
+pthread checks, including blocked-writer wakeups and 4 MiB of patterned transfer.
+Full Android compilation of that follow-up is pending; multiwriter/reset/remove
+serialization and a cancellation-completion handshake are still absent.
+Do not load this driver on
 hardware until those paths have been corrected and verified.
 
 ## RUNTIME-001: remaining shared platform coverage

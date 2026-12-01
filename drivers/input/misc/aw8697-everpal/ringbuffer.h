@@ -1,13 +1,7 @@
 /*
-* reader shoule NEVER block !!!, if no data is avaliable, just return zero
-* writer will block if there is no space, and wakend up by reader or force exit
-* there is 1 writer and 1 reader for each buffer, so no lock is used
-* writer shoule read rd_index to check if free size is enought, and  then fill this buffer  update wr_index
-* reader shoule read wr_index to check if avaliable size is enought, and then read the buffer and update rd_index
-* empty: wr_index==rd_index
-* full: (wr_index +1) % BUFFER_SIZE == rd_index
-* total avaliable size is BUFFER_SIZE -1
-*/
+ * Single producer and consumer only; the reader never waits for data.
+ * Callers must serialize writers and quiesce both sides before reset/free.
+ */
 
 #ifndef _RINGBUFFER_H_
 #define _RINGBUFFER_H_
