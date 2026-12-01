@@ -32,6 +32,12 @@ def audit():
     manifest = json.loads((EVIDENCE / 'sources.json').read_text())
     driver = verified_source(DRIVER, manifest)
     generic = verified_source(GENERIC, manifest)
+    stock_manifest = json.loads((EVIDENCE / 'stock/sources.json').read_text())
+    for item in stock_manifest['files']:
+        data = (EVIDENCE / 'stock' / item['path']).read_bytes()
+        actual = hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+        if actual != item['blob']:
+            raise ValueError('Stock pin source identity mismatch: ' + item['path'])
     setter = driver[driver.index('static int mtk_pinconf_set('):]
     cases = ''
     for begin, end in (
@@ -159,6 +165,8 @@ int main(void) {
         print('Affected pins:', expected)
     report = {
         'source': {key: manifest[key] for key in ('repository', 'revision')},
+        'stock_reference_source': {key: stock_manifest[key]
+                                   for key in ('repository', 'revision')},
         'experiment': 'Rejected direct mapping: input-enable or output-high/low plus input-schmitt-enable/disable',
         'property_order': re.findall(r'\{\s*"([^"]+)"', table),
         'legacy_tuple_fields': ['pin', 'mode', 'direction_0_input_1_output',

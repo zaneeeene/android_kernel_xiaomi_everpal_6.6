@@ -3,6 +3,10 @@
     "repository": "SantiPT007/kernel_xiaomi_mt6833",
     "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6"
   },
+  "stock_reference_source": {
+    "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d"
+  },
   "experiment": "Rejected direct mapping: input-enable or output-high/low plus input-schmitt-enable/disable",
   "property_order": [
     "bias-bus-hold",
