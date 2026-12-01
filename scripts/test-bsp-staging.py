@@ -104,6 +104,20 @@ class StagingChecks(unittest.TestCase):
         remotes = self.git('-C', str(work / 'kernel'), 'remote').stdout.splitlines()
         self.assertEqual(remotes, ['staging'])
 
+    def test_aw8697_replacement_config_is_exclusive(self):
+        diagnostic = (ROOT / 'configs/mt6833-diagnostic.config').read_text()
+        required = (ROOT / 'configs/everpal-required.config').read_text()
+        for text in (diagnostic, required):
+            self.assertIn('CONFIG_AW8697_HAPTIC=n', text)
+            self.assertIn('CONFIG_EVERPAL_AW8697_HAPTIC=m', text)
+        external_kconfig = (ROOT / 'evidence/bsp-build-inputs/'
+                            'kernel_device_modules-6.6/Kconfig.ext').read_text()
+        external_kbuild = (ROOT / 'evidence/bsp-build-inputs/'
+                           'kernel_device_modules-6.6/Kbuild').read_text()
+        self.assertIn('drivers/misc/oplus/vibrator/aw8697_haptic/Kconfig',
+                      external_kconfig)
+        self.assertIn('drivers/misc/oplus/vibrator/aw8697_haptic/', external_kbuild)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
