@@ -207,9 +207,28 @@ reproduce signed-value corruption, large-matrix overflow and partial-write
 loss in the original source. These mocks are not kernel implementations.
 The Xiaomi bridge workflow additionally compiles all three complete support
 translation units with the pinned ACK config/Android clang; its result is
-pending. Main-controller compilation, combined-module modpost/link and BSP
-integration are still open. Proc callback conversion alone does not solve
-removal/global-buffer lifetime or concurrent manufacturing requests.
+pending. Attempt `46708571789` passed host checks but stopped before compilation
+on a truncated toolchain download. The workflow now verifies gzip integrity
+and retries the same pinned archive.
+
+The follow-up allocates all factory buffers before publishing any factory node,
+fails on every missing required endpoint, unwinds partial allocations/entries,
+and removes all factory proc entries before freeing shared buffers. Extra-proc
+init now unwinds every failure, tracks `tp_data_dump` independently from `nvt_raw`
+and removes both. Three ASan/UBSan actual-source registration tests cover all
+50 allocation failures across no-pen/pen modes, 31 proc-creation failures,
+repeated cleanup/rebind and original-source publication/leak controls. Reproduce
+with the same environment and `python3 scripts/test-nt36672c-proc.py`. The fixture
+models proc removal/drain ordering; it does not run real kernel callbacks.
+
+The controller consumer now uses the 6.6 `class_create(const char *)` API,
+passes its SPI device to `get_xiaomi_touch_class()`, rejects provider/device
+errors, records callback ownership, unregisters it before proc/device teardown,
+tracks successful IRQ requests and cancels display callback work. This is a
+partial teardown repair: main-controller compilation, combined-module
+modpost/link, BSP integration, complete global lifetime against non-proc
+callbacks, concurrent factory operations and per-open result snapshots remain
+open.
 
 ## Remaining work
 

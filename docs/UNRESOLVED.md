@@ -165,8 +165,12 @@ continuation sources under `drivers/nt36672c/` now include that correction,
 proc_ops conversion and bounded diagnostic output with actual append offsets.
 Four ASan/UBSan host tests pass, including original-source failure controls;
 full ARM64 support-object compilation and combined module linking remain open.
-Proc removal/global-state lifetime and concurrent manufacturing access still
-need repair before integration or loading. See
+Follow-up registration repairs allocate factory buffers before publication,
+unwind all partial failures and remove owned factory entries before freeing
+their buffers. Three additional sanitizer tests cover every allocation/proc
+creation stage and reproduce the original defects. Complete global-state
+lifetime against non-proc callbacks, concurrent manufacturing access and
+per-open result snapshots still need repair before integration or loading. See
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
 ## POWER-001: charging, fuel gauge and battery authentication

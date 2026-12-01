@@ -161,6 +161,7 @@ struct nvt_ts_data {
 	struct mutex xbuf_lock;
 	struct mutex call_back;
 	bool irq_enabled;
+	bool irq_requested;
 	uint8_t cascade;
 	bool pen_support;
 	bool wgp_stylus;
@@ -189,6 +190,10 @@ struct nvt_ts_data {
 	int db_wakeup;
 	struct class *ts_tp_class;
 	struct device *ts_touch_dev;
+	bool ts_tp_class_owned;
+#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	bool xiaomi_touch_registered;
+#endif
 };
 
 #if NVT_TOUCH_PROC

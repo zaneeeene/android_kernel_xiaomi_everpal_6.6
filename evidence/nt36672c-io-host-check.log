@@ -4,6 +4,6 @@ test_original_csv_format_control_and_reproduced_defects (__main__.DiagnosticChec
 test_proc_callbacks_endpoints_and_modes_are_preserved (__main__.DiagnosticChecks.test_proc_callbacks_endpoints_and_modes_are_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.691s
+Ran 4 tests in 1.922s
 
 OK

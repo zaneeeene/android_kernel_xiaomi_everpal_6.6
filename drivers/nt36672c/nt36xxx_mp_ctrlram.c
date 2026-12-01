@@ -2778,57 +2778,47 @@ Description:
 return:
 	Executive outcomes. 0---succeed. -1---failed.
 *******************************************************/
+void nvt_mp_proc_deinit(void);
+
 int32_t nvt_mp_proc_init(void)
 {
-//add codes for wingtech product test
+	int ret;
+
+	/* All callbacks need these buffers, including the factory aliases. */
+	ret = nvt_mp_buffer_init();
+	if (ret)
+		goto fail;
+
 	wt_proc_touchscreen_dir = proc_mkdir(WT_PROC_TOUCHSCREEN_FOLDER , NULL);
-	if (wt_proc_touchscreen_dir == NULL)  {
-		printk(KERN_ERR "%s: wt_proc_touchpanel_dir file create failed!\n", __func__);
-	}else{
-		wt_proc_ctp_openshort_test_file = proc_create(WT_PROC_CTP_OPENSHORT_TEST_FILE,
+	if (!wt_proc_touchscreen_dir)
+		goto fail_proc;
+	wt_proc_ctp_openshort_test_file = proc_create(WT_PROC_CTP_OPENSHORT_TEST_FILE,
 			(S_IWUSR | S_IRUGO), wt_proc_touchscreen_dir, &nvt_selftest_fops);
-
-		wt_proc_ctp_lockdown_info_file = proc_create(WT_PROC_CTP_LOCKDOWN_INFO_FILE,
+	if (!wt_proc_ctp_openshort_test_file)
+		goto fail_proc;
+	wt_proc_ctp_lockdown_info_file = proc_create(WT_PROC_CTP_LOCKDOWN_INFO_FILE,
 			(S_IWUSR | S_IRUGO), wt_proc_touchscreen_dir, &nvt_lockdown_info_fops);
-
-		if((wt_proc_ctp_openshort_test_file ==NULL)&&(wt_proc_ctp_lockdown_info_file == NULL)){
-			printk(KERN_ERR "%s: file create failed!\n", __func__);
-			remove_proc_entry(WT_PROC_TOUCHSCREEN_FOLDER, NULL);
-		}else{
-			printk("%s:  proc_create at lest one success",__func__);
-		}
-	}
+	if (!wt_proc_ctp_lockdown_info_file)
+		goto fail_proc;
 
 	wt_proc_sale_selftest_info_file = proc_create(WT_PROC_SALE_SELFTEST_INFO_FILE, 0777, NULL, &nvt_sale_selftest_fops);
-	if(wt_proc_sale_selftest_info_file == NULL){
-		NVT_ERR("create /proc/tp_info failed\n");
-	}else{
-		NVT_ERR("create /proc/tp_info success\n");
-	}
+	if (!wt_proc_sale_selftest_info_file)
+		goto fail_proc;
 
 	NVT_proc_selftest_entry = proc_create("nvt_selftest", 0444, NULL, &nvt_selftest_fops);
-	if (NVT_proc_selftest_entry == NULL) {
-		//NVT_ERR("create /proc/nvt_selftest Failed!\n");
-		NVT_ERR("create /proc/nvt_selftest Failed!\n");
-		//return -1;
-	} else {
-		if(nvt_mp_buffer_init()) {
-			NVT_ERR("Allocate mp memory failed\n");
-			//return -1;
-		}
-		else {
-			NVT_LOG("create /proc/nvt_selftest Succeeded!\n");
-		}
-		//return 0;
-	}
+	if (!NVT_proc_selftest_entry)
+		goto fail_proc;
 
 	wt_proc_tp_info_file = proc_create(WT_PROC_TP_INFO_FILE, 0444, NULL, &wt_proc_tp_info_fops);
-	if(wt_proc_tp_info_file == NULL){
-		NVT_ERR("create /proc/tp_info\n");
-		return -1;
-	} else {
-		return 0;
-	}
+	if (!wt_proc_tp_info_file)
+		goto fail_proc;
+	return 0;
+
+fail_proc:
+	ret = -ENOMEM;
+fail:
+	nvt_mp_proc_deinit();
+	return ret;
 }
 
 /*******************************************************
@@ -2841,13 +2831,18 @@ return:
 *******************************************************/
 void nvt_mp_proc_deinit(void)
 {
+	/* proc_remove drains in-flight callbacks before their buffers are freed. */
+	proc_remove(wt_proc_tp_info_file);
+	wt_proc_tp_info_file = NULL;
+	proc_remove(NVT_proc_selftest_entry);
+	NVT_proc_selftest_entry = NULL;
+	proc_remove(wt_proc_sale_selftest_info_file);
+	wt_proc_sale_selftest_info_file = NULL;
+	proc_remove(wt_proc_touchscreen_dir);
+	wt_proc_touchscreen_dir = NULL;
+	wt_proc_ctp_openshort_test_file = NULL;
+	wt_proc_ctp_lockdown_info_file = NULL;
 	nvt_mp_buffer_deinit();
-
-	if (NVT_proc_selftest_entry != NULL) {
-		remove_proc_entry("nvt_selftest", NULL);
-		NVT_proc_selftest_entry = NULL;
-		NVT_LOG("Removed /proc/%s\n", "nvt_selftest");
-	}
 }
 #endif /* #if NVT_TOUCH_MP */
 

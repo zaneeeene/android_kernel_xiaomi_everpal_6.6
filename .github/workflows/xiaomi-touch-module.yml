@@ -33,6 +33,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-io.py 2>&1 | tee nt36672c-io-host-check.log
+      - name: Check NT36672C proc publication and cleanup with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-proc.py 2>&1 | tee nt36672c-proc-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,7 +67,16 @@ jobs:
       - name: Obtain the pinned Android clang r510928
         run: |
           mkdir -p toolchain
-          curl --fail --location --retry 3 https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz -o toolchain/clang.tar.gz
+          archive_url=https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz
+          verified=false
+          for attempt in 1 2 3; do
+            if curl --fail --location --retry 3 --retry-all-errors --silent --show-error "$archive_url?attempt=$attempt" -o toolchain/clang.tar.gz && gzip -t toolchain/clang.tar.gz; then
+              verified=true
+              break
+            fi
+            echo "Toolchain archive attempt $attempt failed validation" >&2
+          done
+          test "$verified" = true
           tar -xzf toolchain/clang.tar.gz -C toolchain
           echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
       - name: Prepare matching kernel configuration and exported symbols
@@ -115,6 +129,7 @@ jobs:
             xiaomi-touch-host-check.log
             touch-transport-check.log
             nt36672c-io-host-check.log
+            nt36672c-proc-host-check.log
             nt36672c-objects.log
             nt36672c-objects.sha256
             nt36xxx*-elf.txt

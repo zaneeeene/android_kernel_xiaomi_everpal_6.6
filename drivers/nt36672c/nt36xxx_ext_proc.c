@@ -57,6 +57,7 @@ static int32_t xdata_pen_ring_y[256] = {0};
 static struct proc_dir_entry *NVT_proc_fw_version_entry;
 static struct proc_dir_entry *NVT_proc_baseline_entry;
 static struct proc_dir_entry *NVT_proc_raw_entry;
+static struct proc_dir_entry *NVT_proc_mi_raw_entry;
 static struct proc_dir_entry *NVT_proc_diff_entry;
 static struct proc_dir_entry *NVT_proc_pen_diff_entry;
 
@@ -1764,12 +1765,14 @@ Description:
 return:
 	Executive outcomes. 0---succeed. -12---failed.
 *******************************************************/
+void nvt_extra_proc_deinit(void);
+
 int32_t nvt_extra_proc_init(void)
 {
 	NVT_proc_fw_version_entry = proc_create(NVT_FW_VERSION, 0444, NULL,&nvt_fw_version_fops);
 	if (NVT_proc_fw_version_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_FW_VERSION);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_FW_VERSION);
 	}
@@ -1777,7 +1780,7 @@ int32_t nvt_extra_proc_init(void)
 	NVT_proc_baseline_entry = proc_create(NVT_BASELINE, 0444, NULL,&nvt_baseline_fops);
 	if (NVT_proc_baseline_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_BASELINE);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_BASELINE);
 	}
@@ -1785,15 +1788,15 @@ int32_t nvt_extra_proc_init(void)
 	NVT_proc_raw_entry = proc_create(NVT_RAW, 0444, NULL,&nvt_raw_fops);
 	if (NVT_proc_raw_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_RAW);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_RAW);
 	}
 
-	NVT_proc_raw_entry = proc_create(MI_RAW, 0444, NULL,&nvt_mi_raw_fops);
-	if (NVT_proc_raw_entry == NULL) {
+	NVT_proc_mi_raw_entry = proc_create(MI_RAW, 0444, NULL,&nvt_mi_raw_fops);
+	if (NVT_proc_mi_raw_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_RAW);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_RAW);
 	}
@@ -1801,7 +1804,7 @@ int32_t nvt_extra_proc_init(void)
 	NVT_proc_diff_entry = proc_create(NVT_DIFF, 0444, NULL,&nvt_diff_fops);
 	if (NVT_proc_diff_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_DIFF);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_DIFF);
 	}
@@ -1810,7 +1813,7 @@ int32_t nvt_extra_proc_init(void)
 		NVT_proc_pen_diff_entry = proc_create(NVT_PEN_DIFF, 0444, NULL,&nvt_pen_diff_fops);
 		if (NVT_proc_pen_diff_entry == NULL) {
 			NVT_ERR("create proc/%s Failed!\n", NVT_PEN_DIFF);
-			return -ENOMEM;
+			goto fail;
 		} else {
 			NVT_LOG("create proc/%s Succeeded!\n", NVT_PEN_DIFF);
 		}
@@ -1818,7 +1821,7 @@ int32_t nvt_extra_proc_init(void)
 	NVT_proc_pf_switch_entry = proc_create(NVT_PF_SWITCH, 0664, NULL, &nvt_pf_switch_fops);
 	if (NVT_proc_pf_switch_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_PF_SWITCH);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_PF_SWITCH);
 	}
@@ -1826,7 +1829,7 @@ int32_t nvt_extra_proc_init(void)
 	NVT_proc_sensitivity_switch_entry = proc_create(NVT_SENSITIVITY_SWITCH, 0664, NULL, &nvt_sensitivity_switch_fops);
 	if (NVT_proc_sensitivity_switch_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_SENSITIVITY_SWITCH);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_SENSITIVITY_SWITCH);
 	}
@@ -1834,18 +1837,21 @@ int32_t nvt_extra_proc_init(void)
 	NVT_proc_er_range_switch_entry = proc_create(NVT_ER_RANGE_SWITCH, 0664, NULL, &nvt_er_range_switch_fops);
 	if (NVT_proc_er_range_switch_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_ER_RANGE_SWITCH);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_ER_RANGE_SWITCH);
 	}
 	NVT_proc_edge_reject_switch_entry = proc_create(NVT_EDGE_REJECT_SWITCH, 0664, NULL, &nvt_edge_reject_switch_fops);
 	if (NVT_proc_edge_reject_switch_entry == NULL) {
 		NVT_ERR("create proc/%s Failed!\n", NVT_EDGE_REJECT_SWITCH);
-		return -ENOMEM;
+		goto fail;
 	} else {
 		NVT_LOG("create proc/%s Succeeded!\n", NVT_EDGE_REJECT_SWITCH);
 	}
 	return 0;
+fail:
+	nvt_extra_proc_deinit();
+	return -ENOMEM;
 }
 
 /*******************************************************
@@ -1859,56 +1865,58 @@ return:
 void nvt_extra_proc_deinit(void)
 {
 	if (NVT_proc_fw_version_entry != NULL) {
-		remove_proc_entry(NVT_FW_VERSION, NULL);
+		proc_remove(NVT_proc_fw_version_entry);
 		NVT_proc_fw_version_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_FW_VERSION);
 	}
 
 	if (NVT_proc_baseline_entry != NULL) {
-		remove_proc_entry(NVT_BASELINE, NULL);
+		proc_remove(NVT_proc_baseline_entry);
 		NVT_proc_baseline_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_BASELINE);
 	}
 
 	if (NVT_proc_raw_entry != NULL) {
-		remove_proc_entry(NVT_RAW, NULL);
+		proc_remove(NVT_proc_raw_entry);
 		NVT_proc_raw_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_RAW);
 	}
+	if (NVT_proc_mi_raw_entry != NULL) {
+		proc_remove(NVT_proc_mi_raw_entry);
+		NVT_proc_mi_raw_entry = NULL;
+	}
 
 	if (NVT_proc_diff_entry != NULL) {
-		remove_proc_entry(NVT_DIFF, NULL);
+		proc_remove(NVT_proc_diff_entry);
 		NVT_proc_diff_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_DIFF);
 	}
 
-	if (ts->pen_support) {
-		if (NVT_proc_pen_diff_entry != NULL) {
-			remove_proc_entry(NVT_PEN_DIFF, NULL);
-			NVT_proc_pen_diff_entry = NULL;
-			NVT_LOG("Removed /proc/%s\n", NVT_PEN_DIFF);
-		}
+	if (NVT_proc_pen_diff_entry != NULL) {
+		proc_remove(NVT_proc_pen_diff_entry);
+		NVT_proc_pen_diff_entry = NULL;
+		NVT_LOG("Removed /proc/%s\n", NVT_PEN_DIFF);
 	}
 	if (NVT_proc_pf_switch_entry != NULL) {
-		remove_proc_entry(NVT_PF_SWITCH, NULL);
+		proc_remove(NVT_proc_pf_switch_entry);
 		NVT_proc_pf_switch_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_PF_SWITCH);
 	}
 
 	if (NVT_proc_sensitivity_switch_entry != NULL) {
-		remove_proc_entry(NVT_SENSITIVITY_SWITCH, NULL);
+		proc_remove(NVT_proc_sensitivity_switch_entry);
 		NVT_proc_sensitivity_switch_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_SENSITIVITY_SWITCH);
 	}
 
 	if (NVT_proc_er_range_switch_entry != NULL) {
-		remove_proc_entry(NVT_ER_RANGE_SWITCH, NULL);
+		proc_remove(NVT_proc_er_range_switch_entry);
 		NVT_proc_er_range_switch_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_ER_RANGE_SWITCH);
 	}
 
 	if (NVT_proc_edge_reject_switch_entry != NULL) {
-		remove_proc_entry(NVT_EDGE_REJECT_SWITCH, NULL);
+		proc_remove(NVT_proc_edge_reject_switch_entry);
 		NVT_proc_edge_reject_switch_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", NVT_EDGE_REJECT_SWITCH);
 	}

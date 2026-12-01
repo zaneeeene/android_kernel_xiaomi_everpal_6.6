@@ -46,7 +46,7 @@
 #include <linux/platform_data/spi-mt65xx.h>
 
 #ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
-#include "../xiaomi/xiaomi_touch.h"
+#include "xiaomi_touch.h"
 #endif
 
 #if NVT_TOUCH_ESD_PROTECT
@@ -890,8 +890,9 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 	int32_t retries = 0;
 	int8_t spi_wr = 0;
 	uint8_t *buf;
+	size_t transfer_len;
 
-	if ((count > NVT_TRANSFER_LEN + 3) || (count < 3)) {
+	if ((count > NVT_TRANSFER_LEN + 2) || (count < 3)) {
 		NVT_ERR("invalid transfer len!\n");
 		return -EFAULT;
 	}
@@ -919,6 +920,16 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 		goto out;
 	}
 
+	transfer_len = ((str[0] & 0x7F) << 8) | str[1];
+	if (transfer_len + 2 != count || !transfer_len ||
+		((str[0] >> 7) == NVTREAD &&
+		 transfer_len > NVT_READ_LEN - DUMMY_BYTES) ||
+		((str[0] >> 7) == NVTWRITE &&
+		 transfer_len > NVT_XBUF_LEN - DUMMY_BYTES)) {
+		ret = -EMSGSIZE;
+		goto out;
+	}
+
 #if NVT_TOUCH_ESD_PROTECT
 	/*
 	 * stop esd check work to avoid case that 0x77 report righ after here to enable esd check again
@@ -929,11 +940,11 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
 	spi_wr = str[0] >> 7;
-	memcpy(buf, str+2, ((str[0] & 0x7F) << 8) | str[1]);
+	memcpy(buf, str + 2, transfer_len);
 
 	if (spi_wr == NVTWRITE) {	//SPI write
 		while (retries < 20) {
-			ret = CTP_SPI_WRITE(ts->client, buf, ((str[0] & 0x7F) << 8) | str[1]);
+			ret = CTP_SPI_WRITE(ts->client, buf, transfer_len);
 			if (!ret)
 				break;
 			else
@@ -949,7 +960,7 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 		}
 	} else if (spi_wr == NVTREAD) {	//SPI read
 		while (retries < 20) {
-			ret = CTP_SPI_READ(ts->client, buf, ((str[0] & 0x7F) << 8) | str[1]);
+			ret = CTP_SPI_READ(ts->client, buf, transfer_len);
 			if (!ret)
 				break;
 			else
@@ -958,7 +969,7 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 			retries++;
 		}
 
-		memcpy(str+2, buf, ((str[0] & 0x7F) << 8) | str[1]);
+		memcpy(str + 2, buf, transfer_len);
 		// copy buff to user if spi transfer
 		if (retries < 20) {
 			if (copy_to_user(buff, str, count)) {
@@ -1065,7 +1076,7 @@ return:
 static void nvt_flash_proc_deinit(void)
 {
 	if (NVT_proc_entry != NULL) {
-		remove_proc_entry(DEVICE_NAME, NULL);
+		proc_remove(NVT_proc_entry);
 		NVT_proc_entry = NULL;
 		NVT_LOG("Removed /proc/%s\n", DEVICE_NAME);
 	}
@@ -2333,6 +2344,9 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 		NVT_ERR("failed to allocated memory for nvt ts data\n");
 		return -ENOMEM;
 	}
+	ts->client = client;
+	init_completion(&ts->drm_tp_lcd);
+	init_completion(&ts->tp_to_lcd);
 
 	ts->xbuf = (uint8_t *)kzalloc(NVT_XBUF_LEN, GFP_KERNEL);
 	if (ts->xbuf == NULL) {
@@ -2350,18 +2364,30 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	if (ts->ts_tp_class == NULL)
 #ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
-		ts->ts_tp_class = get_xiaomi_touch_class();
+		ts->ts_tp_class = get_xiaomi_touch_class(&client->dev);
 #else
-		ts->ts_tp_class = class_create(THIS_MODULE, "touch");
+		ts->ts_tp_class = class_create("touch");
+	ts->ts_tp_class_owned = true;
 #endif
+	if (IS_ERR(ts->ts_tp_class)) {
+		ret = PTR_ERR(ts->ts_tp_class);
+		ts->ts_tp_class = NULL;
+		goto err_create_class;
+	}
+	if (!ts->ts_tp_class) {
+		ret = -EPROBE_DEFER;
+		goto err_create_class;
+	}
+	ts->ts_touch_dev = NULL;
 	ts->ts_touch_dev =
-	    device_create(ts->ts_tp_class, NULL, 0x72, ts, "tp_dev");
+	    device_create(ts->ts_tp_class, &client->dev, 0x72, ts, "tp_dev");
 	if (IS_ERR(ts->ts_touch_dev)) {
+		ret = PTR_ERR(ts->ts_touch_dev);
+		ts->ts_touch_dev = NULL;
 		printk("%s ERROR: Failed to create device for the sysfs!\n",__func__);
 		goto err_create_class;
 	}
 
-	ts->client = client;
 	spi_set_drvdata(client, ts);
 
 	ts->panel_tp_flag = 0;
@@ -2560,6 +2586,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 			NVT_ERR("request irq failed. ret=%d\n", ret);
 			goto err_int_request_failed;
 		} else {
+			ts->irq_requested = true;
 			nvt_irq_enable(false);
 			NVT_LOG("request irq %d succeed\n", client->irq);
 		}
@@ -2671,19 +2698,31 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	xiaomi_touch_interfaces.resetMode = nvt_reset_mode;
 	xiaomi_touch_interfaces.getModeAll = nvt_get_mode_all;
 	xiaomi_touch_interfaces.palm_sensor_write = nvt_palm_sensor_write;
+	xiaomi_touch_interfaces.owner = THIS_MODULE;
 	nvt_init_touchmode_data();
-	xiaomitouch_register_modedata(&xiaomi_touch_interfaces);
+	ret = xiaomitouch_register_modedata(&xiaomi_touch_interfaces);
+	if (ret) {
+		NVT_ERR("xiaomi touch interface registration failed: %d\n", ret);
+		goto err_register_xiaomi;
+	}
+	ts->xiaomi_touch_registered = true;
 #endif
 
 	bTouchIsAwake = 1;
 	NVT_LOG("end\n");
 
 	ts->panel_tp_flag = 1;
-	init_completion(&ts->drm_tp_lcd);
-	init_completion(&ts->tp_to_lcd);
 	ts->palm_flag = 0;
 	nvt_irq_enable(true);
 	return 0;
+
+err_register_xiaomi:
+#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	if (ts->xiaomi_touch_registered) {
+		xiaomitouch_unregister_modedata(&xiaomi_touch_interfaces);
+		ts->xiaomi_touch_registered = false;
+	}
+#endif
 
 #if defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
@@ -2736,7 +2775,10 @@ err_create_nvt_fwu_wq_failed:
 #if WAKEUP_GESTURE
 	device_init_wakeup(&ts->input_dev->dev, 0);
 #endif
-	free_irq(client->irq, ts);
+	if (ts->irq_requested) {
+		free_irq(client->irq, ts);
+		ts->irq_requested = false;
+	}
 err_int_request_failed:
 	if (ts->pen_support) {
 		input_unregister_device(ts->pen_input_dev);
@@ -2772,7 +2814,12 @@ err_ckeck_full_duplex:
 		ts->rbuf = NULL;
 	}
 err_create_class:
-	device_destroy(ts->ts_tp_class, 0x72);
+	if (ts->ts_touch_dev)
+		device_destroy(ts->ts_tp_class, 0x72);
+	if (ts->ts_tp_class_owned && ts->ts_tp_class) {
+		class_destroy(ts->ts_tp_class);
+		ts->ts_tp_class = NULL;
+	}
 err_malloc_rbuf:
 	if (ts->xbuf) {
 		kfree(ts->xbuf);
@@ -2795,6 +2842,9 @@ return:
 *******************************************************/
 static int32_t nvt_ts_remove(struct spi_device *client)
 {
+	if (!ts)
+		return 0;
+
 	NVT_LOG("Removing driver...\n");
 
 	ts->panel_tp_flag = 0;
@@ -2815,16 +2865,6 @@ static int32_t nvt_ts_remove(struct spi_device *client)
 	unregister_early_suspend(&ts->early_suspend);
 #endif
 
-#if NVT_TOUCH_MP
-	nvt_mp_proc_deinit();
-#endif
-#if NVT_TOUCH_EXT_PROC
-	nvt_extra_proc_deinit();
-#endif
-#if NVT_TOUCH_PROC
-	nvt_flash_proc_deinit();
-#endif
-
 #if NVT_TOUCH_ESD_PROTECT
 	if (nvt_esd_check_wq) {
 		cancel_delayed_work_sync(&nvt_esd_check_work);
@@ -2842,12 +2882,36 @@ static int32_t nvt_ts_remove(struct spi_device *client)
 	}
 #endif
 
+	nvt_irq_enable(false);
+	if (ts->irq_requested) {
+		free_irq(client->irq, ts);
+		ts->irq_requested = false;
+	}
+
+#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	if (ts->xiaomi_touch_registered) {
+		xiaomitouch_unregister_modedata(&xiaomi_touch_interfaces);
+		ts->xiaomi_touch_registered = false;
+	}
+#endif
+
+#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL)
+	cancel_work_sync(&ts->drm_callback_work);
+#endif
+
+	#if NVT_TOUCH_MP
+	nvt_mp_proc_deinit();
+	#endif
+	#if NVT_TOUCH_EXT_PROC
+	nvt_extra_proc_deinit();
+	#endif
+	#if NVT_TOUCH_PROC
+	nvt_flash_proc_deinit();
+	#endif
+
 #if WAKEUP_GESTURE
 	device_init_wakeup(&ts->input_dev->dev, 0);
 #endif
-
-	nvt_irq_enable(false);
-	free_irq(client->irq, ts);
 
 	mutex_destroy(&ts->call_back);
 	mutex_destroy(&ts->xbuf_lock);
@@ -2868,6 +2932,15 @@ static int32_t nvt_ts_remove(struct spi_device *client)
 	if (ts->input_dev) {
 		input_unregister_device(ts->input_dev);
 		ts->input_dev = NULL;
+	}
+
+	if (ts->ts_touch_dev) {
+		device_destroy(ts->ts_tp_class, 0x72);
+		ts->ts_touch_dev = NULL;
+	}
+	if (ts->ts_tp_class_owned && ts->ts_tp_class) {
+		class_destroy(ts->ts_tp_class);
+		ts->ts_tp_class = NULL;
 	}
 
 	spi_set_drvdata(client, NULL);
@@ -2929,6 +3002,17 @@ static void nvt_ts_shutdown(struct spi_device *client)
 		destroy_workqueue(nvt_fwu_wq);
 		nvt_fwu_wq = NULL;
 	}
+#endif
+
+#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	if (ts->xiaomi_touch_registered) {
+		xiaomitouch_unregister_modedata(&xiaomi_touch_interfaces);
+		ts->xiaomi_touch_registered = false;
+	}
+#endif
+
+#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL)
+	cancel_work_sync(&ts->drm_callback_work);
 #endif
 
 #if WAKEUP_GESTURE

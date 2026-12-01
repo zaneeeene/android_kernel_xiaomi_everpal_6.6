@@ -55,7 +55,21 @@ across zero/three touch keys, three enabled-dump scenarios, endpoint preservatio
 and three original-source failure controls. The optional firmware dump remains
 disabled by default. Real ARM64 support-object compilation is pending. Main
 controller/provider/display lifecycle, combined module link and BSP integration
-remain open; see [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
+remain open; see [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md). First ARM64 attempt
+`46708571789` stopped before compilation on a truncated toolchain archive;
+host checks passed. The workflow now verifies gzip integrity and retries.
+
+Follow-up proc publication/removal corrections pass three ASan/UBSan host tests.
+They fault all 50 manufacturing allocations across no-pen/pen modes, all 19
+extra-proc and 12 factory-proc creation stages, check repeated cleanup/rebind,
+and reproduce three stock publication/cleanup failures. Factory buffers are
+allocated before publication and freed after all owned proc callbacks drain.
+Both raw-data nodes keep independent handles; partial init failures unwind.
+The controller lifecycle now passes the consumer device to the Xiaomi class
+accessor, checks class/device errors, unregisters its callback owner before
+proc/device teardown, tracks requested IRQs, initializes completions before
+notifier exposure and cancels display callback work before freeing state. These
+changes still require real ARM64 compilation and runtime validation.
 
 The current device reports `evergreen`, `mt6833`, `arm64-v8a` and kernel
 `4.14.357-Aqua` through read-only properties/uname. This is a running baseline,
