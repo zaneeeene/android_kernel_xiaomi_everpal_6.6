@@ -162,8 +162,10 @@ layouts, compat ioctl and buffer-lifetime rules required by stock camera HALs.
 Camellia HEAD unconditionally builds drivers/misc/camellia_stubs. It exports
 constant project/PCB identification, success-returning device registration,
 ENODEV camera PMIC helpers and empty camera charging-state callbacks. The
-evidence copy is not integrated into this kernel. Trace each caller, preserve
-real board behavior, and resolve cross-module dependencies. An unrelated OPPO
+evidence copy is not integrated into the current staging branch. The audited
+AW8697 source is now wired into the next disposable BSP import, but it does not
+make the board port complete. Trace each caller, preserve real board behavior,
+and resolve cross-module dependencies. An unrelated OPPO
 PMIC path may only be excluded after board evidence proves it is absent;
 required everpal functions need real implementations. Audit other vendor
 placeholders too; identifying this module is not an exhaustive stub audit.

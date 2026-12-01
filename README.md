@@ -46,9 +46,10 @@ Camellia; everpal still needs its own board and driver integration.
 
 The `ACK baseline` workflow compiles the pinned generic arm64 GKI with Image
 and modules and saves the configuration and compiler log. It does not include
-everpal hardware support. `Import MT6833 BSP` assembles the unmodified source
-drop remotely on a separate branch and records provenance. No source downloads
-or full-tree compilation are needed on the phone.
+everpal hardware support. `Import MT6833 BSP` assembles the attributed source
+drop and audited driver overlays remotely on a separate branch and records
+provenance. No source downloads or full-tree compilation are needed on the
+phone.
 
 See [UNRESOLVED.md](docs/UNRESOLVED.md) for the remaining work. The Camellia
 release's working-device claims apply to Camellia only.

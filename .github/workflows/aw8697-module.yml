@@ -77,7 +77,7 @@ jobs:
       - name: Compile, modpost and link haptic module
         run: |
           cp -a drivers/aw8697 kernel/drivers/aw8697-everpal
-          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/aw8697-everpal modules 2>&1 | tee aw8697-module.log
+           make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/aw8697-everpal CONFIG_AW8697_HAPTIC=m modules 2>&1 | tee aw8697-module.log
           test -s out/drivers/aw8697-everpal/aw8697-haptic.ko
           echo 'MODULE LINK CHECK ONLY. Firmware/lifetime/ioctl/runtime validation incomplete; do not load on device.' > STATUS.txt
       - name: Save diagnostics

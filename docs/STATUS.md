@@ -58,7 +58,10 @@ the independent GT9886/common-TUI ownership/lifetime blocker.
   [`everpal-aw8697`](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/tree/everpal-aw8697),
   initial commit `798a6223aab0a765f0aeb5a81faf6aad429f4506`, under
   `drivers/input/misc/aw8697-everpal`. It is staged for external module
-  validation and is not wired into the device configuration yet.
+  validation. The import orchestration now copies this source into the
+  disposable `mt6833-bsp` checkout and wires its Kconfig/Kbuild entry, so the
+  next staging import will compile it as part of the BSP. The current staging
+  branch remains the earlier source-only import until that workflow is rerun.
   Allocation fixes were subsequently published at
   `510edc9bf931c6fde767e97381c4213157d89f41`; their repeat module build passed.
 - The required-config checker accepts complete coverage and rejects a missing
