@@ -99,3 +99,34 @@ No defaults were added for omitted pins. Mux identity does not establish the
 semantics or safety of the other legacy pin settings, or prove that
 any 6.6 driver consumes gpio_init_default. The existing pinctrl sources alone
 are insufficient for a complete board integration.
+
+## Generic pinconf conversion hazard
+
+`scripts/audit-board-pinconf.py` compiles the pinned generic dt_params table and
+parse_dt_cfg function with the actual imported MTK input/output/Schmitt setter
+cases and a host register recorder. It applies a deliberately simple candidate
+mapping: input-enable for legacy inputs or output-high/low for legacy outputs,
+plus input-schmitt-enable/disable for the legacy Schmitt bit. This experiment
+rejects that mapping; it does not produce an integrated device tree.
+
+The generic parser processes input-enable before input-schmitt-disable,
+regardless of property order in DTS text. The MTK Schmitt setter writes DIR to
+!arg as well as SMT to !!arg. Consequently input-schmitt-disable writes output
+direction after input-enable has set input direction. The recorder reproduces
+this direction mismatch for nine legacy input entries on each board:
+GPIO42, 95, 96, 162, 163 and 188–191. All 189 entries per board are exercised.
+The observed mismatch is a source-level register-write result; pin voltage and
+peripheral-mux behavior have not been tested on hardware.
+
+The generic parser source is preserved with its exact BSP blob identity under
+`evidence/pinctrl-audit/drivers/pinctrl/`. Stock Xiaomi pinctrl sources and their
+separate source manifest are under `evidence/pinctrl-audit/stock/`; the stock
+Schmitt setter also couples direction and Schmitt state. Exact tuple-field
+names, candidate property order and per-pin mismatches are recorded in
+board-pinconf-report.json, with the host output in board-pinconf-check.log.
+
+Do not convert the tuples by mechanically emitting generic pinconf properties
+or assuming DTS property ordering can resolve this coupling. Establish the
+consumer of gpio_init_default, bootloader handoff, required initialization
+sequence and independent input/Schmitt semantics first. No pinctrl-driver
+behavior or boot pin state is changed by this evidence-only experiment.

@@ -144,10 +144,13 @@ publication, removes shared free-space scratch state and waits on actual space
 or forced exit. Serial checks pass. A new actual-source C11/pthread test passes
 4 MiB of patterned concurrent transfers with an advisory-size observer and
 coordinated blocked-writer space/cancellation wakeups. Full Android module
-validation of these changes is
+validation of these changes passed in
 [run 46552269407](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46552269407)
-at tooling revision `1f8325dc7befb5dfac0c56ab93661c7139a41ff3`, pending with
-one completion watcher active. The single-producer/single-consumer
+at tooling revision `1f8325dc7befb5dfac0c56ab93661c7139a41ff3`: both host
+suites, compilation, modpost and module linking passed. Evidence is preserved
+in `evidence/aw8697-module-link-6/`, with the Actions log alongside it. Matching
+kernel ring sources are at `68ed935010a18f89e686075ecf3c949401fad56e`.
+The single-producer/single-consumer
 contract still needs enforcement across sysfs writers, reset and remove;
 firmware/open-file lifetime, prefill, underrun and ioctl work remain unresolved.
 
@@ -168,6 +171,9 @@ that check nor a generic ACK build establishes an everpal kernel.
    binding/DT/hardware validation. All 189 legacy muxes per board match both
    pinned 6.6 binding and runtime function names. Bias/direction/output handling,
    ownership, initialization order and omitted GPIO65–76 still need review.
+   An actual-source parser/setter experiment rejects a direct generic pinconf
+   mapping: Schmitt-disable overrides input direction for nine entries per board.
+   Resolve that coupling and identify the legacy tuple consumer before conversion.
    No generated include is integrated into 6.6.
 4. Continue the board/subsystem work in [UNRESOLVED.md](UNRESOLVED.md).
 
