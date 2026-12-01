@@ -19,10 +19,13 @@ paths, malformed camera build rules and missing sensor identifiers are tracked
 in [BSP-BUILD.md](BSP-BUILD.md). Source ancestry and link repairs are tracked in
 [PROVENANCE.md](PROVENANCE.md). No complete BSP or everpal device result has
 passed yet. Run 46531919152 cleared the camera/Nanohub compilation failures and
-reached device-module modpost. It still fails on OPPO project-info dependencies
-and a GPIO unload-section mismatch. The genuine project provider depends on
-OPPO CDT/DT properties; its charging-policy use must be mapped to everpal with
-source evidence. Do not replace those dependencies with constant project IDs.
+reached device-module modpost. Run 46536694329 cleared the GPIO unload-section
+mismatch and exposed 20 unresolved references across six symbols: four OPPO
+project-info functions and two SIA audio helpers. The audio provider traversal
+fix passes host make checks but awaits full module validation. The genuine
+project provider depends on OPPO CDT/DT properties; its charging-policy use must
+be mapped to everpal with source evidence. Do not replace those dependencies
+with constant project IDs.
 
 ## BOARD-001: board device trees
 
@@ -31,9 +34,12 @@ i2c3. Preserve both variants. Stock references <evergreen/cust.dtsi>, but the
 published R source tree has no such file: establish the intended equivalent
 from the newer listed Xiaomi trees and compare DWS pin definitions. The stock
 overlay syntax and 4.14 phandles cannot simply be appended to a 6.6 DTB.
-The stock evergreen DWS source has now been found under `dws/mt6853`; its 24
-setting differences from evergo are recorded in [BOARD.md](BOARD.md). The missing
-generated include and 6.6 binding conversion still need to be resolved.
+The stock evergreen DWS source has been found under `dws/mt6853`; its 24
+setting differences from evergo are recorded in [BOARD.md](BOARD.md). A pinned
+reference generator reproduces published evergo/cust.dtsi exactly except its
+timestamp comment, and both board includes have now been regenerated as legacy
+evidence. The 6.6 binding conversion, DT compilation and hardware verification
+still need to be resolved; these generated files are not integrated into 6.6.
 Audit reserved memory, TEE/ATF ABI, clocks, pinctrl, regulators, UFS, DTBO symbols,
 and bootloader-provided properties before first boot.
 

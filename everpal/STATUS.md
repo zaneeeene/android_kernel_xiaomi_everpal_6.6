@@ -85,10 +85,18 @@ compiled and device modules reached modpost. The run failed on unresolved OPPO
 project-info symbols and an incorrectly annotated GPIO unload callback; ten
 additional unresolved reports were suppressed by modpost's default limit.
 The next patch corrects __init to __exit on that callback and expands diagnostic
-reporting while keeping unresolved symbols fatal. It is being checked by
+reporting while keeping unresolved symbols fatal. It was checked by
 [run 46536694329](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46536694329)
-at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`, with a completion
-watcher active. Real provider/policy mapping to everpal remains open.
+at orchestration `fb70aacbbd9fcdcd73dcc96d44915f4076737ae2`: the GPIO section
+warning cleared. Kernel/core modules passed, required coverage still failed,
+and device-module modpost reports 20 references across six missing symbols.
+Two are genuine SIA audio helpers whose selected provider is skipped by an
+incorrect parent-directory config gate. The audio traversal repair retains all
+inner codec gates and passes host make regression checks. Full module validation
+is [run 46544992849](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46544992849)
+at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`, with a completion
+watcher active and result pending. Real project-info provider/policy mapping to
+everpal remains open.
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 
@@ -128,11 +136,11 @@ that check nor a generic ACK build establishes an everpal kernel.
 2. Complete AW8697 firmware/open-file/remove lifetime, misc ioctl ABI and
    ringbuffer synchronization before hardware use; repeat module-link validation
    after driver changes, then verify loading, signatures and runtime CFI behavior.
-3. Resolve evergreen generated pinctrl include using the stock
-   `drivers/misc/mediatek/dws/mt6853/evergreen.dws` now preserved locally.
-   [BOARD.md](BOARD.md) records all 24 changed XML settings against evergo and
-   the remaining generator/binding validation. The pinned newer Xiaomi DTS
-   directories did not supply evergreen at the stock path.
+3. Convert the verified legacy board pinctrl/device settings to the 6.6 bindings.
+   The pinned reference generator now reproduces the published evergo include
+   exactly except its timestamp and regenerates evergreen from its own DWS.
+   [BOARD.md](BOARD.md) records provenance, reproducible checks and the remaining
+   binding/DT/hardware validation. No generated include is integrated into 6.6.
 4. Continue the board/subsystem work in [UNRESOLVED.md](UNRESOLVED.md).
 
 No everpal 6.6 boot, runtime test, flashable image or release is available.
