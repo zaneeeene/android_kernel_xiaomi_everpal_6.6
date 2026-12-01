@@ -1,0 +1,235 @@
+{
+  "repairs": [
+    {
+      "path": "kernel/locking/locking_main.h",
+      "old_target": "../../../vendor/oplus/kernel/synchronize/oplus_locking.h",
+      "new_target": "../../vendor/oplus/kernel/synchronize/oplus_locking.h"
+    },
+    {
+      "path": "kernel/locking/oplus_locking.c",
+      "old_target": "../../../vendor/oplus/kernel/synchronize/oplus_locking.c",
+      "new_target": "../../vendor/oplus/kernel/synchronize/oplus_locking.c"
+    },
+    {
+      "path": "kernel/locking/sa_common_struct.h",
+      "old_target": "../../../vendor/oplus/kernel/cpu/sched/sched_assist/sa_common_struct.h",
+      "new_target": "../../vendor/oplus/kernel/cpu/sched/sched_assist/sa_common_struct.h"
+    },
+    {
+      "path": "kernel/oplus_cpu",
+      "old_target": "../../vendor/oplus/kernel/cpu",
+      "new_target": "../vendor/oplus/kernel/cpu"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/base/kernelFwUpdate",
+      "old_target": "../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate",
+      "new_target": "../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/base/magtransfer",
+      "old_target": "../../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer",
+      "new_target": "../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/base/touchpanel_notify",
+      "old_target": "../../../../vendor/oplus/kernel/touchpanel/touchpanel_notify",
+      "new_target": "../../../vendor/oplus/kernel/touchpanel/touchpanel_notify"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_boost_pool",
+      "old_target": "../../../../../vendor/oplus/kernel/mm/mm_boost_pool",
+      "new_target": "../../../../vendor/oplus/kernel/mm/mm_boost_pool"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_osvelte",
+      "old_target": "../../../../../vendor/oplus/kernel/mm/mm_osvelte",
+      "new_target": "../../../../vendor/oplus/kernel/mm/mm_osvelte"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/oplus",
+      "old_target": "../../../../../vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus",
+      "new_target": "../../../../vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/input/fingerprint",
+      "old_target": "../../../../vendor/oplus/secure/biometrics/fingerprints/bsp/non_uff_drivers",
+      "new_target": "../../../vendor/oplus/secure/biometrics/fingerprints/bsp/drivers",
+      "destination_tree": "5e3a643c27a9834a2ece6c69145deabd36010cdc"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/conn_scp/aolextra",
+      "old_target": "../../../../../../vendor/oplus/kernel/location/aolextra",
+      "new_target": "../../../../../vendor/oplus/kernel/location/aolextra"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/oplus_dfx",
+      "old_target": "../../../../../../vendor/oplus/kernel/camera/imgsensor/dfx",
+      "new_target": "../../../../../vendor/oplus/kernel/camera/imgsensor/dfx"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_sensor_devinfo",
+      "old_target": "../../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo",
+      "new_target": "../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor",
+      "old_target": "../../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor",
+      "new_target": "../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_consumer_ir",
+      "old_target": "../../../../../../../vendor/oplus/sensor/kernel/oplus_consumer_ir",
+      "new_target": "../../../../../../vendor/oplus/sensor/kernel/oplus_consumer_ir"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_sensor_devinfo",
+      "old_target": "../../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo",
+      "new_target": "../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor",
+      "old_target": "../../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor",
+      "new_target": "../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio",
+      "old_target": "../../../../../vendor/oplus/kernel/misc/mtk_oplus_gpio",
+      "new_target": "../../../../vendor/oplus/kernel/misc/mtk_oplus_gpio"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/oplus/sim_detect",
+      "old_target": "../../../../../vendor/oplus/kernel/misc/sim_detect",
+      "new_target": "../../../../vendor/oplus/kernel/misc/sim_detect"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/oplus/vibrator",
+      "old_target": "../../../../../vendor/oplus/kernel/vibrator",
+      "new_target": "../../../../vendor/oplus/kernel/vibrator"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/power/oplus",
+      "old_target": "../../../../vendor/oplus/kernel/charger",
+      "new_target": "../../../vendor/oplus/kernel/charger"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/boot",
+      "old_target": "../../../../../vendor/oplus/kernel/boot",
+      "new_target": "../../../../vendor/oplus/kernel/boot"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/device_info",
+      "old_target": "../../../../../vendor/oplus/kernel/device_info/device_info",
+      "new_target": "../../../../vendor/oplus/kernel/device_info/device_info"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/dfr",
+      "old_target": "../../../../../vendor/oplus/kernel/dfr",
+      "new_target": "../../../../vendor/oplus/kernel/dfr"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/dft",
+      "old_target": "../../../../../vendor/oplus/kernel/dft",
+      "new_target": "../../../../vendor/oplus/kernel/dft"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/locking",
+      "old_target": "../../../../../vendor/oplus/kernel/synchronize",
+      "new_target": "../../../../vendor/oplus/kernel/synchronize"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/oplus_mm_fb",
+      "old_target": "../../../../../vendor/oplus/kernel/multimedia/feedback",
+      "new_target": "../../../../vendor/oplus/kernel/multimedia/feedback"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/soc/oplus/storage",
+      "old_target": "../../../../../vendor/oplus/kernel/storage/storage_feature_in_module",
+      "new_target": "../../../../vendor/oplus/kernel/storage/storage_feature_in_module"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/boot",
+      "old_target": "../../../../../vendor/oplus/kernel/boot/include",
+      "new_target": "../../../../vendor/oplus/kernel/boot/include"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/device_info.h",
+      "old_target": "../../../../../vendor/oplus/kernel/device_info/device_info/device_info.h",
+      "new_target": "../../../../vendor/oplus/kernel/device_info/device_info/device_info.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/dfr",
+      "old_target": "../../../../../vendor/oplus/kernel/dfr/include",
+      "new_target": "../../../../vendor/oplus/kernel/dfr/include"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/dft",
+      "old_target": "../../../../../vendor/oplus/kernel/dft/include",
+      "new_target": "../../../../vendor/oplus/kernel/dft/include"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/kernelFwUpdate.h",
+      "old_target": "../../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate/kernelFwUpdate.h",
+      "new_target": "../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate/kernelFwUpdate.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/magcvr_notify.h",
+      "old_target": "../../../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer/magcvr_notify.h",
+      "new_target": "../../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer/magcvr_notify.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/system/kernel_fb.h",
+      "old_target": "../../../../../../vendor/oplus/kernel/dft/include/kernel_fb.h",
+      "new_target": "../../../../../vendor/oplus/kernel/dft/include/kernel_fb.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/system/olc.h",
+      "old_target": "../../../../../../vendor/oplus/kernel/dft/include/olc.h",
+      "new_target": "../../../../../vendor/oplus/kernel/dft/include/olc.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/system/oplus_mm_kevent_fb.h",
+      "old_target": "../../../../../../vendor/oplus/kernel/multimedia/feedback/oplus_mm_kevent_fb.h",
+      "new_target": "../../../../../vendor/oplus/kernel/multimedia/feedback/oplus_mm_kevent_fb.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/touchpanel_event_notify.h",
+      "old_target": "../../../../../vendor/oplus/kernel/touchpanel/touchpanel_notify/touchpanel_event_notify.h",
+      "new_target": "../../../../vendor/oplus/kernel/touchpanel/touchpanel_notify/touchpanel_event_notify.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/ufs-oplus-dbg.h",
+      "old_target": "../../../../../vendor/oplus/kernel/storage/storage_feature_in_module/common/ufs_oplus_dbg/ufs-oplus-dbg.h",
+      "new_target": "../../../../vendor/oplus/kernel/storage/storage_feature_in_module/common/ufs_oplus_dbg/ufs-oplus-dbg.h"
+    },
+    {
+      "path": "kernel_device_modules-6.6/kernel/oplus_cpu",
+      "old_target": "../../../vendor/oplus/kernel/cpu",
+      "new_target": "../../vendor/oplus/kernel/cpu"
+    },
+    {
+      "path": "kernel_device_modules-6.6/sound/soc/codecs/audio",
+      "old_target": "../../../../../vendor/oplus/kernel/audio",
+      "new_target": "../../../../vendor/oplus/kernel/audio"
+    },
+    {
+      "path": "vendor/oplus/kernel/dfr/soc/oplus/dfr/include",
+      "old_target": "../../include/",
+      "new_target": "../../../include",
+      "destination_tree": "e62d22cd104e0fcc5cba109875cb41958e7b6ad9"
+    }
+  ],
+  "unresolved_dangling_links": [
+    {
+      "path": "build/kernel/build-tools/kleaf_internal_do_not_use_path/linux-x86/cxx_extractor",
+      "target": "../../../../../prebuilts/clang-tools/linux-x86/bin/cxx_extractor"
+    },
+    {
+      "path": "build/kernel/build-tools/sysroot",
+      "target": "../../../prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot"
+    },
+    {
+      "path": "kernel_device_modules-6.6/arch/arm64/boot/dts/oplus",
+      "target": "../../../../../../vendor/oplus/kernel/devicetree"
+    }
+  ]
+}

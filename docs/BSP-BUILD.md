@@ -10,8 +10,15 @@ repair a valid-command rejection, seven malformed logs and parsed-node leaks.
 [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md) records exact scope and remaining
 runtime/provider hazards. Full ARM64 validation is pending; the already
 dispatched run 46564880244 uses tooling `b467945` and predates these additions.
-Run 11 has passed host checks and remains in the compile phase; the next
-diagnostic will use these additional corrections after run 11 is inspected.
+Run 11 completed its ARM64 Image/core-module and 666 device-module link
+phases, but required-everpal coverage still failed. Its ELF collector then
+failed because the vendor external-module links were emitted in the runner
+source checkout rather than under `O=out`. The next collector revision accepts
+only exact modules.order paths from that checkout, copies their bytes unchanged
+into evidence, and applies the same ELF/CRC/Goodix checks. It does not invent,
+rebuild, strip or load modules. Run 11's compact diagnostics are retained in
+`evidence/bsp-diagnostics-11/`; its Image and System.map remain available from
+the remote Actions artifact.
 
 ## Staged ownership correction and ELF capture
 
@@ -33,7 +40,9 @@ No module is stripped or loaded, and no signature is cryptographically
 validated. vmlinux is not retained. Failure to capture expected modules or to
 satisfy the Goodix/ELF contract is fatal to this inspection step; existing
 compilation and required-everpal coverage failures remain fatal independently.
-ARM64 verification of this correction is pending the next run.
+ARM64 verification of this correction was reached by run 11; actual ELF
+inspection was blocked only by the collector path assumption. The corrected
+collector is pending the next run.
 
 ## Run 46518787870
 

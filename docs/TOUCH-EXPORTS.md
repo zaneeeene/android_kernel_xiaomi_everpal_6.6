@@ -91,9 +91,14 @@ also creates/logs the host-check artifact before executing checks. This run
 did not compile the kernel or produce module artifacts; its failure log is
 preserved in `evidence/bsp-diagnostics-46564420653.log`.
 
-ARM64 verification of this patch is pending the corrected follow-up
-run; the 156-name/seven-CRC-conflict counts in MODULE-EXPORTS.md describe run 9.
-No reduction is claimed from host macro fixtures.
+Run 46564880244 reached ARM64 Image/core-module and all 666 device-module
+links, but collection stopped before ELF inspection because the vendor
+external-module outputs were emitted in the source checkout instead of under
+`O=out`. The corrected collector accepts only exact modules.order paths from
+that checkout and copies those bytes unchanged into the evidence tree before
+inspection. The corrected follow-up remains pending; the 156-name/seven-CRC-
+conflict counts in MODULE-EXPORTS.md describe run 9. No reduction is claimed
+from host macro fixtures.
 
 ## GT9886 and the common TUI dispatcher remain unresolved
 

@@ -92,9 +92,12 @@ Prove any platform-alternative packaging decisions from hardware/source evidence
 do not discard required drivers, substitute stubs or suppress diagnostics.
 Retain module ELF/dependency/signature evidence and validate actual loading
 before packaging. modules.order records build order, not a verified device
-load sequence. Run 46564880244 is the corrected Goodix/ELF diagnostic; its
-completion watcher is pending. That run predates the additional display/CCU
-safety patches above.
+load sequence. Run 46564880244 reached Image/core-module and all 666
+device-module links, but its ELF collector assumed external modules were under
+`O=out`; the corrected collector now accepts exact source-checkout paths from
+modules.order and copies bytes unchanged before auditing. Required coverage and
+all runtime/load blockers remain open. That run predates the additional
+display/CCU safety patches above.
 
 ## BOARD-001: board device trees
 

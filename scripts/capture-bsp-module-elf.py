@@ -206,8 +206,31 @@ def capture(out, source_tree=None, archive=False):
     expected_core = {name[:-2] + '.ko' for name in core_order}
     paths = sorted(out.rglob('*.ko'))
     paths = [path for path in paths if 'elf-focus' not in path.relative_to(out).parts]
-    require(expected <= {path.relative_to(out).as_posix() for path in paths},
-            'A linked device ELF file is missing')
+    found = {path.relative_to(out).as_posix() for path in paths}
+    origins = {relative: 'output_tree' for relative in found}
+    missing = (expected | expected_core) - found
+    # External-module links can land in the source checkout when the vendor
+    # Kbuild uses a relative M= path with a separate O= tree. When the exact
+    # modules.order entry is present there, copy the bytes unchanged into the
+    # evidence tree before applying the same ELF and ownership audits.
+    if missing and source_tree is not None:
+        source_tree = source_tree.resolve(strict=True)
+        for relative in sorted(missing):
+            source_module = source_tree / relative
+            if not source_module.is_file() or source_module.is_symlink():
+                continue
+            resolved = source_module.resolve(strict=True)
+            require(resolved.is_relative_to(source_tree),
+                    'Linked source-tree module escapes checkout: ' + relative)
+            target = out / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source_module, target)
+            paths.append(target)
+            origins[relative] = 'source_tree_copy'
+        paths.sort()
+    found = {path.relative_to(out).as_posix() for path in paths}
+    require(expected | expected_core <= found,
+            'A linked core/device ELF file is missing')
     require(expected | expected_core == {path.relative_to(out).as_posix() for path in paths},
             'Core/device build order and complete ELF set disagree')
     records, mismatches = [], []
@@ -220,7 +243,8 @@ def capture(out, source_tree=None, archive=False):
         require(len(record['modinfo'].get('name', [])) == 1 and
                 len(record['modinfo'].get('vermagic', [])) == 1,
                 'Missing or ambiguous module name/vermagic: ' + relative)
-        record.update(path=relative, size=path.stat().st_size, sha256=digest(path))
+        record.update(path=relative, size=path.stat().st_size, sha256=digest(path),
+                      capture_origin=origins[relative])
         record['ambiguous_imports'] = [
             {'symbol': name, 'binding': binding, 'owners': owners[name]}
             for name, binding in record['undefined_symbols'].items() if len(owners[name]) > 1]
@@ -259,6 +283,10 @@ def capture(out, source_tree=None, archive=False):
         'device_build_order_count': len(order),
         'device_build_order_matches_elf_set': expected == {
             row['path'] for row in records if row['path'].startswith(DEVICE + '/')},
+        'captured_from_output_tree_count': sum(
+            row['capture_origin'] == 'output_tree' for row in records),
+        'copied_unchanged_from_source_tree_count': sum(
+            row['capture_origin'] == 'source_tree_copy' for row in records),
         'elf_export_table_mismatches': mismatches,
         'ambiguous_import_count': sum(len(row['ambiguous_imports']) for row in records),
         'crc_binding_without_matching_owner_count': sum(

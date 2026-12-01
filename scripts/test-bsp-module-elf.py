@@ -145,8 +145,30 @@ static const struct version versions[] __attribute__((used,section("__versions")
             self.assertEqual(set(archive.getnames()), {item[:-2] + '.ko' for item in order})
             for item in archive.getmembers():
                 self.assertEqual(archive.extractfile(item).read(), (out / item.name).read_bytes())
+        source_tree = self.tree / 'kernel-source'
+        for provider in (current_path, legacy_path):
+            relative = provider + '.ko'
+            original = (out / relative).read_bytes()
+            target = source_tree / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(original)
+            (out / relative).unlink()
+        subprocess.run(['git', 'init', '-q', str(source_tree)], check=True)
+        subprocess.run(['git', '-C', str(source_tree), 'config', 'user.name', 'ELF fixture'], check=True)
+        subprocess.run(['git', '-C', str(source_tree), 'config', 'user.email', 'elf-fixture@example.invalid'], check=True)
+        source_file = source_tree / 'fixture.c'
+        source_file.write_text('int probe(void) { return gt9896s_register_ext_module(); }\n')
+        subprocess.run(['git', '-C', str(source_tree), 'add', 'fixture.c'], check=True)
+        subprocess.run(['git', '-C', str(source_tree), 'commit', '-qm', 'fixture'], check=True)
+        report = capture.capture(out, source_tree=source_tree, archive=True)
+        self.assertEqual(report['copied_unchanged_from_source_tree_count'], 2)
+        self.assertEqual(report['captured_from_output_tree_count'], 0)
+        self.assertTrue(report['source_consumer_scan']['includes_applied_patch'])
+        for provider in (current_path, legacy_path):
+            relative = provider + '.ko'
+            self.assertEqual((out / relative).read_bytes(), (source_tree / relative).read_bytes())
         (out / (legacy_path + '.ko')).unlink()
-        with self.assertRaisesRegex(ValueError, 'linked device ELF file is missing'):
+        with self.assertRaisesRegex(ValueError, 'linked core/device ELF file is missing'):
             capture.capture(out)
 
 
