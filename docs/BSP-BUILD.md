@@ -68,6 +68,35 @@ while still rejecting traversal and escaped paths. Run 12's compact diagnostics 
 Actions artifact. Compilation and ELF/export contracts remain separate from
 everpal coverage, module loading, boot and hardware operation.
 
+## Run 46651294667 and canonical export-owner audit
+
+[Run 46651294667](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46651294667)
+used the provider-enabled diagnostic on staging revision
+`5e3f885c2782977c95641a6e654a52851c0afc97`. The kernel Image/core-module phase
+and all 664 selected device-module links passed. Required-everpal coverage
+remained incomplete for the same ten entries; `phase-results.json` records
+coverage 1, kernel/core 0, device modules 0, and Image present. The exact
+configuration deltas are in the run's `everpal-coverage.log`.
+
+The collector inspected the complete 784-module ELF set but rejected one
+export-table owner because vendor `Module.symvers` spells its path with an
+internal `/./` while the linked ELF path is canonical. The retained
+`mt6833-linked-elf-23` artifact was replayed unchanged through the corrected
+collector: all 784 modules match build order, the ELF exports/CRCs match both
+symbol tables, and the 13-symbol Goodix isolation check passes. The replay found
+152 ambiguous imports, no import CRC without a retained owner, and no appended
+module-signature trailers. This is ELF evidence only, not a loadability result.
+
+The separate ownership audit canonicalizes internal `./` components in both
+symbol providers and build/link paths. It reports 143 duplicate export names
+across 68 module pairs, with three names carrying differing CRCs and no
+core/device export-name overlap. All 664 device-module binaries were retained;
+the load set is still unvalidated. The pinned module-loader source blobs at
+staging revision `5e3f885c…` were independently checked against the ACK pin.
+Run [46671115926](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46671115926)
+adds that source check and the canonical ELF/ownership audit to CI; final
+artifacts remain pending.
+
 ## Run 46518787870
 
 [Run 46518787870](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46518787870)

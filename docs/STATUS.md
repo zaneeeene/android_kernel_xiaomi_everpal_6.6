@@ -177,8 +177,15 @@ establish a loadable set. Source/configuration/patches and selected modules
 match the previous run. [MODULE-EXPORTS.md](MODULE-EXPORTS.md) records the
 collision inventory, source checks and limitations. Evidence is preserved in
   `evidence/bsp-diagnostics-9/`. Run 11's compact diagnostics are retained in
-  `evidence/bsp-diagnostics-11/`; its Image and System.map remain in the remote
-  Actions artifact. Run 12 is active, with a completion watcher running.
+   `evidence/bsp-diagnostics-11/`; its Image and System.map remain in the remote
+   Actions artifact. Provider-enabled run 46651294667 compiled the Image/core
+   and all 664 device modules but failed the unchanged ten-entry coverage gate.
+   Its 784-module archive passed an offline replay through the canonicalized
+   ELF collector: export/CRC agreement and Goodix ownership checks pass. The
+   separate audit found 143 duplicate export names across 68 module pairs and
+   three differing CRCs; no load set is validated. Run 46671115926 is active
+   with current-source verification and both audits integrated into CI. See
+   [BSP-BUILD.md](BSP-BUILD.md) for evidence and blockers.
 
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).

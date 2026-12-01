@@ -100,10 +100,16 @@ all runtime/load blockers remain open. Run 12 included the additional
 display/CCU safety patches and reached all device links, but its collector
 rejected one legitimate internal `./` path before ELF inspection. Neither
 coverage nor hardware validation is inferred from that build.
-Run 13's corrected collector is covered by local regression tests. The
-provider-enabled follow-up diagnostic is running against the published
-integrated staging tree; neither coverage, ELF ownership, loading or hardware
-validation is inferred until its artifacts are inspected.
+Provider-enabled run 46651294667 completed the Image/core-module phase and all
+664 device-module links, but the ten required-everpal coverage mismatches remain.
+Its retained 784-module archive passes a corrected offline ELF replay, including
+export/CRC agreement and the Goodix symbol-isolation contract. A separate audit
+found 143 multiply owned export names across 68 module pairs, three differing
+CRCs and 152 ambiguous imports; no signature trailers were present. Those
+counts expose unresolved load-set ownership, not permission to choose or drop
+drivers. Run 46671115926 adds the fixed collector, source-blob verification and
+ownership audit to CI; compilation, module loading and hardware validation are
+still pending.
 
 ## BOARD-001: board device trees
 
