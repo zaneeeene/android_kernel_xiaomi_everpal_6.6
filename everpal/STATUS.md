@@ -94,9 +94,22 @@ Two are genuine SIA audio helpers whose selected provider is skipped by an
 incorrect parent-directory config gate. The audio traversal repair retains all
 inner codec gates and passes host make regression checks. Full module validation
 is [run 46544992849](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46544992849)
-at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`, with a completion
-watcher active and result pending. Real project-info provider/policy mapping to
-everpal remains open.
+at orchestration `32d72a466a27235d871937b40bb8d0dd5bba18c0`: SIA sources and
+composite objects compile and both audio-symbol errors disappear. Kernel/core
+modules pass; coverage still fails and device-module modpost now reports 18
+references across the four project-info symbols. Exact evidence is preserved
+in `evidence/bsp-diagnostics-7/`. Complete module linking has not passed.
+
+The newer genuine boot/oplus_projectinfo MTK provider is already reachable by
+the external Kbuild. A separate opt-in fragment selects that provider and its
+real serial-number/build-variant parser dependencies for compile/link diagnosis.
+Three actual-source host make/identity checks pass. Full Android compilation
+of the optional mode is being checked by
+[run 46550901160](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46550901160)
+at orchestration `04bb23a82e506889a2cd942c689c147d2471b446`. It is pending,
+with one completion watcher active. Real project-info policy and Xiaomi
+boot-argument mapping remain open; no OPPO project constants or DT values were
+invented. [BSP-BUILD.md](BSP-BUILD.md) records the selection and limitations.
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
 
