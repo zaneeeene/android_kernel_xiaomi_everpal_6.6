@@ -29,6 +29,8 @@ SHIM = r'''
 typedef struct { int value; } atomic_t;
 static int atomic_read(const atomic_t *p) { return p->value; }
 static void atomic_set(atomic_t *p, int value) { p->value = value; }
+static int atomic_read_acquire(const atomic_t *p) { return atomic_read(p); }
+static void atomic_set_release(atomic_t *p, int value) { atomic_set(p, value); }
 typedef int wait_queue_head_t;
 #define init_waitqueue_head(p) (*(p) = 0)
 #define wake_up_interruptible(p) ((void)(p))

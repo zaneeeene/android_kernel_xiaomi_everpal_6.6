@@ -23,6 +23,10 @@ jobs:
         env:
           TMPDIR: ${{ runner.temp }}
         run: python3 scripts/test-aw8697-ringbuffer.py 2>&1 | tee aw8697-ringbuffer-tests.log
+      - name: Check single-producer single-consumer ring publication and wakeups
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-aw8697-ringbuffer-concurrency.py 2>&1 | tee aw8697-ringbuffer-concurrency-tests.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,6 +87,7 @@ jobs:
           name: aw8697-module-link-${{ github.run_number }}
           path: |
             aw8697-ringbuffer-tests.log
+            aw8697-ringbuffer-concurrency-tests.log
             aw8697-module.log
             compiler.txt
             baseline-run.json
