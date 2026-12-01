@@ -96,8 +96,9 @@ load sequence. Run 46564880244 reached Image/core-module and all 666
 device-module links, but its ELF collector assumed external modules were under
 `O=out`; the corrected collector now accepts exact source-checkout paths from
 modules.order and copies bytes unchanged before auditing. Required coverage and
-all runtime/load blockers remain open. That run predates the additional
-display/CCU safety patches above.
+all runtime/load blockers remain open. Corrected run 12 is active and includes
+the additional display/CCU safety patches above; neither coverage nor hardware
+validation is inferred from that in-progress build.
 
 ## BOARD-001: board device trees
 

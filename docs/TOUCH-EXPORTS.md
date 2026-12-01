@@ -96,9 +96,9 @@ links, but collection stopped before ELF inspection because the vendor
 external-module outputs were emitted in the source checkout instead of under
 `O=out`. The corrected collector accepts only exact modules.order paths from
 that checkout and copies those bytes unchanged into the evidence tree before
-inspection. The corrected follow-up remains pending; the 156-name/seven-CRC-
-conflict counts in MODULE-EXPORTS.md describe run 9. No reduction is claimed
-from host macro fixtures.
+inspection. Corrected run 12 (`46573654427`) is now compiling; its full result
+remains pending. The 156-name/seven-CRC-conflict counts in MODULE-EXPORTS.md
+describe run 9. No reduction is claimed from host macro fixtures.
 
 ## GT9886 and the common TUI dispatcher remain unresolved
 

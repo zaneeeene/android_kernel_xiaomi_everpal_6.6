@@ -128,8 +128,7 @@ signatures, vendor ABI, loading and unload/probe behavior. Retained modules.orde
 is a build-order record, not a validated device load sequence. Charging-policy
 mapping, required-everpal coverage, device boot and hardware testing remain
 independent blockers. Run 11 reached all device-module links but its collector
-assumed the vendor external-module outputs were under `O=out`; the next
-revision copies only exact modules.order entries from the runner source tree,
-without modifying their bytes, before inspection. Run 11 predates the
-additional display and CCU lifetime corrections documented in
-[PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).
+assumed the vendor external-module outputs were under `O=out`. Active run 12
+copies only exact modules.order entries from the runner source tree, without
+modifying their bytes, before inspection. It also includes the display and CCU
+lifetime corrections documented in [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).

@@ -41,8 +41,16 @@ validated. vmlinux is not retained. Failure to capture expected modules or to
 satisfy the Goodix/ELF contract is fatal to this inspection step; existing
 compilation and required-everpal coverage failures remain fatal independently.
 ARM64 verification of this correction was reached by run 11; actual ELF
-inspection was blocked only by the collector path assumption. The corrected
-collector is pending the next run.
+inspection was blocked only by the collector path assumption. Run 12 is testing
+the corrected collector.
+
+Run 12 ([46573654427](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46573654427))
+is now compiling the same provider diagnostic with the corrected collector,
+display safety and CCU lifetime patches; its workflow head is
+`a9987f511bba7fb99f48e00f526a243901927e44` and it pins tooling `0c53e08`.
+This run can validate compilation and ELF/export contracts, not everpal
+coverage, module loading, boot or hardware operation. A completion watcher is
+active.
 
 ## Run 46518787870
 

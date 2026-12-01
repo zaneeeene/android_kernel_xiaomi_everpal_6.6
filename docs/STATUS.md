@@ -22,10 +22,12 @@ driver ABI without disabling either implementation. Five host source/macro/
 notifier checks and five ELF-parser/capture checks pass. BSP run 11 reached
 ARM64 Image/core-module and all 666 device-module links, but its ELF collector
 expected external modules under `O=out` while the vendor Kbuild emitted them
-under the source checkout. The corrected collector now accepts only exact
-modules.order paths from that checkout and copies those unmodified bytes into
-the evidence tree before applying the same checks. Required-everpal coverage
-remains fatal; run-9 counts below remain historical measurements.
+under the source checkout. Run 12 ([46573654427](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46573654427))
+is now compiling with the corrected collector and the display/CCU safety
+patches. The collector accepts only exact modules.order paths from the source
+checkout and copies those unmodified bytes into evidence before applying the
+same checks. Required-everpal coverage remains fatal; run-9 counts below
+remain historical measurements.
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the changed legacy module ABI and
 the independent GT9886/common-TUI ownership/lifetime blocker.
 
@@ -159,7 +161,7 @@ match the previous run. [MODULE-EXPORTS.md](MODULE-EXPORTS.md) records the
 collision inventory, source checks and limitations. Evidence is preserved in
   `evidence/bsp-diagnostics-9/`. Run 11's compact diagnostics are retained in
   `evidence/bsp-diagnostics-11/`; its Image and System.map remain in the remote
-  Actions artifact. No completion watcher or build is pending.
+  Actions artifact. Run 12 is active, with a completion watcher running.
 
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).
