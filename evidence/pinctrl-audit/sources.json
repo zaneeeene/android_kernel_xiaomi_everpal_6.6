@@ -25,6 +25,10 @@
     {
       "path": "kernel_device_modules-6.6/arch/arm64/boot/dts/mediatek/mt6833.dts",
       "blob": "1908ccc05b310d5027e5d0f817fa2c01bdc08a4a"
+    },
+    {
+      "path": "drivers/pinctrl/pinconf-generic.c",
+      "blob": "365c4b0ca465489208963341cc47d8baf0ade302"
     }
   ]
 }

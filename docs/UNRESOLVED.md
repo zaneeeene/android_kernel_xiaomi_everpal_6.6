@@ -47,6 +47,12 @@ still need to be resolved; these generated files are not integrated into 6.6.
 The mux audit matches all 189 legacy entries per board against 6.6 binding and
 runtime function names, but does not validate bias, direction, output levels,
 ownership or boot sequencing. Omitted GPIO65–76 have no new defaults assigned.
+An actual-source generic parser/MTK setter check demonstrates that a mechanical
+input-enable plus input-schmitt-disable conversion sets output direction for
+nine input-designated entries per board (GPIO42, 95/96, 162/163, 188–191).
+The generic parser's property order makes DTS text reordering ineffective.
+Resolve independent direction/Schmitt behavior and identify the legacy tuple
+consumer and boot handoff before integrating converted states.
 Audit reserved memory, TEE/ATF ABI, clocks, pinctrl, regulators, UFS, DTBO symbols,
 and bootloader-provided properties before first boot.
 
@@ -100,7 +106,8 @@ commands are unimplemented, and firmware/open-file/timer/work lifetime and
 ringbuffer concurrency remain release blockers. Acquire/release publication and
 local occupancy calculations now pass serial and single-producer/single-consumer
 pthread checks, including blocked-writer wakeups and 4 MiB of patterned transfer.
-Full Android compilation of that follow-up is pending; multiwriter/reset/remove
+Run 46552269407 passed host suites, Android compilation, modpost and module
+linking for that follow-up; multiwriter/reset/remove
 serialization and a cancellation-completion handshake are still absent.
 Do not load this driver on
 hardware until those paths have been corrected and verified.
