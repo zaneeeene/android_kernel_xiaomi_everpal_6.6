@@ -101,6 +101,7 @@ inspection on an over-strict rejection of one internal `./` component in
 `modules.order`; the corrected collector canonicalizes that component. The
 156-name/seven-CRC-conflict counts in MODULE-EXPORTS.md describe run 9. No
 reduction is claimed from host macro fixtures or from the run-12 link alone.
+Run 13 is queued for actual ELF inspection.
 
 ## GT9886 and the common TUI dispatcher remain unresolved
 

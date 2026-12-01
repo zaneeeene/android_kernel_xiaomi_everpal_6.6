@@ -137,3 +137,4 @@ lifetime corrections documented in [PLATFORM-SAFETY.md](PLATFORM-SAFETY.md).
 Run 12 exposed an over-strict path check on one vendor `modules.order` entry
 containing an internal `./`; the corrected collector canonicalizes that harmless
 component and still rejects traversal, absolute and escaped paths.
+Run 13 is queued to execute the corrected collector against the ARM64 output.

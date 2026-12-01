@@ -100,6 +100,8 @@ all runtime/load blockers remain open. Run 12 included the additional
 display/CCU safety patches and reached all device links, but its collector
 rejected one legitimate internal `./` path before ELF inspection. Neither
 coverage nor hardware validation is inferred from that build.
+Run 13 is queued with the corrected collector; neither coverage nor hardware
+validation is inferred from that diagnostic build.
 
 ## BOARD-001: board device trees
 

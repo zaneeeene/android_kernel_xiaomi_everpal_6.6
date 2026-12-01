@@ -30,6 +30,9 @@ canonicalizes only that harmless component, accepts exact source-checkout paths
 and copies their bytes unchanged into evidence, while retaining traversal and
 escape checks. Required-everpal coverage remains fatal; run-9 counts below
 remain historical measurements. No ELF file was inspected in run 12.
+Run 13 ([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46581449430))
+is queued with the canonical-path collector and the same source-backed safety
+patches.
 [TOUCH-EXPORTS.md](TOUCH-EXPORTS.md) records the changed legacy module ABI and
 the independent GT9886/common-TUI ownership/lifetime blocker.
 

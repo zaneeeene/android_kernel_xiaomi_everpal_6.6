@@ -43,16 +43,19 @@ satisfy the Goodix/ELF contract is fatal to this inspection step; existing
 compilation and required-everpal coverage failures remain fatal independently.
 ARM64 compilation of this correction was reached by run 12; actual ELF
 inspection was blocked only by the collector path assumption and the harmless
-internal `./` component. The corrected collector is ready for the next run.
+internal `./` component. Run 13
+([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46581449430))
+is queued with the canonical-path collector and the same source-backed safety
+patches. Its workflow head is `dd248d153366f0144469a2e9796d5d4b554919df`.
 
 Run 12 ([46573654427](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46573654427))
 completed the same provider diagnostic with the display and CCU lifetime
 patches. It reached the Image/core-module phase and all 666 device-module
 links, but the collector rejected the legitimate order entry
 `kernel_device_modules-6.6/drivers/dma-buf/heaps/./mm_boost_pool/oplus_boost_pool_mtk.o`.
-This was an over-strict path check; it did not inspect any ELF file. The next
-collector accepts internal `./` components after canonicalization while still
-rejecting traversal and escaped paths. Run 12's compact diagnostics are in
+This was an over-strict path check; it did not inspect any ELF file. Run 13
+uses a collector that accepts internal `./` components after canonicalization
+while still rejecting traversal and escaped paths. Run 12's compact diagnostics are in
 `evidence/bsp-diagnostics-12/`; its Image and System.map remain in the remote
 Actions artifact. Compilation and ELF/export contracts remain separate from
 everpal coverage, module loading, boot and hardware operation.
