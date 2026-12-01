@@ -1,6 +1,12 @@
 name: MT6833 BSP diagnostics
 on:
   workflow_dispatch:
+    inputs:
+      project_provider:
+        description: 'Compile genuine OPPO provider dependencies; no everpal policy validation'
+        type: boolean
+        required: false
+        default: false
   workflow_run:
     workflows: ['Import MT6833 BSP']
     types: [completed]
@@ -25,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zaneeeene/everpal-6.6-porting
-          ref: 32d72a466a27235d871937b40bb8d0dd5bba18c0
+          ref: 04bb23a82e506889a2cd942c689c147d2471b446
           path: porting
           persist-credentials: false
       - name: Check pinned platform corrections
@@ -33,6 +39,7 @@ jobs:
           TMPDIR: ${{ runner.temp }}
         run: |
           python3 porting/scripts/test-bsp-platform.py
+          python3 porting/scripts/test-bsp-project-provider.py
           python3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json
           cmp porting/evidence/bsp-platform-audit/sensor-enum-comparison.json sensor-enum-comparison.json
       - name: Install dependencies
@@ -48,6 +55,7 @@ jobs:
       - name: Compile published BSP configuration and audit everpal coverage
         env:
           JOBS: '4'
+          BSP_PROJECT_PROVIDER: ${{ inputs.project_provider && '1' || '0' }}
         run: bash porting/scripts/build-bsp.sh kernel out/mt6833
       - name: Preserve resolved configuration and compiler failures
         if: always()

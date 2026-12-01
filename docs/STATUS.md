@@ -104,7 +104,10 @@ The newer genuine boot/oplus_projectinfo MTK provider is already reachable by
 the external Kbuild. A separate opt-in fragment selects that provider and its
 real serial-number/build-variant parser dependencies for compile/link diagnosis.
 Three actual-source host make/identity checks pass. Full Android compilation
-of the optional mode is not yet validated. Real project-info policy and Xiaomi
+of the optional mode is being checked by
+[run 46550901160](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46550901160)
+at orchestration `04bb23a82e506889a2cd942c689c147d2471b446`. It is pending,
+with one completion watcher active. Real project-info policy and Xiaomi
 boot-argument mapping remain open; no OPPO project constants or DT values were
 invented. [BSP-BUILD.md](BSP-BUILD.md) records the selection and limitations.
 The sensor ABI comparison also found seven differing shared constants against

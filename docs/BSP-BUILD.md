@@ -211,7 +211,12 @@ and parser Makefile using GNU make. All three host tests pass: disabled features
 select none of these modules, and the opt-in fragment selects the MTK composite
 plus its two genuine parser dependencies. Results are in
 `evidence/bsp-project-provider-host-check.log`. Full Android compilation of
-this optional mode is not yet validated.
+this optional mode is being checked by
+[run 46550901160](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46550901160)
+at orchestration `04bb23a82e506889a2cd942c689c147d2471b446`, with
+project_provider=true. The workflow commit is
+`a300cb1f68e5189363c6a680c7479b01d2bf6f09`. One completion watcher is active;
+the result is pending. This run is not yet validation of compilation or linking.
 
 The newer provider still reads OPPO OCDT properties from an oplus_project node.
 Its module-parameter parsers do not establish Xiaomi boot-argument mapping.
