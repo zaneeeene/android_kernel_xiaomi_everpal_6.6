@@ -1,0 +1,30 @@
+{
+  "repository": "SantiPT007/kernel_xiaomi_mt6833",
+  "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+  "files": [
+    {
+      "path": "kernel_device_modules-6.6/include/dt-bindings/pinctrl/mt6833-pinfunc.h",
+      "blob": "6dcfdd5079172e3a9faec74cb03822da6359e7d5"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/pinctrl/mediatek/pinctrl-mt6833.c",
+      "blob": "1c9f77ad63bf18c662669e3ea603c80615509450"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/pinctrl/mediatek/pinctrl-mtk-mt6833.h",
+      "blob": "b42d644da4b0193ed91489c259eb81828ea0b98d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/pinctrl/mediatek/pinctrl-paris.c",
+      "blob": "af715a60a080b733519526381222be015f328c89"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+      "blob": "f968324ac155468cf9c600889a2d33451b94804d"
+    },
+    {
+      "path": "kernel_device_modules-6.6/arch/arm64/boot/dts/mediatek/mt6833.dts",
+      "blob": "1908ccc05b310d5027e5d0f817fa2c01bdc08a4a"
+    }
+  ]
+}

@@ -40,6 +40,9 @@ reference generator reproduces published evergo/cust.dtsi exactly except its
 timestamp comment, and both board includes have now been regenerated as legacy
 evidence. The 6.6 binding conversion, DT compilation and hardware verification
 still need to be resolved; these generated files are not integrated into 6.6.
+The mux audit matches all 189 legacy entries per board against 6.6 binding and
+runtime function names, but does not validate bias, direction, output levels,
+ownership or boot sequencing. Omitted GPIO65–76 have no new defaults assigned.
 Audit reserved memory, TEE/ATF ABI, clocks, pinctrl, regulators, UFS, DTBO symbols,
 and bootloader-provided properties before first boot.
 
