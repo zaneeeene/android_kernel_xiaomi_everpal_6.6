@@ -126,14 +126,19 @@ policy manager used for LN8000 fallback. [PROJECT-POLICY.md](PROJECT-POLICY.md)
 records the evidence and the still-unmapped everpal identity/charging contract.
 
 Follow-up [run 46556786530](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46556786530)
-is checking host policy-audit CI and collection of separate device-module
+completed host policy-audit CI and collection of separate device-module
 Module.symvers/modules.order at orchestration
 `c469e9f68b2f76b84790ba2f0a4ca0d497cee135`, workflow commit
 `957fe059d9f1b0ac10a7f20bcbbc7f1b99c913b6`, with project_provider=true.
-Driver patches, build script and configuration match the completed provider
-run; ten fatal coverage mismatches are still expected. Its result is pending
-with exactly one completion watcher active. No extra module metadata is
-claimed from this run before completion and artifact inspection.
+Kernel/core and all 666 selected device-module links passed; the same ten
+coverage mismatches keep the overall result at failure. Artifact inspection
+confirms 666 build-order entries and 4,741 export records, including 156 names
+with multiple exporting modules and seven with differing CRCs. The pinned
+loader rejects simultaneous duplicate export ownership; link success does not
+establish a loadable set. Source/configuration/patches and selected modules
+match the previous run. [MODULE-EXPORTS.md](MODULE-EXPORTS.md) records the
+collision inventory, source checks and limitations. Evidence is preserved in
+`evidence/bsp-diagnostics-9/`; no completion watcher or build remains pending.
 
 The sensor ABI comparison also found seven differing shared constants against
 Xiaomi stock. Source evidence and limits are in [BSP-BUILD.md](BSP-BUILD.md).

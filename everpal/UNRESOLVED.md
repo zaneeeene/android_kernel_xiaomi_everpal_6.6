@@ -47,6 +47,28 @@ diagnostics. The core build log has 37 Kconfig warning lines. The full inventory
 is `evidence/bsp-diagnostics-8/build-warnings.json`; review and fix substantive
 source defects without suppressing their diagnostics.
 
+## MODULE-001: export ownership and loadable module set
+
+Follow-up run 46556786530 again passes kernel/core compilation and all 666
+selected device-module links, with the same ten fatal coverage mismatches.
+Its inspected artifact now preserves the separate device symbol/build-order
+tables and host policy-audit results in `evidence/bsp-diagnostics-9/`.
+The 4,741 device export records contain 156 multiply exported names across
+69 conflicting module pairs, including seven names with different CRCs.
+There is no root/core versus device export-name overlap. The pinned external
+modpost rules can permit distinct non-vmlinux owners, but the runtime loader
+rejects a duplicate export already present in another module. These modules
+have not been validated as a loadable set. [MODULE-EXPORTS.md](MODULE-EXPORTS.md)
+records all owners, CRCs, verified source checks and reproducible strict audit.
+
+Establish actual board requirements, preserve every required function and
+resolve shared/global export ownership and ABI differences in real sources.
+Prove any platform-alternative packaging decisions from hardware/source evidence;
+do not discard required drivers, substitute stubs or suppress diagnostics.
+Retain module ELF/dependency/signature evidence and validate actual loading
+before packaging. modules.order records build order, not a verified device
+load sequence. No new build or completion watcher is pending.
+
 ## BOARD-001: board device trees
 
 Stock evergreen.dts uses NFC on i2c7 and an ST54 SPI node; evergo.dts uses

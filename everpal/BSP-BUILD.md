@@ -256,14 +256,33 @@ The published follow-up workflow also retains the separate
 kernel_device_modules-6.6/Module.symvers and modules.order, plus the host
 policy-audit log/report. This artifact correction does not change driver
 selection, provider source, fatal coverage or build-phase checks. Collection
-of those extra files is being checked by
+of those extra files was verified by completed
 [run 46556786530](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46556786530),
 with project_provider=true, orchestration
 `c469e9f68b2f76b84790ba2f0a4ca0d497cee135` and workflow commit
-`957fe059d9f1b0ac10a7f20bcbbc7f1b99c913b6`. Its result is pending, with one
-completion watcher active. The unchanged ten coverage mismatches remain
-expected and fatal. Run 46550901160 cannot retroactively supply files its
-artifact omitted; the subsequent run is not yet evidence of their retention.
+`957fe059d9f1b0ac10a7f20bcbbc7f1b99c913b6`. Kernel/core compilation and all
+666 selected device-module links passed again. The unchanged ten fatal
+coverage mismatches keep the overall result at failure. The host policy-audit
+report matches preserved local evidence. There is no pending build or watcher.
+
+The retained device modules.order has 666 .o entries matching the .ko link
+records, and the separate Module.symvers has 4,741 records covering 4,550
+distinct names. Its 156 multiply exported names form 69 conflicting module
+pairs; seven names have differing CRCs. No root/core versus device export-name
+overlap exists. These collisions were not checked by the prior link-log count.
+The pinned external modpost condition permits distinct non-vmlinux owners,
+while the runtime loader rejects a name already exported by another loaded
+module. [MODULE-EXPORTS.md](MODULE-EXPORTS.md) records source proof, the full
+audit and ownership-remediation requirements. No required driver was disabled.
+
+Evidence is in `evidence/bsp-diagnostics-9/`, including an export-ownership
+report, warning inventory, module-link list, metadata and hashes. Source
+revision, requested/resolved configuration, compiler, patches, coverage output
+and root/core symbol/order tables match the previous run byte for byte.
+The extra files were verified in this subsequent run; run 46550901160 remains
+unchanged. Linked module binaries and Image/vmlinux are still not retained in
+this diagnostic artifact, and package/dependency/signature/loading validation
+remains open. The 211 device compiler and 37 core Kconfig warning lines persist.
 
 The newer provider still reads OPPO OCDT properties from an oplus_project node.
 Its module-parameter parsers do not establish Xiaomi boot-argument mapping.

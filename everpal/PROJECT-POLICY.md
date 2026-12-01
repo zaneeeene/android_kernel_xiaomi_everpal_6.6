@@ -12,6 +12,13 @@ No source-backed translation from everpal bootloader/revision data to OPPO
 project, PCB or engineering-mode values has been established. These provider
 modules remain diagnostic-only and are not ready for device loading.
 
+Follow-up run 46556786530 reproduced both successful compile/link phases and
+the same ten fatal coverage mismatches. Its CI policy report matches the
+preserved host report. The newly retained device symbol/order tables confirm
+unique owners for all four getters and both parser exports, but also expose
+156 multiply exported names elsewhere in the diagnostic module set. See
+[MODULE-EXPORTS.md](MODULE-EXPORTS.md) for that separate loading blocker.
+
 ## Actual-source failure-path experiment
 
 Run `TMPDIR=<temporary-directory> python3 -B scripts/audit-project-provider-policy.py`.
