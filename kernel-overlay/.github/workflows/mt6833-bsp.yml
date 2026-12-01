@@ -44,8 +44,8 @@ jobs:
       - name: Publish BSP staging branch to this fork
         env:
           GH_TOKEN: ${{ github.token }}
-          run: |
-            gh auth setup-git
+        run: |
+          gh auth setup-git
           target="https://github.com/${GITHUB_REPOSITORY}.git"
           if ! git -C kernel push "$target" mt6833-bsp:refs/heads/mt6833-bsp; then
             # Another manual dispatch may have published a newer staging tip.
