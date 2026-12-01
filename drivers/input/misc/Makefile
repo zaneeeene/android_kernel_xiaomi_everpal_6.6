@@ -92,3 +92,5 @@ obj-$(CONFIG_INPUT_YEALINK)		+= yealink.o
 obj-$(CONFIG_INPUT_IDEAPAD_SLIDEBAR)	+= ideapad_slidebar.o
 
 obj-$(CONFIG_AW8697_HAPTIC) += aw8697-everpal/
+
+obj-$(CONFIG_EVERPAL_AW8697_HAPTIC) += aw8697-everpal/
