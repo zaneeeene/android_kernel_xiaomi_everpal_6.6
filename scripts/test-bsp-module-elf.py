@@ -162,7 +162,10 @@ static const struct version versions[] __attribute__((used,section("__versions")
                 symbol = new if legacy else old
                 program += f'int {symbol};\nKSYMTAB_DATA({symbol}, "", "");\n'
                 program += f'SYMBOL_CRC({symbol}, {crcs[old]}, "");\n'
-                rows.append(f'{crcs[old]}\t{symbol}\t{provider}\tEXPORT_SYMBOL\t\n')
+                # Vendor Kbuild emits internal './' in some export owners.
+                # The corresponding linked file has its canonical path.
+                symvers_provider = provider.replace('drivers/input/', 'drivers/input/./')
+                rows.append(f'{crcs[old]}\t{symbol}\t{symvers_provider}\tEXPORT_SYMBOL\t\n')
             source = self.tree / (name + '.c')
             source.write_text(program)
             target = out / (provider + '.ko')
@@ -216,6 +219,28 @@ static const struct version versions[] __attribute__((used,section("__versions")
         (out / (legacy_path + '.ko')).unlink()
         with self.assertRaisesRegex(ValueError, 'linked core/device ELF file is missing'):
             capture.capture(out)
+
+    def test_symbol_provider_paths_preserve_distinct_owners_and_reject_alias_duplicates(self):
+        out = self.tree / 'symbols'
+        device = out / capture.DEVICE
+        device.mkdir(parents=True)
+        core = out / 'Module.symvers'
+        external = device / 'Module.symvers'
+        core.write_text('0x00000001\tshared\tdrivers/./owner\tEXPORT_SYMBOL\t\n')
+        external.write_text('0x00000002\tshared\tkernel_device_modules-6.6/./owner\tEXPORT_SYMBOL\t\n')
+        owners = capture.symbol_tables(out)['shared']
+        self.assertEqual([(row['provider'], row['crc']) for row in owners],
+                         [('drivers/owner', '0x00000001'),
+                          ('kernel_device_modules-6.6/owner', '0x00000002')])
+        external.write_text('0x00000002\tshared\tdrivers/owner\tEXPORT_SYMBOL\t\n')
+        with self.assertRaisesRegex(ValueError, 'Same export owner repeated'):
+            capture.symbol_tables(out)
+        for path in ('/absolute', '../owner', 'drivers/../owner', 'drivers//owner',
+                     'drivers/owner/', 'drivers\\owner', '.'):
+            with self.subTest(path=path):
+                external.write_text(f'0x00000002\tshared\t{path}\tEXPORT_SYMBOL\t\n')
+                with self.assertRaises(ValueError):
+                    capture.symbol_tables(out)
 
 
 if __name__ == '__main__':

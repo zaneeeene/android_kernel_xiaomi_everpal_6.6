@@ -148,6 +148,17 @@ def inspect_elf(data):
             'modinfo': dict(sorted(modinfo.items())), 'signature': signature}
 
 
+def canonical_provider(provider):
+    """Match Kbuild export owners to ELF paths despite internal './' parts."""
+    parts = provider.split('/')
+    require(provider and not provider.startswith('/') and '\\' not in provider and
+            '..' not in parts and all(parts),
+            'Malformed symbol provider path: ' + repr(provider))
+    canonical = '/'.join(part for part in parts if part != '.')
+    require(canonical, 'Empty canonical symbol provider path')
+    return canonical
+
+
 def symbol_tables(out):
     spec = importlib.util.spec_from_file_location(
         'module_evidence', ROOT / 'scripts/audit-bsp-module-evidence.py')
@@ -156,6 +167,7 @@ def symbol_tables(out):
     owners = defaultdict(list)
     for name in ('Module.symvers', DEVICE + '/Module.symvers'):
         for row in module.read_symbols(out / name):
+            row['provider'] = canonical_provider(row['provider'])
             require(row['provider'] not in {item['provider'] for item in owners[row['symbol']]},
                     'Same export owner repeated across symbol tables')
             owners[row['symbol']].append(row)

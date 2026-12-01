@@ -28,6 +28,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def canonical_path(path, context):
+    parts = path.split('/')
+    require(path and not path.startswith('/') and '\\' not in path and
+            '..' not in parts and all(parts),
+            f'{context}: malformed relative path {path!r}')
+    canonical = '/'.join(part for part in parts if part != '.')
+    require(bool(canonical), f'{context}: empty canonical path')
+    return canonical
+
+
 def read_symbols(path):
     rows = []
     identities = set()
@@ -37,9 +47,11 @@ def read_symbols(path):
         crc, symbol, provider, export_type, namespace = fields
         require(re.fullmatch(r'0x[0-9a-f]{8}', crc) is not None,
                 f'{path}:{number}: malformed CRC')
-        require(bool(symbol and provider) and export_type in (
-            'EXPORT_SYMBOL', 'EXPORT_SYMBOL_GPL'),
-            f'{path}:{number}: invalid symbol, provider or export type')
+        require(bool(symbol and provider) and
+                export_type in ('EXPORT_SYMBOL', 'EXPORT_SYMBOL_GPL'),
+                f'{path}:{number}: invalid symbol, provider or export type')
+        provider = canonical_path(provider, f'{path}:{number}')
+        fields[2] = provider
         identity = (symbol, provider)
         require(identity not in identities,
                 f'{path}:{number}: same owner repeats an export')
@@ -103,12 +115,15 @@ def audit(directory, previous=None):
     device = read_symbols(directory / DEVICE / 'Module.symvers')
     core_names, device_names = index_symbols(core), index_symbols(device)
     order = (directory / DEVICE / 'modules.order').read_text().splitlines()
-    require(bool(order) and len(order) == len(set(order)),
-            'Device build order is empty or contains duplicates')
+    require(bool(order), 'Device build order is empty')
     require(all(path.startswith(DEVICE + '/') and path.endswith('.o') for path in order),
             'Unexpected device build-order path or suffix')
+    order = [canonical_path(path, 'Device build order') for path in order]
+    require(len(order) == len(set(order)),
+            'Device build order contains duplicate canonical paths')
     log = (directory / 'build-device-modules.log').read_text()
-    links = re.findall(r'^\s*LD \[M\]\s+(\S+\.ko)\s*$', log, re.M)
+    links = [canonical_path(path, 'Device module link') for path in
+             re.findall(r'^\s*LD \[M\]\s+(\S+\.ko)\s*$', log, re.M)]
     require(len(links) == len(set(links)), 'Duplicate .ko link records')
     require({path[:-2] + '.ko' for path in order} == set(links),
             'Device build order and .ko link records disagree')
@@ -160,11 +175,26 @@ def audit(directory, previous=None):
     mode = json.loads((directory / 'diagnostic-mode.json').read_text())
     pinned_checks = source_evidence()
     source_revision = (directory / 'source-revision.txt').read_text().strip()
-    require(source_revision == pinned_checks['bsp_source_verification']['revision'],
-            'Retained module-loader source is not verified against this BSP revision')
+    source_verification = json.loads(
+        (directory / 'source-verification.json').read_text())
+    expected_files = {row['path']: row['blob']
+                      for row in json.loads((ROOT / 'evidence/module-export-audit/'
+                                             'ack/sources.json').read_text())['files']}
+    require(source_verification['revision'] == source_revision and
+            source_verification['repository'] ==
+            pinned_checks['bsp_source_verification']['repository'] and
+            source_verification['verified_against'] == {
+                'repository': pinned_checks['repository'],
+                'revision': pinned_checks['revision']} and
+            source_verification['matching_files'] ==
+            pinned_checks['bsp_source_verification']['matching_files'] and
+            source_verification['file_blobs'] == expected_files and
+            source_verification['unpatched_head_verified'],
+            'Retained module-loader files do not match the pinned source verification')
     report = {
         'phase_results': phase, 'diagnostic_mode': mode,
         'source_revision': source_revision,
+        'source_verification': source_verification,
         'linked_device_module_count': len(links),
         'device_build_order_count': len(order),
         'device_export_row_count': len(device),
