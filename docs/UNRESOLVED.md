@@ -107,9 +107,12 @@ export/CRC agreement and the Goodix symbol-isolation contract. A separate audit
 found 143 multiply owned export names across 68 module pairs, three differing
 CRCs and 152 ambiguous imports; no signature trailers were present. Those
 counts expose unresolved load-set ownership, not permission to choose or drop
-drivers. Run 46671115926 adds the fixed collector, source-blob verification and
-ownership audit to CI; compilation, module loading and hardware validation are
-still pending.
+drivers. Run 46671115926 completed the fixed collector, source-blob verification
+and ownership audit in CI. Image/core and all 664 device-module links passed;
+the same ten fatal coverage mismatches remain. Its 784-module capture confirms
+the above collision/import/signature counts. Compact evidence is preserved in
+`evidence/bsp-diagnostics-24/`. Required hardware coverage, module loading and
+hardware validation remain open.
 
 ## BOARD-001: board device trees
 
@@ -144,6 +147,14 @@ direct Novatek global state and recovery hooks. Port the hooks with locking,
 suspend/resume, ESD recovery and Xiaomi display-feature ABI intact. Implement
 and build GT9886, GT9896S and NT36672C variant support; do not select Camellia's
 FT8722 or assume its panel timings, bias sequencing or firmware are suitable.
+Pinned source and actual-Kbuild checks now establish that the stock NT36672C
+uses SPI1/`novatek,NVT-ts-spi`; BSP `NT36672C_I2C` is an I2C/`mediatek,cap_touch`
+implementation and is not an accepted replacement. The stock Xiaomi touch
+feature bridge is being ported with real ioctl and palm-sensor callbacks,
+fault handling, reference-counted open-file lifetime and callback unregister.
+Its host checks pass with sanitizers; real ARM64 validation and integration of
+the complete SPI client, firmware, panel hooks and board DT remain open. See
+[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
 ## POWER-001: charging, fuel gauge and battery authentication
 

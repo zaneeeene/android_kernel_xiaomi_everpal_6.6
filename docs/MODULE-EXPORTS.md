@@ -141,7 +141,12 @@ Run 13 ([46581449430](https://github.com/zaneeeene/android_kernel_xiaomi_everpal
 completed the ARM64 links and reached the corrected collector, but the parser
 stopped on a repeated non-critical `.rela.text` section name before producing
 `module-evidence-audit.json` or a final module archive. Therefore the run-9
-counts remain the latest complete ownership measurement. The parser now allows
+counts remained the latest complete ownership measurement at that point. The parser now allows
 repeated relocation names and rejects duplicate critical metadata sections;
-seven local ELF tests pass. No new ownership or loadability claim is made until
-that parser is exercised on a complete ARM64 capture.
+seven local ELF tests pass. The later complete ARM64 capture in run
+46671115926 now passes the canonicalized collector and ownership audit. It
+records 143 duplicate export names across 68 module pairs, three differing CRCs
+and 152 ambiguous imports across the 784 retained modules. Source, summary and
+exact ownership evidence are in `evidence/bsp-diagnostics-24/`; see
+[BSP-BUILD.md](BSP-BUILD.md). The ten fatal target-coverage mismatches persist,
+and this capture does not validate a loadable module set.

@@ -8,6 +8,23 @@ The independently checked OPPO ancestry and source mappings are documented in
 [PROVENANCE.md](PROVENANCE.md). Camellia board configuration is not everpal
 hardware evidence.
 
+## Current continuation
+
+The unfinished NT36672C source capture now has five passing pinned-source,
+actual-Kbuild and coverage-rejection checks. They establish that Everpal stock
+uses SPI1 with `novatek,NVT-ts-spi`, whereas the imported `NT36672C_I2C` driver
+uses I2C with `mediatek,cap_touch`. The required SPI selection is unchanged.
+[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md) records the evidence and next port steps.
+
+The real stock Xiaomi touch-feature provider is being ported under
+`drivers/xiaomi-touch/` as a dependency of that SPI driver. Four host tests pass
+with AddressSanitizer/UndefinedBehaviorSanitizer, covering nine actual-source
+ABI/error/lifetime/concurrency scenarios and two original-ioctl failure controls.
+Its six-int userspace ioctl layout and palm-sensor sysfs interface are retained.
+Client lifecycle and class-access source APIs are documented in
+[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md). The first real ARM64 module build is
+pending; this source is not yet integrated into BSP coverage or a board DT.
+
 ## Completed checks
 
 Additional source-backed display and CCU lifetime repairs pass five and three
@@ -183,8 +200,13 @@ collision inventory, source checks and limitations. Evidence is preserved in
    Its 784-module archive passed an offline replay through the canonicalized
    ELF collector: export/CRC agreement and Goodix ownership checks pass. The
    separate audit found 143 duplicate export names across 68 module pairs and
-   three differing CRCs; no load set is validated. Run 46671115926 is active
-   with current-source verification and both audits integrated into CI. See
+    three differing CRCs; no load set is validated. Run 46671115926 completed
+    with current-source verification and both audits passing in CI. Image/core
+    and all 664 device-module links passed, but the unchanged ten-entry coverage
+    gate keeps the overall result at failure. It captured 784 module ELFs and
+    confirmed 143 duplicate export names, three differing CRCs, 152 ambiguous
+    imports and no signature trailers. Compact evidence is now retained under
+    `evidence/bsp-diagnostics-24/`; no load set is validated. See
    [BSP-BUILD.md](BSP-BUILD.md) for evidence and blockers.
 
 The sensor ABI comparison also found seven differing shared constants against

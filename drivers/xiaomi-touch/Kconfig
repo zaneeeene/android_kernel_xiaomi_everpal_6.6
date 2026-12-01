@@ -1,0 +1,12 @@
+config TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	tristate "Xiaomi Touch Feature"
+	depends on INPUT_TOUCHSCREEN
+	help
+	  Xiaomi touch mode ioctl and palm-sensor sysfs bridge. A matching
+	  touchscreen client must register its real mode callbacks. This option
+	  alone does not implement a touchscreen controller.
+
+	  If unsure, say N.
+
+	  To compile this driver as a module, choose M here. The module is
+	  called xiaomi_touch.

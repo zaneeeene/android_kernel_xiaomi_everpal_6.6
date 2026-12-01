@@ -94,8 +94,24 @@ core/device export-name overlap. All 664 device-module binaries were retained;
 the load set is still unvalidated. The pinned module-loader source blobs at
 staging revision `5e3f885c…` were independently checked against the ACK pin.
 Run [46671115926](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46671115926)
-adds that source check and the canonical ELF/ownership audit to CI; final
-artifacts remain pending.
+completed that source check and the canonical ELF/ownership audit in CI on
+December 1, 2026. Image/core and all 664 selected device-module links passed;
+the unchanged ten fatal coverage mismatches keep the overall result at failure.
+The collector captured all 784 module ELFs, verified build-order/export/CRC
+agreement and passed the Goodix isolation contract. It found 152 ambiguous
+imports, no import CRC without a retained owner, no duplicate module names and
+no appended signature trailers. The separate audit confirms 143 duplicate
+export names across 68 module pairs, including three names with differing CRCs.
+`load_set_validated` remains false.
+
+Compact diagnostics are retained under `evidence/bsp-diagnostics-24/`: the
+verified run metadata, source-blob verification, exact configurations, compiler,
+build/coverage logs, symbol and order tables, warning and ownership reports, and
+SHA-256 manifest. `module-elf-summary.json` is explicitly a summary of the full
+remote report; it records that report's byte size and SHA-256 rather than
+claiming to contain its complete per-module inventory. The full report is in
+`mt6833-diagnostics-24`; unmodified Image/modules remain in `mt6833-linked-elf-24`.
+There is no pending run or completion watcher for run 46671115926.
 
 ## Run 46518787870
 

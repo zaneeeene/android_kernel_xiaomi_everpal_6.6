@@ -1,0 +1,108 @@
+name: Xiaomi touch bridge module link
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run:
+        description: Successful pinned ACK baseline with matching config and Module.symvers
+        required: true
+        default: '46508538746'
+        type: string
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check actual bridge ABI, fault and lifetime paths with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-xiaomi-touch.py 2>&1 | tee xiaomi-touch-host-check.log
+      - name: Check pinned stock SPI and BSP I2C transport mismatch
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-bsp-touch-transport.py 2>&1 | tee touch-transport-check.log
+      - name: Read verified baseline evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_RUN: ${{ inputs.baseline_run }}
+        run: |
+          [[ "$BASELINE_RUN" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_RUN" > baseline-run.json
+          python3 - <<'PY'
+          import json
+          run = json.load(open('baseline-run.json'))
+          assert run['conclusion'] == 'success', 'ACK baseline must have passed'
+          assert run['path'] == '.github/workflows/ack-baseline.yml', 'Wrong baseline workflow'
+          PY
+          baseline_number=$(python3 -c 'import json; print(json.load(open("baseline-run.json"))["run_number"])')
+          gh run download "$BASELINE_RUN" --repo "$GITHUB_REPOSITORY" --name "ack-baseline-$baseline_number" --dir baseline
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          revision = json.load(open('sources.lock.json'))['ack']['revision']
+          assert Path('baseline/source-revision.txt').read_text().strip() == revision
+          assert Path('baseline/Module.symvers').stat().st_size > 0
+          PY
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Obtain the pinned Android clang r510928
+        run: |
+          mkdir -p toolchain
+          curl --fail --location --retry 3 https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz -o toolchain/clang.tar.gz
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Prepare matching kernel configuration and exported symbols
+        run: |
+          git init kernel
+          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')
+          git -C kernel fetch --depth=1 origin "$revision"
+          git -C kernel checkout --detach FETCH_HEAD
+          mkdir -p out
+          cp baseline/resolved.config out/.config
+          clang --version > compiler.txt
+          cmp compiler.txt baseline/compiler.txt
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 olddefconfig
+          cmp out/.config baseline/resolved.config
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j4 modules_prepare
+          cp baseline/Module.symvers out/Module.symvers
+      - name: Compile, modpost, link and inspect the real ARM64 bridge module
+        run: |
+          cp -a drivers/xiaomi-touch kernel/drivers/xiaomi-touch-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/xiaomi-touch-everpal CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m modules 2>&1 | tee xiaomi-touch-module.log
+          module=out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko
+          test -s "$module"
+          llvm-readelf --wide --file-header --symbols "$module" > xiaomi-touch-module-elf.txt
+          grep -q 'AArch64' xiaomi-touch-module-elf.txt
+          grep -q 'xiaomitouch_unregister_modedata' xiaomi-touch-module-elf.txt
+          grep -q 'xiaomitouch_register_modedata' xiaomi-touch-module-elf.txt
+          grep -q 'update_palm_sensor_value' xiaomi-touch-module-elf.txt
+          sha256sum "$module" > xiaomi-touch-module.sha256
+          git rev-parse HEAD > orchestration-revision.txt
+          echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, loading and hardware validation remain open. No release or device installation is authorized by this evidence.' > STATUS.txt
+      - name: Save module and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiaomi-touch-module-link-${{ github.run_number }}
+          path: |
+            xiaomi-touch-host-check.log
+            touch-transport-check.log
+            xiaomi-touch-module.log
+            xiaomi-touch-module-elf.txt
+            xiaomi-touch-module.sha256
+            compiler.txt
+            baseline-run.json
+            orchestration-revision.txt
+            STATUS.txt
+            out/drivers/xiaomi-touch-everpal/Module.symvers
+            out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko

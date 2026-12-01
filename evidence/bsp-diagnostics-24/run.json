@@ -1,0 +1,144 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-01T14:45:46Z",
+  "databaseId": 46671115926,
+  "headBranch": "everpal-6.6",
+  "headSha": "498deaba94dbfd8fc87cce16d73e55f446e9bdf0",
+  "jobs": [
+    {
+      "completedAt": "2026-12-01T15:23:45Z",
+      "conclusion": "failure",
+      "databaseId": 142726291350,
+      "name": "compile",
+      "startedAt": "2026-12-01T14:45:51Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-01T14:45:53Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-01T14:45:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T14:46:56Z",
+          "conclusion": "success",
+          "name": "Checkout BSP staging branch (runner only)",
+          "number": 2,
+          "startedAt": "2026-12-01T14:45:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T14:46:57Z",
+          "conclusion": "success",
+          "name": "Read port orchestration",
+          "number": 3,
+          "startedAt": "2026-12-01T14:46:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T14:47:03Z",
+          "conclusion": "success",
+          "name": "Check pinned platform corrections",
+          "number": 4,
+          "startedAt": "2026-12-01T14:46:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T14:47:04Z",
+          "conclusion": "success",
+          "name": "Verify pinned module-loader sources",
+          "number": 5,
+          "startedAt": "2026-12-01T14:47:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T14:47:16Z",
+          "conclusion": "success",
+          "name": "Install dependencies",
+          "number": 6,
+          "startedAt": "2026-12-01T14:47:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T14:51:27Z",
+          "conclusion": "success",
+          "name": "Obtain pinned Android clang r510928",
+          "number": 7,
+          "startedAt": "2026-12-01T14:47:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:22Z",
+          "conclusion": "failure",
+          "name": "Compile published BSP configuration and audit everpal coverage",
+          "number": 8,
+          "startedAt": "2026-12-01T14:51:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:35Z",
+          "conclusion": "success",
+          "name": "Inspect actual linked module ELF and preserve unmodified binaries",
+          "number": 9,
+          "startedAt": "2026-12-01T15:23:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:36Z",
+          "conclusion": "success",
+          "name": "Audit linked module ownership and preserve warning inventory",
+          "number": 10,
+          "startedAt": "2026-12-01T15:23:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:38Z",
+          "conclusion": "success",
+          "name": "Preserve resolved configuration and compiler failures",
+          "number": 11,
+          "startedAt": "2026-12-01T15:23:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:42Z",
+          "conclusion": "success",
+          "name": "Retain Image and unmodified linked modules",
+          "number": 12,
+          "startedAt": "2026-12-01T15:23:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:42Z",
+          "conclusion": "success",
+          "name": "Post Read port orchestration",
+          "number": 23,
+          "startedAt": "2026-12-01T15:23:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:43Z",
+          "conclusion": "success",
+          "name": "Post Checkout BSP staging branch (runner only)",
+          "number": 24,
+          "startedAt": "2026-12-01T15:23:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T15:23:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-12-01T15:23:43Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46671115926/job/142726291350"
+    }
+  ],
+  "number": 24,
+  "status": "completed",
+  "updatedAt": "2026-12-01T15:23:46Z",
+  "url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46671115926"
+}

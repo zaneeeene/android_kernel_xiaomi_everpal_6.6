@@ -1,0 +1,114 @@
+# NT36672C transport and Xiaomi feature bridge
+
+## Pinned transport evidence
+
+The source copies in `evidence/touch-transport-audit/` pin Xiaomi stock to
+`b11b1d0b968ed95f2495e568b6c098bf92dcb18d` and the BSP staging tree to
+`5e3f885c2782977c95641a6e654a52851c0afc97`. `sources.json` records their original
+Git blob identities and byte sizes. Original license/copyright headers remain.
+
+The stock include used by both evergo.dts and evergreen.dts enables `spi1` and
+declares `novatek@0`, compatible `novatek,NVT-ts-spi`, chip select zero, a
+9,600,000 Hz maximum clock, reset GPIO13 and interrupt GPIO14. The stock
+`NT36672C/nt36xxx.c` registers a `struct spi_driver` with that exact compatible
+and sends transfers through `spi_sync()`.
+
+The BSP `NT36672C_I2C/nt36xxx.c` registers a `struct i2c_driver`, matches
+`mediatek,cap_touch` and uses `i2c_transfer()`. Its header accepts
+`struct i2c_client *`, not `struct spi_device *`. Neither its folder name nor
+its presence in a successful diagnostic module build establishes stock-device
+support. Renaming `NT36672C_I2C` to `NT36672C` cannot change those contracts.
+
+Both preserved parent Makefiles traverse the literal directory names from
+`CONFIG_TOUCHSCREEN_MTK_TOUCH`; they do not translate SPI and I2C selections.
+The required configuration remains `"GT9886 GT9896S NT36672C"`. The actual
+configuration checker rejects both an I2C substitution and the broader imported
+BSP diagnostic list. No requirement is relaxed to make a build pass.
+
+Reproduce the five source/Kbuild/coverage checks:
+
+```sh
+TMPDIR=<temporary-directory> python3 scripts/test-bsp-touch-transport.py
+```
+
+These checks verify source evidence and selection rejection, not a working
+touchscreen, translated board DT or complete 6.6 driver compilation.
+
+## Xiaomi touch-feature provider
+
+The stock SPI driver also calls `xiaomitouch_register_modedata()`,
+`update_palm_sensor_value()` and `get_xiaomi_touch_class()`. Its required Xiaomi
+feature bridge is now being ported separately under `drivers/xiaomi-touch/`.
+The four original files and blob manifest are preserved under
+`evidence/xiaomi-touch-port/` at the same stock revision.
+
+The bridge retains `/dev/xiaomi-touch`, the six-32-bit-integer ioctl payload,
+all command/mode numbers, the `touch` class, `touch_dev` and its writable
+`palm_sensor` attribute, and the `xiaomi-touch` OF compatible with `touch,name`.
+It now uses the 6.6 single-argument `class_create()` API, real error-pointer
+handling, the kernel compat-pointer ioctl helper and an OF module alias.
+The stock read/write/poll methods had no implementation and returned zero;
+those no-op file operations are not carried into the port. Controls use the
+implemented ioctl and sysfs operations; absent callbacks return errors.
+
+The port rejects incomplete userspace copies before invoking a callback,
+checks the correct `getModeAll` callback, validates mode indices and propagates
+copyout/parser/callback errors. SET/GET/RESET callback results remain in payload
+element zero, preserving their userspace convention. Unknown commands and
+unsupported callbacks fail explicitly.
+
+Open files hold a reference to their own provider instance. Unbinding marks
+that instance unavailable, drains sysfs methods without holding their callback
+mutex and releases allocations after the last file closes. Old descriptors
+cannot control a later provider instance. Callback registration is exclusive;
+unregister waits for callbacks already executing. Client modules set
+`interface.owner = THIS_MODULE` and must unregister before freeing their state.
+Callbacks must not unregister themselves. Palm notifications use their own lock
+so a mode callback can update the palm value without recursive locking.
+
+The in-kernel class accessor now takes the consumer device:
+
+```c
+class = get_xiaomi_touch_class(&client->dev);
+```
+
+It returns an error pointer until the provider is ready, and creates a managed
+consumer/supplier device link so the consumer is removed before the provider
+destroys its class. The SPI client must check that return value, adopt this API,
+set its module owner and unregister callbacks before teardown. Unused raw
+device/minor getters are not exported by the port. This is an intentional
+in-kernel source API change, not a change to the userspace ioctl layout.
+
+Reproduce the actual-source host fixtures:
+
+```sh
+EVERPAL_HOST_SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer -g' \
+TMPDIR=<temporary-directory> python3 scripts/test-xiaomi-touch.py
+```
+
+Four tests cover preserved source identities, unchanged userspace constants,
+nine ABI/error/lifetime/concurrency scenarios and two original-source failure
+controls. The fixture compiles the complete ported source and shared header;
+only kernel services are mocked. These mocks are never integrated into a
+kernel. The source's ioctl is replaced with the pinned original in the two
+controls, which reproduce the previously unchecked copy and incorrect callback
+guard.
+
+`.github/workflows/xiaomi-touch-module.yml` separately prepares the exact
+passing ACK baseline configuration, exported symbols and Android clang
+r510928. It builds the real ARM64 bridge through compilation, fatal modpost
+and module linking, then retains the unmodified `.ko`, symbols, ELF inspection,
+SHA-256 hash and logs. This is a module validation step; it does not integrate
+the stock SPI controller or DT into the BSP. Its first run is pending.
+
+## Remaining work
+
+Port and compile the complete stock SPI driver, firmware and manufacturing
+paths, including procfs API changes. Update the bridge consumer lifecycle and
+map display suspend/resume and ESD hooks to the real 6.6 providers. Preserve
+panel/firmware selection and the Xiaomi userspace ABI. Resolve hardware-info
+ownership, board pinctrl, interrupt/wake sequencing, firmware/procfs/open-file
+lifetime and module symbol collisions. Add real board DT nodes and establish
+actual module loading, gesture, palm, suspend/resume and display-recovery
+behavior on both hardware variants. Neither source checks nor a passing bridge
+module build establishes an Everpal boot or working touchscreen.
