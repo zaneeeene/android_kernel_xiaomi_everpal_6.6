@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: mt6833-bsp-import
+  cancel-in-progress: false
 defaults:
   run:
     shell: bash
@@ -18,13 +21,19 @@ jobs:
           ref: 82d919de530a4a56824bbf2fcc5267076587e03f
           path: porting
           persist-credentials: false
+      - name: Check safe staging integration
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 porting/scripts/test-bsp-staging.py
       - name: Assemble attributed BSP history (runner only)
         run: |
           git init kernel
           git -C kernel config user.name Zane
           git -C kernel config user.email 182174286+zaneeeene@users.noreply.github.com
           git -C kernel remote add staging "https://github.com/${GITHUB_REPOSITORY}.git"
-          if git ls-remote --exit-code staging refs/heads/mt6833-bsp >/dev/null 2>&1; then
+          branch_status=0
+          git -C kernel ls-remote --exit-code staging refs/heads/mt6833-bsp > staging-ref.txt || branch_status=$?
+          if [[ $branch_status == 0 ]]; then
             git -C kernel fetch --filter=blob:none --depth=1 staging refs/heads/mt6833-bsp
             git -C kernel checkout -b mt6833-bsp FETCH_HEAD
             bash porting/scripts/integrate-bsp-overlay.sh kernel
@@ -33,12 +42,15 @@ jobs:
             if ! git -C kernel diff --cached --quiet; then
               git -C kernel commit -m 'everpal: integrate audited AW8697 source'
             fi
-          else
+          elif [[ $branch_status == 2 ]]; then
             git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
             revision=$(python3 -c 'import json; print(json.load(open("porting/sources.lock.json"))["ack"]["revision"])')
             git -C kernel fetch --filter=blob:none --depth=1 origin "$revision"
             git -C kernel checkout -b mt6833-bsp FETCH_HEAD
             bash porting/scripts/import-bsp.sh kernel 2>&1 | tee import.log
+          else
+            echo 'Cannot read staging branch; refusing to re-import after a remote error.' >&2
+            exit "$branch_status"
           fi
           git -C kernel log -5 --format=fuller > provenance.txt
       - name: Publish BSP staging branch to this fork
@@ -47,21 +59,10 @@ jobs:
         run: |
           gh auth setup-git
           target="https://github.com/${GITHUB_REPOSITORY}.git"
-          if ! git -C kernel push "$target" mt6833-bsp:refs/heads/mt6833-bsp; then
-            # Another manual dispatch may have published a newer staging tip.
-            # Rebase this one overlay commit onto that tip and retry; never
-            # replace a diverged remote branch with a forced update.
-            git -C kernel fetch --filter=blob:none --depth=2 staging refs/heads/mt6833-bsp
-            remote_tip=$(git -C kernel rev-parse FETCH_HEAD)
-            if git -C kernel merge-base --is-ancestor mt6833-bsp "$remote_tip"; then
-              git -C kernel merge --ff-only "$remote_tip"
-            elif git -C kernel merge-base --is-ancestor "$remote_tip" mt6833-bsp; then
-              :
-            else
-              git -C kernel rebase "$remote_tip" mt6833-bsp
-            fi
-            git -C kernel push "$target" mt6833-bsp:refs/heads/mt6833-bsp
-          fi
+          # Imports are serialized and based on the existing remote tip. A
+          # concurrent external update must reject this normal push for review.
+          git -C kernel push "$target" mt6833-bsp:refs/heads/mt6833-bsp
+          git -C kernel log -5 --format=fuller > provenance.txt
       - name: Save provenance and diagnostic logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,3 +71,4 @@ jobs:
           path: |
             import.log
             provenance.txt
+            staging-ref.txt
