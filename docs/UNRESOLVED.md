@@ -141,6 +141,15 @@ and bootloader-provided properties before first boot.
 
 ## DISPLAY-001: K16A panels and touch
 
+The main-controller SPI setup now preserves MTK controller_data ownership and
+uses clock-derived native 6.6 delay fields, with exact source-clock-count
+quantization checks and explicit failure paths. Three new sanitizer tests pass,
+including sixteen actual-source register/ownership comparisons. Real hardware
+timing and cached-versus-dynamic clock-rate behavior remain unvalidated. The
+Xiaomi module-selection gates and VDD recovery prototype are corrected. A new
+genuine-BSP controller/composite-object CI phase is pending; display/provider
+APIs, combined module modpost/link, DT and runtime remain unresolved.
+
 Both panel-k16a-36-02-0a-vdo.c and panel-k16a-42-02-0b-vdo.c require DRM and
 MediaTek panel-extension API adaptation. Stock includes removed drmP.h and
 direct Novatek global state and recovery hooks. Port the hooks with locking,

@@ -24,6 +24,8 @@
 #include <linux/input/mt.h>
 #include <linux/of_gpio.h>
 #include <linux/of_irq.h>
+#include <linux/clk.h>
+#include <linux/math64.h>
 
 #if defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
@@ -43,9 +45,8 @@
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
 #include "hardware_info.h"
-#include <linux/platform_data/spi-mt65xx.h>
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 #include "xiaomi_touch.h"
 #endif
 
@@ -153,39 +154,76 @@ const uint16_t gesture_key_array[] = {
 };
 #endif
 
-#ifdef CONFIG_MTK_SPI
-const struct mt_chip_conf spi_ctrdata = {
-	.setuptime = 100,
-	.holdtime = 25,
-	.high_time = 5,	/* 10MHz (SPI_SPEED=100M / (high_time+low_time(10ns)))*/
-	.low_time = 5,
-	.cs_idletime = 2,
-	.ulthgh_thrsh = 0,
-	.cpol = 0,
-	.cpha = 0,
-	.rx_mlsb = 1,
-	.tx_mlsb = 1,
-	.tx_endian = 0,
-	.rx_endian = 0,
-	.com_mod = DMA_TRANSFER,
-	.pause = 0,
-	.finish_intr = 1,
-	.deassert = 0,
-	.ulthigh = 0,
-	.tckdly = 0,
-};
-#endif
+/* Stock MT65XX values are source-clock counts, not nanoseconds. Both pinned
+ * 6.6 controllers quantize ns using ceil(clock_hz / 1 MHz). Reject a delay
+ * that cannot reproduce the stock count instead of silently shortening it.
+ */
+static int nvt_spi_delay_from_cycles(struct spi_delay *delay, u32 cycles,
+				     unsigned long clock_hz)
+{
+	u64 ns, programmed;
 
-#ifdef CONFIG_SPI_MT65XX
-const struct mtk_chip_config spi_ctrdata = {
-    .rx_mlsb = 1,
-    .tx_mlsb = 1,
-   // .cs_pol = 0,
-    .cs_setuptime = 30,
-    .cs_holdtime = 25,
-    .cs_idletime = 5,
-};
-#endif
+	if (!clock_hz || !cycles)
+		return -EINVAL;
+	if (clock_hz > U32_MAX)
+		return -ERANGE;
+	ns = DIV_ROUND_UP_ULL((u64)cycles * NSEC_PER_SEC, clock_hz);
+	if (ns > U16_MAX)
+		return -ERANGE;
+	programmed = div_u64(ns * DIV_ROUND_UP_ULL(clock_hz, 1000000), 1000);
+	if (programmed != cycles)
+		return -ERANGE;
+	delay->value = ns;
+	delay->unit = SPI_DELAY_UNIT_NSECS;
+	return 0;
+}
+
+static int nvt_setup_spi(struct spi_device *client)
+{
+	struct spi_delay setup, hold, inactive;
+	struct spi_delay old_setup = client->cs_setup;
+	struct spi_delay old_hold = client->cs_hold;
+	struct spi_delay old_inactive = client->cs_inactive;
+	u32 old_mode = client->mode;
+	u8 old_bits = client->bits_per_word;
+	struct clk *clock;
+	unsigned long rate;
+	int ret;
+
+	if (client->controller->flags & SPI_CONTROLLER_HALF_DUPLEX)
+		return -EIO;
+	if (!client->controller->dev.parent)
+		return -ENODEV;
+	clock = clk_get(client->controller->dev.parent, "spi-clk");
+	if (IS_ERR(clock))
+		return PTR_ERR(clock);
+	rate = clk_get_rate(clock);
+	clk_put(clock);
+	ret = nvt_spi_delay_from_cycles(&setup, 30, rate);
+	if (ret)
+		return ret;
+	ret = nvt_spi_delay_from_cycles(&hold, 25, rate);
+	if (ret)
+		return ret;
+	ret = nvt_spi_delay_from_cycles(&inactive, 5, rate);
+	if (ret)
+		return ret;
+	/* The MTK controller owns controller_data, including its DT tick delay. */
+	client->bits_per_word = 8;
+	client->mode = SPI_MODE_0; /* MSB-first in both directions. */
+	client->cs_setup = setup;
+	client->cs_hold = hold;
+	client->cs_inactive = inactive;
+	ret = spi_setup(client);
+	if (ret) {
+		client->mode = old_mode;
+		client->bits_per_word = old_bits;
+		client->cs_setup = old_setup;
+		client->cs_hold = old_hold;
+		client->cs_inactive = old_inactive;
+	}
+	return ret;
+}
 
 uint8_t bTouchIsAwake = 0;
 
@@ -1388,7 +1426,7 @@ static void nvt_switch_mode_work(struct work_struct *work)
   *add codes from xiaomi touch project***********************************
  *******************************************************************
 */
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 
 static struct xiaomi_touch_interface xiaomi_touch_interfaces;
 
@@ -1948,7 +1986,7 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 		goto XFER_ERROR;
 	}
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	input_id = (uint8_t)(point_data[1] >> 3);
 	if (nvt_check_palm(input_id, point_data)) {
 		goto XFER_ERROR; /* to skip point data parsing */
@@ -2365,7 +2403,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 		goto err_malloc_rbuf;
 	}
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 		ts->ts_tp_class = get_xiaomi_touch_class(&client->dev);
 #else
 	if (ts->ts_tp_class == NULL) {
@@ -2396,33 +2434,11 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	ts->panel_tp_flag = 0;
 
-	//---prepare for spi parameter---
-	if (ts->client->master->flags & SPI_MASTER_HALF_DUPLEX) {
-		NVT_ERR("Full duplex not supported by master\n");
-		ret = -EIO;
-		goto err_ckeck_full_duplex;
-	}
-	ts->client->bits_per_word = 8;
-	ts->client->mode = SPI_MODE_0;
-
-	ret = spi_setup(ts->client);
+	ret = nvt_setup_spi(client);
 	if (ret < 0) {
 		NVT_ERR("Failed to perform SPI setup\n");
 		goto err_spi_setup;
 	}
-
-#ifdef CONFIG_MTK_SPI
-    /* old usage of MTK spi API */
-    memcpy(&ts->spi_ctrl, &spi_ctrdata, sizeof(struct mt_chip_conf));
-    ts->client->controller_data = (void *)&ts->spi_ctrl;
-#endif
-
-#ifdef CONFIG_SPI_MT65XX
-    NVT_LOG("Config for MTK SPI API fot touch");
-    /* new usage of MTK spi API */
-    memcpy(&ts->spi_ctrl, &spi_ctrdata, sizeof(struct mtk_chip_config));
-    ts->client->controller_data = (void *)&ts->spi_ctrl;
-#endif
 
 	NVT_LOG("mode=%d, max_speed_hz=%d\n", ts->client->mode, ts->client->max_speed_hz);
 
@@ -2692,7 +2708,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	}
 #endif
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	//xiaomi_touch_interfaces.touch_vendor_read = nvt_touch_vendor_read;
 	//xiaomi_touch_interfaces.panel_display_read = nvt_panel_display_read;
 	//xiaomi_touch_interfaces.panel_vendor_read = nvt_panel_vendor_read;
@@ -2721,7 +2737,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	return 0;
 
 err_register_xiaomi:
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	if (ts->xiaomi_touch_registered) {
 		xiaomitouch_unregister_modedata(&xiaomi_touch_interfaces);
 		ts->xiaomi_touch_registered = false;
@@ -2811,7 +2827,6 @@ err_chipvertrim_failed:
 	nvt_gpio_deconfig(ts);
 err_gpio_config_failed:
 err_spi_setup:
-err_ckeck_full_duplex:
 	spi_set_drvdata(client, NULL);
 	if (ts->rbuf) {
 		kfree(ts->rbuf);
@@ -2892,7 +2907,7 @@ static void nvt_ts_remove(struct spi_device *client)
 		ts->irq_requested = false;
 	}
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	if (ts->xiaomi_touch_registered) {
 		xiaomitouch_unregister_modedata(&xiaomi_touch_interfaces);
 		ts->xiaomi_touch_registered = false;
@@ -3007,7 +3022,7 @@ static void nvt_ts_shutdown(struct spi_device *client)
 	}
 #endif
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	if (ts->xiaomi_touch_registered) {
 		xiaomitouch_unregister_modedata(&xiaomi_touch_interfaces);
 		ts->xiaomi_touch_registered = false;
@@ -3064,7 +3079,7 @@ static int32_t nvt_ts_suspend(struct device *dev)
 
 	bTouchIsAwake = 0;
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	if (ts->palm_sensor_switch) {
 		NVT_LOG("palm sensor on status, switch to off\n");
 		update_palm_sensor_value(0);
@@ -3166,7 +3181,7 @@ static int32_t nvt_ts_resume(struct device *dev)
 
 	bTouchIsAwake = 1;
 	ts->palm_flag = 0;
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	NVT_LOG("palm_sensor_switch=%d", ts->palm_sensor_switch);
 	if (ts->palm_sensor_switch) {
 		NVT_LOG("palm sensor on status, switch to on\n");

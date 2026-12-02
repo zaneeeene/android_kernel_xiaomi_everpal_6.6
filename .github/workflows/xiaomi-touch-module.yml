@@ -1,4 +1,4 @@
-name: Xiaomi touch bridge and NT36672C support objects
+name: Xiaomi touch bridge and NT36672C controller diagnostics
 on:
   workflow_dispatch:
     inputs:
@@ -53,6 +53,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-lockdown.py 2>&1 | tee nt36672c-lockdown-host-check.log
+      - name: Check real SPI setup, timing registers and controller ownership
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-setup.py 2>&1 | tee nt36672c-setup-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,6 +142,13 @@ jobs:
             sha256sum "$path" >> nt36672c-objects.sha256
           done
           echo 'NT36672C: SUPPORT OBJECT COMPILATION ONLY. Main controller, combined-module modpost/link, provider/display lifecycle, DT and runtime remain unverified.' >> STATUS.txt
+      - name: Compile main controller with genuine pinned BSP configuration and headers
+        run: |
+          git init bsp-kernel
+          git -C bsp-kernel remote add origin https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6.git
+          git -C bsp-kernel fetch --depth=1 origin 90d36c202436b76a981af879832a8bf0f5e51291
+          git -C bsp-kernel checkout --detach FETCH_HEAD
+          bash scripts/check-nt36672c-controller.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
       - name: Save module and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -150,6 +162,7 @@ jobs:
             nt36672c-switch-host-check.log
             nt36672c-panel-host-check.log
             nt36672c-lockdown-host-check.log
+            nt36672c-setup-host-check.log
             nt36672c-objects.log
             nt36672c-objects.sha256
             nt36xxx*-elf.txt
@@ -163,3 +176,9 @@ jobs:
             out/drivers/xiaomi-touch-everpal/Module.symvers
             out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko
             out/drivers/input/touchscreen/nt36672c-everpal/*.o
+            controller-out/*.log
+            controller-out/*.json
+            controller-out/*.txt
+            controller-out/*.config
+            controller-out/*.sha256
+            controller-out/drivers/input/touchscreen/nt36672c-everpal/*.o

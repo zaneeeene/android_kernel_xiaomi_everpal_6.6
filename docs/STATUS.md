@@ -10,6 +10,20 @@ hardware evidence.
 
 ## Current continuation
 
+The main-controller continuation now uses the native 6.6 SPI delay fields.
+It derives durations from the actual parent spi-clk rate, rejects values that
+cannot reproduce the stock setup/hold/idle counts 30/25/5, and leaves the MTK
+controller's owned controller_data and DT tick-delay configuration untouched.
+Three new ASan/UBSan checks pass: seven pinned source identities, sixteen
+actual-source timing/ownership comparisons across the ACK/BSP setters and
+clock/capability/setup failure paths. Clock values in the host fixture are
+synthetic; no board-clock or hardware validation is claimed. The Xiaomi
+consumer gates now handle CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m, and the
+exported VDD recovery prototype matches its real int32_t result. All 33 local
+tests pass. A new fatal CI phase prepares the pinned genuine BSP configuration
+and attempts the complete controller/composite-object compilation; its result
+is pending. Display/provider and full module-link work remain open.
+
 ARM64 support-object run `46784815552` **passed** at source
 `c806223497d3a80690c91ff38ee8849970042fc4`. All three complete NT36672C support
 translation units (firmware, extra proc and manufacturing) compile with the

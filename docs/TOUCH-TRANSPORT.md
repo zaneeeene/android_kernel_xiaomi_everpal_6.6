@@ -328,6 +328,42 @@ has not been rerun or weakened by this standalone check.
 
 ## Remaining work
 
+### Main-controller SPI setup continuation
+
+The stock controller_data overwrite is removed. The real BSP controller
+allocates that configuration in mtk_spi_setup when needed and frees it in
+mtk_spi_cleanup; placing a pointer into touchscreen state there violates that
+ownership. The client now leaves that pointer and its provider/DT tick-delay
+values untouched. Both bit orders use SPI_MODE_0/MSB-first, and native
+spi_device.cs_setup/cs_hold/cs_inactive carry the converted durations before
+the first spi_setup call.
+
+The converter obtains spi-clk from the real controller's parent, copies no
+stock clock constant, rounds the required duration up, and verifies that the
+pinned 6.6 controller's quantization reproduces each original 30/25/5 source-
+clock count. Zero/out-of-range clocks, unrepresentable durations/counts, missing
+clock providers and half-duplex controllers fail explicitly. Clock references
+are released on success and every acquired-clock failure path. Failed setup
+restores the native mode, word size and delay fields. Board clock stability and
+actual timing remain unvalidated; the controller caches its own clock rate,
+so dynamic parent-clock changes need review before device integration.
+
+Three new sanitizer-enabled tests in scripts/test-nt36672c-setup.py verify the
+pinned controller-source identities and execute the actual old/new register
+setters with the actual new client setup. Sixteen timing/ownership cases cover
+four synthetic clock rates, both register layouts and both 6.6 implementations.
+Additional cases cover missing/deferred/invalid clocks, quantization, duplex
+capability and setup-error restoration. These fixtures are not kernel code.
+
+The consumer/header now use IS_ENABLED for Xiaomi feature selections, including
+the real BSP's module setting. The VDD recovery declaration is corrected to
+match its int32_t definition. scripts/check-nt36672c-controller.sh prepares a
+genuine pinned BSP with its real Kconfig/headers and attempts the full
+controller/composite object. Its prepare-only mode does not generate normal
+Image/module/coverage phase results. No required selection is disabled, no
+mock provider is installed, and object diagnostics do not claim modpost or
+module-link success. The first main-controller run is pending.
+
 Port and compile the complete stock SPI driver, firmware and manufacturing
 paths, including procfs API changes. Update the bridge consumer lifecycle and
 map display suspend/resume and ESD hooks to the real 6.6 providers. Preserve

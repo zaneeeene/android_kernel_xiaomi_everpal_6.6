@@ -32,15 +32,6 @@
 
 #include "nt36xxx_mem_map.h"
 
-#ifdef CONFIG_MTK_SPI
-/* Please copy mt_spi.h file under mtk spi driver folder */
-#include "mt_spi.h"
-#endif
-
-#ifdef CONFIG_SPI_MT65XX
-#include <linux/platform_data/spi-mt65xx.h>
-#endif
-
 #define NVT_DEBUG 1
 
 //---GPIO number---
@@ -169,15 +160,9 @@ struct nvt_ts_data {
 	uint8_t y_gang_num;
 	struct input_dev *pen_input_dev;
 	int8_t pen_phys[32];
-#ifdef CONFIG_MTK_SPI
-	struct mt_chip_conf spi_ctrl;
-#endif
-#ifdef CONFIG_SPI_MT65XX
-    struct mtk_chip_config spi_ctrl;
-#endif
 	int gesture_enabled;
 
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	bool palm_sensor_changed;
 	bool palm_sensor_switch;
 
@@ -191,7 +176,7 @@ struct nvt_ts_data {
 	struct class *ts_tp_class;
 	struct device *ts_touch_dev;
 	bool ts_tp_class_owned;
-#ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+#if IS_ENABLED(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE)
 	bool xiaomi_touch_registered;
 #endif
 };
@@ -259,7 +244,7 @@ int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len);
 int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len);
 void nvt_bootloader_reset(void);
 void nvt_bootloader_reset_locked(void);
-void nvt_esd_vdd_tp_recovery(void);
+int32_t nvt_esd_vdd_tp_recovery(void);
 void nvt_eng_reset(void);
 void nvt_sw_reset(void);
 void nvt_sw_reset_idle(void);

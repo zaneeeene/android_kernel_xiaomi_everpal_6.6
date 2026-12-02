@@ -12,6 +12,8 @@ jobs=${JOBS:-4}
 [[ $jobs =~ ^[1-9][0-9]*$ ]] || exit 2
 project_provider=${BSP_PROJECT_PROVIDER:-0}
 [[ $project_provider == 0 || $project_provider == 1 ]] || exit 2
+prepare_only=${BSP_PREPARE_ONLY:-0}
+[[ $prepare_only == 0 || $prepare_only == 1 ]] || exit 2
 fragments=("$root/configs/mt6833-diagnostic.config")
 if [[ $project_provider == 1 ]]; then
     fragments+=("$root/configs/mt6833-project-provider-diagnostic.config")
@@ -60,6 +62,12 @@ for name in ('OPROJECT', 'OPLUSBOOT', 'BUILDVARIANT'):
     if required not in lines:
         raise SystemExit('Provider diagnostic selection did not resolve: ' + required)
 PY
+fi
+if [[ $prepare_only == 1 ]]; then
+    # Used only by explicitly labelled source-object diagnostics. This does not
+    # generate phase-results.json or claim Image, module-link or coverage success.
+    make "${args[@]}" -j"$jobs" modules_prepare 2>&1 | tee "$out/prepare.log"
+    exit 0
 fi
 status=0
 coverage_status=0
