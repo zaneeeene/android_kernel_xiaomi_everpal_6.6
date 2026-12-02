@@ -1,0 +1,52 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+  "scanned_files": 393,
+  "scan_scope": [
+    "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/**/*.{c,h}",
+    "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/{*.c,*.h,Makefile,Kconfig}"
+  ],
+  "sources": [
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/cmdq_helper_inf.c",
+      "local": "cmdq_helper_inf.c",
+      "git_blob": "787f646b51f608190ca495707e403a1d24038367",
+      "bytes": 3056,
+      "source_sha256": "795abe838845074b26069ab1e966f9a24d097744e8ba3ab5a733ad59a10fe712",
+      "retained_sha256": "795abe838845074b26069ab1e966f9a24d097744e8ba3ab5a733ad59a10fe712",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy.c",
+      "local": "mdp_drv_dummy.c",
+      "git_blob": "49161e7e398b63b7ccd3f3a6330ca53add8734d8",
+      "bytes": 922,
+      "source_sha256": "e5e76cb54ce6fe5ec35aacf370044acb2289760c6f07ad5b8a2a0c57c66c6b09",
+      "retained_sha256": "e5e76cb54ce6fe5ec35aacf370044acb2289760c6f07ad5b8a2a0c57c66c6b09",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy.h",
+      "local": "mdp_drv_dummy.h",
+      "git_blob": "4ead175515f0334ede3b6cbb54fbfb65ee32f1e3",
+      "bytes": 894,
+      "source_sha256": "561f6e6c9dbe835befab4a9a0d62a5443f949c3537e09520b32d9c0df1a0d4e8",
+      "retained_sha256": "561f6e6c9dbe835befab4a9a0d62a5443f949c3537e09520b32d9c0df1a0d4e8",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_lowpower.c",
+      "local": "display-resource-excerpt.c",
+      "git_blob": "d5bb2b48543e2fc504b447ac42d52525a4cbbc43",
+      "bytes": 98086,
+      "source_sha256": "36ea9e35fdbeab4fee407231e23ac73d00b976ef4b0b5aaeb09064f50f1c0f99",
+      "retained_sha256": "729fb4ad8734395c8db4d42e6158bb517e0834d953fd9139df7dbe4e3687f1e6",
+      "complete_file": false
+    }
+  ],
+  "scope_limitations": [
+    "The scan covers these BSP subtrees, not every external consumer.",
+    "The display excerpt retains original lines 1-4, 30-32 and 173-193 with source-range annotations.",
+    "Host fixtures do not establish module ABI, loadability, callback lifetime or hardware behavior."
+  ]
+}

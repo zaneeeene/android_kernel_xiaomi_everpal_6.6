@@ -36,6 +36,11 @@ jobs:
           python3 scripts/test-bsp-artifacts.py 2>&1 | tee bsp-artifact-path-check.log
           python3 scripts/test-nt36672c-link-evidence.py 2>&1 | tee nt36672c-link-evidence-check.log
           python3 scripts/test-k16a-link-evidence.py 2>&1 | tee k16a-link-evidence-check.log
+      - name: Check unique MDP resource callback ownership with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-mdp-resource-owner.py 2>&1 | tee mdp-resource-owner-host-check.log
       - name: Check pinned K16A panels, board resources and matched BSP APIs
         run: python3 scripts/test-k16a-panel-source.py 2>&1 | tee k16a-panel-source-check.log
       - name: Check both actual K16A panel lifecycles and stock command tables
@@ -244,6 +249,7 @@ jobs:
             bsp-artifact-path-check.log
             nt36672c-link-evidence-check.log
             k16a-link-evidence-check.log
+            mdp-resource-owner-host-check.log
             k16a-panel-source-check.log
             k16a-port-host-check.log
             lm36273-host-check.log
