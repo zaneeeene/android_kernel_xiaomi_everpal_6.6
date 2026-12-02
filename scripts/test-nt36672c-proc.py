@@ -42,6 +42,10 @@ class ProcChecks(unittest.TestCase):
                 declarations.append(re.search(r'^#define ' + macro + r'\b[^\n]+', header, re.M)[0])
             declarations.append(re.search(r'^static uint32_t IC_KEY_CFG_SIZE[^;]*;', header, re.M)[0])
             functions = [function(mp, name) for name in ('nvt_mp_buffer_init', 'nvt_mp_buffer_deinit')]
+            if not original:
+                # Metadata ingestion has a separate actual-source fault suite.
+                functions.insert(0, 'static unsigned int metadata_reads;\n'
+                                 'static void nvt_lockdown_info_init(void) { metadata_reads++; }')
             for source, names in ((ext, ('nvt_extra_proc_init', 'nvt_extra_proc_deinit')),
                                   (mp, ('nvt_mp_proc_init', 'nvt_mp_proc_deinit'))):
                 functions += [function(source, name) for name in names]

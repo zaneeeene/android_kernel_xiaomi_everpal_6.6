@@ -2215,37 +2215,45 @@ Rerurn :
 	the int index  for Lcm name
 ****************************************/
 
-static void mtk_drm_lcm_info_get(void){
+static int mtk_drm_lcm_info_get(void)
+{
 	struct device_node *chosen_node;
-	struct tag_videolfb_nova *videolfb_tag = NULL;
-	unsigned long size = 0;
+	const char *property, *name;
+	size_t name_length;
+	const size_t name_offset = offsetof(struct tag_videolfb_nova, lcmname);
+	int size = 0;
+	int ret = -EINVAL;
 
+	parnel = parnel_unkonw;
+	Tp_name[0] = '\0';
 	chosen_node = of_find_node_by_path("/chosen");
-	if (chosen_node) {
-		videolfb_tag = (struct tag_videolfb_nova *)of_get_property(
-			chosen_node, "atag,videolfb", (int *)&size);
-		if (videolfb_tag) {
-			//access the lcmname from videolfb_tag
-			strncpy(Tp_name,videolfb_tag->lcmname,strlen(videolfb_tag->lcmname)+1);
-			NVT_LOG("videolfb_tag->lcmname is %s", videolfb_tag->lcmname);
-			if (!strcmp(videolfb_tag->lcmname, "k16a_36_02_0a_vdo")){
-				parnel = parnel1;//the first panel config
-				NVT_LOG("The first panel for this project");
-			} else if(!strcmp(videolfb_tag->lcmname, "k16a_42_02_0b_vdo")){
-					parnel = parnel2; //the second panel config
-					NVT_LOG("The second panel for this project");
-			           } else {
-					NVT_LOG("No panel found");//two panel id and the index can not > 9
-				}
-		} else {
-			NVT_ERR("nvt: videolfb_tag not found\n");
-			parnel = parnel_unkonw;
-		}
-	} else {
-		NVT_ERR("nvt: of_chosen not found\n");
-		parnel = parnel_unkonw;
+	if (!chosen_node)
+		return -ENODEV;
+
+	property = of_get_property(chosen_node, "atag,videolfb", &size);
+	if (!property || size < 0 || (size_t)size <= name_offset)
+		goto out;
+	name = property + name_offset;
+	name_length = strnlen(name, size - name_offset);
+	if (name_length == size - name_offset)
+		goto out;
+	if (name_length >= HARDWARE_MAX_ITEM_LONGTH) {
+		ret = -E2BIG;
+		goto out;
 	}
-	NVT_LOG("%s end for lcm_index =%d \n", __func__, parnel.lcm_index );
+	if (!strcmp(name, "k16a_36_02_0a_vdo"))
+		parnel = parnel1;
+	else if (!strcmp(name, "k16a_42_02_0b_vdo"))
+		parnel = parnel2;
+	else {
+		ret = -ENODEV;
+		goto out;
+	}
+	strscpy(Tp_name, name, HARDWARE_MAX_ITEM_LONGTH);
+	ret = 0;
+out:
+	of_node_put(chosen_node);
+	return ret;
 }
 
 
@@ -2255,36 +2263,40 @@ static int nvt_ts_check_dt(struct device_node *np)
 {
 	int i;
 	int count;
+	int ret = -ENODEV;
 	struct device_node *node;
 	struct drm_panel *panel;
 
+	active_panel = NULL;
 	count = of_count_phandle_with_args(np, parnel.panel , NULL);
 	NVT_LOG("nvt: +%s+lcm_index  = %d++panel = %s++count = %d++\n", __func__, parnel.lcm_index, parnel.panel, count);
 
 	if (count <= 0)
-		return 0;
+		return count < 0 ? count : -ENODEV;
 
 	for (i = 0; i < count; i++) {
 		node = of_parse_phandle(np, parnel.panel, i);
 		if(node == NULL){
 			NVT_ERR("%s: node is null", __func__);
-			return -1;
+			return -EINVAL;
 		}
 		NVT_ERR("%s: %s",__func__, node->full_name);
 		panel = of_drm_find_panel(node);
 		of_node_put(node);
 		if(panel == NULL){
 			NVT_ERR("%s nvt: panel is NULL\n", __func__);
-			return -1;
+			continue;
 		}
 		if (!IS_ERR(panel)) {
 			active_panel = panel;
 			NVT_ERR("nvt: ++++%s++i = %d++\n", __func__, i);
 			return 0;
 		}
+		if (PTR_ERR(panel) == -EPROBE_DEFER || ret != -EPROBE_DEFER)
+			ret = PTR_ERR(panel);
 	}
 
-	return PTR_ERR(panel);
+	return ret;
 }
 #endif
 
@@ -2307,7 +2319,9 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 #if defined(CONFIG_DRM_PANEL)
 	//get lcm info from vediolfb
-	mtk_drm_lcm_info_get();
+	ret = mtk_drm_lcm_info_get();
+	if (ret)
+		return ret;
 
 	dp = client->dev.of_node;
 	if ((parnel.lcm_index == 0) ||(parnel.lcm_index == 1)){

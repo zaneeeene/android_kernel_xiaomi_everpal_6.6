@@ -43,6 +43,16 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-switch.py 2>&1 | tee nt36672c-switch-host-check.log
+      - name: Check NT36672C panel and firmware selection with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-panel.py 2>&1 | tee nt36672c-panel-host-check.log
+      - name: Check NT36672C built-in and module boot metadata with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-lockdown.py 2>&1 | tee nt36672c-lockdown-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -138,6 +148,8 @@ jobs:
             nt36672c-io-host-check.log
             nt36672c-proc-host-check.log
             nt36672c-switch-host-check.log
+            nt36672c-panel-host-check.log
+            nt36672c-lockdown-host-check.log
             nt36672c-objects.log
             nt36672c-objects.sha256
             nt36xxx*-elf.txt

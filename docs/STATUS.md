@@ -81,6 +81,16 @@ run is pending; main-controller SPI/DRM/hardware-info dependency adaptation,
 combined linking, BSP integration and runtime remain open. See
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
+ARM64 follow-up `46783198378` cleared those strict errors and passed its host
+suites/bridge link, but failed one remaining support-object diagnostic: the
+built-in __setup hook was unused in a module. A real bounded module bootargs
+fallback and persistent built-in metadata copy now replace the unsafe original
+pointer/formatter behavior. Four new sanitizer tests pass. Four more tests
+cover bounded boot-panel/firmware selection, malformed/unknown boot data and
+DRM provider error handling. These new source changes await repeat ARM64
+validation. Pinned SPI/display evidence also confirms that stock timing values
+are clock counts and must not be copied as nanoseconds into the 6.6 API.
+
 The current device reports `evergreen`, `mt6833`, `arm64-v8a` and kernel
 `4.14.357-Aqua` through read-only properties/uname. This is a running baseline,
 not the port. Unprivileged reads of the live DT model/compatible were denied;

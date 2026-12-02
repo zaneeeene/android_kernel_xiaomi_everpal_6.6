@@ -20,6 +20,8 @@
 #include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/timekeeping.h>
+#include <linux/ctype.h>
+#include <linux/init.h>
 
 #include "nt36xxx.h"
 #include "nt36xxx_mp_ctrlram.h"
@@ -127,7 +129,69 @@ static uint8_t fw_ver = 0;
 static int32_t nvt_mp_parse_dt(struct device_node *root, const char *node_compatible);
 
 
-static char *lockdown_infor;
+#define NVT_LOCKDOWN_HEX_LEN 16
+static char lockdown_infor[NVT_LOCKDOWN_HEX_LEN + 1];
+static bool lockdown_info_present;
+static bool lockdown_info_valid;
+
+static void nvt_parse_lockdown_info(const char *value, size_t length)
+{
+	size_t i;
+
+	lockdown_info_present = true;
+	lockdown_info_valid = false;
+	if (length != NVT_LOCKDOWN_HEX_LEN)
+		return;
+	for (i = 0; i < length; i++) {
+		if (!isxdigit(value[i]))
+			return;
+	}
+	memcpy(lockdown_infor, value, length);
+	lockdown_infor[length] = '\0';
+	lockdown_info_valid = true;
+}
+
+#ifndef MODULE
+static int __init lockdowninfo_setup(char *s)
+{
+	nvt_parse_lockdown_info(s, strlen(s));
+	return 1;
+}
+__setup("androidboot.lcm_tp_lockdowninfo=", lockdowninfo_setup);
+#endif
+
+static void nvt_lockdown_info_init(void)
+{
+	static const char key[] = "androidboot.lcm_tp_lockdowninfo=";
+	struct device_node *chosen;
+	const char *cursor, *end;
+	size_t length;
+
+	/* Built-in __setup data is already copied into persistent storage. */
+	if (lockdown_info_present)
+		return;
+	chosen = of_find_node_by_path("/chosen");
+	if (!chosen)
+		return;
+	if (of_property_read_string(chosen, "bootargs", &cursor))
+		goto out;
+	while (*cursor) {
+		cursor = skip_spaces(cursor);
+		if (!*cursor)
+			break;
+		end = cursor;
+		while (*end && !isspace(*end))
+			end++;
+		length = end - cursor;
+		if (length >= sizeof(key) - 1 &&
+		    !strncmp(cursor, key, sizeof(key) - 1))
+			nvt_parse_lockdown_info(cursor + sizeof(key) - 1,
+					length - (sizeof(key) - 1));
+		cursor = end;
+	}
+out:
+	of_node_put(chosen);
+}
 //static char *sale_tmp_buf;
 extern uint8_t bTouchIsAwake;
 
@@ -1553,34 +1617,16 @@ static int32_t c_show_wt_proc_tp_info(struct seq_file *m, void *v){
 
 static int32_t c_show_lockdown_info(struct seq_file *m, void *v)
 {
-	int char_size;
-
-	char all_info[32];
-
-	if(lockdown_infor != NULL){
-		char_size = sizeof(lockdown_infor);
-		NVT_LOG("++++%s+++ char_size = %d+lockdown_infor is %s+\n", __func__, char_size, lockdown_infor);
-		if(char_size != 8){
-			NVT_LOG("%s+lockdown is wrong with char_size = %d++\n", __func__, char_size);
-			seq_printf(m, "wrong_value_of_lockdown");
-			seq_printf(m, "\n");
-			return 0;
-		}
-
-		strcpy (all_info ,lockdown_infor);
-		NVT_LOG("+++++all_info is %s+++++", all_info);
-		seq_printf(m, "0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c",
-			all_info[0],   all_info[1],   all_info[2],   all_info[3],   all_info[4],
-			all_info[5],   all_info[6],   all_info[7],   all_info[8],   all_info[9],
-			all_info[10], all_info[11], all_info[12], all_info[13], all_info[14],
-			all_info[15]
-		);
-		seq_printf(m, "\n");
-	}
-	else{
-		seq_printf(m, "can not access lockdown");
-		seq_printf(m, "\n");
-	}
+	if (!lockdown_info_present)
+		seq_printf(m, "can not access lockdown\n");
+	else if (!lockdown_info_valid)
+		seq_printf(m, "wrong_value_of_lockdown\n");
+	else
+		seq_printf(m, "0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c,0x%c%c\n",
+			lockdown_infor[0], lockdown_infor[1], lockdown_infor[2], lockdown_infor[3],
+			lockdown_infor[4], lockdown_infor[5], lockdown_infor[6], lockdown_infor[7],
+			lockdown_infor[8], lockdown_infor[9], lockdown_infor[10], lockdown_infor[11],
+			lockdown_infor[12], lockdown_infor[13], lockdown_infor[14], lockdown_infor[15]);
 	return 0;
 }
 
@@ -2779,6 +2825,7 @@ int32_t nvt_mp_proc_init(void)
 {
 	int ret;
 
+	nvt_lockdown_info_init();
 	/* All callbacks need these buffers, including the factory aliases. */
 	ret = nvt_mp_buffer_init();
 	if (ret)
@@ -2840,10 +2887,3 @@ void nvt_mp_proc_deinit(void)
 	nvt_mp_buffer_deinit();
 }
 #endif /* #if NVT_TOUCH_MP */
-
-static int __init  lockdowninfo_setup(char *s)
-{
-	lockdown_infor = s;
-	return 1;
-}
-__setup("androidboot.lcm_tp_lockdowninfo=", lockdowninfo_setup);

@@ -184,6 +184,16 @@ notifiers and hardware-info/display providers unavailable in the generic ACK
 headers. Port these against the genuine BSP contracts before combined linking.
 Per-open factory snapshots and non-proc/global lifetime remain unresolved.
 
+Follow-up `46783198378` cleared the earlier strict errors but exposed the
+built-in-only metadata hook in module builds. The subsequent bounded bootargs
+fallback/persistent metadata copy passes four sanitizer tests; bootconfig-only
+input remains unmapped. Four additional tests cover safe panel/firmware
+selection and DRM provider errors. Repeat ARM64 checking is pending. The
+stock SPI timing values are controller-clock counts, whereas 6.6 delay fields
+have explicit time units; establish the real clock/register mapping before
+converting them. Pinned source receipts are in
+`evidence/nt36672c-controller-api/`.
+
 ## POWER-001: charging, fuel gauge and battery authentication
 
 Port SC8551 and LN8000 with the stock charger manager and charge-pump policy.

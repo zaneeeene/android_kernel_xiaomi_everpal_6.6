@@ -265,6 +265,37 @@ before claiming a combined module or integrating the client. Support-object
 compilation alone does not close those dependencies or the factory concurrency
 and global-lifetime blockers above.
 
+Follow-up ARM64 run `46783198378`, at `e2a911876e4efec609c28bb403dd7fa9c2866ba7`,
+passed all host suites and the bridge link. The previous strict diagnostics
+cleared, leaving one support-object error: the built-in __setup metadata hook
+is unused when compiling a loadable module. Its original proc formatter also
+checks sizeof(pointer), copies an unbounded string into 32 bytes and retains a
+pointer to setup input. The follow-up copies exactly sixteen validated hex
+characters into persistent storage. Built-ins keep the real __setup hook;
+modules read the same complete token from the real /chosen bootargs property
+before proc publication. Missing or malformed values retain the stock
+unavailable/wrong-value messages. No hardware value is synthesized. The eight
+formatted hex bytes and character case are preserved for valid input. There is
+no userspace module parameter, and bootconfig-only input is not yet mapped.
+Four sanitizer tests exercise built-in/module paths, malformed OF strings,
+token boundaries, duplicate keys, node release and setup-input lifetime, with
+four original-source failure controls.
+
+The controller boot-panel parser now bounds the videolfb property and name,
+releases /chosen and clears old selections before parsing. Only the two exact
+stock names select their original panel and firmware sets. Unknown/truncated
+data fails probe; a missing DRM phandle/provider no longer silently succeeds.
+Deferred panel probes propagate without leaking node references. Four host
+tests pass across thirteen scenario groups with six original-source controls;
+these controller edits still need ARM64 and hardware validation.
+
+Seven additional controller/display API blobs are pinned and Git-blob-verified
+under `evidence/nt36672c-controller-api/`. In particular, the stock chip-select
+timings are controller-clock counts, while 6.6 uses explicit duration fields.
+The BSP SPI error dump rejects nonzero deprecated timing fields. A unit-correct
+conversion and real display-notifier/provider port remain required; no stock
+header or guessed timings were substituted to bypass this contract.
+
 ## Remaining work
 
 Port and compile the complete stock SPI driver, firmware and manufacturing
