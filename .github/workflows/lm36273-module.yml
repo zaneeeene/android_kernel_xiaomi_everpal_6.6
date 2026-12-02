@@ -19,6 +19,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Check independent provider evidence rejection
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-lm36273-link-evidence.py 2>&1 | tee lm36273-link-evidence-check.log
       - name: Check stock electrical contract, I2C failures and provider lifetime
         env:
           TMPDIR: ${{ runner.temp }}
@@ -103,6 +107,7 @@ jobs:
         with:
           name: lm36273-module-link-${{ github.run_number }}
           path: |
+            lm36273-link-evidence-check.log
             lm36273-host-check.log
             k16a-panel-source-check.log
             lm36273-module.log
