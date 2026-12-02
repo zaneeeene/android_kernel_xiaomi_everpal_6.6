@@ -13,14 +13,27 @@ test -s "$out/resolved.config"
 cmp "$out/.config" "$out/resolved.config"
 git -C "$root" rev-parse HEAD > "$out/module-orchestration-revision.txt"
 printf '%s\n' 'MATCHING BSP MODULE-LINK DIAGNOSTIC IN PROGRESS. Required-everpal coverage, module loading, board DT, boot and hardware remain unverified.' > "$out/module-STATUS.txt"
-stage=kernel-core
+stage=xiaomi-provider-source-and-config
 trap 'code=$?; printf "MODULE-LINK DIAGNOSTIC FAILED: %s (exit %s). See build logs. No module-loading, board-DT, boot or hardware result.\n" "$stage" "$code" > "$out/module-STATUS.txt"' ERR
+# The overlay belongs to the core kernel, not the external device-module tree.
+# Reject stale source or build gates before starting the expensive BSP rebuild.
+xiaomi=drivers/input/touchscreen/xiaomi-everpal
+for name in xiaomi_touch.c xiaomi_touch.h Kconfig Makefile; do
+    cmp "$root/drivers/xiaomi-touch/$name" "$kernel/$xiaomi/$name"
+done
+if ! grep -qx 'CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m' "$out/resolved.config"; then
+    echo 'The matching BSP must select the staged Xiaomi bridge as a module.' >&2
+    printf 'MODULE-LINK DIAGNOSTIC FAILED: %s (exit 1). No build was started.\n' \
+        "$stage" > "$out/module-STATUS.txt"
+    exit 1
+fi
 # No historical symbol-table substitution or warning-only modpost is permitted.
 unset KBUILD_MODPOST_WARN
 args=(-C "$kernel" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1 -j"$jobs"
       KCONFIG_EXT_PREFIX="$dm/" DEVICE_MODULES_REL_DIR="$dm"
       DEVICE_MODULES_PATH="$kernel/$dm" KERNEL_SRC="$kernel"
       "DEVCIE_MODULES_INCLUDE=-I$kernel/$dm/include")
+stage=kernel-core
 make "${args[@]}" Image modules 2>&1 | tee "$out/module-core-build.log"
 test -s "$out/Module.symvers"
 stage=bsp-device-modules
@@ -31,15 +44,9 @@ cp "$device_symbols" "$out/device-Module.symvers"
 mkdir -p "$out/module-link-evidence"
 display="$dm/drivers/gpu/drm/mediatek/mediatek_v2"
 for relative in "$display/mediatek-drm.ko" "$display/mtk_disp_notify.ko" \
-    "$dm/drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.ko"; do
+    "$xiaomi/xiaomi_touch.ko"; do
     module=$(bsp_artifact "$kernel" "$out" "$relative")
     cp "$module" "$out/module-link-evidence/"
-done
-stage=xiaomi-provider-source-identity
-# The staged Xiaomi provider must be the same source already exercised locally.
-xiaomi="$kernel/$dm/drivers/input/touchscreen/xiaomi-everpal"
-for name in xiaomi_touch.c xiaomi_touch.h; do
-    cmp "$root/drivers/xiaomi-touch/$name" "$xiaomi/$name"
 done
 stage=hardware-info-module
 cp -a "$root/drivers/hardware-info" "$kernel/drivers/hardware-info-everpal"
