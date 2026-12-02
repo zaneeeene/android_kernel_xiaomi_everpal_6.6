@@ -181,7 +181,9 @@ class K16APanelSourceChecks(unittest.TestCase):
                        if entry['repository'].endswith('android_kernel_xiaomi_everpal_6.6')]
         self.assertEqual(len(stock_sources), 3)
         self.assertEqual({entry['revision'] for entry in stock_sources}, {EXPECTED_STOCK})
-        self.assertEqual(len(bsp_sources), 4)
+        self.assertEqual(len(bsp_sources), 5)
+        self.assertIn('kernel_device_modules-6.6/Kbuild',
+                      {entry['path'] for entry in bsp_sources})
         self.assertEqual({entry['revision'] for entry in bsp_sources}, {EXPECTED_BSP})
 
     def test_both_panel_compatible_strings_are_distinct_and_stock_owned(self):

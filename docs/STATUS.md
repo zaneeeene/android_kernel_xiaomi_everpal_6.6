@@ -17,8 +17,15 @@ and nine expanded MTK recovery tests pass with ASan/UBSan. A separate recovery
 state API preserves stock panel-dead semantics; published Novatek panel calls
 drain before removal and propagate SPI failures. An opt-in matched BSP profile
 stages and selects both panels and all genuine providers for full module builds.
-The initial ARM64 integration result is pending. [K16A.md](K16A.md) records the
-implementation and remaining runtime/board limitations.
+Initial ARM64 integration run `46935197908` at `ec5ce85` passed all 111 host
+checks, then failed before BSP configuration or provider/controller compilation:
+the new overlay assumed a nonexistent `kernel_device_modules-6.6/drivers/Makefile`.
+The continuation registers providers in the actual root `Kbuild`, inside its
+existing external-module guard. Fourteen panel/overlay checks now use the pinned
+real Kbuild and panel build files, evaluate enabled/disabled provider traversal
+with GNU make, and reject missing/ambiguous build inputs before staging sources.
+The corrected ARM64 integration result remains pending. [K16A.md](K16A.md)
+records the implementation and remaining runtime/board limitations.
 
 The K16A dependency continuation now ports the genuine stock LM36273 provider
 under `drivers/lm36273/`. It preserves the electrical table, brightness scaling,

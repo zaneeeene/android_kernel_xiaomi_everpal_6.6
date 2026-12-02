@@ -7,6 +7,12 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 DM = Path('kernel_device_modules-6.6')
+KBUILD_ANCHOR = 'obj-y += drivers/gpu/drm/panel/'
+PROVIDERS = (
+    ('EVERPAL_LM36273', 'drivers/gpu/drm/panel/lm36273-everpal/'),
+    ('EVERPAL_NT36672C', 'drivers/input/touchscreen/nt36672c-everpal/'),
+    ('EVERPAL_HARDWARE_INFO', 'drivers/misc/everpal-hardware-info/'),
+)
 
 
 def append_once(path, entry):
@@ -17,6 +23,22 @@ def append_once(path, entry):
 
 def integrate(kernel):
     panel = kernel / DM / 'drivers/gpu/drm/panel'
+    # The pinned BSP traverses driver subdirectories directly from Kbuild;
+    # there is no drivers/Makefile. Keep new providers inside its existing
+    # DEVICE_MODULES_ALLOW_BUILTIN guard, beside the real panel traversal.
+    kbuild_path = kernel / DM / 'Kbuild'
+    kbuild = kbuild_path.read_text()
+    if kbuild.splitlines().count(KBUILD_ANCHOR) != 1:
+        raise ValueError('Expected one matched BSP panel traversal in Kbuild')
+    for name in ('Kconfig', 'Makefile'):
+        if not (panel / name).is_file():
+            raise ValueError('Missing matched BSP panel build file: ' + name)
+    additions = [f'obj-$(CONFIG_{symbol}) += {directory}'
+                 for symbol, directory in PROVIDERS
+                 if f'obj-$(CONFIG_{symbol}) += {directory}' not in kbuild.splitlines()]
+    if additions:
+        kbuild = kbuild.replace(KBUILD_ANCHOR + '\n',
+                                KBUILD_ANCHOR + '\n\n' + '\n'.join(additions) + '\n', 1)
     destinations = {
         'k16a': panel,
         'lm36273': panel / 'lm36273-everpal',
@@ -40,12 +62,8 @@ def integrate(kernel):
         copied.append(str((panel / source.name).relative_to(kernel)))
     for entry in (ROOT / 'drivers/k16a/Makefile').read_text().splitlines():
         append_once(panel / 'Makefile', entry)
-    for entry in (
-        'obj-$(CONFIG_EVERPAL_LM36273) += gpu/drm/panel/lm36273-everpal/',
-        'obj-$(CONFIG_EVERPAL_NT36672C) += input/touchscreen/nt36672c-everpal/',
-        'obj-$(CONFIG_EVERPAL_HARDWARE_INFO) += misc/everpal-hardware-info/',
-    ):
-        append_once(kernel / DM / 'drivers/Makefile', entry)
+    if additions:
+        kbuild_path.write_text(kbuild)
     return {'copied': copied, 'hardware_or_dt_validated': False}
 
 

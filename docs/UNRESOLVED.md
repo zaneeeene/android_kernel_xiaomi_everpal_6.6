@@ -147,7 +147,12 @@ checked power ownership and ATA status. A panel-matched recovery-state API and
 safe published Novatek reset/VDD/gesture calls replace the panels' legacy global
 dependencies. Nine panel, five Novatek API and nine MTK recovery tests pass with
 ASan/UBSan. Genuine Kconfig/provider staging for a complete matched BSP build is
-prepared; the initial ARM64 integration result is pending. Converted board DT,
+prepared. Initial ARM64 run `46935197908` passed 111 host checks but failed
+before BSP configuration/compilation on an overlay reference to the nonexistent
+`kernel_device_modules-6.6/drivers/Makefile`. Registration now targets the real
+root `Kbuild`; fourteen panel/overlay host checks use pinned real build files,
+evaluate actual make selections and reject incomplete/ambiguous layouts.
+The corrected ARM64 integration result remains pending. Converted board DT,
 module loading/signatures, other ODM/Xiaomi display consumers, boot and hardware
 validation remain open. See [K16A.md](K16A.md).
 

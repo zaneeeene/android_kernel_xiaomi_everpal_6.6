@@ -1,6 +1,15 @@
 {
   "sources": [
     {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+      "path": "kernel_device_modules-6.6/Kbuild",
+      "local": "evidence/k16a-panel-api/bsp/Kbuild",
+      "git_blob": "a5cb024f70693e1af4784696bf3e2d9a8ace351b",
+      "bytes": 2951,
+      "sha256": "a8a6ba0288cdb6fa7b823502afe24032e1e05e771e2cf72535e1eb2ec1788a8b"
+    },
+    {
       "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
       "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
       "path": "drivers/gpu/drm/panel/lcm_cust_common.h",

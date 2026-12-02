@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -98,30 +99,96 @@ class PanelPortChecks(unittest.TestCase):
     def test_unprepare_attempts_poweroff_after_dcs_fault_and_balances_regulator_reference(self):
         self.run_case('unprepare')
 
-    def test_overlay_is_idempotent_and_keeps_every_driver_source_byte_identical(self):
+
+class OverlayChecks(unittest.TestCase):
+    def setUp(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location('k16a_overlay', ROOT / 'scripts/integrate-k16a-overlay.py')
-        overlay = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(overlay)
-        with tempfile.TemporaryDirectory(prefix='everpal-k16a-overlay-', dir=os.environ.get('TMPDIR')) as temporary:
-            tree = Path(temporary)
-            panel = tree / overlay.DM / 'drivers/gpu/drm/panel'
-            panel.mkdir(parents=True)
-            (panel / 'Kconfig').write_text('config ORIGINAL\n\tbool\n')
-            (panel / 'Makefile').write_text('obj-$(CONFIG_ORIGINAL) += original.o\n')
-            (tree / overlay.DM / 'drivers/Makefile').write_text('obj-y += original/\n')
-            first = overlay.integrate(tree)
-            snapshot = {str(p.relative_to(tree)): p.read_bytes() for p in tree.rglob('*') if p.is_file()}
-            self.assertEqual(first, overlay.integrate(tree))
-            self.assertEqual(snapshot, {str(p.relative_to(tree)): p.read_bytes() for p in tree.rglob('*') if p.is_file()})
-            for name in ('panel-k16a-common.h', 'panel-k16a-36-02-0a-vdo.c', 'panel-k16a-42-02-0b-vdo.c'):
-                self.assertEqual((panel / name).read_bytes(), (ROOT / 'drivers/k16a' / name).read_bytes())
-            for source, destination in (('nt36672c', 'drivers/input/touchscreen/nt36672c-everpal'),
-                                        ('hardware-info', 'drivers/misc/everpal-hardware-info'),
-                                        ('lm36273', 'drivers/gpu/drm/panel/lm36273-everpal')):
-                for p in (ROOT / 'drivers' / source).iterdir():
-                    if p.is_file():
-                        self.assertEqual(p.read_bytes(), (tree / overlay.DM / destination / p.name).read_bytes())
+        self.overlay = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.overlay)
+        self.directory = tempfile.TemporaryDirectory(
+            prefix='everpal-k16a-overlay-', dir=os.environ.get('TMPDIR'))
+        self.addCleanup(self.directory.cleanup)
+        self.tree = Path(self.directory.name)
+        self.dm = self.tree / self.overlay.DM
+        self.panel = self.dm / 'drivers/gpu/drm/panel'
+        self.panel.mkdir(parents=True)
+        self.pinned = ROOT / 'evidence/k16a-panel-api/bsp'
+        shutil.copyfile(self.pinned / 'Kbuild', self.dm / 'Kbuild')
+        for name in ('Kconfig', 'Makefile'):
+            shutil.copyfile(self.pinned / name, self.panel / name)
+
+    def snapshot(self):
+        return {str(p.relative_to(self.tree)): p.read_bytes()
+                for p in self.tree.rglob('*') if p.is_file()}
+
+    def test_overlay_is_idempotent_and_keeps_every_driver_source_byte_identical(self):
+        first = self.overlay.integrate(self.tree)
+        snapshot = self.snapshot()
+        self.assertEqual(first, self.overlay.integrate(self.tree))
+        self.assertEqual(snapshot, self.snapshot())
+        self.assertFalse((self.dm / 'drivers/Makefile').exists())
+        for name in ('panel-k16a-common.h', 'panel-k16a-36-02-0a-vdo.c', 'panel-k16a-42-02-0b-vdo.c'):
+            self.assertEqual((self.panel / name).read_bytes(), (ROOT / 'drivers/k16a' / name).read_bytes())
+        for source, destination in (('nt36672c', 'drivers/input/touchscreen/nt36672c-everpal'),
+                                    ('hardware-info', 'drivers/misc/everpal-hardware-info'),
+                                    ('lm36273', 'drivers/gpu/drm/panel/lm36273-everpal')):
+            for p in (ROOT / 'drivers' / source).iterdir():
+                if p.is_file():
+                    self.assertEqual(p.read_bytes(), (self.dm / destination / p.name).read_bytes())
+
+    def test_real_kbuild_selects_all_three_provider_directories_and_preserves_its_guard(self):
+        self.overlay.integrate(self.tree)
+        expected = [directory for _, directory in self.overlay.PROVIDERS]
+        for allow_builtin, enabled in (('n', True), ('n', False), ('y', True)):
+            with self.subTest(allow_builtin=allow_builtin, enabled=enabled):
+                result = subprocess.run([
+                    'make', '--no-print-directory', '-s', '-f', '-', 'show',
+                    'CONFIG_DEVICE_MODULES_ALLOW_BUILTIN=' + allow_builtin,
+                    *['CONFIG_' + symbol + '=' + ('m' if enabled else 'n')
+                      for symbol, _ in self.overlay.PROVIDERS],
+                ], input='include ' + str(self.dm / 'Kbuild') +
+                   '\n.PHONY: show\nshow:\n\t@printf "%s\\n" $(obj-m)\n',
+                   capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(result.stdout.split(), expected if enabled and allow_builtin == 'n' else [])
+        additions = '\n'.join('obj-$(CONFIG_' + symbol + ') += ' + directory
+                              for symbol, directory in self.overlay.PROVIDERS)
+        self.assertEqual((self.dm / 'Kbuild').read_text().replace('\n\n' + additions, '', 1),
+                         (self.pinned / 'Kbuild').read_text())
+
+    def test_absent_root_kbuild_is_rejected_before_copying_sources(self):
+        (self.dm / 'Kbuild').unlink()
+        before = self.snapshot()
+        with self.assertRaises(FileNotFoundError):
+            self.overlay.integrate(self.tree)
+        self.assertEqual(before, self.snapshot())
+
+    def test_missing_real_traversal_is_rejected_before_copying_sources(self):
+        path = self.dm / 'Kbuild'
+        path.write_text(path.read_text().replace(self.overlay.KBUILD_ANCHOR, ''))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'panel traversal'):
+            self.overlay.integrate(self.tree)
+        self.assertEqual(before, self.snapshot())
+
+    def test_ambiguous_real_traversal_is_rejected_before_copying_sources(self):
+        path = self.dm / 'Kbuild'
+        path.write_text(path.read_text() + self.overlay.KBUILD_ANCHOR + '\n')
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'panel traversal'):
+            self.overlay.integrate(self.tree)
+        self.assertEqual(before, self.snapshot())
+
+    def test_missing_panel_build_file_is_rejected_before_copying_sources(self):
+        for name in ('Kconfig', 'Makefile'):
+            with self.subTest(name=name):
+                (self.panel / name).unlink()
+                before = self.snapshot()
+                with self.assertRaisesRegex(ValueError, 'panel build file'):
+                    self.overlay.integrate(self.tree)
+                self.assertEqual(before, self.snapshot())
+                shutil.copyfile(self.pinned / name, self.panel / name)
 
 
 if __name__ == '__main__':
