@@ -145,7 +145,9 @@ The LM36273 dependency now has a real stock-derived provider port in
 `drivers/lm36273/`. Ten host tests cover the stock register/brightness contract,
 I2C errors, HBM behavior, boot calibration and provider lifetime. A dedicated
 strict ARM64 compile/modpost/module-link run `46929470675` at source `953b0d1`
-is pending. Six additional evidence-rejection tests pass locally. The panels
+**passed**; its compact independent report is retained in
+`evidence/lm36273-module-validation-1/`. Six additional evidence-rejection
+tests pass locally. The panels
 must still consume the typed variant API and handle provider
 errors/deferred availability, preserve their own GPIO/DVDD/gesture sequences,
 and integrate the provider/DT in the actual BSP. No bias voltage, backlight,

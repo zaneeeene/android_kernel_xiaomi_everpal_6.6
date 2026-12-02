@@ -16,8 +16,11 @@ both panel-specific HBM3 values and boot-calibration tokens, with checked I2C
 counts, serialized lifetime and complete brightness retry handling. Ten host
 tests pass with ASan/UBSan, covering faults, concurrency, removal and four original-source failure
 controls. Six additional evidence-rejection tests pass on a synthetic ARM64 ELF.
-Dedicated strict ARM64 module-link run `46929470675` at source `953b0d1` is
-pending. No panel/BSP/DT or hardware result is claimed. See
+Dedicated strict ARM64 module-link run `46929470675` at source `953b0d1`
+**passed**, including independent verification of all eight export CRCs and
+17 kernel import modversions. Local replay against the downloaded artifact also
+passes. The compact report is retained in `evidence/lm36273-module-validation-1/`.
+No panel/BSP/DT or hardware result is claimed. See
 [LM36273.md](LM36273.md).
 
 The display-recovery continuation now connects the touchscreen to the genuine

@@ -1,0 +1,11 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+  CC [M]  drivers/lm36273-everpal/lcm_cust_common.o
+  LD [M]  drivers/lm36273-everpal/lm36273-everpal.o
+  MODPOST drivers/lm36273-everpal/Module.symvers
+  CC [M]  drivers/lm36273-everpal/lm36273-everpal.mod.o
+  LD [M]  drivers/lm36273-everpal/lm36273-everpal.ko
+  BTF [M] drivers/lm36273-everpal/lm36273-everpal.ko
+Skipping BTF generation for drivers/lm36273-everpal/lm36273-everpal.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'

@@ -7,7 +7,7 @@ Source presence does not imply API compatibility or a working driver.
 | --- | --- | --- |
 | SoC | MT6833, platform string mt6853 | MT6833 BSP; clocks, IRQ, pinctrl, DVFS, suspend |
 | Display | K16A 36/02/0a and 42/02/0b | Both stock sources/APIs pinned; panel ports, 50/60/90 Hz, ESD, brightness and color remain open. |
-| Backlight/bias | LM36273 on stock evergo I2C6/0x11 | Real provider port and sanitizer checks pass; ARM64 module-link run pending. Panel/BSP/DT and hardware validation remain open. See LM36273.md. |
+| Backlight/bias | LM36273 on stock evergo I2C6/0x11 | Real provider port, sanitizer checks and ARM64 module link pass; panel/BSP/DT and hardware validation remain open. See LM36273.md. |
 | Touch | GT9886, GT9896S, SPI NT36672C | Xiaomi feature bridge passes ARM64 module link; complete controllers/firmware/DT and runtime remain open. BSP NT36672C_I2C is not a stock SPI replacement. See TOUCH-TRANSPORT.md. |
 | Cameras | S5KJN1, OV50C40, OV16A1Q, IMX355 supplier variants | Sensor tables, calibration, ISP/CCU/lens and HAL ABI |
 | Haptics | AW8697 on i2c9, reset 132, IRQ 6 | Firmware, calibration, effects, suspend |
