@@ -1169,3 +1169,50 @@ config DRM_PANEL_N11A_42_02_0A_DSC_VDO
 	  n11a 42 02 0a panel with DSC and VDO mode. The panel has a
 	  1220x2772 resolution and uses 24-bits RGB per pixel.
 	  It provides a MIPI DSI interface to host.
+
+config DRM_PANEL_K16A_36_02_0A_VDO
+	tristate "Everpal K16A Tianma NT36672C video panel"
+	depends on DRM_MEDIATEK_V2 && DRM_MIPI_DSI && GPIOLIB && REGULATOR && SPI && m
+	select EVERPAL_LM36273
+	select EVERPAL_NT36672C
+	help
+	  Stock K16A Tianma C-PHY panel, with distinct initialization and
+	  50/60/90 Hz timings. Requires the matched Everpal Novatek recovery API.
+
+config DRM_PANEL_K16A_42_02_0B_VDO
+	tristate "Everpal K16A CSOT NT36672C video panel"
+	depends on DRM_MEDIATEK_V2 && DRM_MIPI_DSI && GPIOLIB && REGULATOR && SPI && m
+	select EVERPAL_LM36273
+	select EVERPAL_NT36672C
+	help
+	  Stock K16A CSOT C-PHY panel, with distinct initialization and
+	  50/60/90 Hz timings. Requires the matched Everpal Novatek recovery API.
+
+config EVERPAL_LM36273
+	tristate "Everpal LM36273 backlight and panel bias provider"
+	depends on I2C
+	help
+	  Stock Everpal LM36273 register sequences, brightness and HBM interface
+	  used by the K16A panels. The matching panel supplies its actual variant
+	  and owns GPIO/regulator sequencing. This does not select a panel or DT.
+
+	  To build a module, choose M. The module is called lm36273-everpal.
+
+config EVERPAL_NT36672C
+	tristate "Everpal stock Novatek NT36672C SPI touchscreen"
+	depends on SPI && INPUT_TOUCHSCREEN && DRM_PANEL && DRM_MEDIATEK_V2 && m
+	select TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	select EVERPAL_HARDWARE_INFO
+	help
+	  The stock SPI transport and controller/firmware/manufacturing code,
+	  with the matched Everpal panel and MTK recovery interfaces. This is
+	  separate from the unrelated BSP NT36672C_I2C implementation.
+
+# SPDX-License-Identifier: GPL-2.0-only
+config EVERPAL_HARDWARE_INFO
+	tristate "Everpal stock hardware information interface"
+	depends on OF && m
+	help
+	  Preserve the stock /dev/hardwareinfo ioctl and boardinfo sysfs interfaces.
+	  Real device drivers publish bounded identity strings through the exported
+	  hardwareinfo_set_prop() API; no board or device identity is synthesized.

@@ -786,7 +786,7 @@ static irqreturn_t oplus_adfr_test_te_irq_handler(int irq, void *data)
 						temp_refresh_rate, p_oplus_adfr_params->test_te.refresh_rate);
 
 			if ((h_skew == STANDARD_ADFR) || (h_skew == STANDARD_MFR)) {
-				ADFR_INFO("fps:%u,h_skew:%u,auto_mode:%u,sa_min_fps:%u,sw_fps:%u,fakeframe:%u,idle_mode:%u\n",
+				ADFR_INFO("fps:%u,h_skew:%u,auto_mode:%u,sa_min_fps:%u,sw_fps:%u,idle_mode:%u\n",
 							refresh_rate,
 							h_skew,
 							p_oplus_adfr_params->auto_mode,
@@ -981,17 +981,18 @@ int oplus_adfr_send_auto_mode_dcs(struct drm_crtc *crtc, bool enable)
 		ADFR_WARN("ignore %s when power is off", __func__);
 		return -1;
 	}
-	if (!(comp && comp->funcs && comp->funcs->io_cmd))
+	if (!(comp && comp->funcs && comp->funcs->io_cmd)) {
 		ADFR_ERR("Invalid mtk_ddp_comp pointer");
 		return -1;
+	}
 
 	ADFR_DEBUG("start\n");
 
 	if (enable) {
-		ADFR_INFO("ctrl:%d auto on\n");
+		ADFR_INFO("auto on\n");
 		OPLUS_ADFR_TRACE_INT("p_oplus_adfr_params->auto_mode_cmd|%d", OPLUS_ADFR_AUTO_ON);
 	} else {
-		ADFR_INFO("ctrl:%d auto off\n");
+		ADFR_INFO("auto off\n");
 		OPLUS_ADFR_TRACE_INT("p_oplus_adfr_params->auto_mode_cmd|%d", OPLUS_ADFR_AUTO_OFF);
 	}
 
@@ -1606,10 +1607,10 @@ int oplus_adfr_send_multite(void *drm_crtc, bool enable)
 	ADFR_DEBUG("start\n");
 
 	if (enable) {
-		ADFR_WARN("ctrl:%d multite on\n");
+		ADFR_WARN("multite on\n");
 		OPLUS_ADFR_TRACE_INT("oplus_adfr_multite_cmd|%d", 1);
 	} else {
-		ADFR_WARN("ctrl:%d multite off\n");
+		ADFR_WARN("multite off\n");
 		OPLUS_ADFR_TRACE_INT("oplus_adfr_multite_cmd|%d", 0);
 	}
 

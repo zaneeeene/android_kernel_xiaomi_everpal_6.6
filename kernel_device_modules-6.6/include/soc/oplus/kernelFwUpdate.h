@@ -1,1 +1,1 @@
-../../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate/kernelFwUpdate.h
+../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate/kernelFwUpdate.h

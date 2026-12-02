@@ -86,6 +86,10 @@ obj-y += drivers/input/touchscreen/
 
 obj-y += drivers/gpu/drm/panel/
 
+obj-$(CONFIG_EVERPAL_LM36273) += drivers/gpu/drm/panel/lm36273-everpal/
+obj-$(CONFIG_EVERPAL_NT36672C) += drivers/input/touchscreen/nt36672c-everpal/
+obj-$(CONFIG_EVERPAL_HARDWARE_INFO) += drivers/misc/everpal-hardware-info/
+
 obj-y += drivers/gpu/drm/bridge/
 
 obj-y += drivers/gpu/mediatek/

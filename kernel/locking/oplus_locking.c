@@ -1,1 +1,1 @@
-../../../vendor/oplus/kernel/synchronize/oplus_locking.c
+../../vendor/oplus/kernel/synchronize/oplus_locking.c

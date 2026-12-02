@@ -1,1 +1,1 @@
-../../../vendor/oplus/kernel/cpu/sched/sched_assist/sa_common_struct.h
+../../vendor/oplus/kernel/cpu/sched/sched_assist/sa_common_struct.h

@@ -23,10 +23,10 @@
 #include <linux/jiffies.h>
 
 #include <linux/cpufreq.h>
-#include "../../../drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h"
-#include "../../../drivers/misc/mediatek/qos/mtk_qos_sram.h"
-#include "../../../drivers/misc/mediatek/qos/mtk_qos_share.h"
-#include "../../../drivers/misc/mediatek/qos/mtk_qos_ipi.h"
+#include "gpufreq_v2.h"
+#include "mtk_qos_sram.h"
+#include "mtk_qos_share.h"
+#include "mtk_qos_ipi.h"
 #include <dvfsrc-exp.h>
 #include <slbc_ipi.h>
 #include <slbc_sdk.h>

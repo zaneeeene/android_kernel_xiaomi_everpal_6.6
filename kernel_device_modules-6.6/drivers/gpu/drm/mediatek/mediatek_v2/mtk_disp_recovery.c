@@ -17,6 +17,8 @@
 #include <linux/delay.h>
 #include <uapi/linux/sched/types.h>
 #include <linux/pinctrl/consumer.h>
+#include <linux/list.h>
+#include <linux/irq.h>
 
 #ifndef DRM_CMDQ_DISABLE
 #include <linux/soc/mediatek/mtk-cmdq-ext.h>
@@ -57,6 +59,82 @@ module_param(debug_force_esd, int, 0644);
 
 static DEFINE_MUTEX(pinctrl_lock);
 
+/* The registry protects context lifetime, never the display commit locks. */
+static DEFINE_MUTEX(touch_recovery_lock);
+static LIST_HEAD(touch_recovery_contexts);
+
+int mtk_disp_request_esd_recovery(struct drm_panel *panel)
+{
+	struct mtk_drm_esd_ctx *ctx, *match = NULL;
+	int ret = -ENODEV;
+
+	if (!panel)
+		return -EINVAL;
+	mutex_lock(&touch_recovery_lock);
+	list_for_each_entry(ctx, &touch_recovery_contexts, touch_recovery_node) {
+		if (ctx->touch_recovery_panel != panel)
+			continue;
+		if (match) {
+			ret = -EBUSY;
+			goto out;
+		}
+		match = ctx;
+	}
+	if (!match)
+		goto out;
+	if (!READ_ONCE(match->chk_en) || !READ_ONCE(match->chk_active) ||
+	    !atomic_read(&match->check_wakeup)) {
+		ret = -EAGAIN;
+		goto out;
+	}
+	/* Success means queued, not completed or hardware-validated. */
+	atomic_set(&match->touch_recovery_pending, 1);
+	wake_up_interruptible(&match->check_task_wq);
+	ret = 0;
+out:
+	mutex_unlock(&touch_recovery_lock);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(mtk_disp_request_esd_recovery);
+
+/* Callable from panel callbacks under the display commit/CRTC locks. */
+int mtk_disp_panel_recovery_state(struct drm_panel *panel)
+{
+	struct mtk_drm_esd_ctx *ctx, *match = NULL;
+	int ret = -ENODEV;
+
+	if (!panel)
+		return -EINVAL;
+	mutex_lock(&touch_recovery_lock);
+	list_for_each_entry(ctx, &touch_recovery_contexts, touch_recovery_node) {
+		if (ctx->touch_recovery_panel != panel)
+			continue;
+		if (match) {
+			ret = -EBUSY;
+			goto out;
+		}
+		match = ctx;
+	}
+	if (match)
+		ret = atomic_read(&match->panel_recovery_needed);
+out:
+	mutex_unlock(&touch_recovery_lock);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(mtk_disp_panel_recovery_state);
+
+static bool mtk_disp_take_touch_recovery(struct mtk_drm_esd_ctx *ctx,
+					struct drm_crtc *crtc)
+{
+	/* Caller holds the ordinary display commit/CRTC locks. Keep a pending
+	 * request over suspend rather than powering an inactive display back on.
+	 */
+	if (!READ_ONCE(ctx->chk_en) || !READ_ONCE(ctx->chk_active) || ctx->crtc != crtc ||
+	    !to_mtk_crtc(crtc)->enabled || !crtc->state || !crtc->state->active)
+		return false;
+	return atomic_xchg(&ctx->touch_recovery_pending, 0) != 0;
+}
+
 #ifdef OPLUS_FEATURE_DISPLAY
 unsigned long oplus_esd_triggered = 0;
 EXPORT_SYMBOL(oplus_esd_triggered);
@@ -86,7 +164,7 @@ long _set_state(struct drm_crtc *crtc, const char *name)
 	}
 
 	/* select state! */
-	pinctrl_select_state(priv->pctrl, pState);
+	ret = pinctrl_select_state(priv->pctrl, pState);
 
 exit:
 	mutex_unlock(&pinctrl_lock);
@@ -423,11 +501,18 @@ static int mtk_drm_request_eint(struct drm_crtc *crtc)
 
 	of_property_read_u32_array(node, "debounce", ints, ARRAY_SIZE(ints));
 	esd_ctx->eint_irq = irq_of_parse_and_map(node, 0);
+	of_node_put(node);
+	if (esd_ctx->eint_irq <= 0) {
+		esd_ctx->eint_irq = -1;
+		return -EINVAL;
+	}
 
 	ret = request_irq(esd_ctx->eint_irq, _esd_check_ext_te_irq_handler,
 			  IRQF_TRIGGER_RISING, "ESD_TE-eint", esd_ctx);
 	if (ret) {
 		DDPPR_ERR("eint irq line %u not available! %d\n", esd_ctx->eint_irq, ret);
+		irq_dispose_mapping(esd_ctx->eint_irq);
+		esd_ctx->eint_irq = -1;
 		return ret;
 	}
 
@@ -435,9 +520,14 @@ static int mtk_drm_request_eint(struct drm_crtc *crtc)
 
 	/* mode_te_te1 mapping to non-primary display's TE */
 	if (output_comp->id == DDP_COMPONENT_DSI0)
-		_set_state(crtc, "mode_te_te");
+		ret = _set_state(crtc, "mode_te_te");
 	else
-		_set_state(crtc, "mode_te_te1");
+		ret = _set_state(crtc, "mode_te_te1");
+	if (ret) {
+		free_irq(esd_ctx->eint_irq, esd_ctx);
+		irq_dispose_mapping(esd_ctx->eint_irq);
+		esd_ctx->eint_irq = -1;
+	}
 
 	return ret;
 }
@@ -660,7 +750,8 @@ int mtk_drm_esd_testing_process(struct mtk_drm_esd_ctx *esd_ctx, bool need_lock)
 		i = 0; /* repeat */
 		do {
 			mtk_drm_trace_begin("esd loop:%d", i);
-			ret = mtk_drm_esd_check(crtc);
+			ret = mtk_disp_take_touch_recovery(esd_ctx, crtc) ?
+				-EIO : mtk_drm_esd_check(crtc);
 			if (!ret && !debug_force_esd) /* success */
 				break;
 
@@ -679,6 +770,7 @@ int mtk_drm_esd_testing_process(struct mtk_drm_esd_ctx *esd_ctx, bool need_lock)
 #endif /* OPLUS_FEATURE_DISPLAY */
 			DDPPR_ERR("[ESD%u]esd check fail, will do esd recovery. try=%d\n",
 				crtc_idx, i);
+			atomic_set(&esd_ctx->panel_recovery_needed, 1);
 			mtk_drm_esd_recover(crtc);
 			recovery_flg = 1;
 			mtk_crtc->recovery_flg = true;
@@ -707,6 +799,7 @@ int mtk_drm_esd_testing_process(struct mtk_drm_esd_ctx *esd_ctx, bool need_lock)
 			return 0;
 		} else if (recovery_flg && ret == 0) {
 			DDPPR_ERR("[ESD%u] esd recovery success\n", crtc_idx);
+			atomic_set(&esd_ctx->panel_recovery_needed, 0);
 			recovery_flg = 0;
 			atomic_set(&mtk_crtc->esd_notice_status, 0);
 		}
@@ -749,7 +842,6 @@ static void init_esd_timer(struct mtk_drm_esd_ctx *esd_ctx)
 		return;
 	}
 
-	timer_setup(&esd_ctx->esd_timer, mtk_esd_timer_do, 0);
 	mod_timer(&esd_ctx->esd_timer, jiffies + (1*HZ));
 }
 
@@ -790,7 +882,7 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
 		index = drm_crtc_index(esd_ctx->crtc);
 #endif /* OPLUS_FEATURE_DISPLAY */
 
-	while (1) {
+	while (!kthread_should_stop()) {
 #ifdef OPLUS_FEATURE_DISPLAY
 		if( (mtk_crtc->panel_ext && mtk_crtc->panel_ext->params) && (mtk_crtc->panel_ext->params->oplus_esd_sleep_status != 0) &&
 			(mtk_crtc->panel_ext->params->oplus_esd_sleep_ms != 0) ){
@@ -801,6 +893,8 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
 #else /* OPLUS_FEATURE_DISPLAY */
 		msleep(ESD_CHECK_PERIOD);
 #endif /* OPLUS_FEATURE_DISPLAY */
+		if (kthread_should_stop())
+			break;
 		if (esd_ctx->chk_en == 0)
 			continue;
 
@@ -811,10 +905,17 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
 
 			ret = wait_event_interruptible(
 				esd_ctx->check_task_wq,
-				atomic_read(&esd_ctx->check_wakeup) &&
+				kthread_should_stop() ||
+				(atomic_read(&esd_ctx->check_wakeup) &&
 				(atomic_read(&esd_ctx->target_time) ||
-					esd_ctx->chk_mode == READ_EINT));
+				 atomic_read(&esd_ctx->touch_recovery_pending) ||
+					esd_ctx->chk_mode == READ_EINT)));
+			if (kthread_should_stop()) {
+				del_timer_sync(&esd_ctx->esd_timer);
+				break;
+			}
 			if (ret < 0) {
+				del_timer_sync(&esd_ctx->esd_timer);
 				DDPINFO("[ESD]check thread waked up accidently\n");
 				continue;
 			}
@@ -848,7 +949,7 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
 			CRTC_MMP_MARK(index, esd_check, 0x57A7, esd_ctx->chk_retry);
 			del_timer_sync(&esd_ctx->esd_timer);
 			mtk_drm_esd_testing_process(esd_ctx, true);
-		} while (esd_ctx->chk_retry > 0);
+		} while (esd_ctx->chk_retry > 0 && !kthread_should_stop());
 
 		if (atomic_read(&esd_ctx->target_time)) {
 			CRTC_MMP_MARK(index, target_time, 0x10000, 0);
@@ -907,17 +1008,35 @@ static void mtk_disp_esd_chk_deinit(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_drm_esd_ctx *esd_ctx = mtk_crtc->esd_ctx;
+	struct mtk_ddp_comp *output_comp;
 
 	if (unlikely(!esd_ctx)) {
 		DDPPR_ERR("%s:invalid ESD context\n", __func__);
 		return;
 	}
 
+	/* Unpublish before waiting on the worker or freeing any owned resource. */
+	mutex_lock(&touch_recovery_lock);
+	list_del_init(&esd_ctx->touch_recovery_node);
+	mutex_unlock(&touch_recovery_lock);
 	/* Stop ESD task */
 	mtk_disp_esd_check_switch(crtc, false);
 
 	/* Stop ESD kthread */
 	kthread_stop(esd_ctx->disp_esd_chk_task);
+	del_timer_sync(&esd_ctx->esd_timer);
+	if (esd_ctx->eint_irq > 0) {
+		free_irq(esd_ctx->eint_irq, esd_ctx);
+		irq_dispose_mapping(esd_ctx->eint_irq);
+	}
+	output_comp = mtk_ddp_comp_request_output(mtk_crtc);
+	if (output_comp && mtk_ddp_comp_get_type(output_comp->id) == MTK_DSI) {
+		struct mtk_dsi *dsi = container_of(output_comp, struct mtk_dsi, ddp_comp);
+
+		if (dsi->esd_ctx == esd_ctx)
+			dsi->esd_ctx = NULL;
+	}
+	mtk_crtc->esd_ctx = NULL;
 
 	kfree(esd_ctx);
 }
@@ -928,6 +1047,8 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
 	struct mtk_panel_ext *panel_ext;
 	struct mtk_drm_esd_ctx *esd_ctx;
 	struct mtk_ddp_comp *output_comp;
+	struct mtk_dsi *dsi = NULL;
+	int ret;
 
 	if (IS_ERR_OR_NULL(mtk_crtc))
 		return;
@@ -956,7 +1077,7 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
 	}
 	mtk_crtc->esd_ctx = esd_ctx;
 	if (output_comp && mtk_ddp_comp_get_type(output_comp->id) == MTK_DSI) {
-		struct mtk_dsi *dsi = container_of(output_comp, struct mtk_dsi, ddp_comp);
+		dsi = container_of(output_comp, struct mtk_dsi, ddp_comp);
 
 		if (dsi)
 			dsi->esd_ctx = esd_ctx;
@@ -965,8 +1086,11 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
 	esd_ctx->eint_irq = -1;
 	esd_ctx->chk_en = 1;
 	esd_ctx->crtc = crtc;
-	esd_ctx->disp_esd_chk_task = kthread_create(
-		mtk_drm_esd_check_worker_kthread, esd_ctx, "disp_echk");
+	INIT_LIST_HEAD(&esd_ctx->touch_recovery_node);
+	esd_ctx->touch_recovery_panel = dsi ? dsi->panel : NULL;
+	atomic_set(&esd_ctx->touch_recovery_pending, 0);
+	atomic_set(&esd_ctx->panel_recovery_needed, 0);
+	timer_setup(&esd_ctx->esd_timer, mtk_esd_timer_do, 0);
 
 	init_waitqueue_head(&esd_ctx->check_task_wq);
 	init_waitqueue_head(&esd_ctx->ext_te_wq);
@@ -981,22 +1105,41 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
 		esd_ctx->chk_mode = READ_LCM;
 	else
 		esd_ctx->chk_mode = READ_EINT;
-	mtk_drm_request_eint(crtc);
+	/* Custom LCM-read checking never switches into the TE mode. */
+	if (esd_ctx->chk_mode == READ_EINT) {
+		ret = mtk_drm_request_eint(crtc);
+		if (ret)
+			goto err_context;
+	}
+	esd_ctx->disp_esd_chk_task = kthread_create(
+		mtk_drm_esd_check_worker_kthread, esd_ctx, "disp_echk");
+	if (IS_ERR(esd_ctx->disp_esd_chk_task)) {
+		DDPPR_ERR("create ESD thread failed: %ld\n", PTR_ERR(esd_ctx->disp_esd_chk_task));
+		if (esd_ctx->eint_irq > 0) {
+			free_irq(esd_ctx->eint_irq, esd_ctx);
+			irq_dispose_mapping(esd_ctx->eint_irq);
+		}
+		goto err_context;
+	}
+	mutex_lock(&touch_recovery_lock);
+	list_add_tail(&esd_ctx->touch_recovery_node, &touch_recovery_contexts);
+	mutex_unlock(&touch_recovery_lock);
 
 	wake_up_process(esd_ctx->disp_esd_chk_task);
+	return;
+err_context:
+	if (dsi)
+		dsi->esd_ctx = NULL;
+	mtk_crtc->esd_ctx = NULL;
+	kfree(esd_ctx);
 }
 
 void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc)
 {
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct mtk_ddp_comp *output_comp;
 
-	output_comp = (mtk_crtc) ? mtk_ddp_comp_request_output(mtk_crtc) : NULL;
-
-	/* only support ESD check for DSI output interface */
-	if (mtk_drm_helper_get_opt(priv->helper_opt, MTK_DRM_OPT_ESD_CHECK_RECOVERY) &&
-			output_comp && mtk_ddp_comp_get_type(output_comp->id) == MTK_DSI)
+	/* A live context must be removed even if runtime options/output changed. */
+	if (mtk_crtc->esd_ctx)
 		mtk_disp_esd_chk_deinit(crtc);
 }
 

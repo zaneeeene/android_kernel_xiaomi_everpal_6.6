@@ -7,6 +7,7 @@
 #define _MTK_DRM_RECOVERY_H
 
 struct mtk_drm_private;
+struct drm_panel;
 
 enum mtk_esd_chk_mode {
 	READ_EINT,
@@ -14,6 +15,10 @@ enum mtk_esd_chk_mode {
 };
 
 struct mtk_drm_esd_ctx {
+	struct list_head touch_recovery_node;
+	struct drm_panel *touch_recovery_panel;
+	atomic_t touch_recovery_pending;
+	atomic_t panel_recovery_needed;
 	struct task_struct *disp_esd_chk_task;
 	struct drm_crtc *crtc;
 	struct timer_list esd_timer;
@@ -33,6 +38,9 @@ int mtk_drm_esd_testing_process(struct mtk_drm_esd_ctx *esd_ctx, bool need_lock)
 
 void mtk_disp_esd_check_switch(struct drm_crtc *crtc, bool enable);
 void mtk_disp_chk_recover_init(struct drm_crtc *crtc);
+void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc);
+int mtk_disp_request_esd_recovery(struct drm_panel *panel);
+int mtk_disp_panel_recovery_state(struct drm_panel *panel);
 long disp_dts_gpio_init(struct device *dev, struct mtk_drm_private *private);
 long _set_state(struct drm_crtc *crtc, const char *name);
 

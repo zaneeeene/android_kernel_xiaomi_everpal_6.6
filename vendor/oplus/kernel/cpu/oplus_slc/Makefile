@@ -2,6 +2,9 @@
 
 GCOV_PROFILE := y
 
+ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/gpufreq/v2/include
+ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/qos
+
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
 

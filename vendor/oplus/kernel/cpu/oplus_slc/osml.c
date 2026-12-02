@@ -29,13 +29,13 @@
 #include <linux/cdev.h>
 #include <linux/sched/cputime.h>
 #include <dvfsrc-exp.h>
-#include "../../../drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h"
+#include "gpufreq_v2.h"
 #include <soc/mediatek/dramc.h>
 #include <slbc_ipi.h>
 #include <slbc_sdk.h>
-#include "../../../drivers/misc/mediatek/qos/mtk_qos_sram.h"
-#include "../../../drivers/misc/mediatek/qos/mtk_qos_share.h"
-#include "../../../drivers/misc/mediatek/qos/mtk_qos_ipi.h"
+#include "mtk_qos_sram.h"
+#include "mtk_qos_share.h"
+#include "mtk_qos_ipi.h"
 
 #include "osml.h"
 
