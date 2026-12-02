@@ -45,7 +45,20 @@ operation.
 ## Runner validation
 
 Run `46801029664` was dispatched at source `2b37be6` with
-`full_module_link=true`. Its result is pending.
+`full_module_link=true`. It compiled both patched MTK translation units and the
+complete touchscreen composite object. The matching BSP Image/core build and
+all 664 selected device-module links completed. The workflow then failed at a
+source-tree-only symbol-table lookup, before the matching hardware-info build
+or final touchscreen modpost/link. Seven object hashes/AArch64 ELF headers,
+the real request definition/export marker and the controller's new imports are
+independently checked in `evidence/nt36672c-recovery-validation-1/`.
+
+`scripts/bsp-artifacts.sh` now resolves output-tree artifacts first, supports
+source-tree emission and rejects conflicting copies. Five shell regression
+tests pass, including the failed run's output-only symbol-table layout. The
+module diagnostic preserves device exports and provider binaries immediately
+after their build, before attempting dependent modules. A new runner result is
+required for the corrected continuation.
 
 `scripts/build-bsp.sh` applies the provider patch to the disposable pinned BSP.
 `scripts/check-nt36672c-controller.sh` compiles both changed provider translation
@@ -86,7 +99,9 @@ hardware-info symbol table for a matching BSP provider. Noncritical ambiguous
 imports, weak imports and absent signature trailers remain visible in the
 report. Coverage and hardware/loading limitations remain explicit.
 
-Eight verifier tests pass, including a complete compiled AArch64 fixture
+Nine verifier tests pass, including a complete compiled AArch64 fixture
 artifact and rejection of altered hashes/revisions, missing providers/imports,
 CRC drift, conflicting export owners and omitted dependency metadata. These
-tests validate evidence handling, not the port's eventual module build.
+tests validate evidence handling, not the port's eventual module build. The
+runner now invokes the same verifier on its actual final-module artifact group
+after the build; mismatched identities, dependencies or CRCs fail the workflow.

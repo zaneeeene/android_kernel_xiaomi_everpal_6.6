@@ -122,6 +122,16 @@ class LinkEvidenceChecks(unittest.TestCase):
         self.assertEqual(report['unresolved_weak_imports'], ['optional_weak'])
         self.assertFalse(report['load_set_validated'])
 
+    def test_matching_hardware_info_table_is_checked_when_retained(self):
+        owner = {'symbol': 'hardwareinfo_set_prop',
+                 'provider': 'drivers/hardware-info-everpal/hardware_info',
+                 'crc': self.records['hardware_info']['export_crcs']['hardwareinfo_set_prop']}
+        self.symbols.append(owner)
+        self.assertTrue(self.verify()['passed'])
+        owner['crc'] = '0xffffffff'
+        with self.assertRaisesRegex(ValueError, 'Hardware-info ELF differs'):
+            self.verify()
+
     def test_real_arm64_fixture_artifact_hashes_source_identity_and_crc_bindings(self):
         with tempfile.TemporaryDirectory(prefix='everpal-link-evidence-',
                                          dir=os.environ.get('TMPDIR')) as temporary:

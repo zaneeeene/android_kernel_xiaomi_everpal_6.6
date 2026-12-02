@@ -6,6 +6,7 @@ kernel=$(realpath "${1:?usage: check-nt36672c-controller.sh KERNEL_DIR OUT_DIR}"
 mkdir -p "${2:?usage: check-nt36672c-controller.sh KERNEL_DIR OUT_DIR}"
 out=$(realpath "$2")
 root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/scripts/bsp-artifacts.sh"
 dm=kernel_device_modules-6.6
 BSP_PREPARE_ONLY=1 BSP_PROJECT_PROVIDER=1 bash "$root/scripts/build-bsp.sh" "$kernel" "$out"
 cp -a "$root/drivers/nt36672c" "$kernel/drivers/input/touchscreen/nt36672c-everpal"
@@ -34,9 +35,7 @@ make "${args[@]}" M="$dm" \
     drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.o \
     2>&1 | tee "$out/display-recovery-build.log"
 for name in mtk_disp_recovery mtk_drm_crtc; do
-    object="$kernel/$display/$name.o"
-    if [[ ! -s $object ]]; then object="$out/$display/$name.o"; fi
-    test -s "$object"
+    object=$(bsp_artifact "$kernel" "$out" "$display/$name.o")
     cp "$object" "$out/$name.o"
     llvm-nm --defined-only "$object" >> "$out/display-recovery-symbols.txt"
     llvm-readelf --wide --file-header "$object" >> "$out/display-recovery-elf.txt"

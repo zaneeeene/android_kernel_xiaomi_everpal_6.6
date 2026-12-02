@@ -17,10 +17,19 @@ consumer tests cover accepted/rejected requests and firmware retry/error
 handling, including the display-recovery-disabled path. The runner workflow now
 compiles the changed real MTK provider/CRTC translation units and can rebuild
 fresh matching BSP exports before final touchscreen modpost/module linking.
-Run `46801029664` was dispatched with `full_module_link=true` at source
-`2b37be6`; its result is pending. All 58 targeted host tests pass locally with
-ASan/UBSan, with 12 additional platform/display/CCU regression checks passing.
-No final module link or runtime result is claimed.
+Run `46801029664` at source `2b37be6` compiled the patched real MTK recovery/CRTC
+translation units and complete touchscreen object, then built the matching
+BSP Image/core modules and linked all 664 selected device modules. It failed
+immediately afterward because the new script looked for the generated device
+symbol table only in the source checkout. Final touchscreen modpost/link was
+not reached. The corrected lookup accepts output/source Kbuild layouts and
+rejects conflicting artifacts; its five regression tests pass. Nine independent
+module-evidence verifier tests also pass. A new runner result is needed.
+Seven object hashes/AArch64 ELF headers and the actual recovery export marker
+and consumer imports are checked in `evidence/nt36672c-recovery-validation-1/`.
+All 58 targeted driver host tests previously passed with ASan/UBSan, with 12
+additional platform/display/CCU regression checks passing. No final module link
+or runtime result is claimed.
 [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md) records the API and checks.
 
 The genuine stock hardware-info provider is now ported under

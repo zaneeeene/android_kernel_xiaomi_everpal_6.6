@@ -1,0 +1,849 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/controller-out'
+build mediatek_drm.ko, CONFIG_OPLUS_FEATURE_DISPLAY_MAINLINE=
+  CC [M]  kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.o
+  CC [M]  kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.o
+In file included from /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c:29:
+In file included from /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_drv.h:16:
+In file included from /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.h:33:
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:234:12: warning: no previous prototype for function 'slbc_status' [-Wmissing-prototypes]
+  234 | __weak int slbc_status(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:234:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  234 | __weak int slbc_status(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:238:12: warning: no previous prototype for function 'slbc_request' [-Wmissing-prototypes]
+  238 | __weak int slbc_request(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:238:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  238 | __weak int slbc_request(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:242:12: warning: no previous prototype for function 'slbc_release' [-Wmissing-prototypes]
+  242 | __weak int slbc_release(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:242:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  242 | __weak int slbc_release(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:246:12: warning: no previous prototype for function 'slbc_power_on' [-Wmissing-prototypes]
+  246 | __weak int slbc_power_on(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:246:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  246 | __weak int slbc_power_on(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:250:12: warning: no previous prototype for function 'slbc_power_off' [-Wmissing-prototypes]
+  250 | __weak int slbc_power_off(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:250:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  250 | __weak int slbc_power_off(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:254:12: warning: no previous prototype for function 'slbc_secure_on' [-Wmissing-prototypes]
+  254 | __weak int slbc_secure_on(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:254:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  254 | __weak int slbc_secure_on(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:258:12: warning: no previous prototype for function 'slbc_secure_off' [-Wmissing-prototypes]
+  258 | __weak int slbc_secure_off(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:258:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  258 | __weak int slbc_secure_off(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:262:12: warning: no previous prototype for function 'slbc_register_activate_ops' [-Wmissing-prototypes]
+  262 | __weak int slbc_register_activate_ops(struct slbc_ops *ops)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:262:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  262 | __weak int slbc_register_activate_ops(struct slbc_ops *ops)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:266:12: warning: no previous prototype for function 'slbc_activate_status' [-Wmissing-prototypes]
+  266 | __weak int slbc_activate_status(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:266:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  266 | __weak int slbc_activate_status(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:270:13: warning: no previous prototype for function 'slbc_update_mm_bw' [-Wmissing-prototypes]
+  270 | __weak void slbc_update_mm_bw(unsigned int bw) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:270:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  270 | __weak void slbc_update_mm_bw(unsigned int bw) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:271:13: warning: no previous prototype for function 'slbc_update_mic_num' [-Wmissing-prototypes]
+  271 | __weak void slbc_update_mic_num(unsigned int num) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:271:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  271 | __weak void slbc_update_mic_num(unsigned int num) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:272:13: warning: no previous prototype for function 'slbc_update_inner' [-Wmissing-prototypes]
+  272 | __weak void slbc_update_inner(unsigned int inner) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:272:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  272 | __weak void slbc_update_inner(unsigned int inner) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:273:13: warning: no previous prototype for function 'slbc_update_outer' [-Wmissing-prototypes]
+  273 | __weak void slbc_update_outer(unsigned int outer) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:273:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  273 | __weak void slbc_update_outer(unsigned int outer) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:274:12: warning: no previous prototype for function 'slbc_gid_val' [-Wmissing-prototypes]
+  274 | __weak int slbc_gid_val(enum slc_ach_uid uid) { return -EINVAL; }
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:274:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  274 | __weak int slbc_gid_val(enum slc_ach_uid uid) { return -EINVAL; }
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:275:12: warning: no previous prototype for function 'slbc_gid_request' [-Wmissing-prototypes]
+  275 | __weak int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *data)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:275:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  275 | __weak int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *data)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:279:12: warning: no previous prototype for function 'slbc_gid_release' [-Wmissing-prototypes]
+  279 | __weak int slbc_gid_release(enum slc_ach_uid uid, int gid)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:279:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  279 | __weak int slbc_gid_release(enum slc_ach_uid uid, int gid)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:283:12: warning: no previous prototype for function 'slbc_roi_update' [-Wmissing-prototypes]
+  283 | __weak int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *data)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:283:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  283 | __weak int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *data)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:287:12: warning: no previous prototype for function 'slbc_validate' [-Wmissing-prototypes]
+  287 | __weak int slbc_validate(enum slc_ach_uid uid, int gid)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:287:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  287 | __weak int slbc_validate(enum slc_ach_uid uid, int gid)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:291:12: warning: no previous prototype for function 'slbc_invalidate' [-Wmissing-prototypes]
+  291 | __weak int slbc_invalidate(enum slc_ach_uid uid, int gid)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:291:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  291 | __weak int slbc_invalidate(enum slc_ach_uid uid, int gid)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:295:12: warning: no previous prototype for function 'slbc_read_invalidate' [-Wmissing-prototypes]
+  295 | __weak int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:295:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  295 | __weak int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
+      |        ^
+      |        static 
+In file included from /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:41:
+In file included from /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_drv.h:16:
+In file included from /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.h:33:
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:234:12: warning: no previous prototype for function 'slbc_status' [-Wmissing-prototypes]
+  234 | __weak int slbc_status(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:234:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  234 | __weak int slbc_status(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:238:12: warning: no previous prototype for function 'slbc_request' [-Wmissing-prototypes]
+  238 | __weak int slbc_request(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:238:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  238 | __weak int slbc_request(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:242:12: warning: no previous prototype for function 'slbc_release' [-Wmissing-prototypes]
+  242 | __weak int slbc_release(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:242:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  242 | __weak int slbc_release(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:246:12: warning: no previous prototype for function 'slbc_power_on' [-Wmissing-prototypes]
+  246 | __weak int slbc_power_on(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:246:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  246 | __weak int slbc_power_on(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:250:12: warning: no previous prototype for function 'slbc_power_off' [-Wmissing-prototypes]
+  250 | __weak int slbc_power_off(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:250:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  250 | __weak int slbc_power_off(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:254:12: warning: no previous prototype for function 'slbc_secure_on' [-Wmissing-prototypes]
+  254 | __weak int slbc_secure_on(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:254:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  254 | __weak int slbc_secure_on(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:258:12: warning: no previous prototype for function 'slbc_secure_off' [-Wmissing-prototypes]
+  258 | __weak int slbc_secure_off(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:258:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  258 | __weak int slbc_secure_off(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:262:12: warning: no previous prototype for function 'slbc_register_activate_ops' [-Wmissing-prototypes]
+  262 | __weak int slbc_register_activate_ops(struct slbc_ops *ops)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:262:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  262 | __weak int slbc_register_activate_ops(struct slbc_ops *ops)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:266:12: warning: no previous prototype for function 'slbc_activate_status' [-Wmissing-prototypes]
+  266 | __weak int slbc_activate_status(struct slbc_data *d)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:266:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  266 | __weak int slbc_activate_status(struct slbc_data *d)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:270:13: warning: no previous prototype for function 'slbc_update_mm_bw' [-Wmissing-prototypes]
+  270 | __weak void slbc_update_mm_bw(unsigned int bw) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:270:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  270 | __weak void slbc_update_mm_bw(unsigned int bw) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:271:13: warning: no previous prototype for function 'slbc_update_mic_num' [-Wmissing-prototypes]
+  271 | __weak void slbc_update_mic_num(unsigned int num) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:271:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  271 | __weak void slbc_update_mic_num(unsigned int num) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:272:13: warning: no previous prototype for function 'slbc_update_inner' [-Wmissing-prototypes]
+  272 | __weak void slbc_update_inner(unsigned int inner) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:272:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  272 | __weak void slbc_update_inner(unsigned int inner) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:273:13: warning: no previous prototype for function 'slbc_update_outer' [-Wmissing-prototypes]
+  273 | __weak void slbc_update_outer(unsigned int outer) {}
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:273:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  273 | __weak void slbc_update_outer(unsigned int outer) {}
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:274:12: warning: no previous prototype for function 'slbc_gid_val' [-Wmissing-prototypes]
+  274 | __weak int slbc_gid_val(enum slc_ach_uid uid) { return -EINVAL; }
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:274:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  274 | __weak int slbc_gid_val(enum slc_ach_uid uid) { return -EINVAL; }
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:275:12: warning: no previous prototype for function 'slbc_gid_request' [-Wmissing-prototypes]
+  275 | __weak int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *data)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:275:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  275 | __weak int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *data)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:279:12: warning: no previous prototype for function 'slbc_gid_release' [-Wmissing-prototypes]
+  279 | __weak int slbc_gid_release(enum slc_ach_uid uid, int gid)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:279:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  279 | __weak int slbc_gid_release(enum slc_ach_uid uid, int gid)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:283:12: warning: no previous prototype for function 'slbc_roi_update' [-Wmissing-prototypes]
+  283 | __weak int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *data)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:283:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  283 | __weak int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *data)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:287:12: warning: no previous prototype for function 'slbc_validate' [-Wmissing-prototypes]
+  287 | __weak int slbc_validate(enum slc_ach_uid uid, int gid)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:287:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  287 | __weak int slbc_validate(enum slc_ach_uid uid, int gid)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:291:12: warning: no previous prototype for function 'slbc_invalidate' [-Wmissing-prototypes]
+  291 | __weak int slbc_invalidate(enum slc_ach_uid uid, int gid)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:291:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  291 | __weak int slbc_invalidate(enum slc_ach_uid uid, int gid)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:295:12: warning: no previous prototype for function 'slbc_read_invalidate' [-Wmissing-prototypes]
+  295 | __weak int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/misc/mediatek/slbc/slbc_ops.h:295:8: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  295 | __weak int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
+      |        ^
+      |        static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:325:18: warning: no previous prototype for function '_get_context' [-Wmissing-prototypes]
+  325 | struct drm_crtc *_get_context(void)
+      |                  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:325:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  325 | struct drm_crtc *_get_context(void)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c:247:5: warning: no previous prototype for function '_mtk_esd_check_read' [-Wmissing-prototypes]
+  247 | int _mtk_esd_check_read(struct drm_crtc *crtc)
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:339:21: warning: no previous prototype for function 'mtk_crtc_wb_get_scn' [-Wmissing-prototypes]
+  339 | enum addon_scena/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.cr:i247o: 1m:t knote: _declare 'static' if the function is not intended to be used outside of this translation unitc
+rtc_wb_get_scn(stru  c247t |  imnttk __cmrttkc__esstda_tceh e*cskt_arteea)d
+(      s| t                    ^r
+uct drm_crtc *crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:339:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  339 | enum addon_scenario mtk_crtc_wb_get_scn(struct mtk_crtc_state *state)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1031:1: warning: unused label 'done_return' [-Wunused-label]
+ 1031 | done_return:
+      | ^~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1317:1: warning: unused label 'done_return' [-Wunused-label]
+ 1317 | done_return:
+      | ^~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1901:1: warning: unused label 'done_return' [-Wunused-label]
+ 1901 | done_return:
+      | ^~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1946:6: warning: no previous prototype for function 'mtk_crtc_is_connector_enable' [-Wmissing-prototypes]
+ 1946 | bool mtk_crtc_is_connector_enable(struct mtk_drm_crtc *mtk_crtc)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:1946:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1946 | bool mtk_crtc_is_connector_enable(struct mtk_drm_crtc *mtk_crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:2194:6: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 2194 |         int ret = 0;
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3181:6: warning: no previous prototype for function 'mtk_crtc_is_dual_pipe' [-Wmissing-prototypes]
+ 3181 | bool mtk_crtc_is_dual_pipe(struct drm_crtc *crtc)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3181:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3181 | bool mtk_crtc_is_dual_pipe(struct drm_crtc *crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3219:6: warning: no previous prototype for function 'mtk_crtc_prepare_dual_pipe_path' [-Wmissing-prototypes]
+ 3219 | void mtk_crtc_prepare_dual_pipe_path(struct device *dev, struct mtk_drm_private *priv,
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3219:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3219 | void mtk_crtc_prepare_dual_pipe_path(struct device *dev, struct mtk_drm_private *priv,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3286:6: warning: no previous prototype for function 'mtk_crtc_prepare_dual_pipe' [-Wmissing-prototypes]
+ 3286 | void mtk_crtc_prepare_dual_pipe(struct mtk_drm_crtc *mtk_crtc)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3286:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3286 | void mtk_crtc_prepare_dual_pipe(struct mtk_drm_crtc *mtk_crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3371:6: warning: no previous prototype for function 'mtk_crtc_in_dual_pipe' [-Wmissing-prototypes]
+ 3371 | bool mtk_crtc_in_dual_pipe(struct mtk_drm_crtc *mtk_crtc, struct mtk_ddp_comp *comp)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3371:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3371 | bool mtk_crtc_in_dual_pipe(struct mtk_drm_crtc *mtk_crtc, struct mtk_ddp_comp *comp)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3393:33: warning: variable 'primary_data' set but not used [-Wunused-but-set-variable]
+ 3393 |         struct mtk_disp_ccorr_primary *primary_data = NULL;
+      |                                        ^
+21 warnings generated.
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3718:14: warning: no previous prototype for function 'mtk_crtc_get_plane_comp_id' [-Wmissing-prototypes]
+ 3718 | unsigned int mtk_crtc_get_plane_comp_id(struct drm_crtc *crtc, struct mtk_crtc_state *state,
+      |              ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:3718:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3718 | unsigned int mtk_crtc_get_plane_comp_id(struct drm_crtc *crtc, struct mtk_crtc_state *state,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4128:5: warning: no previous prototype for function 'get_addon_path_wait_event' [-Wmissing-prototypes]
+ 4128 | int get_addon_path_wait_event(struct drm_crtc *crtc,
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4128:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4128 | int get_addon_path_wait_event(struct drm_crtc *crtc,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4175:5: warning: no previous prototype for function 'mtk_crtc_wb_addon_get_event' [-Wmissing-prototypes]
+ 4175 | int mtk_crtc_wb_addon_get_event(struct drm_crtc *crtc)
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4175:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4175 | int mtk_crtc_wb_addon_get_event(struct drm_crtc *crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4207:6: warning: no previous prototype for function '_mtk_crtc_wb_addon_module_disconnect' [-Wmissing-prototypes]
+ 4207 | void _mtk_crtc_wb_addon_module_disconnect(
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4207:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4207 | void _mtk_crtc_wb_addon_module_disconnect(
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4619:1: warning: no previous prototype for function '_mtk_crtc_wb_addon_module_connect' [-Wmissing-prototypes]
+ 4619 | _mtk_crtc_wb_addon_module_connect(
+      | ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:4618:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4618 | void
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:5305:5: warning: no previous prototype for function 'mtk_disp_deactivate' [-Wmissing-prototypes]
+ 5305 | int mtk_disp_deactivate(struct slbc_data *d)
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:5305:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5305 | int mtk_disp_deactivate(struct slbc_data *d)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:5972:12: warning: unused variable 'ret' [-Wunused-variable]
+ 5972 |         int i, j, ret = 0;
+      |                   ^~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6023:23: warning: unused variable 'channel_bw_chk' [-Wunused-variable]
+ 6023 |         bool opt_mmdvfs = 0, channel_bw_chk = 0;
+      |                              ^~~~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6342:14: warning: no previous prototype for function 'mtk_crtc_get_idle_interval' [-Wmissing-prototypes]
+ 6342 | unsigned int mtk_crtc_get_idle_interval(struct drm_crtc *crtc, unsigned int fps)
+      |              ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6342:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6342 | unsigned int mtk_crtc_get_idle_interval(struct drm_crtc *crtc, unsigned int fps)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6436:6: warning: no previous prototype for function 'mtk_crtc_skip_merge_trigger' [-Wmissing-prototypes]
+ 6436 | void mtk_crtc_skip_merge_trigger(struct mtk_drm_crtc *mtk_crtc)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6436:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6436 | void mtk_crtc_skip_merge_trigger(struct mtk_drm_crtc *mtk_crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6467:6: warning: no previous prototype for function 'mtk_crtc_mode_switch_on_ap_config' [-Wmissing-prototypes]
+ 6467 | void mtk_crtc_mode_switch_on_ap_config(struct mtk_drm_crtc *mtk_crtc,
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6467:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6467 | void mtk_crtc_mode_switch_on_ap_config(struct mtk_drm_crtc *mtk_crtc,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6722:6: warning: no previous prototype for function 'mtk_crtc_mode_switch_config' [-Wmissing-prototypes]
+ 6722 | void mtk_crtc_mode_switch_config(struct mtk_drm_crtc *mtk_crtc,
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:6722:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6722 | void mtk_crtc_mode_switch_config(struct mtk_drm_crtc *mtk_crtc,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7173:5: warning: no previous prototype for function 'free_fb_buf' [-Wmissing-prototypes]
+ 7173 | int free_fb_buf(void)
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7173:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7173 | int free_fb_buf(void)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7226:6: warning: no previous prototype for function 'mtk_crtc_ovl_connect_change' [-Wmissing-prototypes]
+ 7226 | void mtk_crtc_ovl_connect_change(struct drm_crtc *crtc, unsigned int ovl_res,
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7226:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7226 | void mtk_crtc_ovl_connect_change(struct drm_crtc *crtc, unsigned int ovl_res,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7728:26: warning: variable 'priv' set but not used [-Wunused-but-set-variable]
+ 7728 |         struct mtk_drm_private *priv = NULL;
+      |                                 ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7832:6: warning: no previous prototype for function 'mtk_crtc_is_mem_mode' [-Wmissing-prototypes]
+ 7832 | bool mtk_crtc_is_mem_mode(struct drm_crtc *crtc)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7832:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7832 | bool mtk_crtc_is_mem_mode(struct drm_crtc *crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7891:5: warning: no previous prototype for function 'get_path_wait_event' [-Wmissing-prototypes]
+ 7891 | int get_path_wait_event(struct mtk_drm_crtc *mtk_crtc,
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:7891:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7891 | int get_path_wait_event(struct mtk_drm_crtc *mtk_crtc,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8032:19: warning: unused variable 'crtc' [-Wunused-variable]
+ 8032 |         struct drm_crtc *crtc = &mtk_crtc->base;
+      |                          ^~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8058:6: warning: no previous prototype for function 'mtk_crtc_cmdq_timeout_cb' [-Wmissing-prototypes]
+ 8058 | void mtk_crtc_cmdq_timeout_cb(struct cmdq_cb_data data)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8058:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8058 | void mtk_crtc_cmdq_timeout_cb(struct cmdq_cb_data data)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8168:5: warning: no previous prototype for function 'mtk_crtc_cmdq_timeout_aee_cb' [-Wmissing-prototypes]
+ 8168 | int mtk_crtc_cmdq_timeout_aee_cb(struct cmdq_cb_data data)
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8168:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8168 | int mtk_crtc_cmdq_timeout_aee_cb(struct cmdq_cb_data data)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8223:6: warning: no previous prototype for function 'mtk_crtc_release_output_buffer_fence_by_idx' [-Wmissing-prototypes]
+ 8223 | void mtk_crtc_release_output_buffer_fence_by_idx(
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8223:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8223 | void mtk_crtc_release_output_buffer_fence_by_idx(
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8240:6: warning: no previous prototype for function 'mtk_crtc_release_output_buffer_fence' [-Wmissing-prototypes]
+ 8240 | void mtk_crtc_release_output_buffer_fence(
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8240:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8240 | void mtk_crtc_release_output_buffer_fence(
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8324:6: warning: no previous prototype for function 'mtk_crtc_dc_prim_path_update' [-Wmissing-prototypes]
+ 8324 | void mtk_crtc_dc_prim_path_update(struct drm_crtc *crtc)
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8324:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8324 | void mtk_crtc_dc_prim_path_update(struct drm_crtc *crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8458:27: warning: unused variable 'cur_max_chan_bw' [-Wunused-variable]
+ 8458 |         unsigned int cur_hrt_bw, cur_max_chan_bw, cur_chan_hrt_bw;
+      |                                  ^~~~~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8681:7: warning: unused variable 'lye_offset' [-Wunused-variable]
+ 8681 |                 int lye_offset = 0x8, slot_offset = 0x4;
+      |                     ^~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8681:25: warning: unused variable 'slot_offset' [-Wunused-variable]
+ 8681 |                 int lye_offset = 0x8, slot_offset = 0x4;
+      |                                       ^~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9138:22: warning: unused variable 'j' [-Wunused-variable]
+ 9138 |         unsigned int i = 0, j = 0;
+      |                             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9326:13: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 9326 |         int index, ret = 0, lye_idx;
+      |                    ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9477:6: warning: no previous prototype for function 'update_layer_cap_for_bwm' [-Wmissing-prototypes]
+ 9477 | void update_layer_cap_for_bwm(struct drm_crtc *crtc,
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9477:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9477 | void update_layer_cap_for_bwm(struct drm_crtc *crtc,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9498:5: warning: no previous prototype for function 'mtk_crtc_fill_fb_para' [-Wmissing-prototypes]
+ 9498 | int mtk_crtc_fill_fb_para(struct mtk_drm_crtc *mtk_crtc)
+      |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9498:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9498 | int mtk_crtc_fill_fb_para(struct mtk_drm_crtc *mtk_crtc)
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9560:6: warning: no previous prototype for function 'mtk_crtc_enable_iommu_runtime' [-Wmissing-prototypes]
+ 9560 | void mtk_crtc_enable_iommu_runtime(struct mtk_drm_crtc *mtk_crtc,
+      |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9560:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9560 | void mtk_crtc_enable_iommu_runtime(struct mtk_drm_crtc *mtk_crtc,
+      | ^
+      | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9755:6: warning: unused variable 'k' [-Wunused-variable]
+ 9755 |         int k = 0;
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9756:16: warning: unused variable 'avg' [-Wunused-variable]
+ 9756 |         unsigned int *avg = NULL;
+      |                       ^~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9757:16: warning: unused variable 'peak' [-Wunused-variable]
+ 9757 |         unsigned int *peak = NULL;
+      |                       ^~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9758:15: warning: unused variable 'reg_avg' [-Wunused-variable]
+ 9758 |         unsigned int reg_avg, reg_peak;
+      |                      ^~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:9758:24: warning: unused variable 'reg_peak' [-Wunused-variable]
+ 9758 |         unsigned int reg_avg, reg_peak;
+      |                               ^~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:10038:6: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 10038 |         int ret = 0;
+       |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:10223:5: warning: no previous prototype for function 'mtk_crtc_comp_is_busy' [-Wmissing-prototypes]
+ 10223 | int mtk_crtc_comp_is_busy(struct mtk_drm_crtc *mtk_crtc)
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:10223:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10223 | int mtk_crtc_comp_is_busy(struct mtk_drm_crtc *mtk_crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:10316:26: warning: variable 'priv' set but not used [-Wunused-but-set-variable]
+ 10316 |         struct mtk_drm_private *priv = NULL;
+       |                                 ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:11030:6: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 11030 |         int ret = 0;
+       |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:11043:2: warning: variable '_gpr' set but not used [-Wunused-but-set-variable]
+ 11043 |         GCE_COND_DECLARE;
+       |         ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.h:143:6: note: expanded from macro 'GCE_COND_DECLARE'
+  143 |         u16 _gpr, _reg_jump
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:11542:26: warning: variable 'priv' set but not used [-Wunused-but-set-variable]
+ 11542 |         struct mtk_drm_private *priv = NULL;
+       |                                 ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:11558:26: warning: variable 'priv' set but not used [-Wunused-but-set-variable]
+ 11558 |         struct mtk_drm_private *priv = NULL;
+       |                                 ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:11665:5: warning: no previous prototype for function 'mtk_crtc_update_ddp_sw_status' [-Wmissing-prototypes]
+ 11665 | int mtk_crtc_update_ddp_sw_status(struct drm_crtc *crtc, int enable)
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:11665:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11665 | int mtk_crtc_update_ddp_sw_status(struct drm_crtc *crtc, int enable)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12069:6: warning: no previous prototype for function 'mtk_crtc_init_plane_setting' [-Wmissing-prototypes]
+ 12069 | void mtk_crtc_init_plane_setting(struct mtk_drm_crtc *mtk_crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12069:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12069 | void mtk_crtc_init_plane_setting(struct mtk_drm_crtc *mtk_crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12376:12: warning: unused variable 'var2' [-Wunused-variable]
+ 12376 |         const u16 var2 = CMDQ_THR_SPR_IDX3;
+       |                   ^~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12373:2: warning: variable '_gpr' set but not used [-Wunused-but-set-variable]
+ 12373 |         GCE_COND_DECLARE;
+       |         ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.h:143:6: note: expanded from macro 'GCE_COND_DECLARE'
+  143 |         u16 _gpr, _reg_jump
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12369:18: warning: no previous prototype for function 'mtk_crtc_set_dirty_wait' [-Wmissing-prototypes]
+ 12369 | struct cmdq_pkt *mtk_crtc_set_dirty_wait(struct mtk_drm_crtc *mtk_crtc)
+       |                  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12369:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12369 | struct cmdq_pkt *mtk_crtc_set_dirty_wait(struct mtk_drm_crtc *mtk_crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12478:15: warning: unused variable 'pass_time' [-Wunused-variable]
+ 12478 |         unsigned int pass_time = 0, next_te_duration = 0, te_duration = 0;
+       |                      ^~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12478:30: warning: unused variable 'next_te_duration' [-Wunused-variable]
+ 12478 |         unsigned int pass_time = 0, next_te_duration = 0, te_duration = 0;
+       |                                     ^~~~~~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:12478:52: warning: variable 'te_duration' set but not used [-Wunused-but-set-variable]
+ 12478 |         unsigned int pass_time = 0, next_te_duration = 0, te_duration = 0;
+       |                                                           ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:13177:6: warning: no previous prototype for function 'mtk_crtc_stop_ddp' [-Wmissing-prototypes]
+ 13177 | void mtk_crtc_stop_ddp(struct mtk_drm_crtc *mtk_crtc,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:13177:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13177 | void mtk_crtc_stop_ddp(struct mtk_drm_crtc *mtk_crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:13245:25: warning: variable 'mtk_crtc_state' set but not used [-Wunused-but-set-variable]
+ 13245 |         struct mtk_crtc_state *mtk_crtc_state = NULL;
+       |                                ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:13566:5: warning: no previous prototype for function 'mtk_drm_crtc_usage_enable' [-Wmissing-prototypes]
+ 13566 | int mtk_drm_crtc_usage_enable(struct mtk_drm_private *priv,
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:13566:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13566 | int mtk_drm_crtc_usage_enable(struct mtk_drm_private *priv,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14256:6: warning: no previous prototype for function 'mtk_drm_crtc_atomic_resume' [-Wmissing-prototypes]
+ 14256 | void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14256:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14256 | void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14344:6: warning: no previous prototype for function 'mtk_crtc_config_round_corner' [-Wmissing-prototypes]
+ 14344 | void mtk_crtc_config_round_corner(struct drm_crtc *crtc,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14344:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14344 | void mtk_crtc_config_round_corner(struct drm_crtc *crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14414:6: warning: no previous prototype for function '__load_rc_memory_free' [-Wmissing-prototypes]
+ 14414 | void __load_rc_memory_free(struct drm_crtc *crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14414:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14414 | void __load_rc_memory_free(struct drm_crtc *crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14618:6: warning: no previous prototype for function 'mtk_crtc_first_enable_ddp_config' [-Wmissing-prototypes]
+ 14618 | void mtk_crtc_first_enable_ddp_config(struct mtk_drm_crtc *mtk_crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:14618:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14618 | void mtk_crtc_first_enable_ddp_config(struct mtk_drm_crtc *mtk_crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15237:6: warning: no previous prototype for function 'mtk_drm_crtc_suspend' [-Wmissing-prototypes]
+ 15237 | void mtk_drm_crtc_suspend(struct drm_crtc *crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15237:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 15237 | void mtk_drm_crtc_suspend(struct drm_crtc *crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15323:6: warning: no previous prototype for function 'is_tzmp2_enable' [-Wmissing-prototypes]
+ 15323 | bool is_tzmp2_enable(void)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15323:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 15323 | bool is_tzmp2_enable(void)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15458:12: warning: unused variable 'var2' [-Wunused-variable]
+ 15458 |         const u16 var2 = CMDQ_THR_SPR_IDX3;
+       |                   ^~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15455:2: warning: variable '_gpr' set but not used [-Wunused-but-set-variable]
+ 15455 |         GCE_COND_DECLARE;
+       |         ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_debug.h:143:6: note: expanded from macro 'GCE_COND_DECLARE'
+  143 |         u16 _gpr, _reg_jump
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15849:6: warning: no previous prototype for function 'mtk_drm_sort_msync_level_table' [-Wmissing-prototypes]
+ 15849 | void mtk_drm_sort_msync_level_table(void)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15849:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 15849 | void mtk_drm_sort_msync_level_table(void)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15953:6: warning: no previous prototype for function 'mtk_drm_set_backlight' [-Wmissing-prototypes]
+ 15953 | void mtk_drm_set_backlight(struct mtk_drm_crtc *mtk_crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15953:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 15953 | void mtk_drm_set_backlight(struct mtk_drm_crtc *mtk_crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15965:5: warning: no previous prototype for function 'mtk_drm_get_atomic_fps' [-Wmissing-prototypes]
+ 15965 | int mtk_drm_get_atomic_fps(void)
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:15965:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 15965 | int mtk_drm_get_atomic_fps(void)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17031:3: warning: add explicit braces to avoid dangling else [-Wdangling-else]
+ 17031 |                 else
+       |                 ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17135:33: warning: variable 'value' set but not used [-Wunused-but-set-variable]
+ 17135 |                         unsigned int exdma_addr = 0, value = 0;
+       |                                                      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17174:6: warning: no previous prototype for function 'mtk_drm_crtc_discrete_update' [-Wmissing-prototypes]
+ 17174 | void mtk_drm_crtc_discrete_update(struct drm_crtc *crtc,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17174:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17174 | void mtk_drm_crtc_discrete_update(struct drm_crtc *crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17552:5: warning: no previous prototype for function 'mtk_crtc_gec_flush_check' [-Wmissing-prototypes]
+ 17552 | int mtk_crtc_gec_flush_check(struct drm_crtc *crtc)
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17552:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17552 | int mtk_crtc_gec_flush_check(struct drm_crtc *crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17658:25: warning: unused variable 'ccorr_data' [-Wunused-variable]
+ 17658 |         struct mtk_disp_ccorr *ccorr_data;
+       |                                ^~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17797:6: warning: no previous prototype for function 'mtk_drm_atomic_gce_delay' [-Wmissing-prototypes]
+ 17797 | void mtk_drm_atomic_gce_delay(struct cmdq_pkt *pkt, struct mtk_drm_crtc *mtk_crtc,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:17797:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17797 | void mtk_drm_atomic_gce_delay(struct cmdq_pkt *pkt, struct mtk_drm_crtc *mtk_crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:19697:87: warning: comparison between pointer and integer ('bool' (aka '_Bool') and 'void *') [-Wpointer-integer-compare]
+ 19697 |         if (mtk_crtc->oplus_apollo_br && (mtk_crtc->oplus_apollo_br->oplus_backlight_updated != NULL)) {
+       |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:19885:6: warning: variable 'crtc_id' set but not used [-Wunused-but-set-variable]
+ 19885 |         int crtc_id = 0, len = 0;
+       |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:20500:6: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 20500 |         int ret = 0;
+       |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:20528:6: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 20528 |         int ret = 0;
+       |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:20693:6: warning: variable 'ret' set but not used [-Wunused-but-set-variable]
+ 20693 |         int ret = 0;
+       |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:20710:6: warning: no previous prototype for function 'mtk_drm_fake_vsync_init' [-Wmissing-prototypes]
+ 20710 | void mtk_drm_fake_vsync_init(struct drm_crtc *crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:20710:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 20710 | void mtk_drm_fake_vsync_init(struct drm_crtc *crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:20808:26: warning: variable 'private' set but not used [-Wunused-but-set-variable]
+ 20808 |         struct mtk_drm_private *private;
+       |                                 ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:21507:5: warning: no previous prototype for function 'mtk_drm_set_msync_cmd_table' [-Wmissing-prototypes]
+ 21507 | int mtk_drm_set_msync_cmd_table(struct drm_device *dev,
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:21507:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 21507 | int mtk_drm_set_msync_cmd_table(struct drm_device *dev,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:21554:5: warning: no previous prototype for function 'check_msync_config_info' [-Wmissing-prototypes]
+ 21554 | int check_msync_config_info(struct msync_parameter_table *config)
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:21554:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 21554 | int check_msync_config_info(struct msync_parameter_table *config)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:22467:6: warning: no previous prototype for function 'mtk_crtc_path_switch_prepare' [-Wmissing-prototypes]
+ 22467 | void mtk_crtc_path_switch_prepare(struct drm_crtc *crtc, unsigned int ddp_mode,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:22467:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 22467 | void mtk_crtc_path_switch_prepare(struct drm_crtc *crtc, unsigned int ddp_mode,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:22492:6: warning: no previous prototype for function 'mtk_crtc_path_switch_update_ddp_status' [-Wmissing-prototypes]
+ 22492 | void mtk_crtc_path_switch_update_ddp_status(struct drm_crtc *crtc,
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:22492:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 22492 | void mtk_crtc_path_switch_update_ddp_status(struct drm_crtc *crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:23205:6: warning: no previous prototype for function 'mtk_crtc_tui_ovl_status' [-Wmissing-prototypes]
+ 23205 | void mtk_crtc_tui_ovl_status(struct drm_crtc *crtc)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:23205:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 23205 | void mtk_crtc_tui_ovl_status(struct drm_crtc *crtc)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:23237:6: warning: no previous prototype for function 'mtk_crtc_axuser_control' [-Wmissing-prototypes]
+ 23237 | void mtk_crtc_axuser_control(struct drm_crtc *crtc, int tui_control)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:23237:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 23237 | void mtk_crtc_axuser_control(struct drm_crtc *crtc, int tui_control)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24098:6: warning: no previous prototype for function 'lcm_cmd_cmdq_cb' [-Wmissing-prototypes]
+ 24098 | void lcm_cmd_cmdq_cb(struct cmdq_cb_data data)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24098:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 24098 | void lcm_cmd_cmdq_cb(struct cmdq_cb_data data)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24205:6: warning: no previous prototype for function 'mtk_drm_send_lcm_cmd_prepare_wait_for_vsync' [-Wmissing-prototypes]
+ 24205 | void mtk_drm_send_lcm_cmd_prepare_wait_for_vsync(struct drm_crtc *crtc, struct cmdq_pkt **cmdq_handle)
+       |      ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24205:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 24205 | void mtk_drm_send_lcm_cmd_prepare_wait_for_vsync(struct drm_crtc *crtc, struct cmdq_pkt **cmdq_handle)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24257:5: warning: no previous prototype for function 'oplus_mtk_drm_setcabc' [-Wmissing-prototypes]
+ 24257 | int oplus_mtk_drm_setcabc(struct drm_crtc *crtc, unsigned int cabc_mode)
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24257:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 24257 | int oplus_mtk_drm_setcabc(struct drm_crtc *crtc, unsigned int cabc_mode)
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24295:5: warning: no previous prototype for function 'mtk_vblank_config_rec_get_index' [-Wmissing-prototypes]
+ 24295 | int mtk_vblank_config_rec_get_index(struct mtk_drm_crtc *mtk_crtc,
+       |     ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:24295:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 24295 | int mtk_vblank_config_rec_get_index(struct mtk_drm_crtc *mtk_crtc,
+       | ^
+       | static 
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:193:13: warning: function 'mmqos_hrt_dump' has internal linkage but is not defined [-Wundefined-internal]
+  193 | static void mmqos_hrt_dump(void);
+      |             ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c:8046:3: note: used here
+ 8046 |                 mmqos_hrt_dump();
+      |                 ^
+121 warnings generated.
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/controller-out'
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel'

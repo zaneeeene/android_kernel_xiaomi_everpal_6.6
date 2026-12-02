@@ -1,0 +1,1059 @@
+diff --git a/kernel/locking/locking_main.h b/kernel/locking/locking_main.h
+index 4bf524858..d5f27aafb 120000
+--- a/kernel/locking/locking_main.h
++++ b/kernel/locking/locking_main.h
+@@ -1 +1 @@
+-../../../vendor/oplus/kernel/synchronize/oplus_locking.h
+\ No newline at end of file
++../../vendor/oplus/kernel/synchronize/oplus_locking.h
+\ No newline at end of file
+diff --git a/kernel/locking/oplus_locking.c b/kernel/locking/oplus_locking.c
+index dd0e68116..284a471cc 120000
+--- a/kernel/locking/oplus_locking.c
++++ b/kernel/locking/oplus_locking.c
+@@ -1 +1 @@
+-../../../vendor/oplus/kernel/synchronize/oplus_locking.c
+\ No newline at end of file
++../../vendor/oplus/kernel/synchronize/oplus_locking.c
+\ No newline at end of file
+diff --git a/kernel/locking/sa_common_struct.h b/kernel/locking/sa_common_struct.h
+index e8aaa7a7d..5939dd8e5 120000
+--- a/kernel/locking/sa_common_struct.h
++++ b/kernel/locking/sa_common_struct.h
+@@ -1 +1 @@
+-../../../vendor/oplus/kernel/cpu/sched/sched_assist/sa_common_struct.h
+\ No newline at end of file
++../../vendor/oplus/kernel/cpu/sched/sched_assist/sa_common_struct.h
+\ No newline at end of file
+diff --git a/kernel/oplus_cpu b/kernel/oplus_cpu
+index bfd3d0b43..2a1d42cf9 120000
+--- a/kernel/oplus_cpu
++++ b/kernel/oplus_cpu
+@@ -1 +1 @@
+-../../vendor/oplus/kernel/cpu
+\ No newline at end of file
++../vendor/oplus/kernel/cpu
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/base/kernelFwUpdate b/kernel_device_modules-6.6/drivers/base/kernelFwUpdate
+index b7cd21923..90f761554 120000
+--- a/kernel_device_modules-6.6/drivers/base/kernelFwUpdate
++++ b/kernel_device_modules-6.6/drivers/base/kernelFwUpdate
+@@ -1 +1 @@
+-../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate
+\ No newline at end of file
++../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/base/magtransfer b/kernel_device_modules-6.6/drivers/base/magtransfer
+index fcb170f8e..676024dce 120000
+--- a/kernel_device_modules-6.6/drivers/base/magtransfer
++++ b/kernel_device_modules-6.6/drivers/base/magtransfer
+@@ -1 +1 @@
+-../../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer
+\ No newline at end of file
++../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/base/touchpanel_notify b/kernel_device_modules-6.6/drivers/base/touchpanel_notify
+index ba0c4d59d..005d5f419 120000
+--- a/kernel_device_modules-6.6/drivers/base/touchpanel_notify
++++ b/kernel_device_modules-6.6/drivers/base/touchpanel_notify
+@@ -1 +1 @@
+-../../../../vendor/oplus/kernel/touchpanel/touchpanel_notify
+\ No newline at end of file
++../../../vendor/oplus/kernel/touchpanel/touchpanel_notify
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/dma-buf/heaps/Makefile b/kernel_device_modules-6.6/drivers/dma-buf/heaps/Makefile
+index 6d114ab12..e7a691661 100644
+--- a/kernel_device_modules-6.6/drivers/dma-buf/heaps/Makefile
++++ b/kernel_device_modules-6.6/drivers/dma-buf/heaps/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ 
+-ccflags-y += -I$(srctree)/drivers/dma-buf/heaps
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps
+ 
+ # system heap
+ system_heap-objs := \
+diff --git a/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_boost_pool b/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_boost_pool
+index 77c47fb18..7cdaaa381 120000
+--- a/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_boost_pool
++++ b/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_boost_pool
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/mm/mm_boost_pool
+\ No newline at end of file
++../../../../vendor/oplus/kernel/mm/mm_boost_pool
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_osvelte b/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_osvelte
+index ed22747cd..81972cf0f 120000
+--- a/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_osvelte
++++ b/kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_osvelte
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/mm/mm_osvelte
+\ No newline at end of file
++../../../../vendor/oplus/kernel/mm/mm_osvelte
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
+index 99c78f008..f5f536c99 100755
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c
+@@ -1306,7 +1306,7 @@ static void disp_aal_dre3_reset_to_linear(struct mtk_ddp_comp *comp, int check)
+ 			/* write each block dre curve */
+ 			if (!disp_aal_dre3_write_linear_curve(aal_data,
+ 				dre3_gain, blk_x, blk_y, dre_blk_x_num, check)) {
+-				AALERR("%s write_linear_curve error\n");
++				AALERR("write_linear_curve error\n");
+ 				return;
+ 			}
+ 		}
+@@ -1314,7 +1314,7 @@ static void disp_aal_dre3_reset_to_linear(struct mtk_ddp_comp *comp, int check)
+ 	/* write each block dre curve last point */
+ 	if (!disp_aal_dre3_write_linear_curve16(aal_data,
+ 		dre3_gain, dre_blk_x_num, dre_blk_y_num, check))
+-		AALERR("%s write_linear_curve16 error\n");
++		AALERR("write_linear_curve16 error\n");
+ }
+ 
+ static void disp_aal_init_dre3_curve(struct mtk_ddp_comp *comp)
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c
+index 3301d3792..0ffe36300 100755
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c
+@@ -17,6 +17,8 @@
+ #include <linux/delay.h>
+ #include <uapi/linux/sched/types.h>
+ #include <linux/pinctrl/consumer.h>
++#include <linux/list.h>
++#include <linux/irq.h>
+ 
+ #ifndef DRM_CMDQ_DISABLE
+ #include <linux/soc/mediatek/mtk-cmdq-ext.h>
+@@ -57,6 +59,56 @@ module_param(debug_force_esd, int, 0644);
+ 
+ static DEFINE_MUTEX(pinctrl_lock);
+ 
++/* The registry protects context lifetime, never the display commit locks. */
++static DEFINE_MUTEX(touch_recovery_lock);
++static LIST_HEAD(touch_recovery_contexts);
++
++int mtk_disp_request_esd_recovery(struct drm_panel *panel)
++{
++	struct mtk_drm_esd_ctx *ctx, *match = NULL;
++	int ret = -ENODEV;
++
++	if (!panel)
++		return -EINVAL;
++	mutex_lock(&touch_recovery_lock);
++	list_for_each_entry(ctx, &touch_recovery_contexts, touch_recovery_node) {
++		if (ctx->touch_recovery_panel != panel)
++			continue;
++		if (match) {
++			ret = -EBUSY;
++			goto out;
++		}
++		match = ctx;
++	}
++	if (!match)
++		goto out;
++	if (!READ_ONCE(match->chk_en) || !READ_ONCE(match->chk_active) ||
++	    !atomic_read(&match->check_wakeup)) {
++		ret = -EAGAIN;
++		goto out;
++	}
++	/* Success means queued, not completed or hardware-validated. */
++	atomic_set(&match->touch_recovery_pending, 1);
++	wake_up_interruptible(&match->check_task_wq);
++	ret = 0;
++out:
++	mutex_unlock(&touch_recovery_lock);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(mtk_disp_request_esd_recovery);
++
++static bool mtk_disp_take_touch_recovery(struct mtk_drm_esd_ctx *ctx,
++					struct drm_crtc *crtc)
++{
++	/* Caller holds the ordinary display commit/CRTC locks. Keep a pending
++	 * request over suspend rather than powering an inactive display back on.
++	 */
++	if (!READ_ONCE(ctx->chk_en) || !READ_ONCE(ctx->chk_active) || ctx->crtc != crtc ||
++	    !to_mtk_crtc(crtc)->enabled || !crtc->state || !crtc->state->active)
++		return false;
++	return atomic_xchg(&ctx->touch_recovery_pending, 0) != 0;
++}
++
+ #ifdef OPLUS_FEATURE_DISPLAY
+ unsigned long oplus_esd_triggered = 0;
+ EXPORT_SYMBOL(oplus_esd_triggered);
+@@ -86,7 +138,7 @@ long _set_state(struct drm_crtc *crtc, const char *name)
+ 	}
+ 
+ 	/* select state! */
+-	pinctrl_select_state(priv->pctrl, pState);
++	ret = pinctrl_select_state(priv->pctrl, pState);
+ 
+ exit:
+ 	mutex_unlock(&pinctrl_lock);
+@@ -423,11 +475,18 @@ static int mtk_drm_request_eint(struct drm_crtc *crtc)
+ 
+ 	of_property_read_u32_array(node, "debounce", ints, ARRAY_SIZE(ints));
+ 	esd_ctx->eint_irq = irq_of_parse_and_map(node, 0);
++	of_node_put(node);
++	if (esd_ctx->eint_irq <= 0) {
++		esd_ctx->eint_irq = -1;
++		return -EINVAL;
++	}
+ 
+ 	ret = request_irq(esd_ctx->eint_irq, _esd_check_ext_te_irq_handler,
+ 			  IRQF_TRIGGER_RISING, "ESD_TE-eint", esd_ctx);
+ 	if (ret) {
+ 		DDPPR_ERR("eint irq line %u not available! %d\n", esd_ctx->eint_irq, ret);
++		irq_dispose_mapping(esd_ctx->eint_irq);
++		esd_ctx->eint_irq = -1;
+ 		return ret;
+ 	}
+ 
+@@ -435,9 +494,14 @@ static int mtk_drm_request_eint(struct drm_crtc *crtc)
+ 
+ 	/* mode_te_te1 mapping to non-primary display's TE */
+ 	if (output_comp->id == DDP_COMPONENT_DSI0)
+-		_set_state(crtc, "mode_te_te");
++		ret = _set_state(crtc, "mode_te_te");
+ 	else
+-		_set_state(crtc, "mode_te_te1");
++		ret = _set_state(crtc, "mode_te_te1");
++	if (ret) {
++		free_irq(esd_ctx->eint_irq, esd_ctx);
++		irq_dispose_mapping(esd_ctx->eint_irq);
++		esd_ctx->eint_irq = -1;
++	}
+ 
+ 	return ret;
+ }
+@@ -660,7 +724,8 @@ int mtk_drm_esd_testing_process(struct mtk_drm_esd_ctx *esd_ctx, bool need_lock)
+ 		i = 0; /* repeat */
+ 		do {
+ 			mtk_drm_trace_begin("esd loop:%d", i);
+-			ret = mtk_drm_esd_check(crtc);
++			ret = mtk_disp_take_touch_recovery(esd_ctx, crtc) ?
++				-EIO : mtk_drm_esd_check(crtc);
+ 			if (!ret && !debug_force_esd) /* success */
+ 				break;
+ 
+@@ -749,7 +814,6 @@ static void init_esd_timer(struct mtk_drm_esd_ctx *esd_ctx)
+ 		return;
+ 	}
+ 
+-	timer_setup(&esd_ctx->esd_timer, mtk_esd_timer_do, 0);
+ 	mod_timer(&esd_ctx->esd_timer, jiffies + (1*HZ));
+ }
+ 
+@@ -790,7 +854,7 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
+ 		index = drm_crtc_index(esd_ctx->crtc);
+ #endif /* OPLUS_FEATURE_DISPLAY */
+ 
+-	while (1) {
++	while (!kthread_should_stop()) {
+ #ifdef OPLUS_FEATURE_DISPLAY
+ 		if( (mtk_crtc->panel_ext && mtk_crtc->panel_ext->params) && (mtk_crtc->panel_ext->params->oplus_esd_sleep_status != 0) &&
+ 			(mtk_crtc->panel_ext->params->oplus_esd_sleep_ms != 0) ){
+@@ -801,6 +865,8 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
+ #else /* OPLUS_FEATURE_DISPLAY */
+ 		msleep(ESD_CHECK_PERIOD);
+ #endif /* OPLUS_FEATURE_DISPLAY */
++		if (kthread_should_stop())
++			break;
+ 		if (esd_ctx->chk_en == 0)
+ 			continue;
+ 
+@@ -811,10 +877,17 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
+ 
+ 			ret = wait_event_interruptible(
+ 				esd_ctx->check_task_wq,
+-				atomic_read(&esd_ctx->check_wakeup) &&
++				kthread_should_stop() ||
++				(atomic_read(&esd_ctx->check_wakeup) &&
+ 				(atomic_read(&esd_ctx->target_time) ||
+-					esd_ctx->chk_mode == READ_EINT));
++				 atomic_read(&esd_ctx->touch_recovery_pending) ||
++					esd_ctx->chk_mode == READ_EINT)));
++			if (kthread_should_stop()) {
++				del_timer_sync(&esd_ctx->esd_timer);
++				break;
++			}
+ 			if (ret < 0) {
++				del_timer_sync(&esd_ctx->esd_timer);
+ 				DDPINFO("[ESD]check thread waked up accidently\n");
+ 				continue;
+ 			}
+@@ -848,7 +921,7 @@ static int mtk_drm_esd_check_worker_kthread(void *data)
+ 			CRTC_MMP_MARK(index, esd_check, 0x57A7, esd_ctx->chk_retry);
+ 			del_timer_sync(&esd_ctx->esd_timer);
+ 			mtk_drm_esd_testing_process(esd_ctx, true);
+-		} while (esd_ctx->chk_retry > 0);
++		} while (esd_ctx->chk_retry > 0 && !kthread_should_stop());
+ 
+ 		if (atomic_read(&esd_ctx->target_time)) {
+ 			CRTC_MMP_MARK(index, target_time, 0x10000, 0);
+@@ -907,17 +980,35 @@ static void mtk_disp_esd_chk_deinit(struct drm_crtc *crtc)
+ {
+ 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+ 	struct mtk_drm_esd_ctx *esd_ctx = mtk_crtc->esd_ctx;
++	struct mtk_ddp_comp *output_comp;
+ 
+ 	if (unlikely(!esd_ctx)) {
+ 		DDPPR_ERR("%s:invalid ESD context\n", __func__);
+ 		return;
+ 	}
+ 
++	/* Unpublish before waiting on the worker or freeing any owned resource. */
++	mutex_lock(&touch_recovery_lock);
++	list_del_init(&esd_ctx->touch_recovery_node);
++	mutex_unlock(&touch_recovery_lock);
+ 	/* Stop ESD task */
+ 	mtk_disp_esd_check_switch(crtc, false);
+ 
+ 	/* Stop ESD kthread */
+ 	kthread_stop(esd_ctx->disp_esd_chk_task);
++	del_timer_sync(&esd_ctx->esd_timer);
++	if (esd_ctx->eint_irq > 0) {
++		free_irq(esd_ctx->eint_irq, esd_ctx);
++		irq_dispose_mapping(esd_ctx->eint_irq);
++	}
++	output_comp = mtk_ddp_comp_request_output(mtk_crtc);
++	if (output_comp && mtk_ddp_comp_get_type(output_comp->id) == MTK_DSI) {
++		struct mtk_dsi *dsi = container_of(output_comp, struct mtk_dsi, ddp_comp);
++
++		if (dsi->esd_ctx == esd_ctx)
++			dsi->esd_ctx = NULL;
++	}
++	mtk_crtc->esd_ctx = NULL;
+ 
+ 	kfree(esd_ctx);
+ }
+@@ -928,6 +1019,8 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
+ 	struct mtk_panel_ext *panel_ext;
+ 	struct mtk_drm_esd_ctx *esd_ctx;
+ 	struct mtk_ddp_comp *output_comp;
++	struct mtk_dsi *dsi = NULL;
++	int ret;
+ 
+ 	if (IS_ERR_OR_NULL(mtk_crtc))
+ 		return;
+@@ -956,7 +1049,7 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
+ 	}
+ 	mtk_crtc->esd_ctx = esd_ctx;
+ 	if (output_comp && mtk_ddp_comp_get_type(output_comp->id) == MTK_DSI) {
+-		struct mtk_dsi *dsi = container_of(output_comp, struct mtk_dsi, ddp_comp);
++		dsi = container_of(output_comp, struct mtk_dsi, ddp_comp);
+ 
+ 		if (dsi)
+ 			dsi->esd_ctx = esd_ctx;
+@@ -965,8 +1058,10 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
+ 	esd_ctx->eint_irq = -1;
+ 	esd_ctx->chk_en = 1;
+ 	esd_ctx->crtc = crtc;
+-	esd_ctx->disp_esd_chk_task = kthread_create(
+-		mtk_drm_esd_check_worker_kthread, esd_ctx, "disp_echk");
++	INIT_LIST_HEAD(&esd_ctx->touch_recovery_node);
++	esd_ctx->touch_recovery_panel = dsi ? dsi->panel : NULL;
++	atomic_set(&esd_ctx->touch_recovery_pending, 0);
++	timer_setup(&esd_ctx->esd_timer, mtk_esd_timer_do, 0);
+ 
+ 	init_waitqueue_head(&esd_ctx->check_task_wq);
+ 	init_waitqueue_head(&esd_ctx->ext_te_wq);
+@@ -981,22 +1076,41 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
+ 		esd_ctx->chk_mode = READ_LCM;
+ 	else
+ 		esd_ctx->chk_mode = READ_EINT;
+-	mtk_drm_request_eint(crtc);
++	/* Custom LCM-read checking never switches into the TE mode. */
++	if (esd_ctx->chk_mode == READ_EINT) {
++		ret = mtk_drm_request_eint(crtc);
++		if (ret)
++			goto err_context;
++	}
++	esd_ctx->disp_esd_chk_task = kthread_create(
++		mtk_drm_esd_check_worker_kthread, esd_ctx, "disp_echk");
++	if (IS_ERR(esd_ctx->disp_esd_chk_task)) {
++		DDPPR_ERR("create ESD thread failed: %ld\n", PTR_ERR(esd_ctx->disp_esd_chk_task));
++		if (esd_ctx->eint_irq > 0) {
++			free_irq(esd_ctx->eint_irq, esd_ctx);
++			irq_dispose_mapping(esd_ctx->eint_irq);
++		}
++		goto err_context;
++	}
++	mutex_lock(&touch_recovery_lock);
++	list_add_tail(&esd_ctx->touch_recovery_node, &touch_recovery_contexts);
++	mutex_unlock(&touch_recovery_lock);
+ 
+ 	wake_up_process(esd_ctx->disp_esd_chk_task);
++	return;
++err_context:
++	if (dsi)
++		dsi->esd_ctx = NULL;
++	mtk_crtc->esd_ctx = NULL;
++	kfree(esd_ctx);
+ }
+ 
+ void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc)
+ {
+-	struct mtk_drm_private *priv = crtc->dev->dev_private;
+ 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+-	struct mtk_ddp_comp *output_comp;
+-
+-	output_comp = (mtk_crtc) ? mtk_ddp_comp_request_output(mtk_crtc) : NULL;
+ 
+-	/* only support ESD check for DSI output interface */
+-	if (mtk_drm_helper_get_opt(priv->helper_opt, MTK_DRM_OPT_ESD_CHECK_RECOVERY) &&
+-			output_comp && mtk_ddp_comp_get_type(output_comp->id) == MTK_DSI)
++	/* A live context must be removed even if runtime options/output changed. */
++	if (mtk_crtc->esd_ctx)
+ 		mtk_disp_esd_chk_deinit(crtc);
+ }
+ 
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h
+index 75f5cb8e5..2706f890c 100644
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h
+@@ -7,6 +7,7 @@
+ #define _MTK_DRM_RECOVERY_H
+ 
+ struct mtk_drm_private;
++struct drm_panel;
+ 
+ enum mtk_esd_chk_mode {
+ 	READ_EINT,
+@@ -14,6 +15,9 @@ enum mtk_esd_chk_mode {
+ };
+ 
+ struct mtk_drm_esd_ctx {
++	struct list_head touch_recovery_node;
++	struct drm_panel *touch_recovery_panel;
++	atomic_t touch_recovery_pending;
+ 	struct task_struct *disp_esd_chk_task;
+ 	struct drm_crtc *crtc;
+ 	struct timer_list esd_timer;
+@@ -33,6 +37,8 @@ int mtk_drm_esd_testing_process(struct mtk_drm_esd_ctx *esd_ctx, bool need_lock)
+ 
+ void mtk_disp_esd_check_switch(struct drm_crtc *crtc, bool enable);
+ void mtk_disp_chk_recover_init(struct drm_crtc *crtc);
++void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc);
++int mtk_disp_request_esd_recovery(struct drm_panel *panel);
+ long disp_dts_gpio_init(struct device *dev, struct mtk_drm_private *private);
+ long _set_state(struct drm_crtc *crtc, const char *name);
+ 
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c
+index bd17a6b15..1af6c1084 100755
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c
+@@ -383,6 +383,7 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
+ {
+ 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+ 
++	mtk_disp_chk_recover_deinit(crtc);
+ 	mtk_disp_mutex_put(mtk_crtc->mutex[0]);
+ 
+ 	drm_crtc_cleanup(crtc);
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/oplus b/kernel_device_modules-6.6/drivers/gpu/drm/oplus
+index 2fd9bcd14..c67d0bb27 120000
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/oplus
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/oplus
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus
+\ No newline at end of file
++../../../../vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/input/fingerprint b/kernel_device_modules-6.6/drivers/input/fingerprint
+index 9ffdd4eb6..9cc35f41a 120000
+--- a/kernel_device_modules-6.6/drivers/input/fingerprint
++++ b/kernel_device_modules-6.6/drivers/input/fingerprint
+@@ -1 +1 @@
+-../../../../vendor/oplus/secure/biometrics/fingerprints/bsp/non_uff_drivers
+\ No newline at end of file
++../../../vendor/oplus/secure/biometrics/fingerprints/bsp/drivers
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h b/kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h
+index 5a593fbd1..870f4053d 100644
+--- a/kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h
++++ b/kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h
+@@ -20,6 +20,26 @@
+ #ifndef _GOODIX_TS_CORE_H_
+ #define _GOODIX_TS_CORE_H_
+ 
++/*
++ * The legacy and current GT9896S drivers have different private structure
++ * layouts. Keep this driver's exported API and every consumer of this header
++ * in its own symbol family; the current driver's API remains unchanged.
++ * Module symbol names change; device interfaces and implementations do not.
++ */
++#define ts_core_for_tui legacy_gt9896s_ts_core_for_tui
++#define gt9896s_register_ext_module legacy_gt9896s_register_ext_module
++#define gt9896s_unregister_ext_module legacy_gt9896s_unregister_ext_module
++#define gt9896s_get_default_ktype legacy_gt9896s_get_default_ktype
++#define gt9896s_get_default_kobj legacy_gt9896s_get_default_kobj
++#define gt9896s_msg_printf legacy_gt9896s_msg_printf
++#define gt9896s_ts_register_notifier legacy_gt9896s_ts_register_notifier
++#define gt9896s_ts_unregister_notifier legacy_gt9896s_ts_unregister_notifier
++#define gt9896s_ts_blocking_notify legacy_gt9896s_ts_blocking_notify
++#define gt9896s_ts_irq_enable legacy_gt9896s_ts_irq_enable
++#define gt9896s_tui_flag legacy_gt9896s_tui_flag
++#define gt9896s_tpd_enter_tui legacy_gt9896s_tpd_enter_tui
++#define gt9896s_tpd_exit_tui legacy_gt9896s_tpd_exit_tui
++
+ #include <linux/module.h>
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/conn_scp/aolextra b/kernel_device_modules-6.6/drivers/misc/mediatek/conn_scp/aolextra
+index 510706bce..d86c96a4a 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/conn_scp/aolextra
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/conn_scp/aolextra
+@@ -1 +1 @@
+-../../../../../../vendor/oplus/kernel/location/aolextra
+\ No newline at end of file
++../../../../../vendor/oplus/kernel/location/aolextra
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/oplus_dfx b/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/oplus_dfx
+index 18aabf541..0b69f1a57 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/oplus_dfx
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/oplus_dfx
+@@ -1 +1 @@
+-../../../../../../vendor/oplus/kernel/camera/imgsensor/dfx
+\ No newline at end of file
++../../../../../vendor/oplus/kernel/camera/imgsensor/dfx
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_hw/Makefile b/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_hw/Makefile
+index d7e4f5653..bc329162e 100755
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_hw/Makefile
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_hw/Makefile
+@@ -3,6 +3,6 @@
+ #
+ # Makefile for misc devices that really don't fit anywhere else.
+ #
+-ccflags-y += -I$(MTK_CUSTOM_PATH)/imgsensor/inc \
+-imgsensor_isp6s_mon-objs += imgsensor_cfg_table.o \
++ccflags-y += -I$(MTK_CUSTOM_PATH)/imgsensor/inc
++imgsensor_isp6s_mon-objs += camera_hw/imgsensor_cfg_table.o
+ #obj-y           += imgsensor_oc.o
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_sensor_devinfo b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_sensor_devinfo
+index d73f9a2b5..0c731a2e3 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_sensor_devinfo
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_sensor_devinfo
+@@ -1 +1 @@
+-../../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo
+\ No newline at end of file
++../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor
+index 6c03dcf1d..41ce9b1ac 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor
+@@ -1 +1 @@
+-../../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor
+\ No newline at end of file
++../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/mtk_nanohub.c b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/mtk_nanohub.c
+index eec0c3f33..b7a37e912 100755
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/mtk_nanohub.c
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/mtk_nanohub.c
+@@ -2436,12 +2436,15 @@ static int mtk_nanohub_report_to_manager(struct data_unit_t *data)
+ 		case ID_PICK_UP_GESTURE:
+ 		case ID_STATIONARY_DETECT:
+ 		case ID_WAKE_GESTURE:
++#ifdef CONFIG_OPLUS_FEATURE_SENSOR_ALGORITHM
+ 		case ID_PALM_DETECT:
++#endif
+ 			event.timestamp = data->time_stamp;
+ 			event.sensor_type = id_to_type(data->sensor_type);
+ 			event.action = data->flush_action;
+ 			event.word[0] = data->smd_t.state;
+ 			break;
++#ifdef CONFIG_OPLUS_FEATURE_SENSOR_ALGORITHM
+ 		case ID_BACK_TAP_DETECT:
+ 			event.timestamp = data->time_stamp;
+ 			event.sensor_type = id_to_type(data->sensor_type);
+@@ -2454,6 +2457,7 @@ static int mtk_nanohub_report_to_manager(struct data_unit_t *data)
+ 			event.action = data->flush_action;
+ 			event.word[0] = data->smd_t.state;
+ 		break;
++#endif
+ 		case ID_TILT_DETECTOR:
+ 			event.timestamp = data->time_stamp;
+ 			event.sensor_type = id_to_type(data->sensor_type);
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_consumer_ir b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_consumer_ir
+index 2f7e51cf7..95aeceed1 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_consumer_ir
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_consumer_ir
+@@ -1 +1 @@
+-../../../../../../../vendor/oplus/sensor/kernel/oplus_consumer_ir
+\ No newline at end of file
++../../../../../../vendor/oplus/sensor/kernel/oplus_consumer_ir
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_sensor_devinfo b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_sensor_devinfo
+index d73f9a2b5..0c731a2e3 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_sensor_devinfo
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_sensor_devinfo
+@@ -1 +1 @@
+-../../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo
+\ No newline at end of file
++../../../../../../vendor/oplus/sensor/kernel/oplus_sensor_devinfo
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor
+index 6c03dcf1d..41ce9b1ac 120000
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor
+@@ -1 +1 @@
+-../../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor
+\ No newline at end of file
++../../../../../../vendor/oplus/sensor/kernel/oplus_virtual_sensor
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio b/kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio
+index 86d4a06f7..2a3d9c5e6 120000
+--- a/kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio
++++ b/kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/misc/mtk_oplus_gpio
+\ No newline at end of file
++../../../../vendor/oplus/kernel/misc/mtk_oplus_gpio
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/oplus/sim_detect b/kernel_device_modules-6.6/drivers/misc/oplus/sim_detect
+index bdf5adee4..a87722390 120000
+--- a/kernel_device_modules-6.6/drivers/misc/oplus/sim_detect
++++ b/kernel_device_modules-6.6/drivers/misc/oplus/sim_detect
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/misc/sim_detect
+\ No newline at end of file
++../../../../vendor/oplus/kernel/misc/sim_detect
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/misc/oplus/vibrator b/kernel_device_modules-6.6/drivers/misc/oplus/vibrator
+index 82e6ef88c..1daadce53 120000
+--- a/kernel_device_modules-6.6/drivers/misc/oplus/vibrator
++++ b/kernel_device_modules-6.6/drivers/misc/oplus/vibrator
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/vibrator
+\ No newline at end of file
++../../../../vendor/oplus/kernel/vibrator
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/power/oplus b/kernel_device_modules-6.6/drivers/power/oplus
+index 7874b1e2c..e85eb098a 120000
+--- a/kernel_device_modules-6.6/drivers/power/oplus
++++ b/kernel_device_modules-6.6/drivers/power/oplus
+@@ -1 +1 @@
+-../../../../vendor/oplus/kernel/charger
+\ No newline at end of file
++../../../vendor/oplus/kernel/charger
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c
+index 14175cb1d..7b0d80162 100644
+--- a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c
++++ b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c
+@@ -317,9 +317,9 @@ struct platform_device *mtk_ccu_get_pdev(struct platform_device *pdev)
+ 	}
+ 
+ 	ccu_pdev = of_find_device_by_node(ccu_node);
++	of_node_put(ccu_node);
+ 	if (WARN_ON(!ccu_pdev)) {
+ 		dev_err(dev, "failed to get ccu pdev\n");
+-		of_node_put(ccu_node);
+ 		return NULL;
+ 	}
+ 
+diff --git a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c
+index cf1d0e0c8..25499f4fd 100644
+--- a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c
++++ b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c
+@@ -536,9 +536,9 @@ struct platform_device *mtk_ccu_get_pdev(struct platform_device *pdev)
+ 	}
+ 
+ 	ccu_pdev = of_find_device_by_node(ccu_node);
++	of_node_put(ccu_node);
+ 	if (WARN_ON(!ccu_pdev)) {
+ 		dev_err(dev, "failed to get ccu pdev\n");
+-		of_node_put(ccu_node);
+ 		return NULL;
+ 	}
+ 
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/boot b/kernel_device_modules-6.6/drivers/soc/oplus/boot
+index a92ff6bb3..365fed76f 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/boot
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/boot
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/boot
+\ No newline at end of file
++../../../../vendor/oplus/kernel/boot
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/device_info b/kernel_device_modules-6.6/drivers/soc/oplus/device_info
+index 4a2c7e7f1..d31ca15f7 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/device_info
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/device_info
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/device_info/device_info
+\ No newline at end of file
++../../../../vendor/oplus/kernel/device_info/device_info
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/dfr b/kernel_device_modules-6.6/drivers/soc/oplus/dfr
+index 52d7e52e9..66c18671f 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/dfr
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/dfr
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/dfr
+\ No newline at end of file
++../../../../vendor/oplus/kernel/dfr
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/dft b/kernel_device_modules-6.6/drivers/soc/oplus/dft
+index 61bfcade4..f6f06ab1b 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/dft
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/dft
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/dft
+\ No newline at end of file
++../../../../vendor/oplus/kernel/dft
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/locking b/kernel_device_modules-6.6/drivers/soc/oplus/locking
+index aaae09640..377068823 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/locking
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/locking
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/synchronize
+\ No newline at end of file
++../../../../vendor/oplus/kernel/synchronize
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/oplus_mm_fb b/kernel_device_modules-6.6/drivers/soc/oplus/oplus_mm_fb
+index 633f461ee..5829461d5 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/oplus_mm_fb
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/oplus_mm_fb
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/multimedia/feedback
+\ No newline at end of file
++../../../../vendor/oplus/kernel/multimedia/feedback
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/drivers/soc/oplus/storage b/kernel_device_modules-6.6/drivers/soc/oplus/storage
+index 85763db0e..9c76c17e6 120000
+--- a/kernel_device_modules-6.6/drivers/soc/oplus/storage
++++ b/kernel_device_modules-6.6/drivers/soc/oplus/storage
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/storage/storage_feature_in_module
+\ No newline at end of file
++../../../../vendor/oplus/kernel/storage/storage_feature_in_module
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/boot b/kernel_device_modules-6.6/include/soc/oplus/boot
+index 5402fcef4..6914c3e29 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/boot
++++ b/kernel_device_modules-6.6/include/soc/oplus/boot
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/boot/include
+\ No newline at end of file
++../../../../vendor/oplus/kernel/boot/include
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/device_info.h b/kernel_device_modules-6.6/include/soc/oplus/device_info.h
+index 4401b3c17..9b259ed1c 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/device_info.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/device_info.h
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/device_info/device_info/device_info.h
+\ No newline at end of file
++../../../../vendor/oplus/kernel/device_info/device_info/device_info.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/dfr b/kernel_device_modules-6.6/include/soc/oplus/dfr
+index f2b9eb49c..09fa6c74f 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/dfr
++++ b/kernel_device_modules-6.6/include/soc/oplus/dfr
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/dfr/include
+\ No newline at end of file
++../../../../vendor/oplus/kernel/dfr/include
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/dft b/kernel_device_modules-6.6/include/soc/oplus/dft
+index 71a91b6e5..a7ada6bdd 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/dft
++++ b/kernel_device_modules-6.6/include/soc/oplus/dft
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/dft/include
+\ No newline at end of file
++../../../../vendor/oplus/kernel/dft/include
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/kernelFwUpdate.h b/kernel_device_modules-6.6/include/soc/oplus/kernelFwUpdate.h
+index cf85ee3b9..7cd80797a 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/kernelFwUpdate.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/kernelFwUpdate.h
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate/kernelFwUpdate.h
+\ No newline at end of file
++../../../../vendor/oplus/kernel/touchpanel/kernelFwUpdate/kernelFwUpdate.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/magcvr_notify.h b/kernel_device_modules-6.6/include/soc/oplus/magcvr_notify.h
+index d062706e7..fbf622b6b 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/magcvr_notify.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/magcvr_notify.h
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer/magcvr_notify.h
+\ No newline at end of file
++../../../../vendor/oplus/kernel/device_info/magnetic_cover/magtransfer/magcvr_notify.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/system/kernel_fb.h b/kernel_device_modules-6.6/include/soc/oplus/system/kernel_fb.h
+index 329169ef4..fa1fa7860 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/system/kernel_fb.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/system/kernel_fb.h
+@@ -1 +1 @@
+-../../../../../../vendor/oplus/kernel/dft/include/kernel_fb.h
+\ No newline at end of file
++../../../../../vendor/oplus/kernel/dft/include/kernel_fb.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/system/olc.h b/kernel_device_modules-6.6/include/soc/oplus/system/olc.h
+index bfc107ee9..62e1e797c 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/system/olc.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/system/olc.h
+@@ -1 +1 @@
+-../../../../../../vendor/oplus/kernel/dft/include/olc.h
+\ No newline at end of file
++../../../../../vendor/oplus/kernel/dft/include/olc.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/system/oplus_mm_kevent_fb.h b/kernel_device_modules-6.6/include/soc/oplus/system/oplus_mm_kevent_fb.h
+index cc9474b1c..8d342e786 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/system/oplus_mm_kevent_fb.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/system/oplus_mm_kevent_fb.h
+@@ -1 +1 @@
+-../../../../../../vendor/oplus/kernel/multimedia/feedback/oplus_mm_kevent_fb.h
+\ No newline at end of file
++../../../../../vendor/oplus/kernel/multimedia/feedback/oplus_mm_kevent_fb.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/touchpanel_event_notify.h b/kernel_device_modules-6.6/include/soc/oplus/touchpanel_event_notify.h
+index cfa6edfb8..17fb476e3 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/touchpanel_event_notify.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/touchpanel_event_notify.h
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/touchpanel/touchpanel_notify/touchpanel_event_notify.h
+\ No newline at end of file
++../../../../vendor/oplus/kernel/touchpanel/touchpanel_notify/touchpanel_event_notify.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/include/soc/oplus/ufs-oplus-dbg.h b/kernel_device_modules-6.6/include/soc/oplus/ufs-oplus-dbg.h
+index 454835480..a6503f4d3 120000
+--- a/kernel_device_modules-6.6/include/soc/oplus/ufs-oplus-dbg.h
++++ b/kernel_device_modules-6.6/include/soc/oplus/ufs-oplus-dbg.h
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/storage/storage_feature_in_module/common/ufs_oplus_dbg/ufs-oplus-dbg.h
+\ No newline at end of file
++../../../../vendor/oplus/kernel/storage/storage_feature_in_module/common/ufs_oplus_dbg/ufs-oplus-dbg.h
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/kernel/oplus_cpu b/kernel_device_modules-6.6/kernel/oplus_cpu
+index 59db88029..bfd3d0b43 120000
+--- a/kernel_device_modules-6.6/kernel/oplus_cpu
++++ b/kernel_device_modules-6.6/kernel/oplus_cpu
+@@ -1 +1 @@
+-../../../vendor/oplus/kernel/cpu
+\ No newline at end of file
++../../vendor/oplus/kernel/cpu
+\ No newline at end of file
+diff --git a/kernel_device_modules-6.6/sound/soc/codecs/Makefile b/kernel_device_modules-6.6/sound/soc/codecs/Makefile
+index 91ae8df47..768a1efb3 100755
+--- a/kernel_device_modules-6.6/sound/soc/codecs/Makefile
++++ b/kernel_device_modules-6.6/sound/soc/codecs/Makefile
+@@ -40,7 +40,9 @@ obj-$(CONFIG_SND_SOC_MT6681)	+= snd-soc-mt6681.o
+ obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o
+ obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)	+= snd-soc-hdmi-codec.o
+ obj-$(CONFIG_SND_SOC_RT5512)	+= richtek/
+-obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)	+= audio/
++# Individual codec options are independent of OPLUS_MTK_AUDIO_EXT.
++# The audio Kbuild applies each codec's own configuration gate.
++obj-y	+= audio/
+ # obj-$(CONFIG_SND_SOC_TFA9874)	+= tfa98xx/
+ obj-$(CONFIG_SND_SOC_RT5509) 	+= snd-soc-rt5509.o
+ obj-$(CONFIG_SND_SOC_AK7709)	+= ak7709/
+diff --git a/kernel_device_modules-6.6/sound/soc/codecs/audio b/kernel_device_modules-6.6/sound/soc/codecs/audio
+index bfca3f915..358a625ca 120000
+--- a/kernel_device_modules-6.6/sound/soc/codecs/audio
++++ b/kernel_device_modules-6.6/sound/soc/codecs/audio
+@@ -1 +1 @@
+-../../../../../vendor/oplus/kernel/audio
+\ No newline at end of file
++../../../../vendor/oplus/kernel/audio
+\ No newline at end of file
+diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+index 4d14c430a..c5e81b5d7 100644
+--- a/scripts/mod/modpost.c
++++ b/scripts/mod/modpost.c
+@@ -53,7 +53,7 @@ static bool extra_warn;
+  * Cut off the warnings when there are too many. This typically occurs when
+  * vmlinux is missing. ('make modules' without building vmlinux.)
+  */
+-#define MAX_UNRESOLVED_REPORTS	10
++#define MAX_UNRESOLVED_REPORTS	1000
+ static unsigned int nr_unresolved;
+ 
+ /* In kernel, this size is defined in linux/module.h;
+diff --git a/vendor/oplus/kernel/charger/v1/Makefile b/vendor/oplus/kernel/charger/v1/Makefile
+index aae32782d..a4f0bb155 100755
+--- a/vendor/oplus/kernel/charger/v1/Makefile
++++ b/vendor/oplus/kernel/charger/v1/Makefile
+@@ -55,24 +55,24 @@ subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/include
+ endif
+ 
+ ifeq (y, $(filter y, $(CONFIG_OPLUS_CHARGER_MTK6877) $(CONFIG_OPLUS_CHARGER_MTK6833)))
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/typec/tcpc/inc
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/include
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/include/mt-plat
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/include/mt-plat/v1
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/power/supply
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/typec/tcpc/inc
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat/v1
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/power/supply
+ ccflags-y += -I$(srctree)/include
+ endif
+ 
+ ifeq ($(CONFIG_OPLUS_CHARGER_MTK6769R),y)
+ ifndef CONFIG_OPLUS_PD_EXT_SUPPORT
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/typec/tcpc/inc
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/typec/tcpc/inc
+ else
+ ccflags-y += -I$(srctree)/drivers/power/oplus/pd_ext/inc
+ endif
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/include
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/include/mt-plat
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/misc/mediatek/include/mt-plat/v1
+-ccflags-y += -I$(srctree)/../kernel_device_modules-6.6/drivers/power/supply
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat/v1
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/power/supply
+ ccflags-y += -I$(srctree)/include
+ endif
+ 
+diff --git a/vendor/oplus/kernel/cpu/oplus_slc/Makefile b/vendor/oplus/kernel/cpu/oplus_slc/Makefile
+index 6cc8b1259..86acd450b 100644
+--- a/vendor/oplus/kernel/cpu/oplus_slc/Makefile
++++ b/vendor/oplus/kernel/cpu/oplus_slc/Makefile
+@@ -2,6 +2,9 @@
+ 
+ GCOV_PROFILE := y
+ 
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/gpufreq/v2/include
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/qos
++
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
+ 
+diff --git a/vendor/oplus/kernel/cpu/oplus_slc/idc_collect.c b/vendor/oplus/kernel/cpu/oplus_slc/idc_collect.c
+index 867b2f299..f05f0fc93 100755
+--- a/vendor/oplus/kernel/cpu/oplus_slc/idc_collect.c
++++ b/vendor/oplus/kernel/cpu/oplus_slc/idc_collect.c
+@@ -23,10 +23,10 @@
+ #include <linux/jiffies.h>
+ 
+ #include <linux/cpufreq.h>
+-#include "../../../drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h"
+-#include "../../../drivers/misc/mediatek/qos/mtk_qos_sram.h"
+-#include "../../../drivers/misc/mediatek/qos/mtk_qos_share.h"
+-#include "../../../drivers/misc/mediatek/qos/mtk_qos_ipi.h"
++#include "gpufreq_v2.h"
++#include "mtk_qos_sram.h"
++#include "mtk_qos_share.h"
++#include "mtk_qos_ipi.h"
+ #include <dvfsrc-exp.h>
+ #include <slbc_ipi.h>
+ #include <slbc_sdk.h>
+diff --git a/vendor/oplus/kernel/cpu/oplus_slc/osml.c b/vendor/oplus/kernel/cpu/oplus_slc/osml.c
+index 780f01338..62d20942e 100644
+--- a/vendor/oplus/kernel/cpu/oplus_slc/osml.c
++++ b/vendor/oplus/kernel/cpu/oplus_slc/osml.c
+@@ -29,13 +29,13 @@
+ #include <linux/cdev.h>
+ #include <linux/sched/cputime.h>
+ #include <dvfsrc-exp.h>
+-#include "../../../drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h"
++#include "gpufreq_v2.h"
+ #include <soc/mediatek/dramc.h>
+ #include <slbc_ipi.h>
+ #include <slbc_sdk.h>
+-#include "../../../drivers/misc/mediatek/qos/mtk_qos_sram.h"
+-#include "../../../drivers/misc/mediatek/qos/mtk_qos_share.h"
+-#include "../../../drivers/misc/mediatek/qos/mtk_qos_ipi.h"
++#include "mtk_qos_sram.h"
++#include "mtk_qos_share.h"
++#include "mtk_qos_ipi.h"
+ 
+ #include "osml.h"
+ 
+diff --git a/vendor/oplus/kernel/dfr/soc/oplus/dfr/include b/vendor/oplus/kernel/dfr/soc/oplus/dfr/include
+index 3611dd266..8a5dba6c4 120000
+--- a/vendor/oplus/kernel/dfr/soc/oplus/dfr/include
++++ b/vendor/oplus/kernel/dfr/soc/oplus/dfr/include
+@@ -1 +1 @@
+-../../include/
+\ No newline at end of file
++../../../include
+\ No newline at end of file
+diff --git a/vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c b/vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c
+index bef47856d..5b2fe504f 100755
+--- a/vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c
++++ b/vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c
+@@ -699,7 +699,7 @@ static int __init oplus_gpio_init(void)
+ 	return platform_driver_register(&oplus_gpio_driver);
+ }
+ 
+-static void __init oplus_gpio_exit(void)
++static void __exit oplus_gpio_exit(void)
+ {
+ 	OPLUS_GPIO_MSG("enter\n");
+ 
+diff --git a/vendor/oplus/kernel/mm/mm_boost_pool/oplus_boost_pool_mtk.h b/vendor/oplus/kernel/mm/mm_boost_pool/oplus_boost_pool_mtk.h
+index f1d3940be..011f1be01 100755
+--- a/vendor/oplus/kernel/mm/mm_boost_pool/oplus_boost_pool_mtk.h
++++ b/vendor/oplus/kernel/mm/mm_boost_pool/oplus_boost_pool_mtk.h
+@@ -20,7 +20,7 @@
+ #include <linux/shrinker.h>
+ #include <linux/types.h>
+ 
+-#include "./../mtk_page_pool.h"
++#include "mtk_page_pool.h"
+ 
+ /**
+  * struct boost_page_pool - pagepool struct
+diff --git a/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c b/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
+index 76c7b1f06..a50a5a5d2 100755
+--- a/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
++++ b/vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c
+@@ -786,7 +786,7 @@ static irqreturn_t oplus_adfr_test_te_irq_handler(int irq, void *data)
+ 						temp_refresh_rate, p_oplus_adfr_params->test_te.refresh_rate);
+ 
+ 			if ((h_skew == STANDARD_ADFR) || (h_skew == STANDARD_MFR)) {
+-				ADFR_INFO("fps:%u,h_skew:%u,auto_mode:%u,sa_min_fps:%u,sw_fps:%u,fakeframe:%u,idle_mode:%u\n",
++				ADFR_INFO("fps:%u,h_skew:%u,auto_mode:%u,sa_min_fps:%u,sw_fps:%u,idle_mode:%u\n",
+ 							refresh_rate,
+ 							h_skew,
+ 							p_oplus_adfr_params->auto_mode,
+@@ -981,17 +981,18 @@ int oplus_adfr_send_auto_mode_dcs(struct drm_crtc *crtc, bool enable)
+ 		ADFR_WARN("ignore %s when power is off", __func__);
+ 		return -1;
+ 	}
+-	if (!(comp && comp->funcs && comp->funcs->io_cmd))
++	if (!(comp && comp->funcs && comp->funcs->io_cmd)) {
+ 		ADFR_ERR("Invalid mtk_ddp_comp pointer");
+ 		return -1;
++	}
+ 
+ 	ADFR_DEBUG("start\n");
+ 
+ 	if (enable) {
+-		ADFR_INFO("ctrl:%d auto on\n");
++		ADFR_INFO("auto on\n");
+ 		OPLUS_ADFR_TRACE_INT("p_oplus_adfr_params->auto_mode_cmd|%d", OPLUS_ADFR_AUTO_ON);
+ 	} else {
+-		ADFR_INFO("ctrl:%d auto off\n");
++		ADFR_INFO("auto off\n");
+ 		OPLUS_ADFR_TRACE_INT("p_oplus_adfr_params->auto_mode_cmd|%d", OPLUS_ADFR_AUTO_OFF);
+ 	}
+ 
+@@ -1606,10 +1607,10 @@ int oplus_adfr_send_multite(void *drm_crtc, bool enable)
+ 	ADFR_DEBUG("start\n");
+ 
+ 	if (enable) {
+-		ADFR_WARN("ctrl:%d multite on\n");
++		ADFR_WARN("multite on\n");
+ 		OPLUS_ADFR_TRACE_INT("oplus_adfr_multite_cmd|%d", 1);
+ 	} else {
+-		ADFR_WARN("ctrl:%d multite off\n");
++		ADFR_WARN("multite off\n");
+ 		OPLUS_ADFR_TRACE_INT("oplus_adfr_multite_cmd|%d", 0);
+ 	}
+ 

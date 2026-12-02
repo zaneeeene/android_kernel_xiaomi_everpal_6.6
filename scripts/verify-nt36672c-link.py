@@ -67,20 +67,25 @@ def verify_records(records, symbols):
     for name in ('Tp_name', 'g_trigger_disp_esd_recovery'):
         require(name not in client['undefined_symbols'],
                 'Unported legacy global import: ' + name)
-    # The first diagnostic retains the matching hardware-info ELF but not its
-    # separate Module.symvers. Compare with that ELF directly, never with the
-    # ACK-only hardware-info symbol table elsewhere in the workflow artifact.
+    # Older diagnostic layouts omit the separate matching Module.symvers.
+    # Fall back only to the matching ELF, never to the ACK-only provider table.
     hardware = records['hardware_info']
     require(hardware['exported_symbols'] == ['hardwareinfo_set_prop'],
             'Unexpected hardware-info export contract')
-    require(not owners['hardwareinfo_set_prop'],
-            'Hardware-info export already has a conflicting BSP/core owner')
-    owners['hardwareinfo_set_prop'].append({
-        'symbol': 'hardwareinfo_set_prop',
-        'crc': hardware['export_crcs']['hardwareinfo_set_prop'],
-        'provider': 'drivers/hardware-info-everpal/hardware_info',
-        'source': 'matching-provider-ELF',
-    })
+    hardware_owners = owners['hardwareinfo_set_prop']
+    if hardware_owners:
+        require(len(hardware_owners) == 1 and
+                Path(hardware_owners[0]['provider']).name == 'hardware_info',
+                'Hardware-info export already has a conflicting BSP/core owner')
+        require(hardware_owners[0]['crc'] == hardware['export_crcs']['hardwareinfo_set_prop'],
+                'Hardware-info ELF differs from its retained table')
+    else:
+        hardware_owners.append({
+            'symbol': 'hardwareinfo_set_prop',
+            'crc': hardware['export_crcs']['hardwareinfo_set_prop'],
+            'provider': 'drivers/hardware-info-everpal/hardware_info',
+            'source': 'matching-provider-ELF',
+        })
     dependencies = {normalized(value) for entry in client['modinfo'].get('depends', [])
                     for value in entry.split(',') if value}
     bindings = []
@@ -145,6 +150,9 @@ def verify(directory, revision):
     require(hashes == retained, 'Retained module hashes or complete file set differ')
     symbols = audit.read_symbols(directory / 'Module.symvers')
     symbols += audit.read_symbols(directory / 'device-Module.symvers')
+    hardware_table = directory / 'hardware-info-Module.symvers'
+    if hardware_table.is_file():
+        symbols += audit.read_symbols(hardware_table)
     report = verify_records(records, symbols)
     report.update(source_revision=revision, module_sha256=hashes, phase_results=phases)
     report['limitations'] = [

@@ -5,6 +5,7 @@ set -euo pipefail
 kernel=$(realpath "${1:?usage: check-nt36672c-module.sh KERNEL_DIR OUT_DIR}")
 out=$(realpath "${2:?usage: check-nt36672c-module.sh KERNEL_DIR OUT_DIR}")
 root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/scripts/bsp-artifacts.sh"
 dm=kernel_device_modules-6.6
 jobs=${JOBS:-4}
 [[ $jobs =~ ^[1-9][0-9]*$ ]] || exit 2
@@ -24,8 +25,16 @@ make "${args[@]}" Image modules 2>&1 | tee "$out/module-core-build.log"
 test -s "$out/Module.symvers"
 stage=bsp-device-modules
 make "${args[@]}" M="$dm" modules 2>&1 | tee "$out/module-bsp-build.log"
-test -s "$kernel/$dm/Module.symvers"
-cp "$kernel/$dm/Module.symvers" "$out/device-Module.symvers"
+stage=bsp-artifact-lookup
+device_symbols=$(bsp_artifact "$kernel" "$out" "$dm/Module.symvers")
+cp "$device_symbols" "$out/device-Module.symvers"
+mkdir -p "$out/module-link-evidence"
+display="$dm/drivers/gpu/drm/mediatek/mediatek_v2"
+for relative in "$display/mediatek-drm.ko" "$display/mtk_disp_notify.ko" \
+    "$dm/drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.ko"; do
+    module=$(bsp_artifact "$kernel" "$out" "$relative")
+    cp "$module" "$out/module-link-evidence/"
+done
 stage=xiaomi-provider-source-identity
 # The staged Xiaomi provider must be the same source already exercised locally.
 xiaomi="$kernel/$dm/drivers/input/touchscreen/xiaomi-everpal"
@@ -36,21 +45,17 @@ stage=hardware-info-module
 cp -a "$root/drivers/hardware-info" "$kernel/drivers/hardware-info-everpal"
 make "${args[@]}" W=1 M=drivers/hardware-info-everpal modules \
     2>&1 | tee "$out/module-hardware-info-build.log"
-provider_symbols="$out/drivers/hardware-info-everpal/Module.symvers"
-test -s "$provider_symbols"
+provider_symbols=$(bsp_artifact "$kernel" "$out" drivers/hardware-info-everpal/Module.symvers)
+cp "$provider_symbols" "$out/hardware-info-Module.symvers"
+provider_module=$(bsp_artifact "$kernel" "$out" drivers/hardware-info-everpal/hardware_info.ko)
+cp "$provider_module" "$out/module-link-evidence/"
 stage=nt36672c-module
 make "${args[@]}" W=1 M=drivers/input/touchscreen/nt36672c-everpal \
-    "KBUILD_EXTRA_SYMBOLS=$kernel/$dm/Module.symvers $provider_symbols" modules \
+    "KBUILD_EXTRA_SYMBOLS=$device_symbols $provider_symbols" modules \
     2>&1 | tee "$out/module-touchscreen-build.log"
-touch="$out/drivers/input/touchscreen/nt36672c-everpal/nt36672c-everpal.ko"
-test -s "$touch"
+touch=$(bsp_artifact "$kernel" "$out" drivers/input/touchscreen/nt36672c-everpal/nt36672c-everpal.ko)
 stage=artifact-preservation
-mkdir -p "$out/module-link-evidence"
-cp "$touch" "$out/drivers/hardware-info-everpal/hardware_info.ko" \
-    "$out/module-link-evidence/"
-display="$kernel/$dm/drivers/gpu/drm/mediatek/mediatek_v2"
-cp "$display/mediatek-drm.ko" "$display/mtk_disp_notify.ko" \
-    "$xiaomi/xiaomi_touch.ko" "$out/module-link-evidence/"
+cp "$touch" "$out/module-link-evidence/"
 for module in "$out/module-link-evidence/"*.ko; do
     llvm-readelf --wide --file-header --symbols "$module" > "$module.elf.txt"
     grep -q AArch64 "$module.elf.txt"

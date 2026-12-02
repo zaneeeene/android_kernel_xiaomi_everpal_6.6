@@ -144,10 +144,13 @@ and bootloader-provided properties before first boot.
 The display-recovery continuation replaces the missing stock recovery global
 with a panel-matched request queued to the real MTK worker. Eight provider and
 four consumer tests pass with ASan/UBSan, including teardown races, suspended
-dispatch and provider-error retry handling. Real BSP provider/CRTC compilation
-and a fresh matching-provider full module link are now configured in CI; their
-result is pending. Final linking, panel integration and hardware behavior remain
-open. See [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md).
+dispatch and provider-error retry handling. Run `46801029664` compiles the real
+BSP provider/CRTC and touchscreen object, builds the Image/core modules and
+links all 664 selected device modules. A source-tree-only artifact lookup then
+stops the continuation before final touchscreen modpost/link. Output/source
+artifact resolution is corrected with five passing regression tests; a new
+runner result is needed. Final linking, panel integration and hardware behavior
+remain open. See [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md).
 
 The hardware-info continuation replaces the raw Tp_name consumer import with
 the real bounded hardwareinfo_set_prop provider API. Its original ioctl header

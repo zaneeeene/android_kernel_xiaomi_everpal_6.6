@@ -24,6 +24,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Check BSP artifact lookup and module evidence rejection
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          python3 scripts/test-bsp-artifacts.py 2>&1 | tee bsp-artifact-path-check.log
+          python3 scripts/test-nt36672c-link-evidence.py 2>&1 | tee nt36672c-link-evidence-check.log
       - name: Check actual bridge ABI, fault and lifetime paths with host sanitizers
         env:
           TMPDIR: ${{ runner.temp }}
@@ -193,6 +199,9 @@ jobs:
       - name: Rebuild matching BSP and link the complete NT36672C module
         if: ${{ inputs.full_module_link }}
         run: bash scripts/check-nt36672c-module.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
+      - name: Verify actual linked touchscreen provider identities and CRC bindings
+        if: ${{ inputs.full_module_link }}
+        run: python3 scripts/verify-nt36672c-link.py "$GITHUB_WORKSPACE/controller-out" --revision "$(git rev-parse HEAD)" | tee controller-out/module-independent-verification.json
       - name: Save module and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -200,6 +209,8 @@ jobs:
           name: xiaomi-touch-module-link-${{ github.run_number }}
           path: |
             xiaomi-touch-host-check.log
+            bsp-artifact-path-check.log
+            nt36672c-link-evidence-check.log
             touch-transport-check.log
             nt36672c-io-host-check.log
             nt36672c-proc-host-check.log
@@ -240,6 +251,9 @@ jobs:
             controller-out/mtk_disp_recovery.o
             controller-out/mtk_drm_crtc.o
             controller-out/Module.symvers
+            controller-out/modules.order
+            controller-out/kernel_device_modules-6.6/Module.symvers
+            controller-out/kernel_device_modules-6.6/modules.order
             controller-out/build-repairs.patch
             controller-out/drivers/input/touchscreen/nt36672c-everpal/*.o
             controller-out/drivers/input/touchscreen/nt36672c-everpal/*.mod.c
