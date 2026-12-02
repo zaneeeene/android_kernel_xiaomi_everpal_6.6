@@ -173,6 +173,17 @@ lifetime against non-proc callbacks, concurrent manufacturing access and
 per-open result snapshots still need repair before integration or loading. See
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
+Run `46714251742` failed strict NT36672C support-object compilation on missing
+prototypes and real cleanup defects. Follow-up source repairs and three new
+switch-callback sanitizer tests pass locally; repeat ARM64 validation is
+pending. Switch reads now bound copies, use per-file offsets and propagate
+transport errors; writes retain valid commands/ranges while rejecting malformed
+suffixes and propagate failures without allocating cleanup buffers. The main
+client still expects stock SPI-controller timing/bit-order fields, DRM panel
+notifiers and hardware-info/display providers unavailable in the generic ACK
+headers. Port these against the genuine BSP contracts before combined linking.
+Per-open factory snapshots and non-proc/global lifetime remain unresolved.
+
 ## POWER-001: charging, fuel gauge and battery authentication
 
 Port SC8551 and LN8000 with the stock charger manager and charge-pump policy.

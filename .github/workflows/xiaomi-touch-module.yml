@@ -38,6 +38,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-proc.py 2>&1 | tee nt36672c-proc-host-check.log
+      - name: Check NT36672C switch callbacks and transport failures with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-switch.py 2>&1 | tee nt36672c-switch-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -110,10 +115,12 @@ jobs:
           echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, module signatures, loading and hardware validation remain unverified.' > STATUS.txt
       - name: Compile real NT36672C firmware, procfs and manufacturing objects
         run: |
-          cp -a drivers/nt36672c kernel/drivers/nt36672c-everpal
-          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/nt36672c-everpal nt36xxx_fw_update.o nt36xxx_ext_proc.o nt36xxx_mp_ctrlram.o 2>&1 | tee nt36672c-objects.log
+          mkdir -p kernel/drivers/input/touchscreen
+          cp -a drivers/xiaomi-touch kernel/drivers/input/touchscreen/xiaomi-everpal
+          cp -a drivers/nt36672c kernel/drivers/input/touchscreen/nt36672c-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/input/touchscreen/nt36672c-everpal nt36xxx_fw_update.o nt36xxx_ext_proc.o nt36xxx_mp_ctrlram.o 2>&1 | tee nt36672c-objects.log
           for object in nt36xxx_fw_update nt36xxx_ext_proc nt36xxx_mp_ctrlram; do
-            path="out/drivers/nt36672c-everpal/$object.o"
+            path="out/drivers/input/touchscreen/nt36672c-everpal/$object.o"
             test -s "$path"
             llvm-readelf --wide --file-header --symbols "$path" > "$object-elf.txt"
             grep -q 'AArch64' "$object-elf.txt"
@@ -130,6 +137,7 @@ jobs:
             touch-transport-check.log
             nt36672c-io-host-check.log
             nt36672c-proc-host-check.log
+            nt36672c-switch-host-check.log
             nt36672c-objects.log
             nt36672c-objects.sha256
             nt36xxx*-elf.txt
@@ -142,4 +150,4 @@ jobs:
             STATUS.txt
             out/drivers/xiaomi-touch-everpal/Module.symvers
             out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko
-            out/drivers/nt36672c-everpal/*.o
+            out/drivers/input/touchscreen/nt36672c-everpal/*.o

@@ -94,7 +94,7 @@ void nvt_change_mode(uint8_t mode)
 	}
 }
 
-int32_t nvt_set_pen_inband_mode_1(uint8_t freq_idx, uint8_t x_term)
+static int32_t nvt_set_pen_inband_mode_1(uint8_t freq_idx, uint8_t x_term)
 {
 	uint8_t buf[8] = {0};
 	int32_t i = 0;
@@ -130,7 +130,7 @@ int32_t nvt_set_pen_inband_mode_1(uint8_t freq_idx, uint8_t x_term)
 	}
 }
 
-int32_t nvt_set_pen_normal_mode(void)
+static int32_t nvt_set_pen_normal_mode(void)
 {
 	uint8_t buf[8] = {0};
 	int32_t i = 0;
@@ -285,7 +285,7 @@ Description:
 return:
 	n.a.
 ******************************************************/
-void nvt_mi_read_mdata(uint32_t xdata_addr, uint32_t xdata_btn_addr)
+static void nvt_mi_read_mdata(uint32_t xdata_addr, uint32_t xdata_btn_addr)
 {
 	int32_t i = 0;
 	int32_t j = 0;
@@ -987,7 +987,7 @@ static const struct proc_ops nvt_pen_diff_fops = {
 Description:
 	Novatek touchscreen proc/nvt_pf_switch read/write node.
 ***********************************************************/
-int32_t nvt_set_pf_switch(uint8_t pf_switch)
+static int32_t nvt_set_pf_switch(uint8_t pf_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1018,7 +1018,7 @@ nvt_set_pf_switch_out:
 	return ret;
 }
 
-int32_t nvt_get_pf_switch(uint8_t *pf_switch)
+static int32_t nvt_get_pf_switch(uint8_t *pf_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1049,112 +1049,69 @@ nvt_get_pf_switch_out:
 	return ret;
 }
 
-static ssize_t nvt_pf_switch_proc_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
+static ssize_t nvt_switch_proc_read(char __user *buf, size_t count, loff_t *f_pos,
+				    const char *name, int32_t (*get)(uint8_t *))
 {
-	static int finished;
-	int32_t cnt = 0;
-	int32_t len = 0;
-	uint8_t pf_switch;
 	char tmp_buf[64];
+	uint8_t value;
+	int32_t ret;
+	int len;
 
-	NVT_LOG("++\n");
-
-	/*
-	* We return 0 to indicate end of file, that we have
-	* no more information. Otherwise, processes will
-	* continue to read from us in an endless loop.
-	*/
-	if (finished) {
-		NVT_LOG("read END\n");
-		finished = 0;
+	if (*f_pos < 0)
+		return -EINVAL;
+	if (!count)
 		return 0;
-	}
-	finished = 1;
-
-	if (mutex_lock_interruptible(&ts->lock)) {
+	if (mutex_lock_interruptible(&ts->lock))
 		return -ERESTARTSYS;
-	}
-
 #if NVT_TOUCH_ESD_PROTECT
 	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_get_pf_switch(&pf_switch);
-
+#endif
+	ret = get(&value);
 	mutex_unlock(&ts->lock);
+	if (ret < 0)
+		return ret;
 
-	//cnt = snprintf(buf, PAGE_SIZE - len, "pf_switch: %d\n", pf_switch);
-	cnt = snprintf(tmp_buf, sizeof(tmp_buf), "pf_switch: %d\n", pf_switch);
-	if (copy_to_user(buf, tmp_buf, sizeof(tmp_buf))) {
-		NVT_ERR("copy_to_user() error!\n");
+	len = scnprintf(tmp_buf, sizeof(tmp_buf), "%s: %u\n", name, value);
+	return simple_read_from_buffer(buf, count, f_pos, tmp_buf, len);
+}
+
+static ssize_t nvt_switch_proc_write(const char __user *buf, size_t count,
+				     uint8_t min, uint8_t max, int32_t (*set)(uint8_t))
+{
+	char tmp_buf[3];
+	uint8_t value;
+	int32_t ret;
+
+	if (!count || count > sizeof(tmp_buf) - 1)
+		return -EINVAL;
+	if (copy_from_user(tmp_buf, buf, count))
 		return -EFAULT;
-	}
-	buf += cnt;
-	len += cnt;
+	tmp_buf[count] = '\0';
+	ret = kstrtou8(tmp_buf, 10, &value);
+	if (ret)
+		return ret;
+	if (value < min || value > max)
+		return -EINVAL;
+	if (mutex_lock_interruptible(&ts->lock))
+		return -ERESTARTSYS;
+#if NVT_TOUCH_ESD_PROTECT
+	nvt_esd_check_enable(false);
+#endif
+	ret = set(value);
+	mutex_unlock(&ts->lock);
+	if (ret < 0)
+		return ret;
+	return count;
+}
 
-	NVT_LOG("--\n");
-	return len;
+static ssize_t nvt_pf_switch_proc_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
+{
+	return nvt_switch_proc_read(buf, count, f_pos, "pf_switch", nvt_get_pf_switch);
 }
 
 static ssize_t nvt_pf_switch_proc_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
-	int32_t ret;
-	int32_t tmp;
-	uint8_t pf_switch;
-	char *tmp_buf;
-
-	NVT_LOG("++\n");
-
-	if (count == 0 || count > 2) {
-		NVT_ERR("Invalid value! count = %zu\n", count);
-		ret = -EINVAL;
-		goto out;
-	}
-
-	tmp_buf = kzalloc((count+1), GFP_KERNEL);
-	if (!tmp_buf) {
-		NVT_ERR("Allocate tmp_buf fail!\n");
-		ret = -ENOMEM;
-		goto out;
-	}
-	if (copy_from_user(tmp_buf, buf, count)) {
-		NVT_ERR("copy_from_user() error!\n");
-		ret =  -EFAULT;
-		goto out;
-	}
-
-	ret = sscanf(tmp_buf, "%d", &tmp);
-	if (ret != 1) {
-		NVT_ERR("Invalid value! ret = %d\n", ret);
-		ret = -EINVAL;
-		goto out;
-	}
-	if (tmp < 0 || tmp > 4) {
-		NVT_ERR("Invalid value! tmp = %d\n", tmp);
-		ret = -EINVAL;
-		goto out;
-	}
-	pf_switch = (uint8_t)tmp;
-	NVT_LOG("pf_switch = %d\n", pf_switch);
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_set_pf_switch(pf_switch);
-
-	mutex_unlock(&ts->lock);
-
-	ret = count;
-out:
-	if (tmp_buf)
-		kfree(tmp_buf);
-	NVT_LOG("--\n");
-	return ret;
+	return nvt_switch_proc_write(buf, count, 0, 4, nvt_set_pf_switch);
 }
 
 static const struct proc_ops nvt_pf_switch_fops = {
@@ -1167,7 +1124,7 @@ static const struct proc_ops nvt_pf_switch_fops = {
 Description:
 	Novatek touchscreen /proc/nvt_sensitivity_switch read/write node.
 ********************************************************************/
-int32_t nvt_set_sensitivity_switch(uint8_t sensitivity_switch)
+static int32_t nvt_set_sensitivity_switch(uint8_t sensitivity_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1198,7 +1155,7 @@ nvt_set_sensitivity_switch_out:
 	return ret;
 }
 
-int32_t nvt_get_sensitivity_switch(uint8_t *sensitivity_switch)
+static int32_t nvt_get_sensitivity_switch(uint8_t *sensitivity_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1232,110 +1189,13 @@ nvt_get_sensitivity_switch_out:
 
 static ssize_t nvt_sensitivity_switch_proc_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
-	static int finished;
-	int32_t cnt = 0;
-	int32_t len = 0;
-	uint8_t sensitivity_switch;
-	char tmp_buf[64];
-
-	NVT_LOG("++\n");
-
-	/*
-	* We return 0 to indicate end of file, that we have
-	* no more information. Otherwise, processes will
-	* continue to read from us in an endless loop.
-	*/
-	if (finished) {
-		NVT_LOG("read END\n");
-		finished = 0;
-		return 0;
-	}
-	finished = 1;
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_get_sensitivity_switch(&sensitivity_switch);
-
-	mutex_unlock(&ts->lock);
-
-	//cnt = snprintf(buf, PAGE_SIZE - len, "sensitivity_switch: %d\n", sensitivity_switch);
-	cnt = snprintf(tmp_buf, sizeof(tmp_buf), "sensitivity_switch: %d\n", sensitivity_switch);
-	if (copy_to_user(buf, tmp_buf, sizeof(tmp_buf))) {
-		NVT_ERR("copy_to_user() error!\n");
-		return -EFAULT;
-	}
-	buf += cnt;
-	len += cnt;
-
-	NVT_LOG("--\n");
-	return len;
+	return nvt_switch_proc_read(buf, count, f_pos, "sensitivity_switch",
+				    nvt_get_sensitivity_switch);
 }
 
 static ssize_t nvt_sensitivity_switch_proc_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
-	int32_t ret;
-	int32_t tmp;
-	uint8_t sensitivity_switch;
-	char *tmp_buf;
-
-	NVT_LOG("++\n");
-
-	if (count == 0 || count > 2) {
-		NVT_ERR("Invalid value! count = %zu\n", count);
-		ret = -EINVAL;
-		goto out;
-	}
-
-	tmp_buf = kzalloc((count+1), GFP_KERNEL);
-	if (!tmp_buf) {
-		NVT_ERR("Allocate tmp_buf fail!\n");
-		ret = -ENOMEM;
-		goto out;
-	}
-	if (copy_from_user(tmp_buf, buf, count)) {
-		NVT_ERR("copy_from_user() error!\n");
-		ret =  -EFAULT;
-		goto out;
-	}
-
-	ret = sscanf(tmp_buf, "%d", &tmp);
-	if (ret != 1) {
-		NVT_ERR("Invalid value! ret = %d\n", ret);
-		ret = -EINVAL;
-		goto out;
-	}
-	if (tmp < 0 || tmp > 4) {
-		NVT_ERR("Invalid value! tmp = %d\n", tmp);
-		ret = -EINVAL;
-		goto out;
-	}
-	sensitivity_switch = (uint8_t)tmp;
-	NVT_LOG("sensitivity_switch = %d\n", sensitivity_switch);
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_set_sensitivity_switch(sensitivity_switch);
-
-	mutex_unlock(&ts->lock);
-
-	ret = count;
-out:
-	if (tmp_buf)
-		kfree(tmp_buf);
-	NVT_LOG("--\n");
-	return ret;
+	return nvt_switch_proc_write(buf, count, 0, 4, nvt_set_sensitivity_switch);
 }
 
 static const struct proc_ops nvt_sensitivity_switch_fops = {
@@ -1348,7 +1208,7 @@ static const struct proc_ops nvt_sensitivity_switch_fops = {
 Description:
 	Novatek touchscreen /proc/nvt_er_range_switch read/write node.
 ******************************************************************/
-int32_t nvt_set_er_range_switch(uint8_t er_range_switch)
+static int32_t nvt_set_er_range_switch(uint8_t er_range_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1379,7 +1239,7 @@ nvt_set_er_range_switch_out:
 	return ret;
 }
 
-int32_t nvt_get_er_range_switch(uint8_t *er_range_switch)
+static int32_t nvt_get_er_range_switch(uint8_t *er_range_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1413,109 +1273,13 @@ nvt_get_er_range_switch_out:
 
 static ssize_t nvt_er_range_switch_proc_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
-	static int finished;
-	int32_t cnt = 0;
-	int32_t len = 0;
-	uint8_t er_range_switch;
-	char tmp_buf[64];
-
-	NVT_LOG("++\n");
-
-	/*
-	* We return 0 to indicate end of file, that we have
-	* no more information. Otherwise, processes will
-	* continue to read from us in an endless loop.
-	*/
-	if (finished) {
-		NVT_LOG("read END\n");
-		finished = 0;
-		return 0;
-	}
-	finished = 1;
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_get_er_range_switch(&er_range_switch);
-
-	mutex_unlock(&ts->lock);
-
-	cnt = snprintf(tmp_buf, sizeof(tmp_buf), "er_range_switch: %d\n", er_range_switch);
-	if (copy_to_user(buf, tmp_buf, sizeof(tmp_buf))) {
-		NVT_ERR("copy_to_user() error!\n");
-		return -EFAULT;
-	}
-	buf += cnt;
-	len += cnt;
-
-	NVT_LOG("--\n");
-	return len;
+	return nvt_switch_proc_read(buf, count, f_pos, "er_range_switch",
+				    nvt_get_er_range_switch);
 }
 
 static ssize_t nvt_er_range_switch_proc_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
-	int32_t ret;
-	int32_t tmp;
-	uint8_t er_range_switch;
-	char *tmp_buf = 0;
-
-	NVT_LOG("++\n");
-
-	if (count == 0 || count > 2) {
-		NVT_ERR("Invalid value! count = %zu\n", count);
-		ret = -EINVAL;
-		goto out;
-	}
-	tmp_buf = kzalloc((count+1), GFP_KERNEL);
-	if (!tmp_buf) {
-		NVT_ERR("Allocate tmp_buf fail!\n");
-		ret = -ENOMEM;
-		goto out;
-	}
-	if (copy_from_user(tmp_buf, buf, count)) {
-		NVT_ERR("copy_from_user() error!\n");
-		ret =  -EFAULT;
-		goto out;
-	}
-
-	ret = sscanf(tmp_buf, "%d", &tmp);
-	if (ret != 1) {
-		NVT_ERR("Invalid value! ret = %d\n", ret);
-		ret = -EINVAL;
-		goto out;
-	}
-
-	if (tmp < 0 || tmp > 3) {
-		NVT_ERR("Invalid value! tmp = %d\n", tmp);
-		ret = -EINVAL;
-		goto out;
-	}
-	er_range_switch = (uint8_t)tmp;
-	NVT_LOG("er_range_switch = %d\n", er_range_switch);
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_set_er_range_switch(er_range_switch);
-
-	mutex_unlock(&ts->lock);
-
-	ret = count;
-out:
-	if (tmp_buf)
-		kfree(tmp_buf);
-	NVT_LOG("--\n");
-	return ret;
+	return nvt_switch_proc_write(buf, count, 0, 3, nvt_set_er_range_switch);
 }
 
 static const struct proc_ops nvt_er_range_switch_fops = {
@@ -1528,7 +1292,7 @@ static const struct proc_ops nvt_er_range_switch_fops = {
 Description:
 	Novatek touchscreen /proc/nvt_edge_reject_switch read/write node.
 ********************************************************************/
-int32_t nvt_set_edge_reject_switch(uint8_t edge_reject_switch)
+static int32_t nvt_set_edge_reject_switch(uint8_t edge_reject_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1571,7 +1335,7 @@ nvt_set_edge_reject_switch_out:
 	return ret;
 }
 
-int32_t nvt_get_edge_reject_switch(uint8_t *edge_reject_switch)
+static int32_t nvt_get_edge_reject_switch(uint8_t *edge_reject_switch)
 {
 	uint8_t buf[8] = {0};
 	int32_t ret = 0;
@@ -1605,110 +1369,13 @@ nvt_get_edge_reject_switch_out:
 
 static ssize_t nvt_edge_reject_switch_proc_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
-	static int finished;
-	int32_t cnt = 0;
-	int32_t len = 0;
-	uint8_t edge_reject_switch;
-	char tmp_buf[64];
-
-	NVT_LOG("++\n");
-
-	/*
-	* We return 0 to indicate end of file, that we have
-	* no more information. Otherwise, processes will
-	* continue to read from us in an endless loop.
-	*/
-	if (finished) {
-		NVT_LOG("read END\n");
-		finished = 0;
-		return 0;
-	}
-	finished = 1;
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_get_edge_reject_switch(&edge_reject_switch);
-
-	mutex_unlock(&ts->lock);
-
-	cnt = snprintf(tmp_buf, sizeof(tmp_buf), "edge_reject_switch: %d\n", edge_reject_switch);
-	if (copy_to_user(buf, tmp_buf, sizeof(tmp_buf))) {
-		NVT_ERR("copy_to_user() error!\n");
-		return -EFAULT;
-	}
-	buf += cnt;
-	len += cnt;
-
-	NVT_LOG("--\n");
-	return len;
+	return nvt_switch_proc_read(buf, count, f_pos, "edge_reject_switch",
+				    nvt_get_edge_reject_switch);
 }
 
 static ssize_t nvt_edge_reject_switch_proc_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
-	int32_t ret;
-	int32_t tmp;
-	uint8_t edge_reject_switch;
-	char *tmp_buf = 0;
-
-	NVT_LOG("++\n");
-
-	if (count == 0 || count > 2) {
-		NVT_ERR("Invalid value! count = %zu\n", count);
-		ret = -EINVAL;
-		goto out;
-	}
-
-	tmp_buf = kzalloc((count+1), GFP_KERNEL);
-	if (!tmp_buf) {
-		NVT_ERR("Allocate tmp_buf fail!\n");
-		ret = -ENOMEM;
-		goto out;
-	}
-	if (copy_from_user(tmp_buf, buf, count)) {
-		NVT_ERR("copy_from_user() error!\n");
-		ret =  -EFAULT;
-		goto out;
-	}
-
-	ret = sscanf(tmp_buf, "%d", &tmp);
-	if (ret != 1) {
-		NVT_ERR("Invalid value! ret = %d\n", ret);
-		ret = -EINVAL;
-		goto out;
-	}
-
-	if (tmp < 1 || tmp > 3) {
-		NVT_ERR("Invalid value! tmp = %d\n", tmp);
-		ret = -EINVAL;
-		goto out;
-	}
-	edge_reject_switch = (uint8_t)tmp;
-	NVT_LOG("edge_reject_switch = %d\n", edge_reject_switch);
-
-	if (mutex_lock_interruptible(&ts->lock)) {
-		return -ERESTARTSYS;
-	}
-
-#if NVT_TOUCH_ESD_PROTECT
-	nvt_esd_check_enable(false);
-#endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-	nvt_set_edge_reject_switch(edge_reject_switch);
-
-	mutex_unlock(&ts->lock);
-
-	ret = count;
-out:
-	if (tmp_buf)
-		kfree(tmp_buf);
-	NVT_LOG("--\n");
-	return ret;
+	return nvt_switch_proc_write(buf, count, 1, 3, nvt_set_edge_reject_switch);
 }
 
 static const struct proc_ops nvt_edge_reject_switch_fops = {

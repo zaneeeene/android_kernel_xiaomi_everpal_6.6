@@ -1,0 +1,8 @@
+test_extra_proc_registration_cleanup_and_each_failure (__main__.ProcChecks.test_extra_proc_registration_cleanup_and_each_failure) ... ok
+test_manufacturing_publication_cleanup_and_every_allocation_failure (__main__.ProcChecks.test_manufacturing_publication_cleanup_and_every_allocation_failure) ... ok
+test_original_source_reproduces_publication_and_cleanup_failures (__main__.ProcChecks.test_original_source_reproduces_publication_and_cleanup_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.609s
+
+OK

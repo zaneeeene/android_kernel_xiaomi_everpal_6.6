@@ -230,6 +230,41 @@ modpost/link, BSP integration, complete global lifetime against non-proc
 callbacks, concurrent factory operations and per-open result snapshots remain
 open.
 
+## Strict support-object build and switch callback repairs
+
+Run `46714251742` passed the existing sanitizer checks, pinned compiler setup
+and ARM64 bridge module link, then failed the NT36672C support-object step.
+The retained compiler diagnostics identify missing shared prototypes,
+uninitialized proc-writer cleanup pointers, an obsolete empty parameter list
+and an unused firmware variable. The next source revision fixes these without
+relaxing W=1 or CONFIG_WERROR: shared functions have declarations in nt36xxx.h,
+file-private functions are static, the empty parameter list is explicit void,
+and the unused variable is removed.
+
+All four switch proc nodes retain their names, modes, callbacks, valid values
+and controller commands. Their reads now respect count and each file's offset,
+copy only initialized text and propagate page/SPI errors. Writes use a bounded
+three-byte stack buffer, retain the two-byte input limit and reject malformed
+numeric suffixes. They propagate copy, interrupted-lock and controller errors.
+There is no allocation to leak or uninitialized cleanup pointer to free.
+Three ASan/UBSan tests execute these actual callbacks and transport helpers,
+with eight scenario groups across all four nodes. Five negative controls
+reproduce stock read bounds, shared EOF, read-error, interrupted-lock leak and
+write-error defects. Run `python3 scripts/test-nt36672c-switch.py` with the
+sanitizer environment above to reproduce them.
+
+The interrupted controller edits are retained: the SPI remove callback now has
+the 6.6 void return type, the provider-owned class is obtained on every probe,
+and the unchanged stock hardware-info header is local to the staged driver.
+Main-controller compilation remains separate from the three support-object
+checks. In particular, the pinned ACK mtk_chip_config has only sample_sel and
+tick_delay, whereas this stock client expects rx/tx bit order and chip-select
+timing fields. ACK drm_panel.h has no stock panel-notifier API. The actual BSP
+contracts and hardware-info/display providers must be adapted and validated
+before claiming a combined module or integrating the client. Support-object
+compilation alone does not close those dependencies or the factory concurrency
+and global-lifetime blockers above.
+
 ## Remaining work
 
 Port and compile the complete stock SPI driver, firmware and manufacturing

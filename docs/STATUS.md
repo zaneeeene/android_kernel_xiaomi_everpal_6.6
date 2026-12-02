@@ -71,6 +71,16 @@ proc/device teardown, tracks requested IRQs, initializes completions before
 notifier exposure and cancels display callback work before freeing state. These
 changes still require real ARM64 compilation and runtime validation.
 
+Continuation of failed support-object run `46714251742` fixes missing/shared
+prototypes, file-private linkage, an obsolete parameter list and an unused
+firmware variable without suppressing strict warnings. Four switch read/write
+nodes now bound user copies, use per-file offsets, propagate controller errors
+and avoid writer allocation/cleanup defects. Three additional ASan/UBSan host
+tests pass with five failing stock-source controls. A fresh ARM64 support-object
+run is pending; main-controller SPI/DRM/hardware-info dependency adaptation,
+combined linking, BSP integration and runtime remain open. See
+[TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
+
 The current device reports `evergreen`, `mt6833`, `arm64-v8a` and kernel
 `4.14.357-Aqua` through read-only properties/uname. This is a running baseline,
 not the port. Unprivileged reads of the live DT model/compatible were denied;

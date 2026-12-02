@@ -42,7 +42,7 @@
 #include <linux/jiffies.h>
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
-#include <linux/hardware_info.h>
+#include "hardware_info.h"
 #include <linux/platform_data/spi-mt65xx.h>
 
 #ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
@@ -56,16 +56,6 @@ static unsigned long irq_timer = 0;
 uint8_t esd_check = false;
 uint8_t esd_retry = 0;
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
-
-#if NVT_TOUCH_EXT_PROC
-extern int32_t nvt_extra_proc_init(void);
-extern void nvt_extra_proc_deinit(void);
-#endif
-
-#if NVT_TOUCH_MP
-extern int32_t nvt_mp_proc_init(void);
-extern void nvt_mp_proc_deinit(void);
-#endif
 
 static int32_t nvt_check_palm(uint8_t input_id, uint8_t *data);
 static void nvt_callback_work(struct work_struct *work);
@@ -88,7 +78,6 @@ struct panel_data parnel_unkonw = {
 
 #if BOOT_UPDATE_FIRMWARE
 static struct workqueue_struct *nvt_fwu_wq;
-extern void Boot_Update_Firmware(struct work_struct *work);
 #endif
 
 #if defined(CONFIG_FB)
@@ -779,7 +768,7 @@ Description:
 return:
 	Executive outcomes. 0---success. -1---fail.
 *******************************************************/
-int32_t nvt_read_pid(void)
+static int32_t nvt_read_pid(void)
 {
 	uint8_t buf[4] = {0};
 	int32_t ret = 0;
@@ -1110,7 +1099,7 @@ Description:
 return:
 	n.a.
 *******************************************************/
-void nvt_ts_wakeup_gesture_report(uint8_t gesture_id, uint8_t *data)
+static void nvt_ts_wakeup_gesture_report(uint8_t gesture_id, uint8_t *data)
 {
 	uint32_t keycode = 0;
 	uint8_t func_type = data[2];
@@ -2362,12 +2351,13 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 		goto err_malloc_rbuf;
 	}
 
-	if (ts->ts_tp_class == NULL)
 #ifdef CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE
 		ts->ts_tp_class = get_xiaomi_touch_class(&client->dev);
 #else
+	if (ts->ts_tp_class == NULL) {
 		ts->ts_tp_class = class_create("touch");
-	ts->ts_tp_class_owned = true;
+		ts->ts_tp_class_owned = true;
+	}
 #endif
 	if (IS_ERR(ts->ts_tp_class)) {
 		ret = PTR_ERR(ts->ts_tp_class);
@@ -2840,10 +2830,10 @@ Description:
 return:
 	Executive outcomes. 0---succeed.
 *******************************************************/
-static int32_t nvt_ts_remove(struct spi_device *client)
+static void nvt_ts_remove(struct spi_device *client)
 {
 	if (!ts)
-		return 0;
+		return;
 
 	NVT_LOG("Removing driver...\n");
 
@@ -2950,7 +2940,6 @@ static int32_t nvt_ts_remove(struct spi_device *client)
 		ts = NULL;
 	}
 
-	return 0;
 }
 
 static void nvt_ts_shutdown(struct spi_device *client)

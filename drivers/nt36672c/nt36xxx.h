@@ -258,6 +258,8 @@ struct panel_data{
 int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len);
 int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len);
 void nvt_bootloader_reset(void);
+void nvt_bootloader_reset_locked(void);
+void nvt_esd_vdd_tp_recovery(void);
 void nvt_eng_reset(void);
 void nvt_sw_reset(void);
 void nvt_sw_reset_idle(void);
@@ -277,4 +279,20 @@ int32_t nvt_write_addr(uint32_t addr, uint8_t data);
 extern void nvt_esd_check_enable(uint8_t enable);
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 int32_t nvt_set_pocket_palm_switch(uint8_t pocket_palm_switch);
+#if BOOT_UPDATE_FIRMWARE
+void Boot_Update_Firmware(struct work_struct *work);
+#endif
+#if NVT_TOUCH_EXT_PROC
+void nvt_change_mode(uint8_t mode);
+uint8_t nvt_get_fw_pipe(void);
+void nvt_read_mdata(uint32_t xdata_addr, uint32_t xdata_btn_addr);
+void nvt_get_mdata(int32_t *buf, uint8_t *m_x_num, uint8_t *m_y_num);
+void nvt_read_get_num_mdata(uint32_t xdata_addr, int32_t *buffer, uint32_t num);
+int32_t nvt_extra_proc_init(void);
+void nvt_extra_proc_deinit(void);
+#endif
+#if NVT_TOUCH_MP
+int32_t nvt_mp_proc_init(void);
+void nvt_mp_proc_deinit(void);
+#endif
 #endif /* _LINUX_NVT_TOUCH_H */
