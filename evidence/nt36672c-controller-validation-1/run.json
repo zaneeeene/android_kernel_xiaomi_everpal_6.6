@@ -1,0 +1,180 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-02T01:43:29Z",
+  "headSha": "05616825dd5fd53cd7d4819f116a7ae8f8ed9071",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T01:51:27Z",
+      "conclusion": "failure",
+      "databaseId": 143147985115,
+      "name": "link",
+      "startedAt": "2026-12-02T01:43:33Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T01:43:34Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T01:43:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:36Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-02T01:43:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:37Z",
+          "conclusion": "success",
+          "name": "Check actual bridge ABI, fault and lifetime paths with host sanitizers",
+          "number": 3,
+          "startedAt": "2026-12-02T01:43:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:37Z",
+          "conclusion": "success",
+          "name": "Check pinned stock SPI and BSP I2C transport mismatch",
+          "number": 4,
+          "startedAt": "2026-12-02T01:43:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:39Z",
+          "conclusion": "success",
+          "name": "Check NT36672C diagnostic file paths with host sanitizers",
+          "number": 5,
+          "startedAt": "2026-12-02T01:43:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:40Z",
+          "conclusion": "success",
+          "name": "Check NT36672C proc publication and cleanup with host sanitizers",
+          "number": 6,
+          "startedAt": "2026-12-02T01:43:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:41Z",
+          "conclusion": "success",
+          "name": "Check NT36672C switch callbacks and transport failures with host sanitizers",
+          "number": 7,
+          "startedAt": "2026-12-02T01:43:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:43Z",
+          "conclusion": "success",
+          "name": "Check NT36672C panel and firmware selection with host sanitizers",
+          "number": 8,
+          "startedAt": "2026-12-02T01:43:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:45Z",
+          "conclusion": "success",
+          "name": "Check NT36672C built-in and module boot metadata with host sanitizers",
+          "number": 9,
+          "startedAt": "2026-12-02T01:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:45Z",
+          "conclusion": "success",
+          "name": "Check real SPI setup, timing registers and controller ownership",
+          "number": 10,
+          "startedAt": "2026-12-02T01:43:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:47Z",
+          "conclusion": "success",
+          "name": "Read verified baseline evidence",
+          "number": 11,
+          "startedAt": "2026-12-02T01:43:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:43:59Z",
+          "conclusion": "success",
+          "name": "Install dependencies",
+          "number": 12,
+          "startedAt": "2026-12-02T01:43:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:49:13Z",
+          "conclusion": "success",
+          "name": "Obtain the pinned Android clang r510928",
+          "number": 13,
+          "startedAt": "2026-12-02T01:43:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:50:06Z",
+          "conclusion": "success",
+          "name": "Prepare matching kernel configuration and exported symbols",
+          "number": 14,
+          "startedAt": "2026-12-02T01:49:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:50:07Z",
+          "conclusion": "success",
+          "name": "Compile, modpost, link and inspect the real ARM64 bridge module",
+          "number": 15,
+          "startedAt": "2026-12-02T01:50:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:50:08Z",
+          "conclusion": "success",
+          "name": "Compile real NT36672C firmware, procfs and manufacturing objects",
+          "number": 16,
+          "startedAt": "2026-12-02T01:50:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:51:24Z",
+          "conclusion": "failure",
+          "name": "Compile main controller with genuine pinned BSP configuration and headers",
+          "number": 17,
+          "startedAt": "2026-12-02T01:50:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:51:25Z",
+          "conclusion": "success",
+          "name": "Save module and diagnostics",
+          "number": 18,
+          "startedAt": "2026-12-02T01:51:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:51:25Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 36,
+          "startedAt": "2026-12-02T01:51:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T01:51:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 37,
+          "startedAt": "2026-12-02T01:51:25Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46789485857/job/143147985115"
+    }
+  ],
+  "updatedAt": "2026-12-02T01:51:28Z",
+  "url": "https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46789485857"
+}

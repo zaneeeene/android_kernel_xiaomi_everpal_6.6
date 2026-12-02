@@ -14,8 +14,9 @@ from pathlib import Path
 import sys
 lines = set(Path(sys.argv[1]).read_text().splitlines())
 for required in ('CONFIG_DEVICE_MODULES_SPI_MT65XX=m',
-                 'CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m',
-                 'CONFIG_DRM_PANEL=y'):
+                  'CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m',
+                  'CONFIG_DRM_MEDIATEK_V2=y',
+                  'CONFIG_DRM_PANEL=y'):
     if required not in lines:
         raise SystemExit('Required real BSP configuration did not resolve: ' + required)
 PY

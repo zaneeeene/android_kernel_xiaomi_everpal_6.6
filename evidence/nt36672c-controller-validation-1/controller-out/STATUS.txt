@@ -1,0 +1,1 @@
+MAIN CONTROLLER/COMPOSITE OBJECT DIAGNOSTIC ONLY. No modpost, module-link, module loading, board DT, boot or hardware claim.

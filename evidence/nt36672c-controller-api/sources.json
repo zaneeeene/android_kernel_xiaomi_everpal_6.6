@@ -47,5 +47,12 @@
     "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_notify.h",
     "git_blob": "7d33487a9b7156215335bbb1ead26e2376498954",
     "bytes": 1150
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_notify.c",
+    "git_blob": "68bd4f32c0ce5edcdc02a67d67a2d07454350b48",
+    "bytes": 2371
   }
 ]

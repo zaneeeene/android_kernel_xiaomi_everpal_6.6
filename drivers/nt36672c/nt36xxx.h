@@ -23,6 +23,8 @@
 #include <linux/of.h>
 #include <linux/spi/spi.h>
 #include <linux/uaccess.h>
+#include <linux/notifier.h>
+#include <linux/completion.h>
 
 #include <linux/compaction.h>
 
@@ -114,17 +116,22 @@ struct nvt_ts_data {
 	struct delayed_work nvt_fwu_work;
 	uint16_t addr;
 	int8_t phys[32];
+	struct completion drm_tp_lcd;
+	int panel_tp_flag;
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	struct notifier_block disp_notifier;
+	struct mutex display_lock;
+	bool disp_registered;
+#endif
 #if defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 	struct notifier_block drm_panel_notif;
 	struct work_struct drm_callback_work;
-	struct completion drm_tp_lcd;//in gestrue , 28 10 should download after 13.
 #elif defined(_MSM_DRM_NOTIFY_H_)
 	struct notifier_block drm_notif;
 #else
 	struct notifier_block fb_notif;
 #endif
-	int panel_tp_flag;
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
 	struct early_suspend early_suspend;
 #endif
@@ -138,9 +145,7 @@ struct nvt_ts_data {
 	uint8_t max_button_num;
 	uint32_t int_trigger_type;
 	int32_t irq_gpio;
-	uint32_t irq_flags;
 	int32_t reset_gpio;
-	uint32_t reset_flags;
 	struct mutex lock;
 	const struct nvt_ts_mem_map *mmap;
 	struct work_struct switch_mode_work;

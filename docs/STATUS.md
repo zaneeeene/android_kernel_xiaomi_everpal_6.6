@@ -10,6 +10,20 @@ hardware evidence.
 
 ## Current continuation
 
+Continuation of main-controller run `46789485857` retains the real BSP MTK
+blocking display notifier instead of assuming CONFIG_FB or the removed stock
+panel-notifier API. The pinned provider/header, serialized early-powerdown and
+post-unblank dispatch, duplicate filtering, registration faults and callback
+drain pass four sanitizer tests. The legacy panel/firmware lookup remains
+required. GPIO parsing now uses the 6.6 API, propagates missing/deferred inputs
+and rejects invalid IRQ mappings; one additional sanitizer test covers both
+hardware-reset configurations and GPIO zero. Unused pen-battery bookkeeping is
+removed without changing input reports. Probe class failures release the receive
+buffer, normal removal releases both transport buffers, and shutdown drains
+display callbacks before disabling IRQs. All 38 targeted host tests pass. The
+new ARM64 controller/composite-object result is pending; these checks do not
+establish module linking, display/gesture/ESD behavior or a bootable kernel.
+
 The main-controller continuation now uses the native 6.6 SPI delay fields.
 It derives durations from the actual parent spi-clk rate, rejects values that
 cannot reproduce the stock setup/hold/idle counts 30/25/5, and leaves the MTK
@@ -21,8 +35,10 @@ synthetic; no board-clock or hardware validation is claimed. The Xiaomi
 consumer gates now handle CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m, and the
 exported VDD recovery prototype matches its real int32_t result. All 33 local
 tests pass. A new fatal CI phase prepares the pinned genuine BSP configuration
-and attempts the complete controller/composite-object compilation; its result
-is pending. Display/provider and full module-link work remain open.
+and attempts the complete controller/composite-object compilation. First run
+`46789485857` failed on removed GPIO lookup, panel-header/state guards and unused
+pen-battery bookkeeping after all support objects and bridge linking passed.
+The current continuation addresses those errors; full module-link work remains open.
 
 ARM64 support-object run `46784815552` **passed** at source
 `c806223497d3a80690c91ff38ee8849970042fc4`. All three complete NT36672C support

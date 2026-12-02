@@ -58,6 +58,16 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-setup.py 2>&1 | tee nt36672c-setup-host-check.log
+      - name: Check MTK display dispatch and callback drain with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-display.py 2>&1 | tee nt36672c-display-host-check.log
+      - name: Check required GPIO failures and request ownership with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-gpio.py 2>&1 | tee nt36672c-gpio-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -163,6 +173,8 @@ jobs:
             nt36672c-panel-host-check.log
             nt36672c-lockdown-host-check.log
             nt36672c-setup-host-check.log
+            nt36672c-display-host-check.log
+            nt36672c-gpio-host-check.log
             nt36672c-objects.log
             nt36672c-objects.sha256
             nt36xxx*-elf.txt

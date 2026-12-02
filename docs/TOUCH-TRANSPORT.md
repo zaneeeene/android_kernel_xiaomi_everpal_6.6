@@ -362,7 +362,53 @@ genuine pinned BSP with its real Kconfig/headers and attempts the full
 controller/composite object. Its prepare-only mode does not generate normal
 Image/module/coverage phase results. No required selection is disabled, no
 mock provider is installed, and object diagnostics do not claim modpost or
-module-link success. The first main-controller run is pending.
+module-link success. First main-controller run `46789485857` failed on the
+removed of_get_named_gpio_flags API, an unused pen-battery variable and display
+declarations/state incorrectly nested under CONFIG_FB. Its bridge and all three
+support objects still passed. The follow-up result is pending.
+
+### Native BSP display and GPIO continuation
+
+The client now includes drm_panel.h whenever panel lookup is compiled and keeps
+the stock panel/firmware provider check even when CONFIG_FB is absent. With
+CONFIG_DRM_MEDIATEK_V2 enabled, it registers with the genuine BSP
+mtk_disp_notifier blocking chain, using the exact pinned header. The provider
+source and Git blob identity are retained in nt36672c-controller-api. Early
+powerdown calls the existing suspend path synchronously; post-unblank calls the
+existing resume path. A per-device mutex serializes transitions, repeated state
+notifications are filtered, and unregister drains active callbacks before the
+state is freed. Shutdown unregisters before disabling IRQs to prevent an active
+resume callback from enabling them afterward. Other notifier paths are retained.
+
+Four ASan/UBSan host tests compile the actual provider and dispatch/ownership
+functions with a host blocking-chain fixture. They check the header identity,
+event/payload filtering, repeated cycles, injected register/transition errors
+and an active callback racing unregister. The fixture substitutes suspend/resume
+services; it does not validate the real firmware/IRQ/wake transitions or prove
+the panel lock ordering is safe. The inspected pinned mtk_dsi.c blob
+9df836e5977549b2d20a23566f16e2a0fb087510 emits the primary early-powerdown event
+before mtk_output_dsi_disable and post-unblank after mtk_output_dsi_enable.
+OPPO doze-specific events and both Everpal panel/ESD hook adaptations still need
+review. The inherited suspend/resume bodies also ignore some transport errors;
+host-injected error propagation tests do not certify those bodies.
+
+Required GPIO properties use of_get_named_gpio, retaining the existing raw GPIO
+semantics and stock IRQ trigger selection. The removed flag outputs had no
+consumer. Negative lookup results now propagate before any requests; invalid
+gpio_to_irq results fail probe instead of passing a negative IRQ or succeeding
+without one. A sanitizer test executes actual parsing/request/release functions
+with hardware reset enabled and disabled, covering GPIO zero, missing/deferred
+inputs, required/optional register properties and request-failure ownership.
+The pen-battery byte only fed commented diagnostics and has no existing input
+report; its unused local bookkeeping is removed, leaving the report TODO open.
+
+Probe class-error cleanup now releases the receive buffer. Normal removal frees
+both transport buffers after callback/IRQ/proc draining. These changes do not
+close global lifetime, input-event concurrency or factory-operation ownership.
+All 38 targeted host tests pass with ASan/UBSan. CI now runs the display/GPIO
+suites and asserts the actual BSP built-in display selection before the full
+controller/composite-object compile. Combined module modpost/link, genuine
+hardware-info provider ownership and all device validation remain open.
 
 Port and compile the complete stock SPI driver, firmware and manufacturing
 paths, including procfs API changes. Update the bridge consumer lifecycle and

@@ -1,0 +1,19 @@
+{
+  "compiler.txt": "b69d5aca8b8ca3d41cdf45e568e895de139b2f52c739297ec52b4a57d16fefff",
+  "controller-out/STATUS.txt": "449e25d9c3e0a6a47b6781e48f0b88f5cedec43f4f0b142a7c62a13b0ed5a229",
+  "controller-out/controller-build.log": "684d5df6272c207256219ad9fdff8b06093f36ff1eb8a3bee9e80dfc51fa4827",
+  "controller-out/orchestration-revision.txt": "35c26fdbf8a76854fbc45f4cc988117d65ad85ae461bea28a8f36e3060146f03",
+  "controller-out/resolved.config": "c37b07b8078f54a19c45b2b67892598c90fd257199f5ed035ee1b678cec37cd6",
+  "nt36672c-objects.log": "c598e43c8d9fcd9de5ceb191e5d86aa8cef2de75b7fce5ef10035d9e4291da3c",
+  "run.json": "6c9aec090e39a0e49e63246297f68fcae0d7eb555bc345a847c4e4261e2f8fc0",
+  "test-bsp-touch-transport.log": "9720e382c62052cd1373ccd7214f9bc65ab26e94b89ab10f3f5fe34a7760ae71",
+  "test-nt36672c-io.log": "b36741bd2dee06101a66fb74b17d186d915d3027fad8c4835d84940077ee6abb",
+  "test-nt36672c-lockdown.log": "e5d60e326de1c8794cefef748c4c10dff9a8bd1719b5fcd8cd7640dfd0791514",
+  "test-nt36672c-panel.log": "efc6ae15c2d50a00492fa8d6f505fffdbabb96bc6b9a252465ad0fd40b0f2ab7",
+  "test-nt36672c-proc.log": "e859384344604f14497779fce9238900d5fc612105cbfb86ce687c747e40da65",
+  "test-nt36672c-setup.log": "dc4f0cdbf5927a99d9b25ed4d174af65c16497105ea4c306b25151f0921c0eb8",
+  "test-nt36672c-spi.log": "636248c2673425acbeb8097847b2929cde6b5071b13e80c41ad36717b54df60d",
+  "test-nt36672c-switch.log": "4a2c42962711432c2a2a4f222f06b891b8dc2acadb05c71fe2ae938ee18d75eb",
+  "test-xiaomi-touch.log": "3a7a9d65063e2593f4b6478e0889e785c26e1dc71aef7518fad7bdf8de739c9d",
+  "xiaomi-touch-module.log": "40997b98759535740d557e8121c126590e9b0bba4ebed4a66e5f1040ac9bc8d8"
+}

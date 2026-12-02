@@ -26,11 +26,14 @@
 #include <linux/of_irq.h>
 #include <linux/clk.h>
 #include <linux/math64.h>
+#include <linux/limits.h>
+#include <drm/drm_panel.h>
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+#include "mtk_disp_notify.h"
+#endif
 
 #if defined(CONFIG_FB)
-#if defined(CONFIG_DRM_PANEL)
-#include <drm/drm_panel.h>
-#elif defined(CONFIG_DRM_MSM)
+#if !defined(CONFIG_DRM_PANEL) && defined(CONFIG_DRM_MSM)
 #include <linux/msm_drm_notify.h>
 #endif
 #include <linux/notifier.h>
@@ -59,7 +62,9 @@ uint8_t esd_retry = 0;
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
 static int32_t nvt_check_palm(uint8_t input_id, uint8_t *data);
+#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL) && !IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 static void nvt_callback_work(struct work_struct *work);
+#endif
 
 struct nvt_ts_data *ts;
 
@@ -81,9 +86,37 @@ struct panel_data parnel_unkonw = {
 static struct workqueue_struct *nvt_fwu_wq;
 #endif
 
-#if defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 static struct drm_panel *active_panel;
+#endif
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+static int nvt_mtk_display_callback(struct notifier_block *self, unsigned long event, void *data);
+
+static int nvt_mtk_display_register(struct nvt_ts_data *state)
+{
+	int ret;
+
+	state->disp_notifier.notifier_call = nvt_mtk_display_callback;
+	ret = mtk_disp_notifier_register("nt36672c-everpal", &state->disp_notifier);
+	if (!ret)
+		state->disp_registered = true;
+	return ret;
+}
+
+static void nvt_mtk_display_unregister(struct nvt_ts_data *state)
+{
+	int ret;
+
+	if (state->disp_registered) {
+		/* The real blocking notifier unregister drains active callbacks. */
+		ret = mtk_disp_notifier_unregister(&state->disp_notifier);
+		if (ret)
+			NVT_ERR("display notifier unregister failed: %d\n", ret);
+		state->disp_registered = false;
+	}
+}
+#elif defined(CONFIG_FB)
+#if defined(CONFIG_DRM_PANEL)
 static int nvt_drm_panel_notifier_callback(struct notifier_block *self, unsigned long event, void *data);
 #elif defined(_MSM_DRM_NOTIFY_H_)
 static int nvt_drm_notifier_callback(struct notifier_block *self, unsigned long event, void *data);
@@ -180,7 +213,7 @@ static int nvt_spi_delay_from_cycles(struct spi_delay *delay, u32 cycles,
 
 static int nvt_setup_spi(struct spi_device *client)
 {
-	struct spi_delay setup, hold, inactive;
+	struct spi_delay setup = {0}, hold = {0}, inactive = {0};
 	struct spi_delay old_setup = client->cs_setup;
 	struct spi_delay old_hold = client->cs_hold;
 	struct spi_delay old_inactive = client->cs_inactive;
@@ -1233,10 +1266,14 @@ static int32_t nvt_parse_dt(struct device *dev)
 	int32_t ret = 0;
 
 #if NVT_TOUCH_SUPPORT_HW_RST
-	ts->reset_gpio = of_get_named_gpio_flags(np, "novatek,reset-gpio", 0, &ts->reset_flags);
+	ts->reset_gpio = of_get_named_gpio(np, "novatek,reset-gpio", 0);
+	if (ts->reset_gpio < 0)
+		return ts->reset_gpio;
 	NVT_LOG("novatek,reset-gpio=%d\n", ts->reset_gpio);
 #endif
-	ts->irq_gpio = of_get_named_gpio_flags(np, "novatek,irq-gpio", 0, &ts->irq_flags);
+	ts->irq_gpio = of_get_named_gpio(np, "novatek,irq-gpio", 0);
+	if (ts->irq_gpio < 0)
+		return ts->irq_gpio;
 	NVT_LOG("novatek,irq-gpio=%d\n", ts->irq_gpio);
 
 	ts->pen_support = of_property_read_bool(np, "novatek,pen-support");
@@ -1942,7 +1979,6 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 	int8_t pen_tilt_y = 0;
 	uint32_t pen_btn1 = 0;
 	uint32_t pen_btn2 = 0;
-	uint32_t pen_battery = 0;
 
 #if WAKEUP_GESTURE
 	if (bTouchIsAwake == 0) {
@@ -2130,9 +2166,6 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 				pen_distance = (uint32_t)(point_data[75] << 8) + (uint32_t)(point_data[76]);
 				pen_btn1 = (uint32_t)(point_data[77] & 0x01);
 				pen_btn2 = (uint32_t)((point_data[77] >> 1) & 0x01);
-				pen_battery = (uint32_t)point_data[78];
-//				printk("x=%d,y=%d,p=%d,tx=%d,ty=%d,d=%d,b1=%d,b2=%d,bat=%d\n", pen_x, pen_y, pen_pressure,
-//						pen_tilt_x, pen_tilt_y, pen_distance, pen_btn1, pen_btn2, pen_battery);
 
 				input_report_abs(ts->pen_input_dev, ABS_X, pen_x);
 				input_report_abs(ts->pen_input_dev, ABS_Y, pen_y);
@@ -2145,7 +2178,6 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 				input_report_key(ts->pen_input_dev, BTN_STYLUS, pen_btn1);
 				input_report_key(ts->pen_input_dev, BTN_STYLUS2, pen_btn2);
 				// TBD: pen battery event report
-				// NVT_LOG("pen_battery=%d\n", pen_battery);
 			} else if (pen_format_id == 0xF0) {
 				// report Pen ID
 			} else {
@@ -2386,6 +2418,9 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 		return -ENOMEM;
 	}
 	ts->client = client;
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	mutex_init(&ts->display_lock);
+#endif
 	init_completion(&ts->drm_tp_lcd);
 	init_completion(&ts->tp_to_lcd);
 
@@ -2597,26 +2632,27 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	//---set int-pin & request irq---
 	client->irq = gpio_to_irq(ts->irq_gpio);
-	if (client->irq) {
-		NVT_LOG("int_trigger_type=%d\n", ts->int_trigger_type);
-		ts->irq_enabled = true;
-		ret = request_threaded_irq(client->irq, NULL, nvt_ts_work_func,
-				ts->int_trigger_type | IRQF_ONESHOT, NVT_SPI_NAME, ts);
-		if (ret != 0) {
-			NVT_ERR("request irq failed. ret=%d\n", ret);
-			goto err_int_request_failed;
-		} else {
-			ts->irq_requested = true;
-			nvt_irq_enable(false);
-			NVT_LOG("request irq %d succeed\n", client->irq);
-		}
+	if (client->irq <= 0) {
+		ret = client->irq ? client->irq : -EINVAL;
+		goto err_int_request_failed;
 	}
+	NVT_LOG("int_trigger_type=%d\n", ts->int_trigger_type);
+	ret = request_threaded_irq(client->irq, NULL, nvt_ts_work_func,
+			ts->int_trigger_type | IRQF_ONESHOT, NVT_SPI_NAME, ts);
+	if (ret != 0) {
+		NVT_ERR("request irq failed. ret=%d\n", ret);
+		goto err_int_request_failed;
+	}
+	ts->irq_requested = true;
+	ts->irq_enabled = true;
+	nvt_irq_enable(false);
+	NVT_LOG("request irq %d succeed\n", client->irq);
 
 #if WAKEUP_GESTURE
 	device_init_wakeup(&ts->input_dev->dev, 1);
 #endif
 
-#if defined(CONFIG_FB)
+#if defined(CONFIG_FB) && !IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 #if defined(CONFIG_DRM_PANEL)
 	INIT_WORK(&ts->drm_callback_work, nvt_callback_work);
 #endif
@@ -2672,7 +2708,13 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	}
 #endif
 
-#if defined(CONFIG_FB)
+	bTouchIsAwake = 1;
+	ts->palm_flag = 0;
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	ret = nvt_mtk_display_register(ts);
+	if (ret)
+		goto err_register_mtk_display;
+#elif defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 	ts->drm_panel_notif.notifier_call = nvt_drm_panel_notifier_callback;
 	if (active_panel) {
@@ -2728,12 +2770,17 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	ts->xiaomi_touch_registered = true;
 #endif
 
-	bTouchIsAwake = 1;
 	NVT_LOG("end\n");
 
 	ts->panel_tp_flag = 1;
-	ts->palm_flag = 0;
-	nvt_irq_enable(true);
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	mutex_lock(&ts->display_lock);
+#endif
+	if (bTouchIsAwake || ts->gesture_enabled)
+		nvt_irq_enable(true);
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	mutex_unlock(&ts->display_lock);
+#endif
 	return 0;
 
 err_register_xiaomi:
@@ -2744,7 +2791,10 @@ err_register_xiaomi:
 	}
 #endif
 
-#if defined(CONFIG_FB)
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	nvt_mtk_display_unregister(ts);
+err_register_mtk_display:
+#elif defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 	if (active_panel) {
 		if (drm_panel_notifier_unregister(active_panel, &ts->drm_panel_notif))
@@ -2828,11 +2878,10 @@ err_chipvertrim_failed:
 err_gpio_config_failed:
 err_spi_setup:
 	spi_set_drvdata(client, NULL);
-	if (ts->rbuf) {
-		kfree(ts->rbuf);
-		ts->rbuf = NULL;
-	}
 err_create_class:
+	/* This label is also reached directly after provider/class errors. */
+	kfree(ts->rbuf);
+	ts->rbuf = NULL;
 	if (ts->ts_touch_dev)
 		device_destroy(ts->ts_tp_class, 0x72);
 	if (ts->ts_tp_class_owned && ts->ts_tp_class) {
@@ -2846,6 +2895,10 @@ err_malloc_rbuf:
 	}
 err_malloc_xbuf:
 	if (ts) {
+		bTouchIsAwake = 0;
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+		mutex_destroy(&ts->display_lock);
+#endif
 		kfree(ts);
 		ts = NULL;
 	}
@@ -2867,7 +2920,9 @@ static void nvt_ts_remove(struct spi_device *client)
 	NVT_LOG("Removing driver...\n");
 
 	ts->panel_tp_flag = 0;
-#if defined(CONFIG_FB)
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	nvt_mtk_display_unregister(ts);
+#elif defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 	if (active_panel) {
 		if (drm_panel_notifier_unregister(active_panel, &ts->drm_panel_notif))
@@ -2914,7 +2969,7 @@ static void nvt_ts_remove(struct spi_device *client)
 	}
 #endif
 
-#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL)
+#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL) && !IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 	cancel_work_sync(&ts->drm_callback_work);
 #endif
 
@@ -2965,6 +3020,11 @@ static void nvt_ts_remove(struct spi_device *client)
 	spi_set_drvdata(client, NULL);
 
 	if (ts) {
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+		mutex_destroy(&ts->display_lock);
+#endif
+		kfree(ts->rbuf);
+		kfree(ts->xbuf);
 		kfree(ts);
 		ts = NULL;
 	}
@@ -2974,11 +3034,14 @@ static void nvt_ts_remove(struct spi_device *client)
 static void nvt_ts_shutdown(struct spi_device *client)
 {
 	NVT_LOG("Shutdown driver...\n");
+	if (!ts)
+		return;
 
 	ts->panel_tp_flag = 0;
-	nvt_irq_enable(false);
 
-#if defined(CONFIG_FB)
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+	nvt_mtk_display_unregister(ts);
+#elif defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 	if (active_panel) {
 		if (drm_panel_notifier_unregister(active_panel, &ts->drm_panel_notif))
@@ -2994,6 +3057,8 @@ static void nvt_ts_shutdown(struct spi_device *client)
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
 	unregister_early_suspend(&ts->early_suspend);
 #endif
+	/* Drain display callbacks before they can re-enable the IRQ. */
+	nvt_irq_enable(false);
 
 #if NVT_TOUCH_MP
 	nvt_mp_proc_deinit();
@@ -3029,7 +3094,7 @@ static void nvt_ts_shutdown(struct spi_device *client)
 	}
 #endif
 
-#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL)
+#if defined(CONFIG_FB) && defined(CONFIG_DRM_PANEL) && !IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 	cancel_work_sync(&ts->drm_callback_work);
 #endif
 
@@ -3197,7 +3262,34 @@ static int32_t nvt_ts_resume(struct device *dev)
 }
 
 
-#if defined(CONFIG_FB)
+#if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
+static int nvt_mtk_display_callback(struct notifier_block *self, unsigned long event, void *data)
+{
+	struct nvt_ts_data *state = container_of(self, struct nvt_ts_data, disp_notifier);
+	int blank, ret = 0;
+
+	if (!data)
+		return NOTIFY_DONE;
+	if (event != MTK_DISP_EARLY_EVENT_BLANK && event != MTK_DISP_EVENT_BLANK)
+		return NOTIFY_DONE;
+	blank = *(int *)data;
+	if (!((event == MTK_DISP_EARLY_EVENT_BLANK && blank == MTK_DISP_BLANK_POWERDOWN) ||
+	      (event == MTK_DISP_EVENT_BLANK && blank == MTK_DISP_BLANK_UNBLANK)))
+		return NOTIFY_DONE;
+	/* This is a blocking chain. Complete suspend before panel power-off and
+	 * resume only after display reset/commands; do not coalesce event pairs.
+	 */
+	mutex_lock(&state->display_lock);
+	if (event == MTK_DISP_EARLY_EVENT_BLANK && bTouchIsAwake)
+		ret = nvt_ts_suspend(&state->client->dev);
+	else if (event == MTK_DISP_EVENT_BLANK && !bTouchIsAwake) {
+		reinit_completion(&state->tp_to_lcd);
+		ret = nvt_ts_resume(&state->client->dev);
+	}
+	mutex_unlock(&state->display_lock);
+	return notifier_from_errno(ret);
+}
+#elif defined(CONFIG_FB)
 #if defined(CONFIG_DRM_PANEL)
 static unsigned long drm_event;
 static int drm_blank;
