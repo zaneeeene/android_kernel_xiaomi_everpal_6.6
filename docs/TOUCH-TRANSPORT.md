@@ -366,6 +366,7 @@ module-link success. First main-controller run `46789485857` failed on the
 removed of_get_named_gpio_flags API, an unused pen-battery variable and display
 declarations/state incorrectly nested under CONFIG_FB. Its bridge and all three
 support objects still passed. The follow-up result is pending.
+Follow-up run `46792126485` uses source `5540d33` and has a completion watcher.
 
 ### Native BSP display and GPIO continuation
 
@@ -409,6 +410,21 @@ All 38 targeted host tests pass with ASan/UBSan. CI now runs the display/GPIO
 suites and asserts the actual BSP built-in display selection before the full
 controller/composite-object compile. Combined module modpost/link, genuine
 hardware-info provider ownership and all device validation remain open.
+
+The next combined-link blockers already visible in retained evidence are the
+stock global Tp_name and g_trigger_disp_esd_recovery imports. Neither name
+occurs in the core or device Module.symvers from full BSP run `46695355098`.
+Those tables do export the real MTK notifier register/unregister functions and
+of_drm_find_panel, but they are evidence from a different diagnostic build and
+must not be substituted for matching current build symbols. Stock hardware_info.c
+owns the 64-byte Tp_name array and exposes it through HARDWARE_TP_GET; it exports
+hardwareinfo_set_prop, not the raw array. Its setter uses unbounded strcpy, its
+boot-ID parsers write unbounded tokens, its two camera SET ioctls copy only
+sizeof(pointer), and boardinfo indexes an incompletely populated item-name
+array. Porting that real provider requires bounded synchronized publication,
+matching userspace ABI, boot metadata input, registration unwind and removal
+review. A private dummy Tp_name or ESD boolean would conceal the dependencies
+without implementing their hardware-info/recovery consumers and is not a fix.
 
 Port and compile the complete stock SPI driver, firmware and manufacturing
 paths, including procfs API changes. Update the bridge consumer lifecycle and

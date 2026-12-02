@@ -21,7 +21,8 @@ hardware-reset configurations and GPIO zero. Unused pen-battery bookkeeping is
 removed without changing input reports. Probe class failures release the receive
 buffer, normal removal releases both transport buffers, and shutdown drains
 display callbacks before disabling IRQs. All 38 targeted host tests pass. The
-new ARM64 controller/composite-object result is pending; these checks do not
+ARM64 controller/composite-object run `46792126485` was dispatched at source
+`5540d33` with a completion watcher; its result is pending. These checks do not
 establish module linking, display/gesture/ESD behavior or a bootable kernel.
 
 The main-controller continuation now uses the native 6.6 SPI delay fields.
