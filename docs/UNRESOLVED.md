@@ -66,7 +66,9 @@ both `cmdq_helper_inf` and `mdp_drv_dummy` exported
 adapter was assigned the distinct `mdp_dummy_set_resource_callback` symbol. The
 display's callback now has one owner, and independent native-artifact inspection
 checks nine modules, 947 import modversions and 28 panel/provider bindings.
-Seven required-everpal configuration mismatches remain. This resolves the K16A
+That run measured seven required-everpal configuration mismatches. A later
+source audit added the separately selected `ONEWIRE_GPIO` prerequisite, so the
+current contract has eight unresolved configuration entries. This resolves the K16A
 group's duplicate export only; the complete module load set, signatures, board
 DT, boot and hardware remain unvalidated. Evidence and the persistent source
 checkpoint at `d93791710b74490e67fc9eeef000a800e0ad09d6` are recorded in
@@ -366,7 +368,10 @@ remain open.
 
 Port SC8551 and LN8000 with the stock charger manager and charge-pump policy.
 Preserve overvoltage/current/temperature protection, JEITA, USB-PD policy and
-the board's battery profiles. Port Maxim DS28E16 and Xiaomi one-wire handling.
+the board's battery profiles. Port Maxim DS28E16 and Xiaomi one-wire handling;
+stock requires both `BATT_VERIFY_BY_DS28E16` and the separate `ONEWIRE_GPIO`
+provider, and the target 6.6 power-supply API lacks the stock authentication
+properties. See `evidence/ds28e16-source-audit/` for pinned source and ABI mapping.
 Camellia's QC2-only policy and 100k NTC values are not everpal evidence.
 Validate cold/hot rejection, high-temperature reduction, power-off charging,
 unplug, recharge, capacity and suspend on real hardware.

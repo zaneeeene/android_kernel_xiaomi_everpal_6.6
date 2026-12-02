@@ -33,7 +33,11 @@ The dummy adapter now exports `mdp_dummy_set_resource_callback`; the display's
 public API has the sole owner `cmdq_helper_inf`. Independent replay verifies all
 nine ARM64 module hashes, 947 import modversions and 28 panel/provider bindings.
 The added MDP ownership host suite passes all ten checks with ASan/UBSan.
-Seven required-everpal configuration mismatches remain.
+The run reported seven required-everpal configuration mismatches under the then-
+current contract. A stock-source audit established that DS28E16 authentication
+also requires the separate `CONFIG_ONEWIRE_GPIO=y` selection; that is now an
+eighth required entry. Stock driver and power-supply API evidence is retained in
+`evidence/ds28e16-source-audit/` before beginning that port.
 
 The corrected source and checkpoint metadata are published in the kernel fork on
 `everpal-k16a-integration` at `d93791710b74490e67fc9eeef000a800e0ad09d6`.

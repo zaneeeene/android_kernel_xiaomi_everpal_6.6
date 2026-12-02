@@ -10,10 +10,12 @@ The current experimental source checkpoint is branch `everpal-k16a-integration`
 at `d93791710b74490e67fc9eeef000a800e0ad09d6`. The K16A ARM64 run passed the
 Image/core build, all 669 selected BSP module links, and the strict nine-module
 panel ownership audit. The duplicate MDP export is resolved with a distinct
-dummy-adapter symbol. Seven required-everpal configuration mismatches and all
-module-loading, board-DT, boot and hardware validation remain open. See
+dummy-adapter symbol. The last ARM64 run reported seven required-configuration
+mismatches. A stock-source audit added the separately required `CONFIG_ONEWIRE_GPIO`
+entry, so eight configuration entries now remain until the power/authentication
+path is ported. Module-loading, board-DT, boot and hardware validation remain open. See
 `evidence/k16a-module-validation-2/` for the native artifact and source publication
-read-back.
+read-back, and `evidence/ds28e16-source-audit/` for the next source-backed port.
 
 This small repository contains pinned source references, hardware evidence,
 patches, CI orchestration, and the unresolved-work ledger. Full checkouts and

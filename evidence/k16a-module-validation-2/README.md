@@ -20,6 +20,11 @@ AW87XXX. The complete module load set, signature trust, board DT, boot and
 hardware are not validated. The ARM64 result is a source/module-link checkpoint,
 not a flashable or hardware-ready kernel.
 
+The seven-entry count is the result recorded by this run's then-current required
+configuration contract. A subsequent pinned-stock audit established that
+`CONFIG_BATT_VERIFY_BY_DS28E16` must be paired with the separately selected
+`CONFIG_ONEWIRE_GPIO`; the current contract now has eight unresolved entries.
+
 The fix and checkpoint metadata are published on the kernel fork's
 `everpal-k16a-integration` branch at
 `d93791710b74490e67fc9eeef000a800e0ad09d6`, parent
