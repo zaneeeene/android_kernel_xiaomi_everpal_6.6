@@ -37,7 +37,7 @@ clang --version > "$out/compiler.txt"
 git -C "$kernel" rev-parse HEAD > "$out/source-revision.txt"
 python3 "$root/scripts/prepare-bsp-layout.py" "$kernel" > "$out/layout-repairs.json"
 git -C "$kernel" diff --binary > "$out/layout-repairs.patch"
-for patch in bsp-build-paths.patch bsp-nanohub-feature-guards.patch bsp-modpost-diagnostics.patch bsp-audio-traversal.patch bsp-legacy-goodix-exports.patch bsp-display-safety.patch bsp-ccu-node-lifetime.patch; do
+for patch in bsp-build-paths.patch bsp-nanohub-feature-guards.patch bsp-modpost-diagnostics.patch bsp-audio-traversal.patch bsp-legacy-goodix-exports.patch bsp-display-safety.patch bsp-ccu-node-lifetime.patch bsp-panel-esd-request.patch; do
     git -C "$kernel" apply --check "$root/patches/$patch"
     git -C "$kernel" apply "$root/patches/$patch"
 done

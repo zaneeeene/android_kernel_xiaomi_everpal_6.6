@@ -7,6 +7,11 @@ on:
         required: true
         default: '46508538746'
         type: string
+      full_module_link:
+        description: Rebuild matching BSP Image/providers and perform final NT36672C modpost/link
+        required: true
+        default: true
+        type: boolean
 permissions:
   contents: read
   actions: read
@@ -16,7 +21,7 @@ defaults:
 jobs:
   link:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Check actual bridge ABI, fault and lifetime paths with host sanitizers
@@ -73,6 +78,16 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-hardware-info.py 2>&1 | tee hardware-info-host-check.log
+      - name: Check real display-recovery request, dispatch and teardown paths
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-bsp-touch-recovery.py 2>&1 | tee bsp-touch-recovery-host-check.log
+      - name: Check touchscreen recovery retry and firmware-error handling
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-recovery.py 2>&1 | tee nt36672c-recovery-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -167,7 +182,7 @@ jobs:
             sha256sum "$path" >> nt36672c-objects.sha256
           done
           echo 'NT36672C: SUPPORT OBJECT COMPILATION ONLY. Main controller, combined-module modpost/link, provider/display lifecycle, DT and runtime remain unverified.' >> STATUS.txt
-      - name: Compile main controller with genuine pinned BSP configuration and headers
+      - name: Compile genuine MTK recovery provider and main touchscreen controller
         run: |
           git init bsp-kernel
           git -C bsp-kernel remote add origin https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6.git
@@ -175,6 +190,9 @@ jobs:
           git -C bsp-kernel checkout --detach FETCH_HEAD
           bash scripts/check-nt36672c-controller.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
           echo 'NT36672C: MAIN CONTROLLER AND COMPOSITE OBJECT COMPILE PASSED. No NT36672C modpost/final module link, matching provider validation, loading, board DT, boot or hardware result.' >> STATUS.txt
+      - name: Rebuild matching BSP and link the complete NT36672C module
+        if: ${{ inputs.full_module_link }}
+        run: bash scripts/check-nt36672c-module.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
       - name: Save module and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -192,6 +210,8 @@ jobs:
             nt36672c-display-host-check.log
             nt36672c-gpio-host-check.log
             hardware-info-host-check.log
+            bsp-touch-recovery-host-check.log
+            nt36672c-recovery-host-check.log
             hardware-info-module.log
             hardware-info-module-elf.txt
             hardware-info-module.sha256
@@ -215,4 +235,12 @@ jobs:
             controller-out/*.txt
             controller-out/*.config
             controller-out/*.sha256
+            controller-out/*.symvers
+            controller-out/module-link-evidence/
+            controller-out/mtk_disp_recovery.o
+            controller-out/mtk_drm_crtc.o
+            controller-out/Module.symvers
+            controller-out/build-repairs.patch
             controller-out/drivers/input/touchscreen/nt36672c-everpal/*.o
+            controller-out/drivers/input/touchscreen/nt36672c-everpal/*.mod.c
+            controller-out/drivers/input/touchscreen/nt36672c-everpal/Module.symvers

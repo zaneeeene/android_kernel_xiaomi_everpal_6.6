@@ -10,6 +10,16 @@ hardware evidence.
 
 ## Current continuation
 
+The display-recovery continuation now connects the touchscreen to the genuine
+MTK worker through a panel-matched exported request API, replacing the missing
+stock global. Eight provider host tests pass with ASan/UBSan. Four additional
+consumer tests cover accepted/rejected requests and firmware retry/error
+handling, including the display-recovery-disabled path. The runner workflow now
+compiles the changed real MTK provider/CRTC translation units and can rebuild
+fresh matching BSP exports before final touchscreen modpost/module linking.
+The new runner result is pending; no final module link or runtime result is
+claimed. [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md) records the API and checks.
+
 The genuine stock hardware-info provider is now ported under
 `drivers/hardware-info/`, with the unchanged ioctl ABI header, bounded
 mutex-protected identity publication, full-width camera SET handling, real
@@ -17,7 +27,8 @@ boot-token parsing and complete registration unwind. The touchscreen uses its
 exported setter instead of the unexported Tp_name global. Seven new provider
 tests plus a new panel publication-failure test pass with ASan/UBSan; all 46
 targeted host tests pass. CI now includes separate strict ARM64 provider
-compile/modpost/module-link validation. Its first result is pending. This
+compile/modpost/module-link validation. Run `46797345835` passed at source
+`fa6cdf1a03fe1c43bc2166de38b129ab05086f06`, including the controller rebuild. This
 source change does not yet close display recovery, BSP integration or runtime
 validation; [HARDWARE-INFO.md](HARDWARE-INFO.md) records exact scope and ABI changes.
 

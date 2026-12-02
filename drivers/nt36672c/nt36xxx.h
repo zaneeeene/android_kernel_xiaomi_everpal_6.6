@@ -245,6 +245,9 @@ struct panel_data{
 };
 
 //---extern functions---
+#if NVT_TOUCH_ESD_DISP_RECOVERY
+int nvt_request_display_recovery(void);
+#endif
 int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len);
 int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len);
 void nvt_bootloader_reset(void);

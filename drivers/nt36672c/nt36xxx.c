@@ -43,6 +43,12 @@
 #endif
 
 #include "nt36xxx.h"
+#if NVT_TOUCH_ESD_DISP_RECOVERY
+#if !IS_ENABLED(CONFIG_DRM_MEDIATEK_V2) || !IS_ENABLED(CONFIG_DRM_PANEL)
+#error "Everpal display recovery requires the genuine MTK DRM and panel providers"
+#endif
+#include "display_recovery.h"
+#endif
 #if NVT_TOUCH_ESD_PROTECT
 #include <linux/jiffies.h>
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
@@ -88,6 +94,12 @@ static struct workqueue_struct *nvt_fwu_wq;
 
 #if defined(CONFIG_DRM_PANEL)
 static struct drm_panel *active_panel;
+#endif
+#if NVT_TOUCH_ESD_DISP_RECOVERY
+int nvt_request_display_recovery(void)
+{
+	return mtk_disp_request_esd_recovery(active_panel);
+}
 #endif
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 static int nvt_mtk_display_callback(struct notifier_block *self, unsigned long event, void *data);
@@ -1395,13 +1407,12 @@ void nvt_esd_check_enable(uint8_t enable)
 	esd_check = enable;
 }
 
-#if NVT_TOUCH_ESD_DISP_RECOVERY
-extern bool g_trigger_disp_esd_recovery;
-#endif /* NVT_TOUCH_ESD_DISP_RECOVERY */
-
 static void nvt_esd_check_func(struct work_struct *work)
 {
 	unsigned int timer = jiffies_to_msecs(jiffies - irq_timer);
+#if NVT_TOUCH_ESD_DISP_RECOVERY
+	int ret;
+#endif
 
 	//NVT_LOG("esd_check = %d (retry %d)\n", esd_check, esd_retry);	//DEBUG
 
@@ -1420,10 +1431,13 @@ static void nvt_esd_check_func(struct work_struct *work)
 		esd_retry++;
 #if NVT_TOUCH_ESD_DISP_RECOVERY
 		} else { // esd_retry >= 2
-			NVT_ERR("esd_retry=%d, set g_trigger_disp_esd_recovery true!\n", esd_retry);
-			nvt_esd_check_enable(false);
-			esd_retry = 0;
-			g_trigger_disp_esd_recovery = true;
+			ret = nvt_request_display_recovery();
+			if (!ret) {
+				nvt_esd_check_enable(false);
+				esd_retry = 0;
+			} else {
+				NVT_ERR("display recovery request failed: %d\n", ret);
+			}
 		}
 #endif /* NVT_TOUCH_ESD_DISP_RECOVERY */
 	}

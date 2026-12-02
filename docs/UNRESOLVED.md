@@ -141,12 +141,21 @@ and bootloader-provided properties before first boot.
 
 ## DISPLAY-001: K16A panels and touch
 
+The display-recovery continuation replaces the missing stock recovery global
+with a panel-matched request queued to the real MTK worker. Eight provider and
+four consumer tests pass with ASan/UBSan, including teardown races, suspended
+dispatch and provider-error retry handling. Real BSP provider/CRTC compilation
+and a fresh matching-provider full module link are now configured in CI; their
+result is pending. Final linking, panel integration and hardware behavior remain
+open. See [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md).
+
 The hardware-info continuation replaces the raw Tp_name consumer import with
 the real bounded hardwareinfo_set_prop provider API. Its original ioctl header
 is byte-identical, all 38 GET mappings are checked against stock, and seven
 provider/fault/lifetime/concurrency tests pass for built-in and module host
 fixtures. The touchscreen adds publication-error coverage. All 46 targeted host
-tests pass; first ARM64 provider compile/modpost/link is pending. Other identity
+tests pass; ARM64 provider compile/modpost/link passed in `46797345835` at
+`fa6cdf1`. Other identity
 producers, legacy raw-writer synchronization, module bootconfig input, BSP
 integration and device validation remain open. See [HARDWARE-INFO.md](HARDWARE-INFO.md).
 
@@ -166,7 +175,7 @@ lock ordering, display doze/ESD mapping, full module modpost/link, DT and runtim
 remain unresolved. ARM64 run `46792126485` passes main-controller/support
 compilation and the combined-object link at source `5540d33`. Independent
 verification matches all nine retained object/module hashes and AArch64 ELF
-headers. Tp_name and g_trigger_disp_esd_recovery remain combined-object imports
+headers. That historical combined object retains Tp_name and g_trigger_disp_esd_recovery imports
 absent from the historical full BSP exports. The separate bridge module passes
 modpost/link; no final NT36672C .ko has been linked. Exact evidence is retained
 in `evidence/nt36672c-controller-validation-2/`.

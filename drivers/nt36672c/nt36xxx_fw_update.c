@@ -842,7 +842,6 @@ static int32_t nvt_check_crc_done_ilm_err(void)
 	}
 }
 
-extern bool g_trigger_disp_esd_recovery;
 #endif /* NVT_TOUCH_ESD_DISP_RECOVERY */
 
 /*******************************************************
@@ -922,8 +921,10 @@ fail:
 			nvt_read_bld_hw_crc();
 #if NVT_TOUCH_ESD_DISP_RECOVERY
 			if (nvt_check_crc_done_ilm_err()) {
-				NVT_ERR("set g_trigger_disp_esd_recovery true!\n");
-				g_trigger_disp_esd_recovery = true;
+				int recovery_ret = nvt_request_display_recovery();
+
+				if (recovery_ret)
+					NVT_ERR("display recovery request failed: %d\n", recovery_ret);
 			}
 #endif /* #if NVT_TOUCH_ESD_DISP_RECOVERY */
 			break;

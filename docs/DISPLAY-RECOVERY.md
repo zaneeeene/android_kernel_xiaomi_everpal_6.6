@@ -1,0 +1,66 @@
+# NT36672C display recovery and matching-provider validation
+
+## Source and API
+
+The stock touchscreen's `g_trigger_disp_esd_recovery` reference has no provider
+in the pinned 6.6 BSP. `patches/bsp-panel-esd-request.patch` instead extends the
+genuine MTK recovery worker with
+`int mtk_disp_request_esd_recovery(struct drm_panel *panel)` and a GPL export.
+The unchanged provider/header/DSI/CRTC inputs and Git blob identities are kept in
+`evidence/nt36672c-esd-api/`. No hardware recovery implementation is replaced by
+a no-op or invented provider.
+
+Requests match the exact panel, reject absent/duplicate/inactive contexts, set
+an atomic pending flag, and wake the real check worker. A zero return means
+**queued**, not that recovery has completed. The existing display commit/CRTC
+locks guard consumption. Requests pending across suspend remain pending until
+the display is active again; they do not force a suspended panel on. Dispatch
+then reaches the existing `mtk_drm_esd_recover()` path.
+
+The registry unpublishes contexts before worker drain and resource release.
+Initialization now checks allocation, IRQ mapping/request, pinctrl and thread
+errors; teardown stops sleeping/waiting/disabled workers, drains the timer,
+releases the owned IRQ/mapping and clears DSI/CRTC context pointers. The real
+CRTC destructor invokes this teardown before releasing the CRTC.
+
+The touchscreen retains its first two firmware-reload attempts. It disables
+its local ESD retries only after the display provider accepts a request;
+provider errors retain the enabled check and retry state. The firmware CRC
+failure path also requests recovery, while preserving the firmware operation's
+own failure result.
+
+## Verified locally
+
+Eight provider tests in `scripts/test-bsp-touch-recovery.py` exercise actual
+patched functions with host service recorders, including request matching,
+coalescing, suspend/resume dispatch, fault cleanup, worker stop, CRTC teardown
+and requests racing context removal. A control with request consumption removed
+fails its recovery assertion. Four consumer tests in
+`scripts/test-nt36672c-recovery.py` execute the actual controller and firmware
+retry functions with display recovery enabled and disabled. They cover deadline
+and enable gates, panel matching, provider errors and firmware-error retention.
+These are host logic checks; they cannot establish BSP compilation or hardware
+operation.
+
+## Runner validation
+
+`scripts/build-bsp.sh` applies the provider patch to the disposable pinned BSP.
+`scripts/check-nt36672c-controller.sh` compiles both changed provider translation
+units using their real Kbuild and OPLUS display definitions, then compiles the
+complete touchscreen composite object. This does not itself run modpost.
+
+The touch diagnostics workflow's `full_module_link` input additionally runs
+`scripts/check-nt36672c-module.sh`. It rebuilds the BSP Image/core modules and
+all selected device modules to generate fresh matching export CRCs. The staged
+Xiaomi provider source is compared byte-for-byte with this repository. The
+hardware-info module then builds against the same configuration, and NT36672C
+modpost/link receives the fresh device/provider symbol tables. There is no
+historical export-table substitution or warning-only modpost. Logs, the linked
+touchscreen and provider modules, ELF headers/symbols, modinfo and hashes are
+retained when available. A failed stage remains a failed workflow step.
+
+Required-everpal configuration coverage is recorded independently in
+`module-everpal-coverage.log` and `module-phase-results.json`; module-link
+success does not satisfy a failing coverage gate. The touchscreen is not yet
+selected in the full board configuration. Loading, signatures, panel/DT
+integration, boot and hardware operation remain unverified.
