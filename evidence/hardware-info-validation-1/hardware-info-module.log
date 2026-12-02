@@ -1,0 +1,10 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+  CC [M]  drivers/hardware-info-everpal/hardware_info.o
+  MODPOST drivers/hardware-info-everpal/Module.symvers
+  CC [M]  drivers/hardware-info-everpal/hardware_info.mod.o
+  LD [M]  drivers/hardware-info-everpal/hardware_info.ko
+  BTF [M] drivers/hardware-info-everpal/hardware_info.ko
+Skipping BTF generation for drivers/hardware-info-everpal/hardware_info.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'

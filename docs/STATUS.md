@@ -17,8 +17,11 @@ consumer tests cover accepted/rejected requests and firmware retry/error
 handling, including the display-recovery-disabled path. The runner workflow now
 compiles the changed real MTK provider/CRTC translation units and can rebuild
 fresh matching BSP exports before final touchscreen modpost/module linking.
-The new runner result is pending; no final module link or runtime result is
-claimed. [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md) records the API and checks.
+Run `46801029664` was dispatched with `full_module_link=true` at source
+`2b37be6`; its result is pending. All 58 targeted host tests pass locally with
+ASan/UBSan, with 12 additional platform/display/CCU regression checks passing.
+No final module link or runtime result is claimed.
+[DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md) records the API and checks.
 
 The genuine stock hardware-info provider is now ported under
 `drivers/hardware-info/`, with the unchanged ioctl ABI header, bounded
@@ -31,6 +34,12 @@ compile/modpost/module-link validation. Run `46797345835` passed at source
 `fa6cdf1a03fe1c43bc2166de38b129ab05086f06`, including the controller rebuild. This
 source change does not yet close display recovery, BSP integration or runtime
 validation; [HARDWARE-INFO.md](HARDWARE-INFO.md) records exact scope and ABI changes.
+Independent artifact inspection now verifies the provider's AArch64 ELF,
+SHA-256, sole `hardwareinfo_set_prop` export and CRC `0x8124e3e6` against its
+retained symbol table. The matching controller object imports the setter and
+no longer imports Tp_name; it still has the historical recovery-global import.
+The provider binary, compiler/build/test logs, run identity and verification
+report are retained under `evidence/hardware-info-validation-1/`.
 
 Run `46792126485` **passed** at source
 `5540d33bc149f23b2ad249dbd685828eafa04c7a`. The complete NT36672C main controller,

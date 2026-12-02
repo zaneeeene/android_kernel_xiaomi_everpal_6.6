@@ -44,6 +44,9 @@ operation.
 
 ## Runner validation
 
+Run `46801029664` was dispatched at source `2b37be6` with
+`full_module_link=true`. Its result is pending.
+
 `scripts/build-bsp.sh` applies the provider patch to the disposable pinned BSP.
 `scripts/check-nt36672c-controller.sh` compiles both changed provider translation
 units using their real Kbuild and OPLUS display definitions, then compiles the
