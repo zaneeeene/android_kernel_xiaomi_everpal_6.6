@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+      "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+      "path": "drivers/gpu/drm/panel/lcm_cust_common.h",
+      "local": "evidence/k16a-panel-api/stock/lcm_cust_common.h",
+      "git_blob": "9bd4ae1287455e55d8c106d1c0e2b9a08fa0b7dd",
+      "bytes": 1611,
+      "sha256": "a7e8d75a6304b1a928da0a46ad2cbb13cb2e945a4bca39846986816a95c0aa23"
+    },
+    {
+      "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+      "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+      "path": "drivers/gpu/drm/panel/lcm_cust_common.c",
+      "local": "evidence/k16a-panel-api/stock/lcm_cust_common.c",
+      "git_blob": "654eed993aed8707f8a06a8c15269d883a3e70af",
+      "bytes": 7643,
+      "sha256": "2267ba2fd1d411e91c0e3d0378091fab9040d660b6ad8969aead12c8ecd458af"
+    },
+    {
+      "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+      "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+      "path": "include/drm/drm_notifier_odm.h",
+      "local": "evidence/k16a-panel-api/stock/drm_notifier_odm.h",
+      "git_blob": "968c27b6307bf2e55e28fbe7182f9d4230f7dcf2",
+      "bytes": 1482,
+      "sha256": "4a4eb5a58bd7a3ab617aeddcb5f184efa3305d28ca23ac267733466b15d88271"
+    },
+    {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_panel_ext.h",
+      "local": "evidence/k16a-panel-api/bsp/mtk_panel_ext.h",
+      "git_blob": "b16143b3fb80a2254361a0feb069055c185f088e",
+      "bytes": 28294,
+      "sha256": "62db6bda4fda1bb63dba547f2e83f3986186f5e75d6967bacc07c9066a2c0bbf"
+    },
+    {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_graphics_base.h",
+      "local": "evidence/k16a-panel-api/bsp/mtk_drm_graphics_base.h",
+      "git_blob": "aa1730372ce2e81c8f23d48e13888fb05cecc280",
+      "bytes": 5256,
+      "sha256": "7ebf19a0d63b299348f66bbe7f1e20f22383155f22a9faa4fcb553a3666f6ef4"
+    },
+    {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/panel/Kconfig",
+      "local": "evidence/k16a-panel-api/bsp/Kconfig",
+      "git_blob": "c9dac46328bee5cdee33eb43f9173d0b6c9ac211",
+      "bytes": 41894,
+      "sha256": "57a66fd24f7376561be961e824121a8aac5c8cad224b20cee35ee505048c46f3"
+    },
+    {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/panel/Makefile",
+      "local": "evidence/k16a-panel-api/bsp/Makefile",
+      "git_blob": "19b62223322070e92720b97a6ef54d8ea3dc7cf0",
+      "bytes": 12411,
+      "sha256": "93b0e61fe6fbbf4c0c2303ed65ac272d7a0ce80cae781bf06e8db605d4b2911b"
+    }
+  ],
+  "purpose": "Preserve exact stock panel helper/notifier inputs and actual matched BSP panel-extension/configuration APIs for the K16A 6.6 port audit. None is an integrated K16A panel driver."
+}

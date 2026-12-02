@@ -30,6 +30,8 @@ jobs:
         run: |
           python3 scripts/test-bsp-artifacts.py 2>&1 | tee bsp-artifact-path-check.log
           python3 scripts/test-nt36672c-link-evidence.py 2>&1 | tee nt36672c-link-evidence-check.log
+      - name: Check pinned K16A panels, board resources and matched BSP APIs
+        run: python3 scripts/test-k16a-panel-source.py 2>&1 | tee k16a-panel-source-check.log
       - name: Check actual bridge ABI, fault and lifetime paths with host sanitizers
         env:
           TMPDIR: ${{ runner.temp }}
@@ -59,6 +61,10 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-panel.py 2>&1 | tee nt36672c-panel-host-check.log
+      - name: Check panel-facing NT36672C gesture-wake state API
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-nt36672c-gesture-api.py 2>&1 | tee nt36672c-gesture-api-host-check.log
       - name: Check NT36672C built-in and module boot metadata with host sanitizers
         env:
           TMPDIR: ${{ runner.temp }}
@@ -211,11 +217,13 @@ jobs:
             xiaomi-touch-host-check.log
             bsp-artifact-path-check.log
             nt36672c-link-evidence-check.log
+            k16a-panel-source-check.log
             touch-transport-check.log
             nt36672c-io-host-check.log
             nt36672c-proc-host-check.log
             nt36672c-switch-host-check.log
             nt36672c-panel-host-check.log
+            nt36672c-gesture-api-host-check.log
             nt36672c-lockdown-host-check.log
             nt36672c-setup-host-check.log
             nt36672c-display-host-check.log

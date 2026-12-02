@@ -68,7 +68,7 @@ module link and the independent artifact verifier were not reached. A follow-up
 now checks the staged source and enabled module gate before rebuilding, collects the bridge
 from its actual core tree, and includes output/source and wrong-tree regression
 cases. Ten artifact-path tests and nine independent verifier tests pass.
-A fresh runner result is still required.
+The subsequent full-module runner results are recorded below.
 
 Run `46882251961` at source `37c4f16` passed all host checks, the Image/core
 build, all 664 BSP device-module links, the independent Xiaomi bridge link, the
@@ -80,8 +80,24 @@ paths. The actual provider CRCs and namespace are preserved in its fresh
 declares that existing namespace, and the independent verifier checks the
 matching kernel export CRCs and the resulting ELF `.modinfo` import record.
 Eleven focused verifier tests exercise source use plus present, absent and
-drifted namespace metadata. A new ARM64 run is required to reach module link
-and audit.
+drifted namespace metadata. The failed modpost left final module link and audit
+unresolved at this point; the follow-up below completes them.
+
+The follow-up, run `46895974736` at source `f26c021fde9b16604ef423aabfa423188d68428c`,
+passes strict touchscreen modpost and final `.ko` linking with the VFS namespace
+import. The complete ARM64 workflow and its independent artifact verifier both
+pass. The verifier checks five matching AArch64 modules, 115 client import
+modversions, all eight touchscreen/provider CRC bindings, and both namespaced
+kernel imports. The matching Image/core build and 664 BSP device-module links
+also pass. Run metadata and the independent verification report are retained
+in `evidence/nt36672c-module-validation-1/`; module binaries and build logs
+remain in the linked Actions artifact.
+
+This is scoped to compilation and module linkage: the separate Everpal-required
+configuration check still fails on ten hardware selections. No modules have
+been load-tested or hardware-tested; the retained modules have no appended
+signature trailer. Board-DT integration, the complete module dependency/load
+set, and boot remain unvalidated.
 
 `scripts/build-bsp.sh` applies the provider patch to the disposable pinned BSP.
 `scripts/check-nt36672c-controller.sh` compiles both changed provider translation

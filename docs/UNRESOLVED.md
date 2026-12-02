@@ -141,6 +141,32 @@ and bootloader-provided properties before first boot.
 
 ## DISPLAY-001: K16A panels and touch
 
+The LM36273 dependency now has a real stock-derived provider port in
+`drivers/lm36273/`. Ten host tests cover the stock register/brightness contract,
+I2C errors, HBM behavior, boot calibration and provider lifetime. A dedicated
+strict ARM64 compile/modpost/module-link workflow is prepared; its first run is
+pending. The panels must still consume the typed variant API and handle provider
+errors/deferred availability, preserve their own GPIO/DVDD/gesture sequences,
+and integrate the provider/DT in the actual BSP. No bias voltage, backlight,
+module-load or hardware behavior is validated. See [LM36273.md](LM36273.md).
+
+Both stock K16A panel sources are now pinned from evergo at
+`b11b1d0b968ed95f2495e568b6c098bf92dcb18d`, along with the exact matched BSP
+panel-extension and panel Kconfig/Makefile inputs. The six-test source audit
+checks both variants' DCS init counts and commands, advertised 50/60/90 Hz
+modes, distinct porch values, and shared power resources in both stock DTS
+files. It also confirms the matched BSP does not yet select either K16A panel.
+This is source evidence only; no panel driver has been ported or built. See
+`evidence/stock/k16a-panels/`, `evidence/k16a-panel-api/`, and
+`scripts/test-k16a-panel-source.py`.
+The NT36672C controller now exposes the gesture-wakeup request through
+`nvt_touch_gesture_wakeup_enabled()`, so a future panel adapter can preserve
+the stock gesture/bias policy without reading `struct nvt_ts_data` directly.
+Four host tests cover the exported accessor, valid-mode publication, lifecycle
+clearing and compiled on/off behavior. The K16A panel has not consumed this API
+or been built; the stock panel-dead provider and LM36273 panel/BSP integration
+remain unresolved. The LM36273 source port is recorded above.
+
 The display-recovery continuation replaces the missing stock recovery global
 with a panel-matched request queued to the real MTK worker. Eight provider and
 four consumer tests pass with ASan/UBSan, including teardown races, suspended
@@ -150,21 +176,29 @@ links all 664 selected device modules. Run `46805649570` then fails because the
 Xiaomi bridge is emitted under the core output tree, not the external device
 module tree. Matching touchscreen modpost/link and independent verification
 are not reached. The core-tree lookup and staged-source/configuration checks
-have five new regression tests; a fresh runner result is needed.
-Final linking, panel integration and hardware behavior
-remain open. See [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md).
+have five new regression tests. The later full-module attempts are recorded
+below. Final touchscreen linking now passes; panel integration and hardware
+behavior remain open. See [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md).
 
-The next full-module run, `46882251961`, completed the Image/core build and all
+The full-module run `46882251961` completed the Image/core build and all
 664 device-module links, linked the staged Xiaomi and hardware-info providers,
 and compiled the controller. Touchscreen modpost then reported missing imports
 of the explicit VFS namespace used by stock manufacturing-CSV and firmware
 partition-dump output. The controller now declares the namespace without
 disabling those stock paths, and independent artifact checks require both
 matching kernel export CRCs and the module's ELF import-namespace metadata. A
-fresh strict modpost and final module-link result remains necessary. This
+fresh strict modpost and final module-link result were still needed then. This
 explicit import restores the stock factory/partition output paths for linking;
 it does not by itself justify or validate filesystem I/O from a touchscreen
 driver. Review a userspace-owned diagnostic-output path before hardware release.
+The following run completed strict modpost and final linking.
+Run `46895974736` at source `f26c021fde9b16604ef423aabfa423188d68428c` now passes
+strict modpost, final touchscreen module link and independent five-module
+ELF/CRC/namespace verification. Image/core and all 664 BSP device links pass.
+This closes only the NT36672C module-link checkpoint. The required Everpal
+configuration gate still reports ten unresolved selections; no full-target
+readiness, module loadability, signature trust, board-DT integration, boot or
+hardware result is established.
 
 The hardware-info continuation replaces the raw Tp_name consumer import with
 the real bounded hardwareinfo_set_prop provider API. Its original ioctl header
@@ -203,6 +237,15 @@ direct Novatek global state and recovery hooks. Port the hooks with locking,
 suspend/resume, ESD recovery and Xiaomi display-feature ABI intact. Implement
 and build GT9886, GT9896S and NT36672C variant support; do not select Camellia's
 FT8722 or assume its panel timings, bias sequencing or firmware are suitable.
+The stock panels share DT resources but have different init commands and porch
+timings; keep both variants and preserve their own tables. Replace the obsolete
+panel/ODM notifier calls with the matched blocking MTK notifier contract, and
+remove direct touchscreen-global ownership rather than importing an untracked
+symbol. Map the LM36273/backlight and panel-dead recovery providers before
+integration. Fix the stock DVDD helper's uninitialized error result while
+preserving the 1.3 V supply contract. The source/API audit is wired into the
+touch-module diagnostic workflow; it does not substitute for driver compilation,
+modpost/linking, DT selection or hardware validation.
 Pinned source and actual-Kbuild checks now establish that the stock NT36672C
 uses SPI1/`novatek,NVT-ts-spi`; BSP `NT36672C_I2C` is an I2C/`mediatek,cap_touch`
 implementation and is not an accepted replacement. The stock Xiaomi touch

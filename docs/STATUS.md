@@ -10,6 +10,15 @@ hardware evidence.
 
 ## Current continuation
 
+The K16A dependency continuation now ports the genuine stock LM36273 provider
+under `drivers/lm36273/`. It preserves the electrical table, brightness scaling,
+both panel-specific HBM3 values and boot-calibration tokens, with checked I2C
+counts, serialized lifetime and complete brightness retry handling. Ten host
+tests pass with ASan/UBSan, covering faults, concurrency, removal and four original-source failure
+controls. A dedicated strict ARM64 module-link workflow is prepared; its first
+runner result is pending. No panel/BSP/DT or hardware result is claimed. See
+[LM36273.md](LM36273.md).
+
 The display-recovery continuation now connects the touchscreen to the genuine
 MTK worker through a panel-matched exported request API, replacing the missing
 stock global. Eight provider host tests pass with ASan/UBSan. Four additional
@@ -32,19 +41,39 @@ tree; the run log confirms that path. Final touchscreen modpost/link and the
 independent module verifier were not reached. Ten artifact-path tests now
 cover both Kbuild output layouts, source identity/configuration drift and the
 wrong-tree failure; nine independent module-evidence verifier tests also pass.
-A fresh ARM64 run is needed.
-Run `46882251961` at source `37c4f16` passes the Image/core build, all 664 BSP
-device modules, Xiaomi bridge and hardware-info provider module links, and the
-NT36672C controller compile. Matching touchscreen modpost exposes missing VFS
-namespace imports for the stock CSV and partition-dump file paths. The driver
-now declares that namespace; the independent ELF verifier additionally checks
-both export CRCs and module import metadata. Eleven focused evidence tests cover
-the namespace contract. A new ARM64 module-link run is pending.
+This checkpoint was superseded by the follow-up runs below.
+Run `46882251961` at source `37c4f16` passed the Image/core build, all 664 BSP
+device modules, Xiaomi bridge and hardware-info provider links, and controller
+compile. Strict touchscreen modpost found the stock factory-CSV/partition-dump
+VFS namespace imports; the controller now declares them and the ELF verifier
+checks their CRC and metadata contract. The follow-up ARM64 run
+`46895974736` at source `f26c021fde9b16604ef423aabfa423188d68428c` **passed**:
+Image/core, all 664 BSP device modules, the five-module touchscreen/provider
+group, strict modpost and independent artifact verification. It checks 115
+client modversions, eight real provider bindings and two namespaced kernel
+imports. Evidence summary: `evidence/nt36672c-module-validation-1/`.
+
+This is not a complete Everpal kernel. The separate required-config check still
+reports ten unresolved hardware selections. No module-load, boot, signature-
+validation or hardware result is claimed.
+
+The K16A panel continuation now pins both stock evergo panel sources and the
+matched BSP panel-extension/Kconfig APIs. Six source-audit tests verify the
+distinct Tianma/CSOT DCS tables, 50/60/90 Hz modes, board DT power resources and
+that the panels have not been silently selected in the BSP. This is evidence
+and a porting baseline only: neither panel is integrated or ARM64-built. See
+`evidence/stock/k16a-panels/`, `evidence/k16a-panel-api/`, and
+`scripts/test-k16a-panel-source.py`.
+The NT36672C source now exports a read-only `nvt_touch_gesture_wakeup_enabled()`
+query for the forthcoming panel lifecycle adapter, instead of requiring panel
+code to dereference the touchscreen's private state. Four focused host tests
+pass; no K16A consumer or panel build exists yet.
 Seven object hashes/AArch64 ELF headers and the actual recovery export marker
 and consumer imports are checked in `evidence/nt36672c-recovery-validation-1/`.
 All 58 targeted driver host tests previously passed with ASan/UBSan, with 12
-additional platform/display/CCU regression checks passing. No final module link
-or runtime result is claimed.
+additional platform/display/CCU regression checks passing. Those recovery
+checks alone do not establish runtime behavior; final module linkage is recorded
+above, and no runtime result is claimed.
 [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md) records the API and checks.
 
 The genuine stock hardware-info provider is now ported under

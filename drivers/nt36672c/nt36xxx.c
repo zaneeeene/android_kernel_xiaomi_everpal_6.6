@@ -73,6 +73,7 @@ static void nvt_callback_work(struct work_struct *work);
 #endif
 
 struct nvt_ts_data *ts;
+static bool nvt_gesture_wakeup_requested;
 
 struct  panel_data parnel;
 
@@ -269,6 +270,17 @@ static int nvt_setup_spi(struct spi_device *client)
 }
 
 uint8_t bTouchIsAwake = 0;
+
+static void nvt_set_gesture_wakeup_requested(bool enabled)
+{
+	WRITE_ONCE(nvt_gesture_wakeup_requested, enabled);
+}
+
+bool nvt_touch_gesture_wakeup_enabled(void)
+{
+	return READ_ONCE(nvt_gesture_wakeup_requested);
+}
+EXPORT_SYMBOL_GPL(nvt_touch_gesture_wakeup_enabled);
 
 #if NVT_TOUCH_VDD_TP_RECOVERY
 void nvt_bootloader_reset_locked(void)
@@ -1457,6 +1469,7 @@ static void nvt_switch_mode_work(struct work_struct *work)
 	mutex_lock(&ts->lock);
 	if (value >= INPUT_EVENT_WAKUP_MODE_OFF && value <= INPUT_EVENT_WAKUP_MODE_ON) {
 		data->gesture_enabled = value - INPUT_EVENT_WAKUP_MODE_OFF;
+		nvt_set_gesture_wakeup_requested(data->gesture_enabled);
 		snprintf(ch, sizeof(ch), "%s", data->gesture_enabled ? "enabled" : "disabled");
 		NVT_LOG("support touch mode, value is  %d\n", value);
 		//update_hw_monitor_info(HWMON_CONPONENT_NAME, HWMON_KEY_DBCLICK_SWITCH, ch);
@@ -2427,6 +2440,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #endif
 
 	NVT_LOG("start\n");
+	nvt_set_gesture_wakeup_requested(false);
 
 	ts = (struct nvt_ts_data *)kzalloc(sizeof(struct nvt_ts_data), GFP_KERNEL);
 	if (ts == NULL) {
@@ -2896,6 +2910,7 @@ err_spi_setup:
 	spi_set_drvdata(client, NULL);
 err_create_class:
 	/* This label is also reached directly after provider/class errors. */
+	nvt_set_gesture_wakeup_requested(false);
 	kfree(ts->rbuf);
 	ts->rbuf = NULL;
 	if (ts->ts_touch_dev)
@@ -2934,6 +2949,7 @@ static void nvt_ts_remove(struct spi_device *client)
 		return;
 
 	NVT_LOG("Removing driver...\n");
+	nvt_set_gesture_wakeup_requested(false);
 
 	ts->panel_tp_flag = 0;
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
@@ -3054,6 +3070,7 @@ static void nvt_ts_shutdown(struct spi_device *client)
 		return;
 
 	ts->panel_tp_flag = 0;
+	nvt_set_gesture_wakeup_requested(false);
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 	nvt_mtk_display_unregister(ts);
