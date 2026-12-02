@@ -24,8 +24,11 @@ The continuation registers providers in the actual root `Kbuild`, inside its
 existing external-module guard. Fourteen panel/overlay checks now use the pinned
 real Kbuild and panel build files, evaluate enabled/disabled provider traversal
 with GNU make, and reject missing/ambiguous build inputs before staging sources.
-The corrected ARM64 integration result remains pending. [K16A.md](K16A.md)
-records the implementation and remaining runtime/board limitations.
+Corrected ARM64 run `46937960465` at `bd99644` is in progress; its result remains
+pending. Nine additional artifact-verifier tests pass on synthetic AArch64 ELF,
+covering all nine modules, 28 panel/provider bindings and evidence rejection.
+These fixtures do not establish a driver build or hardware result.
+[K16A.md](K16A.md) records the implementation and remaining runtime/board limitations.
 
 The K16A dependency continuation now ports the genuine stock LM36273 provider
 under `drivers/lm36273/`. It preserves the electrical table, brightness scaling,

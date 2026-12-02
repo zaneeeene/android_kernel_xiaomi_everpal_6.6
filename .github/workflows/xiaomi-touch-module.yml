@@ -35,6 +35,7 @@ jobs:
         run: |
           python3 scripts/test-bsp-artifacts.py 2>&1 | tee bsp-artifact-path-check.log
           python3 scripts/test-nt36672c-link-evidence.py 2>&1 | tee nt36672c-link-evidence-check.log
+          python3 scripts/test-k16a-link-evidence.py 2>&1 | tee k16a-link-evidence-check.log
       - name: Check pinned K16A panels, board resources and matched BSP APIs
         run: python3 scripts/test-k16a-panel-source.py 2>&1 | tee k16a-panel-source-check.log
       - name: Check both actual K16A panel lifecycles and stock command tables
@@ -242,6 +243,7 @@ jobs:
             xiaomi-touch-host-check.log
             bsp-artifact-path-check.log
             nt36672c-link-evidence-check.log
+            k16a-link-evidence-check.log
             k16a-panel-source-check.log
             k16a-port-host-check.log
             lm36273-host-check.log

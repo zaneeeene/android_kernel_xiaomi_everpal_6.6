@@ -152,7 +152,10 @@ before BSP configuration/compilation on an overlay reference to the nonexistent
 `kernel_device_modules-6.6/drivers/Makefile`. Registration now targets the real
 root `Kbuild`; fourteen panel/overlay host checks use pinned real build files,
 evaluate actual make selections and reject incomplete/ambiguous layouts.
-The corrected ARM64 integration result remains pending. Converted board DT,
+Corrected ARM64 run `46937960465` at `bd99644` is in progress; its result remains
+pending. Nine additional artifact-verifier tests pass with synthetic AArch64 ELF;
+they validate rejection of mismatched evidence and do not close this ARM64 or
+runtime blocker. Converted board DT,
 module loading/signatures, other ODM/Xiaomi display consumers, boot and hardware
 validation remain open. See [K16A.md](K16A.md).
 
