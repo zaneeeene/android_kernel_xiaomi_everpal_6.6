@@ -10,6 +10,16 @@ hardware evidence.
 
 ## Current continuation
 
+Both K16A panels now have source ports under `drivers/k16a/`, including the
+distinct stock DCS commands, 50/60/90 Hz timing, matched MTK extension callbacks,
+checked power sequencing and real ATA status. Nine panel, five new Novatek API
+and nine expanded MTK recovery tests pass with ASan/UBSan. A separate recovery
+state API preserves stock panel-dead semantics; published Novatek panel calls
+drain before removal and propagate SPI failures. An opt-in matched BSP profile
+stages and selects both panels and all genuine providers for full module builds.
+The initial ARM64 integration result is pending. [K16A.md](K16A.md) records the
+implementation and remaining runtime/board limitations.
+
 The K16A dependency continuation now ports the genuine stock LM36273 provider
 under `drivers/lm36273/`. It preserves the electrical table, brightness scaling,
 both panel-specific HBM3 values and boot-calibration tokens, with checked I2C

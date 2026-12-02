@@ -43,6 +43,7 @@
 #endif
 
 #include "nt36xxx.h"
+#include "panel_api.h"
 #if NVT_TOUCH_ESD_DISP_RECOVERY
 #if !IS_ENABLED(CONFIG_DRM_MEDIATEK_V2) || !IS_ENABLED(CONFIG_DRM_PANEL)
 #error "Everpal display recovery requires the genuine MTK DRM and panel providers"
@@ -74,6 +75,10 @@ static void nvt_callback_work(struct work_struct *work);
 
 struct nvt_ts_data *ts;
 static bool nvt_gesture_wakeup_requested;
+static DEFINE_MUTEX(nvt_panel_lock);
+static bool nvt_controller_claimed;
+static struct nvt_ts_data *nvt_panel_provider;
+static struct drm_panel *nvt_provider_panel;
 
 struct  panel_data parnel;
 
@@ -283,57 +288,118 @@ bool nvt_touch_gesture_wakeup_enabled(void)
 EXPORT_SYMBOL_GPL(nvt_touch_gesture_wakeup_enabled);
 
 #if NVT_TOUCH_VDD_TP_RECOVERY
-void nvt_bootloader_reset_locked(void)
+static int nvt_panel_reset_locked(void)
 {
-	mutex_lock(&ts->lock);
+	int ret = nvt_write_addr(SWRST_N8_ADDR, 0x69);
 
-	NVT_LOG("start\n");
-	//---reset cmds to SWRST_N8_ADDR---
-
-	nvt_write_addr(SWRST_N8_ADDR, 0x69);
-	mutex_unlock(&ts->lock);
-	mdelay(5);  //wait tBRST2FR after Bootload RST
-	NVT_LOG("end\n");
+	if (ret)
+		return ret;
+	msleep(5); /* stock tBRST2FR */
+	if (SPI_RD_FAST_ADDR)
+		return nvt_write_addr(SPI_RD_FAST_ADDR, 0);
+	return 0;
 }
 
-EXPORT_SYMBOL(nvt_bootloader_reset_locked);
-
-int32_t nvt_esd_vdd_tp_recovery(void)
+int nvt_panel_bootloader_reset(struct drm_panel *panel)
 {
-	int32_t ret = 0;
-	uint8_t buf[8] = {0};
+	struct nvt_ts_data *data;
+	int ret = -ENODEV;
 
-	mutex_lock(&ts->lock);
-
-	NVT_LOG("%s: run VDD_TP recovery\n", __func__);
-
-	// 5 SPI cmds
-	nvt_write_addr(0x3F302, 0x1F);
-	nvt_write_addr(0x3F344, 0x02);
-	nvt_write_addr(0x3F50E, 0x0A);
-	nvt_write_addr(0x3F384, 0x00);
-	nvt_write_addr(0x3F380, 0x01);
-	nvt_write_addr(0x3F020, 0xAA);
-	nvt_set_page(0x3F020);
-	buf[0] = 0x20;
-	buf[1] = 0x00;
-	ret = CTP_SPI_READ(ts->client, buf, 2);
-	NVT_ERR("%s: read 0x3F020 before bootloader reset = 0x%02X\n", __func__, buf[1]);
-	nvt_bootloader_reset();
-	nvt_set_page(0x3F020);
-	buf[0] = 0x20;
-	buf[1] = 0x00;
-	ret = CTP_SPI_READ(ts->client, buf, 2);
-	NVT_ERR("%s: read 0x3F020 after bootloader reset = 0x%02X\n", __func__, buf[1]);
-	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
-	mutex_unlock(&ts->lock);
+	if (!panel)
+		return -EINVAL;
+	mutex_lock(&nvt_panel_lock);
+	data = nvt_panel_provider;
+	if (data && nvt_provider_panel == panel) {
+		mutex_lock(&data->lock);
+		ret = nvt_panel_reset_locked();
+		mutex_unlock(&data->lock);
+	}
+	mutex_unlock(&nvt_panel_lock);
 	return ret;
+}
+EXPORT_SYMBOL_GPL(nvt_panel_bootloader_reset);
 
+static int nvt_panel_vdd_recover_locked(struct nvt_ts_data *data)
+{
+	static const struct { uint32_t address; uint8_t value; } commands[] = {
+		{ 0x3F302, 0x1F }, { 0x3F344, 0x02 }, { 0x3F50E, 0x0A },
+		{ 0x3F384, 0x00 }, { 0x3F380, 0x01 }, { 0x3F020, 0xAA },
+	};
+	uint8_t buf[2] = { 0x20, 0 };
+	size_t i;
+	int ret, restore;
+
+	for (i = 0; i < ARRAY_SIZE(commands); i++) {
+		ret = nvt_write_addr(commands[i].address, commands[i].value);
+		if (ret)
+			goto restore_page;
+	}
+	ret = nvt_set_page(0x3F020);
+	if (ret)
+		goto restore_page;
+	ret = CTP_SPI_READ(data->client, buf, sizeof(buf));
+	if (ret)
+		goto restore_page;
+	ret = nvt_panel_reset_locked();
+	if (ret)
+		goto restore_page;
+	ret = nvt_set_page(0x3F020);
+	if (ret)
+		goto restore_page;
+	buf[0] = 0x20;
+	buf[1] = 0;
+	ret = CTP_SPI_READ(data->client, buf, sizeof(buf));
+restore_page:
+	/* Restore even on failure; never replace the first transport error. */
+	restore = nvt_set_page(data->mmap->EVENT_BUF_ADDR);
+	return ret ? ret : restore;
 }
 
-EXPORT_SYMBOL(nvt_esd_vdd_tp_recovery);
+int nvt_panel_vdd_recover(struct drm_panel *panel)
+{
+	struct nvt_ts_data *data;
+	int ret = -ENODEV;
+
+	if (!panel)
+		return -EINVAL;
+	mutex_lock(&nvt_panel_lock);
+	data = nvt_panel_provider;
+	if (data && data->mmap && nvt_provider_panel == panel) {
+		mutex_lock(&data->lock);
+		ret = nvt_panel_vdd_recover_locked(data);
+		mutex_unlock(&data->lock);
+	}
+	mutex_unlock(&nvt_panel_lock);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(nvt_panel_vdd_recover);
 
 #endif /* NVT_TOUCH_VDD_TP_RECOVERY */
+
+int nvt_panel_gesture_enabled(struct drm_panel *panel)
+{
+	int ret = -ENODEV;
+
+	if (!panel)
+		return -EINVAL;
+	mutex_lock(&nvt_panel_lock);
+	if (nvt_panel_provider && nvt_provider_panel == panel)
+		ret = nvt_touch_gesture_wakeup_enabled();
+	mutex_unlock(&nvt_panel_lock);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(nvt_panel_gesture_enabled);
+
+static void nvt_unpublish_panel(struct nvt_ts_data *data)
+{
+	/* No display/state lock is held while draining external panel calls. */
+	mutex_lock(&nvt_panel_lock);
+	if (nvt_panel_provider == data) {
+		nvt_panel_provider = NULL;
+		nvt_provider_panel = NULL;
+	}
+	mutex_unlock(&nvt_panel_lock);
+}
 
 /*******************************************************
 Description:
@@ -2416,26 +2482,38 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	int32_t retry = 0;
 #endif
 
+	/* The inherited transport is single-controller; reject a second probe
+	 * before it can overwrite global panel/firmware/transport state.
+	 */
+	mutex_lock(&nvt_panel_lock);
+	if (nvt_controller_claimed) {
+		mutex_unlock(&nvt_panel_lock);
+		return -EBUSY;
+	}
+	nvt_controller_claimed = true;
+	mutex_unlock(&nvt_panel_lock);
+
 #if defined(CONFIG_DRM_PANEL)
 	//get lcm info from vediolfb
 	ret = mtk_drm_lcm_info_get();
 	if (ret)
-		return ret;
+		goto err_release_controller;
 
 	dp = client->dev.of_node;
 	if ((parnel.lcm_index == 0) ||(parnel.lcm_index == 1)){
 		ret = nvt_ts_check_dt(dp);
 		if (ret == -EPROBE_DEFER) {
-			return ret;
+			goto err_release_controller;
 		}
 
 		if (ret) {
 			ret = -ENODEV;
-			return ret;
+			goto err_release_controller;
 		}
 	}else{
 		NVT_ERR("nvt: no lcm info of panel found,somethings wrong\n");
-		return -ENODEV;
+		ret = -ENODEV;
+		goto err_release_controller;
 	}
 #endif
 
@@ -2445,7 +2523,8 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	ts = (struct nvt_ts_data *)kzalloc(sizeof(struct nvt_ts_data), GFP_KERNEL);
 	if (ts == NULL) {
 		NVT_ERR("failed to allocated memory for nvt ts data\n");
-		return -ENOMEM;
+		ret = -ENOMEM;
+		goto err_release_controller;
 	}
 	ts->client = client;
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
@@ -2811,6 +2890,12 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_V2)
 	mutex_unlock(&ts->display_lock);
 #endif
+	mutex_lock(&nvt_panel_lock);
+	nvt_panel_provider = ts;
+#if IS_ENABLED(CONFIG_DRM_PANEL)
+	nvt_provider_panel = active_panel;
+#endif
+	mutex_unlock(&nvt_panel_lock);
 	return 0;
 
 err_register_xiaomi:
@@ -2933,6 +3018,10 @@ err_malloc_xbuf:
 		kfree(ts);
 		ts = NULL;
 	}
+err_release_controller:
+	mutex_lock(&nvt_panel_lock);
+	nvt_controller_claimed = false;
+	mutex_unlock(&nvt_panel_lock);
 	return ret;
 }
 
@@ -2949,6 +3038,7 @@ static void nvt_ts_remove(struct spi_device *client)
 		return;
 
 	NVT_LOG("Removing driver...\n");
+	nvt_unpublish_panel(ts);
 	nvt_set_gesture_wakeup_requested(false);
 
 	ts->panel_tp_flag = 0;
@@ -3060,6 +3150,9 @@ static void nvt_ts_remove(struct spi_device *client)
 		kfree(ts);
 		ts = NULL;
 	}
+	mutex_lock(&nvt_panel_lock);
+	nvt_controller_claimed = false;
+	mutex_unlock(&nvt_panel_lock);
 
 }
 
@@ -3069,6 +3162,7 @@ static void nvt_ts_shutdown(struct spi_device *client)
 	if (!ts)
 		return;
 
+	nvt_unpublish_panel(ts);
 	ts->panel_tp_flag = 0;
 	nvt_set_gesture_wakeup_requested(false);
 

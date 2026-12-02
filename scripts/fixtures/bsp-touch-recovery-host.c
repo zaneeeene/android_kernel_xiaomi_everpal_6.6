@@ -101,6 +101,7 @@ static bool allocation_error, output_missing, node_missing;
 static int mapped_irq = 9, irq_error, pin_lookup_error, pin_select_error, thread_error;
 static int node_refs, irq_owned, mapping_owned, allocations, stops, timer_deletes, recoveries, checks;
 static int waits, debug_force_esd, cleanups, timer_setups;
+static int check_result;
 static bool irq_requested;
 static atomic_bool race_done;
 #define sched_setscheduler host_sched_setscheduler
@@ -180,9 +181,11 @@ static int kthread_stop(struct task_struct *task)
     list_for_each_entry(ctx, &touch_recovery_contexts, touch_recovery_node) assert(ctx != task->ctx);
     stops++; free(task); return 0;
 }
-static int mtk_drm_esd_check(struct drm_crtc *c) { assert(c); checks++; return 0; }
+static int mtk_drm_esd_check(struct drm_crtc *c) { assert(c); checks++; return check_result; }
+int mtk_disp_panel_recovery_state(struct drm_panel *p);
 static int mtk_drm_esd_recover(struct drm_crtc *c)
 {
+    assert(mtk_disp_panel_recovery_state(&panel) == 1);
     assert(c); recoveries++; if (stop_after_recovery) stop = true; return 0;
 }
 static void mtk_disp_mutex_put(void *lock) { (void)lock; assert(!allocations); }
@@ -210,6 +213,8 @@ static void *request_thread(void *unused)
     while (!atomic_load(&race_done)) {
         int ret = mtk_disp_request_esd_recovery(&panel);
         assert(ret == 0 || ret == -EAGAIN || ret == -ENODEV);
+        ret = mtk_disp_panel_recovery_state(&panel);
+        assert(ret == 0 || ret == 1 || ret == -ENODEV);
     }
     return NULL;
 }
@@ -263,6 +268,26 @@ int main(int argc, char **argv)
             crtc_state.active = true;
             assert(!mtk_drm_esd_testing_process(ctx, true));
             assert(recoveries == 1 && !atomic_read(&ctx->touch_recovery_pending) && checks == 1);
+        } else if (!strcmp(argv[1], "panel-state")) {
+            assert(mtk_disp_panel_recovery_state(NULL) == -EINVAL);
+            assert(mtk_disp_panel_recovery_state(&other_panel) == -ENODEV);
+            assert(!mtk_disp_panel_recovery_state(&panel));
+            assert(!mtk_disp_request_esd_recovery(&panel));
+            /* A queued request is not a failed/recovering panel. */
+            assert(!mtk_disp_panel_recovery_state(&panel));
+            assert(!mtk_drm_esd_testing_process(ctx, true));
+            assert(recoveries == 1 && !mtk_disp_panel_recovery_state(&panel));
+            check_result = -EIO;
+            assert(!mtk_drm_esd_testing_process(ctx, true));
+            assert(recoveries == 1 + ESD_TRY_CNT && mtk_disp_panel_recovery_state(&panel) == 1);
+            mtk_disp_esd_check_switch(&c.base, true);
+            check_result = 0;
+            assert(!mtk_disp_request_esd_recovery(&panel));
+            assert(!mtk_drm_esd_testing_process(ctx, true));
+            assert(!mtk_disp_panel_recovery_state(&panel));
+            struct mtk_drm_crtc c2; struct mtk_dsi dsi2; prepare(&c2, &dsi2, &panel);
+            mtk_disp_esd_chk_init(&c2.base);
+            assert(mtk_disp_panel_recovery_state(&panel) == -EBUSY); release(&c2);
         } else if (!strcmp(argv[1], "worker")) {
             stop_in_sleep = true; assert(!mtk_drm_esd_check_worker_kthread(ctx));
             assert(!recoveries); stop_in_sleep = false; stop = false;

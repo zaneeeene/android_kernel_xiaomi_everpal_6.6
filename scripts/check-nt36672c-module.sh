@@ -49,6 +49,21 @@ for relative in "$display/mediatek-drm.ko" "$display/mtk_disp_notify.ko" \
     cp "$module" "$out/module-link-evidence/"
 done
 stage=hardware-info-module
+if grep -qx 'CONFIG_EVERPAL_NT36672C=m' "$out/resolved.config"; then
+    # These providers were selected, compiled and modposted together by M=$dm.
+    provider_module=$(bsp_artifact "$kernel" "$out" "$dm/drivers/misc/everpal-hardware-info/hardware_info.ko")
+    cp "$provider_module" "$out/module-link-evidence/"
+    touch=$(bsp_artifact "$kernel" "$out" "$dm/drivers/input/touchscreen/nt36672c-everpal/nt36672c-everpal.ko")
+    mkdir -p "$out/panel-module-link-evidence"
+    for relative in \
+        "$display/mtk_panel_ext.ko" \
+        "$dm/drivers/gpu/drm/panel/lm36273-everpal/lm36273-everpal.ko" \
+        "$dm/drivers/gpu/drm/panel/panel-k16a-36-02-0a-vdo.ko" \
+        "$dm/drivers/gpu/drm/panel/panel-k16a-42-02-0b-vdo.ko"; do
+        module=$(bsp_artifact "$kernel" "$out" "$relative")
+        cp "$module" "$out/panel-module-link-evidence/"
+    done
+else
 cp -a "$root/drivers/hardware-info" "$kernel/drivers/hardware-info-everpal"
 make "${args[@]}" W=1 M=drivers/hardware-info-everpal modules \
     2>&1 | tee "$out/module-hardware-info-build.log"
@@ -61,8 +76,13 @@ make "${args[@]}" W=1 M=drivers/input/touchscreen/nt36672c-everpal \
     "KBUILD_EXTRA_SYMBOLS=$device_symbols $provider_symbols" modules \
     2>&1 | tee "$out/module-touchscreen-build.log"
 touch=$(bsp_artifact "$kernel" "$out" drivers/input/touchscreen/nt36672c-everpal/nt36672c-everpal.ko)
+fi
 stage=artifact-preservation
 cp "$touch" "$out/module-link-evidence/"
+if [[ -d $out/panel-module-link-evidence ]]; then
+    cp "$out/module-link-evidence/"*.ko "$out/panel-module-link-evidence/"
+    sha256sum "$out/panel-module-link-evidence/"*.ko > "$out/panel-module-link-objects.sha256"
+fi
 for module in "$out/module-link-evidence/"*.ko; do
     llvm-readelf --wide --file-header --symbols "$module" > "$module.elf.txt"
     grep -q AArch64 "$module.elf.txt"
@@ -72,6 +92,7 @@ llvm-readelf --wide --string-dump=.modinfo "$touch" > "$out/module-touchscreen-m
 # Preserve coverage as a separate, fatal-for-readiness result. A module link
 # must never be presented as proof that all required board drivers are covered.
 coverage_status=0
+cp "$out/.config" "$out/module-final.config"
 python3 "$root/scripts/check-config.py" "$out/.config" \
     > "$out/module-everpal-coverage.log" 2>&1 || coverage_status=$?
 python3 - "$out" "$coverage_status" <<'PY'

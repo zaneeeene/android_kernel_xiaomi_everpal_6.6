@@ -141,6 +141,16 @@ and bootloader-provided properties before first boot.
 
 ## DISPLAY-001: K16A panels and touch
 
+The current K16A continuation supersedes the source-only panel checkpoint below:
+both variants have source ports with real DCS tables, timings, MTK callbacks,
+checked power ownership and ATA status. A panel-matched recovery-state API and
+safe published Novatek reset/VDD/gesture calls replace the panels' legacy global
+dependencies. Nine panel, five Novatek API and nine MTK recovery tests pass with
+ASan/UBSan. Genuine Kconfig/provider staging for a complete matched BSP build is
+prepared; the initial ARM64 integration result is pending. Converted board DT,
+module loading/signatures, other ODM/Xiaomi display consumers, boot and hardware
+validation remain open. See [K16A.md](K16A.md).
+
 The LM36273 dependency now has a real stock-derived provider port in
 `drivers/lm36273/`. Ten host tests cover the stock register/brightness contract,
 I2C errors, HBM behavior, boot calibration and provider lifetime. A dedicated

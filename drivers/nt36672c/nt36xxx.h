@@ -251,8 +251,6 @@ int nvt_request_display_recovery(void);
 int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len);
 int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len);
 void nvt_bootloader_reset(void);
-void nvt_bootloader_reset_locked(void);
-int32_t nvt_esd_vdd_tp_recovery(void);
 bool nvt_touch_gesture_wakeup_enabled(void);
 void nvt_eng_reset(void);
 void nvt_sw_reset(void);

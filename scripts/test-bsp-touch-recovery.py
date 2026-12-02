@@ -30,16 +30,18 @@ class RecoveryChecks(unittest.TestCase):
             prefix='everpal-touch-recovery-', dir=os.environ.get('TMPDIR'))
         cls.tree = Path(cls.directory.name)
         shutil.copytree(EVIDENCE / BASE, cls.tree / BASE)
-        result = subprocess.run(['git', 'apply', '--whitespace=error',
-                                 str(ROOT / 'patches/bsp-panel-esd-request.patch')],
-                                cwd=cls.tree, capture_output=True, text=True)
-        if result.returncode:
-            raise AssertionError(result.stdout + result.stderr)
+        for patch in ('bsp-panel-esd-request.patch', 'bsp-panel-recovery-state.patch'):
+            result = subprocess.run(['git', 'apply', '--whitespace=error',
+                                     str(ROOT / 'patches' / patch)],
+                                    cwd=cls.tree, capture_output=True, text=True)
+            if result.returncode:
+                raise AssertionError(result.stdout + result.stderr)
         provider = (cls.tree / BASE / 'mtk_disp_recovery.c').read_text()
         crtc = (cls.tree / BASE / 'mtk_drm_crtc.c').read_text()
         header = (cls.tree / BASE / 'mtk_disp_recovery.h').read_text()
         context = header
-        names = ['mtk_disp_request_esd_recovery', 'mtk_disp_take_touch_recovery',
+        names = ['mtk_disp_request_esd_recovery', 'mtk_disp_panel_recovery_state',
+                 'mtk_disp_take_touch_recovery',
                  '_set_state', '_lcm_need_esd_check', 'mtk_drm_request_eint',
                  'mtk_drm_esd_testing_process', 'mtk_esd_timer_do', 'init_esd_timer',
                  'mtk_drm_esd_check_worker_kthread', 'mtk_disp_esd_check_switch',
@@ -97,6 +99,9 @@ class RecoveryChecks(unittest.TestCase):
 
     def test_actual_crtc_destroy_unpublishes_and_drains_before_cleanup(self):
         self.run_case('destroy')
+
+    def test_panel_dead_state_survives_failed_rechecks_and_is_visible_in_panel_callback(self):
+        self.run_case('panel-state')
 
     def test_requests_racing_repeated_context_removal_never_touch_freed_state(self):
         self.run_case('race')
