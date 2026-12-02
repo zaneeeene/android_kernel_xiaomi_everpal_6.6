@@ -67,3 +67,26 @@ Required-everpal configuration coverage is recorded independently in
 success does not satisfy a failing coverage gate. The touchscreen is not yet
 selected in the full board configuration. Loading, signatures, panel/DT
 integration, boot and hardware operation remain unverified.
+
+## Independent final-module inspection
+
+After downloading a successful run's artifact, inspect its `controller-out`
+directory with the exact orchestration SHA recorded by that run:
+
+```sh
+python3 scripts/verify-nt36672c-link.py <artifact>/controller-out --revision <full-source-SHA>
+```
+
+The verifier requires all five retained touch/provider modules, their original
+hashes and consistent AArch64 metadata/vermagic. It compares all touchscreen
+import modversions with the fresh core/device exports or matching hardware-info
+ELF, checks the eight required provider bindings and declared dependencies, and
+rejects the old raw globals. It never substitutes the separate ACK-only
+hardware-info symbol table for a matching BSP provider. Noncritical ambiguous
+imports, weak imports and absent signature trailers remain visible in the
+report. Coverage and hardware/loading limitations remain explicit.
+
+Eight verifier tests pass, including a complete compiled AArch64 fixture
+artifact and rejection of altered hashes/revisions, missing providers/imports,
+CRC drift, conflicting export owners and omitted dependency metadata. These
+tests validate evidence handling, not the port's eventual module build.
