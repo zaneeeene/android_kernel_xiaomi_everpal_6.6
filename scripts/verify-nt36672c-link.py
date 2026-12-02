@@ -19,6 +19,10 @@ CONTRACT = {
     'xiaomitouch_unregister_modedata': 'xiaomi_touch',
 }
 CLIENT = 'nt36672c-everpal'
+NAMESPACED_IMPORTS = {
+    'filp_open': 'VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver',
+    'kernel_write': 'VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver',
+}
 
 
 def load_script(name, filename):
@@ -67,6 +71,24 @@ def verify_records(records, symbols):
     for name in ('Tp_name', 'g_trigger_disp_esd_recovery'):
         require(name not in client['undefined_symbols'],
                 'Unported legacy global import: ' + name)
+    imported_namespaces = set(client['modinfo'].get('import_ns', []))
+    namespace_bindings = []
+    for symbol, namespace in NAMESPACED_IMPORTS.items():
+        require(client['undefined_symbols'].get(symbol) == 'global',
+                'Required namespaced kernel import is absent: ' + symbol)
+        require(symbol in client['import_versions'],
+                'Required namespaced import lacks a modversion: ' + symbol)
+        candidates = owners[symbol]
+        require(len(candidates) == 1 and candidates[0]['provider'] == 'vmlinux',
+                'Namespaced kernel import owner is missing or ambiguous: ' + symbol)
+        require(candidates[0].get('namespace') == namespace,
+                'Kernel export namespace does not match the pinned contract: ' + symbol)
+        require(namespace in imported_namespaces,
+                'Module does not import required kernel namespace: ' + namespace)
+        require(client['import_versions'][symbol] == candidates[0]['crc'],
+                'Namespaced kernel import CRC mismatch: ' + symbol)
+        namespace_bindings.append({'symbol': symbol, 'namespace': namespace,
+                                   'crc': candidates[0]['crc']})
     # Older diagnostic layouts omit the separate matching Module.symvers.
     # Fall back only to the matching ELF, never to the ACK-only provider table.
     hardware = records['hardware_info']
@@ -114,6 +136,7 @@ def verify_records(records, symbols):
     return {
         'passed': True, 'module_count': len(records), 'vermagic': next(iter(versions)),
         'required_provider_bindings': bindings,
+        'required_namespace_imports': namespace_bindings,
         'checked_import_modversions': len(client['import_versions']),
         'ambiguous_client_imports': {
             name: owners[name] for name in client['undefined_symbols'] if len(owners[name]) > 1},

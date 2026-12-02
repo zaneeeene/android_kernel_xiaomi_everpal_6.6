@@ -24,7 +24,22 @@ immediately afterward because the new script looked for the generated device
 symbol table only in the source checkout. Final touchscreen modpost/link was
 not reached. The corrected lookup accepts output/source Kbuild layouts and
 rejects conflicting artifacts; its five regression tests pass. Nine independent
-module-evidence verifier tests also pass. A new runner result is needed.
+module-evidence verifier tests also pass. Corrected run `46805649570` at source
+`27c738c` passed the Image/core build and linked all 664 selected BSP device
+modules, then failed because its artifact collector searched for the Xiaomi
+bridge in the external-module tree. The real overlay builds it in the core
+tree; the run log confirms that path. Final touchscreen modpost/link and the
+independent module verifier were not reached. Ten artifact-path tests now
+cover both Kbuild output layouts, source identity/configuration drift and the
+wrong-tree failure; nine independent module-evidence verifier tests also pass.
+A fresh ARM64 run is needed.
+Run `46882251961` at source `37c4f16` passes the Image/core build, all 664 BSP
+device modules, Xiaomi bridge and hardware-info provider module links, and the
+NT36672C controller compile. Matching touchscreen modpost exposes missing VFS
+namespace imports for the stock CSV and partition-dump file paths. The driver
+now declares that namespace; the independent ELF verifier additionally checks
+both export CRCs and module import metadata. Eleven focused evidence tests cover
+the namespace contract. A new ARM64 module-link run is pending.
 Seven object hashes/AArch64 ELF headers and the actual recovery export marker
 and consumer imports are checked in `evidence/nt36672c-recovery-validation-1/`.
 All 58 targeted driver host tests previously passed with ASan/UBSan, with 12

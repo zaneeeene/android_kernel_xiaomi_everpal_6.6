@@ -57,8 +57,31 @@ independently checked in `evidence/nt36672c-recovery-validation-1/`.
 source-tree emission and rejects conflicting copies. Five shell regression
 tests pass, including the failed run's output-only symbol-table layout. The
 module diagnostic preserves device exports and provider binaries immediately
-after their build, before attempting dependent modules. A new runner result is
-required for the corrected continuation.
+after their build, before attempting dependent modules. Corrected run
+`46805649570` was dispatched at source `27c738c` with `full_module_link=true`;
+the Image/core build and all 664 selected device-module links passed. It then
+failed in artifact collection: the stock Xiaomi Kconfig overlay builds
+`xiaomi_touch.ko` in the core tree, while the script incorrectly searched only
+the external device-module tree. The log confirms the actual output location in
+the core `O=` tree. All preceding host checks passed, but matching-provider
+module link and the independent artifact verifier were not reached. A follow-up
+now checks the staged source and enabled module gate before rebuilding, collects the bridge
+from its actual core tree, and includes output/source and wrong-tree regression
+cases. Ten artifact-path tests and nine independent verifier tests pass.
+A fresh runner result is still required.
+
+Run `46882251961` at source `37c4f16` passed all host checks, the Image/core
+build, all 664 BSP device-module links, the independent Xiaomi bridge link, the
+hardware-info provider link and the NT36672C controller compile. Final
+touchscreen modpost caught two imports of the core's explicitly namespaced VFS
+API (`filp_open` and `kernel_write`) from stock factory-CSV and partition-dump
+paths. The actual provider CRCs and namespace are preserved in its fresh
+`Module.symvers`; the failure is not being suppressed. The controller now
+declares that existing namespace, and the independent verifier checks the
+matching kernel export CRCs and the resulting ELF `.modinfo` import record.
+Eleven focused verifier tests exercise source use plus present, absent and
+drifted namespace metadata. A new ARM64 run is required to reach module link
+and audit.
 
 `scripts/build-bsp.sh` applies the provider patch to the disposable pinned BSP.
 `scripts/check-nt36672c-controller.sh` compiles both changed provider translation

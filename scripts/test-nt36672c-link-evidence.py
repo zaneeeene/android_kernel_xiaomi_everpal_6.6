@@ -19,17 +19,25 @@ spec.loader.exec_module(link)
 class LinkEvidenceChecks(unittest.TestCase):
     def setUp(self):
         self.records = {}
-        self.symbols = [{'symbol': 'module_layout', 'provider': 'vmlinux', 'crc': '0x12345678'}]
+        self.symbols = [{'symbol': 'module_layout', 'provider': 'vmlinux',
+                         'crc': '0x12345678', 'namespace': ''}]
         for name in set(link.CONTRACT.values()) | {link.CLIENT}:
             self.records[name] = {
                 'machine': 183, 'exported_symbols': [], 'export_crcs': {},
                 'undefined_symbols': {}, 'import_versions': {},
                 'modinfo': {'name': [link.normalized(name)], 'vermagic': ['6.6 fixture'],
+                            'import_ns': [link.NAMESPACED_IMPORTS['filp_open']],
                             'depends': [','.join(link.normalized(p) for p in set(link.CONTRACT.values()))]},
                 'signature': {'trailer_present': False},
             }
         client = self.records[link.CLIENT]
         client['import_versions']['module_layout'] = '0x12345678'
+        for number, (symbol, namespace) in enumerate(link.NAMESPACED_IMPORTS.items(), 0x100):
+            crc = '0x' + format(number, '08x')
+            client['undefined_symbols'][symbol] = 'global'
+            client['import_versions'][symbol] = crc
+            self.symbols.append({'symbol': symbol, 'provider': 'vmlinux', 'crc': crc,
+                                 'namespace': namespace})
         for number, (symbol, provider) in enumerate(link.CONTRACT.items(), 1):
             crc = '0x' + format(number, '08x')
             self.records[provider]['exported_symbols'].append(symbol)
@@ -37,16 +45,32 @@ class LinkEvidenceChecks(unittest.TestCase):
             client['undefined_symbols'][symbol] = 'global'
             client['import_versions'][symbol] = crc
             if provider != 'hardware_info':
-                self.symbols.append({'symbol': symbol, 'provider': 'fixture/' + provider, 'crc': crc})
+                self.symbols.append({'symbol': symbol, 'provider': 'fixture/' + provider,
+                                     'crc': crc, 'namespace': ''})
 
     def verify(self):
         return link.verify_records(self.records, self.symbols)
 
+    def test_controller_declares_namespaces_used_by_factory_and_dump_paths(self):
+        controller = (ROOT / 'drivers/nt36672c/nt36xxx.c').read_text()
+        manufacturing = (ROOT / 'drivers/nt36672c/nt36xxx_mp_ctrlram.c').read_text()
+        firmware = (ROOT / 'drivers/nt36672c/nt36xxx_fw_update.c').read_text()
+        writer = (ROOT / 'drivers/nt36672c/nt36xxx_io.h').read_text()
+        self.assertIn('#include <linux/module.h>', controller)
+        for symbol, namespace in link.NAMESPACED_IMPORTS.items():
+            self.assertIn(f'MODULE_IMPORT_NS({namespace});', controller)
+            if symbol == 'kernel_write':
+                self.assertIn('kernel_write(', writer)
+                self.assertIn('nvt_write_all(', manufacturing)
+            elif symbol == 'filp_open':
+                self.assertIn('filp_open(', firmware)
+
     def test_complete_matching_records_retain_hardware_and_loading_limits(self):
         result = self.verify()
         self.assertTrue(result['passed'])
-        self.assertEqual(result['checked_import_modversions'], 9)
+        self.assertEqual(result['checked_import_modversions'], 11)
         self.assertEqual(len(result['required_provider_bindings']), 8)
+        self.assertEqual(len(result['required_namespace_imports']), 2)
         self.assertFalse(result['load_set_validated'])
         self.assertFalse(result['boot_or_hardware_validated'])
         self.assertEqual(len(result['modules_without_signature_trailers']), 5)
@@ -75,6 +99,25 @@ class LinkEvidenceChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Required real provider import is absent'):
             self.verify()
 
+    def test_required_vfs_namespace_imports_are_present_and_match_exports(self):
+        client = self.records[link.CLIENT]
+        original = copy.deepcopy(client['modinfo']['import_ns'])
+        client['modinfo']['import_ns'] = []
+        with self.assertRaisesRegex(ValueError, 'does not import required kernel namespace'):
+            self.verify()
+        client['modinfo']['import_ns'] = original
+        vfs = link.NAMESPACED_IMPORTS['filp_open']
+        owner = next(row for row in self.symbols if row['symbol'] == 'filp_open')
+        owner['namespace'] = ''
+        with self.assertRaisesRegex(ValueError, 'namespace does not match'):
+            self.verify()
+        owner['namespace'] = vfs
+        original_crc = client['import_versions']['filp_open']
+        client['import_versions']['filp_open'] = '0xffffffff'
+        with self.assertRaisesRegex(ValueError, 'Namespaced kernel import CRC mismatch'):
+            self.verify()
+        client['import_versions']['filp_open'] = original_crc
+
     def test_wrong_crc_missing_modversion_and_dependency_are_rejected(self):
         client = self.records[link.CLIENT]
         original = copy.deepcopy(client)
@@ -92,11 +135,15 @@ class LinkEvidenceChecks(unittest.TestCase):
 
     def test_table_drift_duplicate_critical_owner_and_hardware_collision_are_rejected(self):
         original = copy.deepcopy(self.symbols)
-        self.symbols[1]['crc'] = '0xffffffff'
+        target = next(row for row in self.symbols
+                      if row['symbol'] == 'mtk_disp_request_esd_recovery')
+        target['crc'] = '0xffffffff'
         with self.assertRaisesRegex(ValueError, 'Provider ELF exports differ'):
             self.verify()
         self.symbols = copy.deepcopy(original)
-        duplicate = dict(self.symbols[1], provider='fixture/other_module')
+        target = next(row for row in self.symbols
+                      if row['symbol'] == 'mtk_disp_request_esd_recovery')
+        duplicate = dict(target, provider='fixture/other_module')
         self.symbols.append(duplicate)
         with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
             self.verify()
@@ -150,10 +197,14 @@ class LinkEvidenceChecks(unittest.TestCase):
             phases.update(everpal_coverage=1, module_loading_validated=False,
                           boot_or_hardware_validated=False)
             (tree / 'module-phase-results.json').write_text(json.dumps(phases))
-            for name, rows in (('Module.symvers', self.symbols[:1]),
-                               ('device-Module.symvers', self.symbols[1:])):
+            core_rows = [row for row in self.symbols if row['provider'] == 'vmlinux']
+            device_rows = [row for row in self.symbols if row['provider'] != 'vmlinux']
+            for name, rows in (('Module.symvers', core_rows),
+                               ('device-Module.symvers', device_rows)):
                 (tree / name).write_text(''.join(
-                    f"{r['crc']}\t{r['symbol']}\t{r['provider']}\tEXPORT_SYMBOL_GPL\t\n" for r in rows))
+                    f"{r['crc']}\t{r['symbol']}\t{r['provider']}\t"
+                    f"{'EXPORT_SYMBOL_GPL' if r['symbol'] not in link.NAMESPACED_IMPORTS else 'EXPORT_SYMBOL'}\t"
+                    f"{r.get('namespace', '')}\n" for r in rows))
             modules = tree / 'module-link-evidence'
             modules.mkdir()
             hashes = []

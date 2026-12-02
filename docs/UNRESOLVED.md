@@ -146,11 +146,25 @@ with a panel-matched request queued to the real MTK worker. Eight provider and
 four consumer tests pass with ASan/UBSan, including teardown races, suspended
 dispatch and provider-error retry handling. Run `46801029664` compiles the real
 BSP provider/CRTC and touchscreen object, builds the Image/core modules and
-links all 664 selected device modules. A source-tree-only artifact lookup then
-stops the continuation before final touchscreen modpost/link. Output/source
-artifact resolution is corrected with five passing regression tests; a new
-runner result is needed. Final linking, panel integration and hardware behavior
+links all 664 selected device modules. Run `46805649570` then fails because the
+Xiaomi bridge is emitted under the core output tree, not the external device
+module tree. Matching touchscreen modpost/link and independent verification
+are not reached. The core-tree lookup and staged-source/configuration checks
+have five new regression tests; a fresh runner result is needed.
+Final linking, panel integration and hardware behavior
 remain open. See [DISPLAY-RECOVERY.md](DISPLAY-RECOVERY.md).
+
+The next full-module run, `46882251961`, completed the Image/core build and all
+664 device-module links, linked the staged Xiaomi and hardware-info providers,
+and compiled the controller. Touchscreen modpost then reported missing imports
+of the explicit VFS namespace used by stock manufacturing-CSV and firmware
+partition-dump output. The controller now declares the namespace without
+disabling those stock paths, and independent artifact checks require both
+matching kernel export CRCs and the module's ELF import-namespace metadata. A
+fresh strict modpost and final module-link result remains necessary. This
+explicit import restores the stock factory/partition output paths for linking;
+it does not by itself justify or validate filesystem I/O from a touchscreen
+driver. Review a userspace-owned diagnostic-output path before hardware release.
 
 The hardware-info continuation replaces the raw Tp_name consumer import with
 the real bounded hardwareinfo_set_prop provider API. Its original ioctl header
