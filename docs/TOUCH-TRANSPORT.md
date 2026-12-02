@@ -206,8 +206,8 @@ all preserved proc definitions. Controls confirm ordinary stock CSV output and
 reproduce signed-value corruption, large-matrix overflow and partial-write
 loss in the original source. These mocks are not kernel implementations.
 The Xiaomi bridge workflow additionally compiles all three complete support
-translation units with the pinned ACK config/Android clang; its result is
-pending. Attempt `46708571789` passed host checks but stopped before compilation
+translation units with the pinned ACK config/Android clang; run `46784815552`
+now passes. Attempt `46708571789` passed host checks but stopped before compilation
 on a truncated toolchain download. The workflow now verifies gzip integrity
 and retries the same pinned archive.
 
@@ -286,7 +286,7 @@ releases /chosen and clears old selections before parsing. Only the two exact
 stock names select their original panel and firmware sets. Unknown/truncated
 data fails probe; a missing DRM phandle/provider no longer silently succeeds.
 Deferred panel probes propagate without leaking node references. Four host
-tests pass across thirteen scenario groups with six original-source controls;
+tests pass across twelve scenario groups with six original-source controls;
 these controller edits still need ARM64 and hardware validation.
 
 Seven additional controller/display API blobs are pinned and Git-blob-verified
@@ -295,6 +295,36 @@ timings are controller-clock counts, while 6.6 uses explicit duration fields.
 The BSP SPI error dump rejects nonzero deprecated timing fields. A unit-correct
 conversion and real display-notifier/provider port remain required; no stock
 header or guessed timings were substituted to bypass this contract.
+
+## Passed ARM64 support-object checkpoint
+
+Run `46784815552` passed at orchestration/source
+`c806223497d3a80690c91ff38ee8849970042fc4`, using the matching config and symbols
+from ACK baseline `46508538746` and pinned Android clang r510928. Its seven host
+suites pass 27 tests, including the switch, panel and built-in/module metadata
+checks. Thirty tests pass locally when the separate three-test SPI transport
+suite is included. The bridge again compiles, passes modpost and links. All
+three complete NT36672C support objects compile under W=1 without relaxing the
+baseline configuration or installing mock providers.
+
+Independent inspection of downloaded artifact `xiaomi-touch-module-link-5`
+recomputes and matches all three support-object SHA-256 values and the bridge
+module hash. All four are ELF64 little-endian AArch64 relocatable objects. The
+firmware object defines Boot_Update_Firmware and nvt_update_firmware; extra proc
+defines its publication/teardown and shared controller helpers; manufacturing
+defines both MP publication/teardown functions. The bridge's four ELF exports
+and CRCs exactly match its Module.symvers. It has no appended signature trailer.
+The exact compiler, logs, binaries, receipt and symbol inspection are retained
+under `evidence/nt36672c-support-validation-2/`, with the independent results in
+`arm64-verification.json`.
+
+No main-controller object or combined NT36672C module is present in this
+artifact. Its support-object undefined symbols are recorded, not treated as a
+completed modpost/link. The main controller's boot-panel repairs have host
+coverage but no ARM64 compilation. Required SPI/DRM/hardware-info adaptation,
+combined linking, client BSP integration, factory/global lifetime and actual
+DT/module-loading/boot/hardware checks remain open. The full BSP coverage gate
+has not been rerun or weakened by this standalone check.
 
 ## Remaining work
 

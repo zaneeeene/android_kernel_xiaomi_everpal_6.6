@@ -1,0 +1,10 @@
+test_actual_kbuild_keeps_transport_selections_distinct (__main__.TouchTransportChecks.test_actual_kbuild_keeps_transport_selections_distinct) ... ok
+test_bsp_i2c_driver_cannot_bind_stock_spi_device (__main__.TouchTransportChecks.test_bsp_i2c_driver_cannot_bind_stock_spi_device) ... ok
+test_coverage_rejects_i2c_substitution_and_mixed_diagnostic_list (__main__.TouchTransportChecks.test_coverage_rejects_i2c_substitution_and_mixed_diagnostic_list) ... ok
+test_preserved_source_identities (__main__.TouchTransportChecks.test_preserved_source_identities) ... ok
+test_stock_spi_device_matches_spi_driver (__main__.TouchTransportChecks.test_stock_spi_device_matches_spi_driver) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.128s
+
+OK

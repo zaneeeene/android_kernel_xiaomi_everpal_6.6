@@ -164,7 +164,8 @@ controls, but is not yet integrated into a complete 6.6 controller port. The
 continuation sources under `drivers/nt36672c/` now include that correction,
 proc_ops conversion and bounded diagnostic output with actual append offsets.
 Four ASan/UBSan host tests pass, including original-source failure controls;
-full ARM64 support-object compilation and combined module linking remain open.
+ARM64 support-object compilation now passes in `46784815552`; main-controller
+compilation and combined module linking remain open.
 Follow-up registration repairs allocate factory buffers before publication,
 unwind all partial failures and remove owned factory entries before freeing
 their buffers. Three additional sanitizer tests cover every allocation/proc
@@ -175,9 +176,9 @@ per-open result snapshots still need repair before integration or loading. See
 
 Run `46714251742` failed strict NT36672C support-object compilation on missing
 prototypes and real cleanup defects. Follow-up source repairs and three new
-switch-callback sanitizer tests pass locally; repeat ARM64 validation is
-pending. Switch reads now bound copies, use per-file offsets and propagate
-transport errors; writes retain valid commands/ranges while rejecting malformed
+switch-callback sanitizer tests pass locally; repeat ARM64 support-object
+validation now passes in `46784815552`. Switch reads bound copies, use per-file
+offsets and propagate transport errors; writes retain valid commands/ranges while rejecting malformed
 suffixes and propagate failures without allocating cleanup buffers. The main
 client still expects stock SPI-controller timing/bit-order fields, DRM panel
 notifiers and hardware-info/display providers unavailable in the generic ACK
@@ -188,11 +189,24 @@ Follow-up `46783198378` cleared the earlier strict errors but exposed the
 built-in-only metadata hook in module builds. The subsequent bounded bootargs
 fallback/persistent metadata copy passes four sanitizer tests; bootconfig-only
 input remains unmapped. Four additional tests cover safe panel/firmware
-selection and DRM provider errors. Repeat ARM64 checking is pending. The
-stock SPI timing values are controller-clock counts, whereas 6.6 delay fields
+selection and DRM provider errors. Support objects now pass in `46784815552`;
+main-controller changes still have host coverage only. The stock SPI timing
+values are controller-clock counts, whereas 6.6 delay fields
 have explicit time units; establish the real clock/register mapping before
 converting them. Pinned source receipts are in
 `evidence/nt36672c-controller-api/`.
+
+Support-object run `46784815552` now **passes** at source
+`c806223497d3a80690c91ff38ee8849970042fc4`. Firmware, extra-proc and manufacturing
+objects compile with the pinned ACK configuration/clang and W=1. Independent
+artifact verification checks their hashes, AArch64 ELF headers and expected
+globals. The bridge also passes modpost/link, and its export CRCs match its
+symbol table. Thirty local tests and the workflow's 27 host tests pass. Exact
+evidence is retained under `evidence/nt36672c-support-validation-2/`. This closes
+the support-object compilation checkpoint only. The NT36672C main controller
+was not compiled or linked; BSP integration, full target coverage, module
+loading, DT/boot/hardware validation and the lifetime/dependency work above
+remain open.
 
 ## POWER-001: charging, fuel gauge and battery authentication
 

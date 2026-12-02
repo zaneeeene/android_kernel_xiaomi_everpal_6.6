@@ -10,6 +10,27 @@ hardware evidence.
 
 ## Current continuation
 
+ARM64 support-object run `46784815552` **passed** at source
+`c806223497d3a80690c91ff38ee8849970042fc4`. All three complete NT36672C support
+translation units (firmware, extra proc and manufacturing) compile with the
+pinned ACK configuration, Android clang r510928 and strict W=1 checks. The
+Xiaomi bridge again passes compile/modpost/module linking. Independent local
+inspection verifies all four artifact hashes, AArch64 relocatable ELF headers,
+the expected support-object globals and all four bridge export CRCs against
+Module.symvers. The bridge has no appended signature trailer. Thirty local
+tests pass; twenty-seven of those also ran successfully in this CI workflow.
+Exact artifacts, logs, source/run identity and the independent verification
+report are retained in `evidence/nt36672c-support-validation-2/`.
+
+This does not compile the NT36672C main controller or link its combined module.
+The next source work is the genuine BSP SPI bit-order/timing contract, display
+notifier/provider mapping and hardware-info ownership, followed by controller
+compilation, combined modpost/link and BSP integration. Stock timing values are
+controller-clock counts; copying them into nanosecond fields is not a correct
+conversion. Main-controller changes have host coverage only. The last full BSP
+run still has nine fatal hardware-coverage mismatches; no new full BSP build,
+module loading, board-DT, boot or hardware result is established by this run.
+
 The unfinished NT36672C source capture now has five passing pinned-source,
 actual-Kbuild and coverage-rejection checks. They establish that Everpal stock
 uses SPI1 with `novatek,NVT-ts-spi`, whereas the imported `NT36672C_I2C` driver
@@ -53,7 +74,8 @@ actual append offsets; the legacy 16 KiB overflow and seven-byte field overlap
 are removed. Four host tests pass with ASan/UBSan, covering 16 CSV scenarios
 across zero/three touch keys, three enabled-dump scenarios, endpoint preservation
 and three original-source failure controls. The optional firmware dump remains
-disabled by default. Real ARM64 support-object compilation is pending. Main
+disabled by default. Real ARM64 support-object compilation now passes in
+`46784815552`. Main
 controller/provider/display lifecycle, combined module link and BSP integration
 remain open; see [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md). First ARM64 attempt
 `46708571789` stopped before compilation on a truncated toolchain archive;
@@ -76,8 +98,8 @@ prototypes, file-private linkage, an obsolete parameter list and an unused
 firmware variable without suppressing strict warnings. Four switch read/write
 nodes now bound user copies, use per-file offsets, propagate controller errors
 and avoid writer allocation/cleanup defects. Three additional ASan/UBSan host
-tests pass with five failing stock-source controls. A fresh ARM64 support-object
-run is pending; main-controller SPI/DRM/hardware-info dependency adaptation,
+tests pass with five failing stock-source controls. ARM64 support-object
+run `46784815552` passes; main-controller SPI/DRM/hardware-info dependency adaptation,
 combined linking, BSP integration and runtime remain open. See
 [TOUCH-TRANSPORT.md](TOUCH-TRANSPORT.md).
 
@@ -87,8 +109,9 @@ built-in __setup hook was unused in a module. A real bounded module bootargs
 fallback and persistent built-in metadata copy now replace the unsafe original
 pointer/formatter behavior. Four new sanitizer tests pass. Four more tests
 cover bounded boot-panel/firmware selection, malformed/unknown boot data and
-DRM provider error handling. These new source changes await repeat ARM64
-validation. Pinned SPI/display evidence also confirms that stock timing values
+DRM provider error handling. Run `46784815552` validates the support objects;
+the main-controller changes remain host-tested only. Pinned SPI/display evidence
+also confirms that stock timing values
 are clock counts and must not be copied as nanoseconds into the 6.6 API.
 
 The current device reports `evergreen`, `mt6833`, `arm64-v8a` and kernel
