@@ -1,0 +1,8 @@
+test_original_source_reproduces_the_repaired_defects (__main__.SwitchChecks.test_original_source_reproduces_the_repaired_defects) ... ok
+test_reads_are_bounded_and_offsets_are_independent (__main__.SwitchChecks.test_reads_are_bounded_and_offsets_are_independent) ... ok
+test_writes_preserve_commands_ranges_and_report_faults (__main__.SwitchChecks.test_writes_preserve_commands_ranges_and_report_faults) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.178s
+
+OK

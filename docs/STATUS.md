@@ -10,6 +10,26 @@ hardware evidence.
 
 ## Current continuation
 
+Run `46792126485` **passed** at source
+`5540d33bc149f23b2ad249dbd685828eafa04c7a`. The complete NT36672C main controller,
+firmware, extra-proc and manufacturing translation units compile with the
+genuine pinned BSP configuration, Android clang r510928 and W=1. Kbuild also
+links their combined `nt36672c-everpal.o`. All 35 CI host tests and the separate
+bridge module's compile/modpost/link pass. Independent artifact inspection
+verifies nine hashes/AArch64 ELF headers, the combined object's controller and
+support definitions, and all four bridge export CRCs. Evidence is retained in
+`evidence/nt36672c-controller-validation-2/`.
+
+This is a combined-object checkpoint, not a final NT36672C module link. The
+combined object still imports Tp_name and g_trigger_disp_esd_recovery. Neither
+appears in the historical full-BSP core/device export tables; __this_module is
+the only other historical comparison miss and is normally supplied by Kbuild
+module generation. Matching current providers and modpost remain necessary.
+Next: port genuine hardware-info publication and panel/ESD recovery ownership,
+repair the remaining lifetime/wake/error paths, then perform combined module
+modpost/link and BSP integration. Nine required-everpal coverage mismatches,
+module loading, board DT, boot and hardware validation remain unresolved.
+
 Continuation of main-controller run `46789485857` retains the real BSP MTK
 blocking display notifier instead of assuming CONFIG_FB or the removed stock
 panel-notifier API. The pinned provider/header, serialized early-powerdown and
@@ -21,8 +41,8 @@ hardware-reset configurations and GPIO zero. Unused pen-battery bookkeeping is
 removed without changing input reports. Probe class failures release the receive
 buffer, normal removal releases both transport buffers, and shutdown drains
 display callbacks before disabling IRQs. All 38 targeted host tests pass. The
-ARM64 controller/composite-object run `46792126485` was dispatched at source
-`5540d33` with a completion watcher; its result is pending. These checks do not
+ARM64 controller/composite-object run `46792126485` passed at source
+`5540d33`; its completion watcher has finished. These checks do not
 establish module linking, display/gesture/ESD behavior or a bootable kernel.
 
 The main-controller continuation now uses the native 6.6 SPI delay fields.
@@ -53,14 +73,11 @@ tests pass; twenty-seven of those also ran successfully in this CI workflow.
 Exact artifacts, logs, source/run identity and the independent verification
 report are retained in `evidence/nt36672c-support-validation-2/`.
 
-This does not compile the NT36672C main controller or link its combined module.
-The next source work is the genuine BSP SPI bit-order/timing contract, display
-notifier/provider mapping and hardware-info ownership, followed by controller
-compilation, combined modpost/link and BSP integration. Stock timing values are
-controller-clock counts; copying them into nanosecond fields is not a correct
-conversion. Main-controller changes have host coverage only. The last full BSP
-run still has nine fatal hardware-coverage mismatches; no new full BSP build,
-module loading, board-DT, boot or hardware result is established by this run.
+That earlier support-only run did not compile the main controller. Run
+`46792126485` now validates the main controller and combined object; it does not
+perform NT36672C modpost or link a final module. The last full BSP run still has
+nine fatal hardware-coverage mismatches; neither standalone run establishes a
+new full BSP build, module loading, board-DT, boot or hardware result.
 
 The unfinished NT36672C source capture now has five passing pinned-source,
 actual-Kbuild and coverage-rejection checks. They establish that Everpal stock
@@ -122,7 +139,7 @@ The controller lifecycle now passes the consumer device to the Xiaomi class
 accessor, checks class/device errors, unregisters its callback owner before
 proc/device teardown, tracks requested IRQs, initializes completions before
 notifier exposure and cancels display callback work before freeing state. These
-changes still require real ARM64 compilation and runtime validation.
+changes compile in `46792126485`; their runtime validation remains open.
 
 Continuation of failed support-object run `46714251742` fixes missing/shared
 prototypes, file-private linkage, an obsolete parameter list and an unused
@@ -141,7 +158,7 @@ fallback and persistent built-in metadata copy now replace the unsafe original
 pointer/formatter behavior. Four new sanitizer tests pass. Four more tests
 cover bounded boot-panel/firmware selection, malformed/unknown boot data and
 DRM provider error handling. Run `46784815552` validates the support objects;
-the main-controller changes remain host-tested only. Pinned SPI/display evidence
+run `46792126485` additionally compiles the main controller. Pinned SPI/display evidence
 also confirms that stock timing values
 are clock counts and must not be copied as nanoseconds into the 6.6 API.
 

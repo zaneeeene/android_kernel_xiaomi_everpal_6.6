@@ -154,7 +154,13 @@ dispatch and callback drain, and the 6.6 GPIO lookup API with explicit lookup/IR
 errors. Five additional sanitizer tests pass, bringing targeted host coverage
 to 38 tests. Real suspend/resume transport-error handling, wake balance, panel
 lock ordering, display doze/ESD mapping, full module modpost/link, DT and runtime
-remain unresolved. The new ARM64 controller/composite-object result is pending.
+remain unresolved. ARM64 run `46792126485` passes main-controller/support
+compilation and the combined-object link at source `5540d33`. Independent
+verification matches all nine retained object/module hashes and AArch64 ELF
+headers. Tp_name and g_trigger_disp_esd_recovery remain combined-object imports
+absent from the historical full BSP exports. The separate bridge module passes
+modpost/link; no final NT36672C .ko has been linked. Exact evidence is retained
+in `evidence/nt36672c-controller-validation-2/`.
 
 Both panel-k16a-36-02-0a-vdo.c and panel-k16a-42-02-0b-vdo.c require DRM and
 MediaTek panel-extension API adaptation. Stock includes removed drmP.h and
@@ -179,8 +185,9 @@ controls, but is not yet integrated into a complete 6.6 controller port. The
 continuation sources under `drivers/nt36672c/` now include that correction,
 proc_ops conversion and bounded diagnostic output with actual append offsets.
 Four ASan/UBSan host tests pass, including original-source failure controls;
-ARM64 support-object compilation now passes in `46784815552`; main-controller
-compilation and combined module linking remain open.
+ARM64 support-object compilation passes in `46784815552`; main-controller and
+combined-object compilation additionally pass in `46792126485`. Final module
+modpost/link remains open.
 Follow-up registration repairs allocate factory buffers before publication,
 unwind all partial failures and remove owned factory entries before freeing
 their buffers. Three additional sanitizer tests cover every allocation/proc
@@ -205,10 +212,10 @@ built-in-only metadata hook in module builds. The subsequent bounded bootargs
 fallback/persistent metadata copy passes four sanitizer tests; bootconfig-only
 input remains unmapped. Four additional tests cover safe panel/firmware
 selection and DRM provider errors. Support objects now pass in `46784815552`;
-main-controller changes still have host coverage only. The stock SPI timing
-values are controller-clock counts, whereas 6.6 delay fields
-have explicit time units; establish the real clock/register mapping before
-converting them. Pinned source receipts are in
+main-controller changes compile in `46792126485`. The stock SPI timing
+values are controller-clock counts, whereas 6.6 delay fields have explicit time
+units; the current conversion is source-backed and host/compile tested, with
+board-clock/timing behavior still unvalidated. Pinned source receipts are in
 `evidence/nt36672c-controller-api/`.
 
 Support-object run `46784815552` now **passes** at source

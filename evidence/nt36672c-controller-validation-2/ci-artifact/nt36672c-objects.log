@@ -1,0 +1,7 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_fw_update.o
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_ext_proc.o
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.o
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'

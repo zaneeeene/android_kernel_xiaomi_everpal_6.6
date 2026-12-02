@@ -159,6 +159,7 @@ jobs:
           git -C bsp-kernel fetch --depth=1 origin 90d36c202436b76a981af879832a8bf0f5e51291
           git -C bsp-kernel checkout --detach FETCH_HEAD
           bash scripts/check-nt36672c-controller.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
+          echo 'NT36672C: MAIN CONTROLLER AND COMPOSITE OBJECT COMPILE PASSED. No NT36672C modpost/final module link, matching provider validation, loading, board DT, boot or hardware result.' >> STATUS.txt
       - name: Save module and diagnostics
         if: always()
         uses: actions/upload-artifact@v4

@@ -31,5 +31,8 @@ make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1 W=1 -j4 \
 for object in "$out/drivers/input/touchscreen/nt36672c-everpal/"*.o; do
     test -s "$object"
     llvm-nm --defined-only "$object" >> "$out/controller-symbols.txt"
+    printf '\n%s\n' "$object" >> "$out/controller-undefined.txt"
+    llvm-nm --undefined-only "$object" >> "$out/controller-undefined.txt"
+    llvm-readelf --wide --file-header "$object" >> "$out/controller-elf.txt"
     sha256sum "$object" >> "$out/controller-objects.sha256"
 done

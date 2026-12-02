@@ -365,8 +365,8 @@ mock provider is installed, and object diagnostics do not claim modpost or
 module-link success. First main-controller run `46789485857` failed on the
 removed of_get_named_gpio_flags API, an unused pen-battery variable and display
 declarations/state incorrectly nested under CONFIG_FB. Its bridge and all three
-support objects still passed. The follow-up result is pending.
-Follow-up run `46792126485` uses source `5540d33` and has a completion watcher.
+support objects still passed. Follow-up run `46792126485` passes at source
+`5540d33`; its completion watcher has finished.
 
 ### Native BSP display and GPIO continuation
 
@@ -426,8 +426,34 @@ matching userspace ABI, boot metadata input, registration unwind and removal
 review. A private dummy Tp_name or ESD boolean would conceal the dependencies
 without implementing their hardware-info/recovery consumers and is not a fix.
 
-Port and compile the complete stock SPI driver, firmware and manufacturing
-paths, including procfs API changes. Update the bridge consumer lifecycle and
+### Passed ARM64 controller/composite-object checkpoint
+
+Run `46792126485` passes at source
+5540d33bc149f23b2ad249dbd685828eafa04c7a, with Android clang r510928 and W=1.
+The genuine BSP configuration resolves CONFIG_DRM_MEDIATEK_V2=y,
+CONFIG_DRM_PANEL=y, CONFIG_DEVICE_MODULES_SPI_MT65XX=m and
+CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m. All four controller/support
+translation units compile, and Kbuild links nt36672c-everpal.o. No warnings or
+errors appear in that controller build log. The independent pinned-ACK support
+objects and Xiaomi bridge compile/modpost/module-link phases also pass, as do
+35 CI host tests. The separately run three-test transport suite brings local
+targeted coverage to 38 tests.
+
+Independent inspection of artifact xiaomi-touch-module-link-7 recomputes all
+nine recorded SHA-256 values: five BSP controller/composite objects, three ACK
+support objects and the bridge module. All are ELF64 little-endian AArch64
+relocatable files. The composite defines the expected controller/firmware/proc
+entry points and both exported recovery functions; its internal references are
+resolved. The bridge's four export CRCs match its own Module.symvers, with no
+appended signature trailer. Comparing composite imports with historical run
+46695355098 export tables leaves Tp_name, g_trigger_disp_esd_recovery and the
+Kbuild-supplied __this_module. This comparison is not modpost and uses no
+historical symbols as build inputs. It does not establish matching provider
+CRCs or loadability. Exact artifact, metadata and verification report are
+retained in evidence/nt36672c-controller-validation-2/.
+
+The complete source now clears the controller/composite-object compile gate.
+Update the bridge consumer lifecycle and
 map display suspend/resume and ESD hooks to the real 6.6 providers. Preserve
 panel/firmware selection and the Xiaomi userspace ABI. Resolve hardware-info
 ownership, board pinctrl, interrupt/wake sequencing, firmware/procfs/open-file
