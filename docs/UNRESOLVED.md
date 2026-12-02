@@ -58,6 +58,17 @@ runtime behavior and CCU consumer/device lifetime remain open. See
 
 ## MODULE-001: export ownership and loadable module set
 
+The K16A-enabled checkpoint, run `46937960465` at `bd99644`, completes the
+Image/core build and all 669 selected BSP device-module links, but the strict
+nine-module panel audit fails on `mediatek-drm` importing
+`mdp_set_resource_callback`. Both `cmdq_helper_inf` and `mdp_drv_dummy` export it
+with CRC `0x2811d5f8`. Matching CRCs do not establish a unique runtime owner.
+The native-artifact report retains the failure; no driver/configuration is
+disabled and no ambiguity rule is relaxed. Resolve real provider/consumer
+ownership and audit the complete load set before packaging. Evidence and the
+persistent experimental kernel source checkpoint are recorded in
+`evidence/k16a-module-validation-1/`. Older collision counts below are historical.
+
 Follow-up run 46556786530 again passes kernel/core compilation and all 666
 selected device-module links, with the same ten fatal coverage mismatches.
 Its inspected artifact now preserves the separate device symbol/build-order
@@ -152,10 +163,16 @@ before BSP configuration/compilation on an overlay reference to the nonexistent
 `kernel_device_modules-6.6/drivers/Makefile`. Registration now targets the real
 root `Kbuild`; fourteen panel/overlay host checks use pinned real build files,
 evaluate actual make selections and reject incomplete/ambiguous layouts.
-Corrected ARM64 run `46937960465` at `bd99644` is in progress; its result remains
-pending. Nine additional artifact-verifier tests pass with synthetic AArch64 ELF;
-they validate rejection of mismatched evidence and do not close this ARM64 or
-runtime blocker. Converted board DT,
+Corrected ARM64 run `46937960465` at `bd99644` completes Image/core compilation,
+all 669 selected BSP module links and both K16A modules. Its strict panel audit
+fails on the MDP ownership ambiguity described in MODULE-001. Independent
+inspection checks nine matching hashes and all 28 panel/provider CRC bindings
+without declaring the group loadable. Eleven synthetic ELF verifier tests pass,
+including a fatal matching-CRC duplicate-owner case. Seven required-everpal
+configuration mismatches remain. The selected source checkpoint is published in
+the kernel fork on `everpal-k16a-integration` at `39187b35`; native artifacts and
+publication read-back are recorded in `evidence/k16a-module-validation-1/`.
+Converted board DT,
 module loading/signatures, other ODM/Xiaomi display consumers, boot and hardware
 validation remain open. See [K16A.md](K16A.md).
 

@@ -89,7 +89,9 @@ def verify(directory, revision):
                 'ELF exports/CRCs do not match Kbuild: ' + name)
         for symbol, crc in record['import_versions'].items():
             require(len(owners[symbol]) == 1 and owners[symbol][0]['crc'] == crc,
-                    f'{name}: missing/ambiguous/mismatched export for {symbol}')
+                    f'{name}: missing/ambiguous/mismatched export for {symbol}; '
+                    f'import CRC {crc}; retained owners: ' +
+                    json.dumps(owners[symbol], sort_keys=True))
             namespace = owners[symbol][0]['namespace']
             require(not namespace or namespace in record['modinfo'].get('import_ns', []),
                     f'{name}: missing import namespace for {symbol}')
@@ -104,7 +106,8 @@ def verify(directory, revision):
             require(record['undefined_symbols'].get(symbol) == 'global', f'{name}: missing provider import {symbol}')
             require(owners[symbol][0]['crc'] == records[provider]['export_crcs'].get(symbol),
                     f'{name}: provider ELF CRC differs for {symbol}')
-            dependencies = set(record['modinfo'].get('depends', [''])[0].split(','))
+            dependencies = {normalized(item) for item in
+                            record['modinfo'].get('depends', [''])[0].split(',')}
             require(normalized(provider) in dependencies, f'{name}: missing dependency {provider}')
             bindings.append({'panel': name, 'symbol': symbol, 'provider': provider,
                              'crc': record['import_versions'][symbol]})

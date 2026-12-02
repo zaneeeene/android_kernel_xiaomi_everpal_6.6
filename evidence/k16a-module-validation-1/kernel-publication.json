@@ -1,0 +1,13 @@
+{
+  "published": true,
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "branch": "everpal-k16a-integration",
+  "commit": "39187b35cecbb468771b82b4f14c7b9b0d615e5a",
+  "base_revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+  "porting_revision": "bd99644bb6b3bcf30e63276d0bac3a64b83803e5",
+  "ci_run": 46937960465,
+  "prepared_entries_verified": 101,
+  "changed_paths_verified": 101,
+  "panel_ownership_audit_passed": false,
+  "boot_or_hardware_validated": false
+}

@@ -24,10 +24,23 @@ The continuation registers providers in the actual root `Kbuild`, inside its
 existing external-module guard. Fourteen panel/overlay checks now use the pinned
 real Kbuild and panel build files, evaluate enabled/disabled provider traversal
 with GNU make, and reject missing/ambiguous build inputs before staging sources.
-Corrected ARM64 run `46937960465` at `bd99644` is in progress; its result remains
-pending. Nine additional artifact-verifier tests pass on synthetic AArch64 ELF,
-covering all nine modules, 28 panel/provider bindings and evidence rejection.
-These fixtures do not establish a driver build or hardware result.
+Corrected ARM64 run `46937960465` at `bd99644` completed the Image/core build,
+all 669 selected BSP device-module links, both K16A panel modules and the existing
+touchscreen/provider verification. All 116 CI host tests passed. The overall run
+**failed** the strict panel-group audit: `mediatek-drm` imports
+`mdp_set_resource_callback`, exported by both `cmdq_helper_inf` and `mdp_drv_dummy`
+with CRC `0x2811d5f8`. Independent native-artifact inspection checks all nine
+module hashes, 947 import modversions and 28 panel/provider bindings; it retains
+that ownership failure. Seven required-everpal configuration mismatches remain.
+Eleven artifact-verifier tests now cover rejection and the native ELF's
+hyphenated dependency names; the duplicate-owner check remains fatal.
+
+The exact selected source checkpoint is now published in the kernel fork on
+`everpal-k16a-integration` at `39187b35cecbb468771b82b4f14c7b9b0d615e5a`.
+All 101 changed source/configuration/provenance paths were read back against
+their prepared Git blob identities. The existing baseline branches were not
+moved. Evidence and publication scope: `evidence/k16a-module-validation-1/`.
+No load-set, signature trust, board-DT, boot or hardware result is claimed.
 [K16A.md](K16A.md) records the implementation and remaining runtime/board limitations.
 
 The K16A dependency continuation now ports the genuine stock LM36273 provider

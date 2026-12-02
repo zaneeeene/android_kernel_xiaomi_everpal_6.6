@@ -1,10 +1,18 @@
 # Xiaomi everpal: Android Common Kernel 6.6 port
 
 Target: evergo / evergreen (everpal), MediaTek MT6833P. Development is experimental.
-No everpal 6.6 image has passed a build or a device boot yet.
+No complete, hardware-ready everpal 6.6 build or device boot has been validated.
 
 The full kernel lives in the GitHub fork:
 https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6
+
+The current experimental source checkpoint is branch `everpal-k16a-integration`
+at `39187b35cecbb468771b82b4f14c7b9b0d615e5a`. It contains the ARM64-built
+K16A panels and matching touch/power providers. Its diagnostic run passed the
+Image/core and 669 device-module links but failed the strict panel ownership
+audit on a duplicate MDP export. Seven required-everpal configuration mismatches
+and all boot/hardware validation remain open. See
+`evidence/k16a-module-validation-1/` for exact scope and source publication checks.
 
 This small repository contains pinned source references, hardware evidence,
 patches, CI orchestration, and the unresolved-work ledger. Full checkouts and

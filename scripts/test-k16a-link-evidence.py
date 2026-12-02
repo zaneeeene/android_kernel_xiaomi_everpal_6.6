@@ -224,6 +224,32 @@ class PanelLinkEvidenceChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing import namespace'):
             self.verify()
 
+    def test_real_mdp_duplicate_owner_shape_remains_fatal_even_with_matching_crcs(self):
+        name = 'mediatek-drm'
+        record = copy.deepcopy(self.records[name])
+        record['imports']['mdp_set_resource_callback'] = '0x2811d5f8'
+        self.compile_module(self.tree, name, record)
+        self.write_hashes(self.tree)
+        rows = copy.deepcopy(self.symbols)
+        for provider in ('cmdq_helper_inf', 'mdp_drv_dummy'):
+            rows.append({'symbol': 'mdp_set_resource_callback', 'crc': '0x2811d5f8',
+                         'provider': 'kernel_device_modules-6.6/drivers/misc/mediatek/mdp/' + provider,
+                         'namespace': ''})
+        self.write_symbols(self.tree, rows)
+        with self.assertRaisesRegex(ValueError, 'ambiguous.*mdp_set_resource_callback') as failure:
+            self.verify()
+        self.assertIn('cmdq_helper_inf', str(failure.exception))
+        self.assertIn('mdp_drv_dummy', str(failure.exception))
+        self.assertIn('0x2811d5f8', str(failure.exception))
+
+    def test_real_hyphenated_dependency_names_match_normalized_module_identities(self):
+        for panel in link.PANELS:
+            record = copy.deepcopy(self.records[panel])
+            record['modinfo']['depends'] = ','.join(sorted(set(link.CONTRACT.values())))
+            self.compile_module(self.tree, panel, record)
+        self.write_hashes(self.tree)
+        self.assertTrue(self.verify()['passed'])
+
     def test_panel_dependency_and_required_provider_import_are_rejected_when_missing(self):
         panel = link.PANELS[0]
         record = copy.deepcopy(self.records[panel])
