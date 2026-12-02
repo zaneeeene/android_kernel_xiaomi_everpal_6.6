@@ -1,0 +1,15 @@
+test_actual_display_register_unregister_stays_on_the_full_provider (__main__.ResourceOwnerChecks.test_actual_display_register_unregister_stays_on_the_full_provider) ... ok
+test_both_original_unregister_calls_forward_null_callback_pairs (__main__.ResourceOwnerChecks.test_both_original_unregister_calls_forward_null_callback_pairs) ... ok
+test_bsp_diagnostic_build_applies_the_ownership_patch (__main__.ResourceOwnerChecks.test_bsp_diagnostic_build_applies_the_ownership_patch) ... ok
+test_dummy_header_consumer_rebuild_imports_only_the_separate_symbol (__main__.ResourceOwnerChecks.test_dummy_header_consumer_rebuild_imports_only_the_separate_symbol) ... ok
+test_linked_symbol_table_has_one_public_owner_and_one_separate_dummy_owner (__main__.ResourceOwnerChecks.test_linked_symbol_table_has_one_public_owner_and_one_separate_dummy_owner) ... ok
+test_original_full_provider_absent_callback_behavior_is_unchanged (__main__.ResourceOwnerChecks.test_original_full_provider_absent_callback_behavior_is_unchanged) ... ok
+test_original_sources_reproduce_duplicate_public_export_link_failure (__main__.ResourceOwnerChecks.test_original_sources_reproduce_duplicate_public_export_link_failure) ... ok
+test_patch_changes_only_dummy_header_and_preserves_both_implementations (__main__.ResourceOwnerChecks.test_patch_changes_only_dummy_header_and_preserves_both_implementations) ... ok
+test_retained_provider_sources_are_exact_pinned_blobs (__main__.ResourceOwnerChecks.test_retained_provider_sources_are_exact_pinned_blobs) ... ok
+test_two_real_wrappers_keep_independent_callback_targets_and_arguments (__main__.ResourceOwnerChecks.test_two_real_wrappers_keep_independent_callback_targets_and_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.319s
+
+OK

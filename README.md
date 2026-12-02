@@ -7,12 +7,13 @@ The full kernel lives in the GitHub fork:
 https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6
 
 The current experimental source checkpoint is branch `everpal-k16a-integration`
-at `39187b35cecbb468771b82b4f14c7b9b0d615e5a`. It contains the ARM64-built
-K16A panels and matching touch/power providers. Its diagnostic run passed the
-Image/core and 669 device-module links but failed the strict panel ownership
-audit on a duplicate MDP export. Seven required-everpal configuration mismatches
-and all boot/hardware validation remain open. See
-`evidence/k16a-module-validation-1/` for exact scope and source publication checks.
+at `d93791710b74490e67fc9eeef000a800e0ad09d6`. The K16A ARM64 run passed the
+Image/core build, all 669 selected BSP module links, and the strict nine-module
+panel ownership audit. The duplicate MDP export is resolved with a distinct
+dummy-adapter symbol. Seven required-everpal configuration mismatches and all
+module-loading, board-DT, boot and hardware validation remain open. See
+`evidence/k16a-module-validation-2/` for the native artifact and source publication
+read-back.
 
 This small repository contains pinned source references, hardware evidence,
 patches, CI orchestration, and the unresolved-work ledger. Full checkouts and

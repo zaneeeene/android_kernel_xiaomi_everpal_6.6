@@ -58,16 +58,19 @@ runtime behavior and CCU consumer/device lifetime remain open. See
 
 ## MODULE-001: export ownership and loadable module set
 
-The K16A-enabled checkpoint, run `46937960465` at `bd99644`, completes the
-Image/core build and all 669 selected BSP device-module links, but the strict
-nine-module panel audit fails on `mediatek-drm` importing
-`mdp_set_resource_callback`. Both `cmdq_helper_inf` and `mdp_drv_dummy` export it
-with CRC `0x2811d5f8`. Matching CRCs do not establish a unique runtime owner.
-The native-artifact report retains the failure; no driver/configuration is
-disabled and no ambiguity rule is relaxed. Resolve real provider/consumer
-ownership and audit the complete load set before packaging. Evidence and the
-persistent experimental kernel source checkpoint are recorded in
-`evidence/k16a-module-validation-1/`. Older collision counts below are historical.
+K16A run `46937960465` at `bd99644` completed the Image/core build and all 669
+selected BSP device-module links, but its strict nine-module audit failed because
+both `cmdq_helper_inf` and `mdp_drv_dummy` exported
+`mdp_set_resource_callback` with CRC `0x2811d5f8`. Follow-up ARM64 run
+`46959278150` at `d28215e` passes the strict nine-module audit after the dummy
+adapter was assigned the distinct `mdp_dummy_set_resource_callback` symbol. The
+display's callback now has one owner, and independent native-artifact inspection
+checks nine modules, 947 import modversions and 28 panel/provider bindings.
+Seven required-everpal configuration mismatches remain. This resolves the K16A
+group's duplicate export only; the complete module load set, signatures, board
+DT, boot and hardware remain unvalidated. Evidence and the persistent source
+checkpoint at `d93791710b74490e67fc9eeef000a800e0ad09d6` are recorded in
+`evidence/k16a-module-validation-2/`. Older collision counts below are historical.
 
 Follow-up run 46556786530 again passes kernel/core compilation and all 666
 selected device-module links, with the same ten fatal coverage mismatches.
