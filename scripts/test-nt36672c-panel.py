@@ -36,9 +36,8 @@ class PanelChecks(unittest.TestCase):
             for name in ('parnel1', 'parnel2', 'parnel_unkonw'):
                 definitions.append(re.search(r'^struct panel_data ' + name
                                              + r' = \{.*?^\};', source, re.M | re.S)[0])
-            size = re.search(r'^#define HARDWARE_MAX_ITEM_LONGTH\s+\d+',
-                             (PORT / 'hardware_info.h').read_text(), re.M)[0]
-            definitions += [size, 'struct panel_data parnel;',
+            abi = (PORT / 'hardware_info.h').read_text()
+            definitions += [abi, 'struct panel_data parnel;',
                             'static char Tp_name[HARDWARE_MAX_ITEM_LONGTH];']
             functions = [function(source, name) for name in
                          ('mtk_drm_lcm_info_get', 'nvt_ts_check_dt')]
@@ -80,6 +79,12 @@ class PanelChecks(unittest.TestCase):
 
     def test_panel_provider_errors_defer_and_release_node_references(self):
         for case in ('dt-absent', 'dt-missing-node', 'dt-defer', 'dt-valid'):
+            with self.subTest(case=case):
+                result = self.run_case(case)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_hardware_info_publication_errors_abort_without_node_or_panel_leaks(self):
+        for case in ('publication-clear-error', 'publication-value-error'):
             with self.subTest(case=case):
                 result = self.run_case(case)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

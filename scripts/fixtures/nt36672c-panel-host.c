@@ -27,6 +27,15 @@ static char *property;
 
 /* DRIVER_DEFINITIONS */
 
+static int publication_calls, publication_error_call;
+int hardwareinfo_set_prop(int item, const char *name)
+{
+    assert(item == HARDWARE_TP);
+    if (++publication_calls == publication_error_call) return -EAGAIN;
+    assert(strlen(name) < sizeof(Tp_name));
+    strcpy(Tp_name, name); return 0;
+}
+
 static struct device_node *of_find_node_by_path(const char *path)
 {
     assert(!strcmp(path, "/chosen"));
@@ -129,6 +138,12 @@ int main(int argc, char **argv)
         assert(parse() == -ENODEV && parnel.lcm_index == 9 && !Tp_name[0]);
     } else if (!strcmp(test, "node-balance")) {
         assert(parse() == 0 && references == 0);
+    } else if (!strcmp(test, "publication-clear-error")) {
+        publication_error_call = 1;
+        assert(parse() == -EAGAIN && references == 0 && parnel.lcm_index == 9);
+    } else if (!strcmp(test, "publication-value-error")) {
+        publication_error_call = 2;
+        assert(parse() == -EAGAIN && references == 0 && parnel.lcm_index == 9);
     } else if (!strcmp(test, "dt-absent")) {
         parnel = parnel1; active_panel = &panels[0]; panel_count = 0;
         assert(nvt_ts_check_dt(&chosen) == -ENODEV && !active_panel);

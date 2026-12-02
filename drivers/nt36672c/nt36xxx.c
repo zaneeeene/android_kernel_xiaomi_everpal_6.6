@@ -132,8 +132,6 @@ uint32_t ENG_RST_ADDR  = 0x7FFF80;
 uint32_t SWRST_N8_ADDR = 0; //read from dtsi
 uint32_t SPI_RD_FAST_ADDR = 0;	//read from dtsi
 
-extern char Tp_name[HARDWARE_MAX_ITEM_LONGTH];
-
 #define INPUT_EVENT_START			0
 #define INPUT_EVENT_SENSITIVE_MODE_OFF		0
 #define INPUT_EVENT_SENSITIVE_MODE_ON		1
@@ -2295,7 +2293,10 @@ static int mtk_drm_lcm_info_get(void)
 	int ret = -EINVAL;
 
 	parnel = parnel_unkonw;
-	Tp_name[0] = '\0';
+	ret = hardwareinfo_set_prop(HARDWARE_TP, "");
+	if (ret)
+		return ret;
+	ret = -EINVAL;
 	chosen_node = of_find_node_by_path("/chosen");
 	if (!chosen_node)
 		return -ENODEV;
@@ -2319,8 +2320,9 @@ static int mtk_drm_lcm_info_get(void)
 		ret = -ENODEV;
 		goto out;
 	}
-	strscpy(Tp_name, name, HARDWARE_MAX_ITEM_LONGTH);
-	ret = 0;
+	ret = hardwareinfo_set_prop(HARDWARE_TP, name);
+	if (ret)
+		parnel = parnel_unkonw;
 out:
 	of_node_put(chosen_node);
 	return ret;

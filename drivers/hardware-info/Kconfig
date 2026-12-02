@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config EVERPAL_HARDWARE_INFO
+	tristate "Everpal stock hardware information interface"
+	depends on OF
+	help
+	  Preserve the stock /dev/hardwareinfo ioctl and boardinfo sysfs interfaces.
+	  Real device drivers publish bounded identity strings through the exported
+	  hardwareinfo_set_prop() API; no board or device identity is synthesized.

@@ -10,6 +10,17 @@ hardware evidence.
 
 ## Current continuation
 
+The genuine stock hardware-info provider is now ported under
+`drivers/hardware-info/`, with the unchanged ioctl ABI header, bounded
+mutex-protected identity publication, full-width camera SET handling, real
+boot-token parsing and complete registration unwind. The touchscreen uses its
+exported setter instead of the unexported Tp_name global. Seven new provider
+tests plus a new panel publication-failure test pass with ASan/UBSan; all 46
+targeted host tests pass. CI now includes separate strict ARM64 provider
+compile/modpost/module-link validation. Its first result is pending. This
+source change does not yet close display recovery, BSP integration or runtime
+validation; [HARDWARE-INFO.md](HARDWARE-INFO.md) records exact scope and ABI changes.
+
 Run `46792126485` **passed** at source
 `5540d33bc149f23b2ad249dbd685828eafa04c7a`. The complete NT36672C main controller,
 firmware, extra-proc and manufacturing translation units compile with the

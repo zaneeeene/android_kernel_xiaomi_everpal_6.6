@@ -141,6 +141,15 @@ and bootloader-provided properties before first boot.
 
 ## DISPLAY-001: K16A panels and touch
 
+The hardware-info continuation replaces the raw Tp_name consumer import with
+the real bounded hardwareinfo_set_prop provider API. Its original ioctl header
+is byte-identical, all 38 GET mappings are checked against stock, and seven
+provider/fault/lifetime/concurrency tests pass for built-in and module host
+fixtures. The touchscreen adds publication-error coverage. All 46 targeted host
+tests pass; first ARM64 provider compile/modpost/link is pending. Other identity
+producers, legacy raw-writer synchronization, module bootconfig input, BSP
+integration and device validation remain open. See [HARDWARE-INFO.md](HARDWARE-INFO.md).
+
 The main-controller SPI setup now preserves MTK controller_data ownership and
 uses clock-derived native 6.6 delay fields, with exact source-clock-count
 quantization checks and explicit failure paths. Three new sanitizer tests pass,

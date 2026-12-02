@@ -68,6 +68,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-nt36672c-gpio.py 2>&1 | tee nt36672c-gpio-host-check.log
+      - name: Check stock hardware-info ABI, bounds, publication and lifetime
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-hardware-info.py 2>&1 | tee hardware-info-host-check.log
       - name: Read verified baseline evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -138,6 +143,16 @@ jobs:
           sha256sum "$module" > xiaomi-touch-module.sha256
           git rev-parse HEAD > orchestration-revision.txt
           echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, module signatures, loading and hardware validation remain unverified.' > STATUS.txt
+      - name: Compile, modpost and link the real hardware-info provider
+        run: |
+          cp -a drivers/hardware-info kernel/drivers/hardware-info-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/hardware-info-everpal modules 2>&1 | tee hardware-info-module.log
+          module=out/drivers/hardware-info-everpal/hardware_info.ko
+          test -s "$module"
+          llvm-readelf --wide --file-header --symbols "$module" > hardware-info-module-elf.txt
+          grep -q 'AArch64' hardware-info-module-elf.txt
+          grep -q 'hardwareinfo_set_prop' hardware-info-module-elf.txt
+          sha256sum "$module" > hardware-info-module.sha256
       - name: Compile real NT36672C firmware, procfs and manufacturing objects
         run: |
           mkdir -p kernel/drivers/input/touchscreen
@@ -176,6 +191,12 @@ jobs:
             nt36672c-setup-host-check.log
             nt36672c-display-host-check.log
             nt36672c-gpio-host-check.log
+            hardware-info-host-check.log
+            hardware-info-module.log
+            hardware-info-module-elf.txt
+            hardware-info-module.sha256
+            out/drivers/hardware-info-everpal/Module.symvers
+            out/drivers/hardware-info-everpal/hardware_info.ko
             nt36672c-objects.log
             nt36672c-objects.sha256
             nt36xxx*-elf.txt
