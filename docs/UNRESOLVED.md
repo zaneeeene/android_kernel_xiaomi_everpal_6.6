@@ -168,6 +168,19 @@ clearing and compiled on/off behavior. The K16A panel has not consumed this API
 or been built; the stock panel-dead provider and LM36273 panel/BSP integration
 remain unresolved. The LM36273 source port is recorded above.
 
+The stock panel-dead provider is now located in
+`drivers/gpu/drm/mediatek/mtk_disp_recovery.c` at the locked stock revision
+`b11b1d0b968ed95f2495e568b6c098bf92dcb18d`, Git blob
+`d9e5c44d01b7d67975bf835442d9bd0a02de30aa`.
+`get_panel_dead_status()` reads `is_panel_dead`: the worker sets it before
+recovery, clears it after a successful recheck, and leaves it asserted after
+exhausted retries. The port's queued touch-recovery request is not equivalent
+to that state. A panel-matched status API must preserve these transitions and
+context lifetime without taking the display commit/CRTC locks recursively from
+panel callbacks. The exported Novatek reset/VDD helpers still dereference the
+global `ts` and discard several SPI failures; their lifetime and error contract
+must be repaired before the panels consume them.
+
 The display-recovery continuation replaces the missing stock recovery global
 with a panel-matched request queued to the real MTK worker. Eight provider and
 four consumer tests pass with ASan/UBSan, including teardown races, suspended
