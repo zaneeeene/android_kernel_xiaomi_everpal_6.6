@@ -41,6 +41,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
         run: python3 scripts/test-mdp-resource-owner.py 2>&1 | tee mdp-resource-owner-host-check.log
+      - name: Check DS28E16 properties, one-wire timing/lifetime and BSP patch context
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-ds28e16.py 2>&1 | tee ds28e16-host-check.log
       - name: Check pinned K16A panels, board resources and matched BSP APIs
         run: python3 scripts/test-k16a-panel-source.py 2>&1 | tee k16a-panel-source-check.log
       - name: Check both actual K16A panel lifecycles and stock command tables

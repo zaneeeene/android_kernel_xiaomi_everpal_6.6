@@ -372,6 +372,16 @@ the board's battery profiles. Port Maxim DS28E16 and Xiaomi one-wire handling;
 stock requires both `BATT_VERIFY_BY_DS28E16` and the separate `ONEWIRE_GPIO`
 provider, and the target 6.6 power-supply API lacks the stock authentication
 properties. See `evidence/ds28e16-source-audit/` for pinned source and ABI mapping.
+An unpublished source scaffold now carries the stock Maxim/one-wire code. Its
+26-test `scripts/test-ds28e16.py` suite executes the actual power-supply
+callbacks and one-wire timing routines against host doubles, verifies the GPIO53
+register contract against both stock DTS files, and dry-runs the power-supply
+patch against captured 6.6 files. The provider has managed GPIO ownership,
+checked mappings and probe/remove publication, but still consumes legacy scalar
+MMIO addresses rather than reserved 6.6 resources; per-primitive locking does
+not serialize a complete authentication transaction. It has not been compiled
+against the target kernel or integrated into BSP Kbuild. Complete property ABI,
+board-DT work, and module/hardware validation remain open.
 Camellia's QC2-only policy and 100k NTC values are not everpal evidence.
 Validate cold/hot rejection, high-temperature reduction, power-off charging,
 unplug, recharge, capacity and suspend on real hardware.

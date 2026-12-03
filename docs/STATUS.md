@@ -8,6 +8,32 @@ The independently checked OPPO ancestry and source mappings are documented in
 [PROVENANCE.md](PROVENANCE.md). Camellia board configuration is not everpal
 hardware evidence.
 
+## DS28E16 continuation checkpoint
+
+The worktree now has an **unpublished, unbuilt** DS28E16 continuation under
+`drivers/ds28e16/`. Its property callbacks now initialize results, reject failed
+one-wire reads instead of returning unset values, bound the selected page, and
+report failed authentication/counter-write operations. Probe starts verification
+only after interface setup succeeds; remove drains retry work before
+unregistering the power supply. Retry bookkeeping is per-device and battery
+references are released after profile refresh. The one-wire provider now requires
+the seven stock GPIO53 MMIO addresses, checks alignment and map success, uses a
+managed GPIO request, serializes each bus primitive, and publishes its singleton
+only after probe/sysfs setup succeeds. The DS28E16 probe defers until that
+provider is ready.
+
+`python3 scripts/test-ds28e16.py` compiles the actual property callbacks and
+one-wire slot routines against host doubles, checks stock reset/read/write
+timings and failure paths, verifies probe/remove ordering and DT address parity
+for both stock boards, and dry-runs the BSP patch against the captured 6.6
+sources. No ARM64 kernel/module build, module-load, DT, boot, or hardware
+validation has been run for this continuation. The existing edits are
+uncommitted. The scalar legacy addresses still need proper 6.6 resource-backed
+mapping, multi-command authentication is not yet serialized as one transaction,
+the complete power-supply ABI is unfinished, and BSP Kbuild integration remains
+open. See
+`evidence/ds28e16-source-audit/` and `drivers/ds28e16/README.md`.
+
 ## Current continuation
 
 Both K16A panels now have source ports under `drivers/k16a/`, including the

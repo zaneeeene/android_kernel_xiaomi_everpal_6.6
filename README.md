@@ -15,7 +15,8 @@ mismatches. A stock-source audit added the separately required `CONFIG_ONEWIRE_G
 entry, so eight configuration entries now remain until the power/authentication
 path is ported. Module-loading, board-DT, boot and hardware validation remain open. See
 `evidence/k16a-module-validation-2/` for the native artifact and source publication
-read-back, and `evidence/ds28e16-source-audit/` for the next source-backed port.
+read-back, and `evidence/ds28e16-source-audit/` for the active battery-authentication
+continuation.
 
 This small repository contains pinned source references, hardware evidence,
 patches, CI orchestration, and the unresolved-work ledger. Full checkouts and
