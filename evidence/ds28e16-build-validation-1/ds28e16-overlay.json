@@ -1,0 +1,19 @@
+{
+  "files": {
+    "drivers/misc/maxim-everpal/Kconfig": "0417f9e51a24693468e5579b7fa017a0c96c3cd6cd570ccb8df8863937136fe7",
+    "drivers/misc/maxim-everpal/Makefile": "b35294ca381a9746ee93aa41220407dc61a3a36e1c644d3db7dafb33f3814090",
+    "drivers/misc/maxim-everpal/README.md": "c8758a5b0130e9fe0f1de4df04824c31349df1965f612b2b2e63d2c83db9b797",
+    "drivers/misc/maxim-everpal/ds28e16.c": "7720dd0c0fa3fc9cbb433a55b9a63e484b96bdb9d889ab48f1ad1dae0edfac60",
+    "drivers/misc/maxim-everpal/ds28e16.h": "57ba422da3b34d9fe8668aeeca4964515265c6c6bb7563764b0245a1d0be4e58",
+    "drivers/misc/maxim-everpal/onewire_gpio.c": "3d7d24ed086bfb025641d27bb968ca0cfab36d048a4929652bd906b3e3e3b956",
+    "drivers/misc/maxim-everpal/onewire_gpio.h": "3fb031a491344b24556684817d23b5fbb4f199b2f2467af7d7c1313e8c04211f",
+    "drivers/misc/maxim-everpal/sha384_software.c": "cc117e0d4f6b2d69529460f77adbcae35414456154c9f28cff6e70e7d5cd3f84",
+    "drivers/misc/maxim-everpal/sha384_software.h": "2161ee079017feed9f213879abd42ba6051b904f26c6bd4dc4688f2be3147706",
+    "drivers/misc/maxim-everpal/ucl_hash.h": "01c6c8e6504ad54a2df27f783f98ce51c3112eb04c736f7c5d5f3db8c517e411",
+    "drivers/misc/maxim-everpal/ucl_retdefs.h": "e62821c83468a9556cee36edd6f9d7f63a8317b605c5e36df65a7fe4a4bdbe3e",
+    "drivers/misc/maxim-everpal/ucl_sha3.c": "6a79e6e7063fd5f5c84552effe64c66ef7e90faee94ddd591b4997d4329a710a",
+    "drivers/misc/maxim-everpal/ucl_sha3.h": "965f413dbf6ace11329bd64847671a6a50ef2a8bc0c99ed88562f8c31169030d"
+  },
+  "patch_sha256": "bedb134a82c5855d7c93903101dd00da736250e9346a130f84a8c76466ded79c",
+  "hardware_validated": false
+}
