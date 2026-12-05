@@ -303,8 +303,8 @@ static int onewire_gpio_parse_dt(struct device *dev,
 	if (ret == -EINVAL)
 		pdata->version = 0;
 
-	pdata->ow_gpio = of_get_named_gpio_flags(dev->of_node,
-						 "xiaomi,ow_gpio", 0, NULL);
+	pdata->ow_gpio = of_get_named_gpio(dev->of_node,
+					   "xiaomi,ow_gpio", 0);
 	if (pdata->ow_gpio < 0)
 		return dev_err_probe(dev, pdata->ow_gpio,
 				     "failed to get one-wire GPIO\n");

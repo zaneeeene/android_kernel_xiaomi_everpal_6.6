@@ -14,7 +14,9 @@ The DS28E16 sources are committed in the tooling repository, and the new
 `BSP_DS28E16_DIAGNOSTIC=1` integration stages them with their matched ABI patch
 and both stock built-in selections. Initial full BSP run
 [47466425878](https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/47466425878)
-at `bf4cf33` is in progress; no native result is claimed yet. Required target
+at `bf4cf33` failed compilation on the removed of_get_named_gpio_flags API,
+a malformed debug format and a 2928-byte HMAC frame. All three have source fixes;
+validation of the corrected sources is pending. Required target
 coverage remains fatal. The existing 27 host callback/one-wire checks pass.
 
 The crypto continuation fixes the inherited full-state SHA3 output overrun,

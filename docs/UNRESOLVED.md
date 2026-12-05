@@ -7,7 +7,8 @@ declared impossible. No flashable everpal 6.6 kernel is available yet.
 
 The dedicated battery BSP workflow now stages the real built-in authentication
 and GPIO53 drivers with the matched power-supply patch and checks the linked
-ARM64 kernel. Initial run 47466425878 is in progress. The crypto continuation
+ARM64 kernel. Initial run 47466425878 failed on the removed GPIO API, malformed debug
+format and oversized HMAC frame. Corrected-source validation is pending. The crypto continuation
 fixes the inherited 200-byte SHA3 output overrun and unsafe HMAC lengths/stack
 usage; independent host digest checks pass. Native validation is pending.
 [DS28E16.md](DS28E16.md) records the incomplete raw-data property callbacks,
