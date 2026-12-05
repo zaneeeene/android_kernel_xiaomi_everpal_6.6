@@ -1,0 +1,65 @@
+{
+  "module_count": 784,
+  "core_build_order_count": 120,
+  "device_module_count": 664,
+  "device_build_order_count": 664,
+  "device_build_order_matches_elf_set": true,
+  "captured_from_output_tree_count": 784,
+  "copied_unchanged_from_source_tree_count": 0,
+  "elf_export_table_mismatches": [],
+  "ambiguous_import_count": 152,
+  "crc_binding_without_matching_owner_count": 0,
+  "signature_trailer_count": 0,
+  "duplicate_module_names": {},
+  "goodix_contract": {
+    "passed": true,
+    "aliases": {
+      "ts_core_for_tui": "legacy_gt9896s_ts_core_for_tui",
+      "gt9896s_register_ext_module": "legacy_gt9896s_register_ext_module",
+      "gt9896s_unregister_ext_module": "legacy_gt9896s_unregister_ext_module",
+      "gt9896s_get_default_ktype": "legacy_gt9896s_get_default_ktype",
+      "gt9896s_get_default_kobj": "legacy_gt9896s_get_default_kobj",
+      "gt9896s_msg_printf": "legacy_gt9896s_msg_printf",
+      "gt9896s_ts_register_notifier": "legacy_gt9896s_ts_register_notifier",
+      "gt9896s_ts_unregister_notifier": "legacy_gt9896s_ts_unregister_notifier",
+      "gt9896s_ts_blocking_notify": "legacy_gt9896s_ts_blocking_notify",
+      "gt9896s_ts_irq_enable": "legacy_gt9896s_ts_irq_enable",
+      "gt9896s_tui_flag": "legacy_gt9896s_tui_flag",
+      "gt9896s_tpd_enter_tui": "legacy_gt9896s_tpd_enter_tui",
+      "gt9896s_tpd_exit_tui": "legacy_gt9896s_tpd_exit_tui"
+    },
+    "errors": [],
+    "current_export_crcs_match_run_9": true,
+    "runtime_validated": false
+  },
+  "load_set_validated": false,
+  "kernel_artifacts": {
+    "arch/arm64/boot/Image": {
+      "size": 38574592,
+      "sha256": "a41091c9dc56398d730f839fd7b522a16e5ec029fef5702c9034216ff357378b"
+    },
+    "System.map": {
+      "size": 6162463,
+      "sha256": "b51a7109332a06773e894a39a625dc573e4a140f5e03afad428cc9af707bfd8e"
+    }
+  },
+  "limitations": [
+    "ELF inspection is not proof of compatible live types, correct dependencies or safe loading",
+    "An appended signature trailer does not establish a trusted or valid signature",
+    "Duplicate owners and differing CRCs are retained, never resolved by choosing one owner",
+    "No module loading, userspace ABI, device boot, touch/TEE or hardware test was performed"
+  ],
+  "source_consumer_scan": {
+    "tracked_worktree_files": true,
+    "includes_applied_patch": true,
+    "line_count": 241,
+    "note": "Textual source references require semantic review; symlinks are not traversed"
+  },
+  "raw_module_archive": {
+    "path": "linked-modules.tar.gz",
+    "module_count": 784,
+    "size": 257528580,
+    "sha256": "7a7dfebf11aacf61128e81396db943fb2603079bb198ca866563302a31a963de",
+    "stripped_or_modified": false
+  }
+}

@@ -1,0 +1,95 @@
+name: AW8697 module link
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run:
+        description: Successful ACK baseline run containing matching config and Module.symvers
+        required: true
+        default: '46508538746'
+        type: string
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check serial ringbuffer bounds and transfer counts
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-aw8697-ringbuffer.py 2>&1 | tee aw8697-ringbuffer-tests.log
+      - name: Check single-producer single-consumer ring publication and wakeups
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-aw8697-ringbuffer-concurrency.py 2>&1 | tee aw8697-ringbuffer-concurrency-tests.log
+      - name: Read verified baseline evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_RUN: ${{ inputs.baseline_run }}
+        run: |
+          [[ "$BASELINE_RUN" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_RUN" > baseline-run.json
+          python3 - <<'PY'
+          import json
+          run = json.load(open('baseline-run.json'))
+          assert run['conclusion'] == 'success', 'ACK baseline must have passed'
+          assert run['path'] == '.github/workflows/ack-baseline.yml', 'Wrong baseline workflow'
+          PY
+          baseline_number=$(python3 -c 'import json; print(json.load(open("baseline-run.json"))["run_number"])')
+          gh run download "$BASELINE_RUN" --repo "$GITHUB_REPOSITORY" --name "ack-baseline-$baseline_number" --dir baseline
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          revision = json.load(open('sources.lock.json'))['ack']['revision']
+          assert Path('baseline/source-revision.txt').read_text().strip() == revision
+          assert Path('baseline/Module.symvers').stat().st_size > 0
+          PY
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Obtain the same Android clang as the baseline
+        run: |
+          mkdir -p toolchain
+          curl --fail --location --retry 3 https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz -o toolchain/clang.tar.gz
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Prepare matching kernel configuration and exported symbols
+        run: |
+          git init kernel
+          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')
+          git -C kernel fetch --depth=1 origin "$revision"
+          git -C kernel checkout --detach FETCH_HEAD
+          mkdir -p out
+          cp baseline/resolved.config out/.config
+          clang --version > compiler.txt
+          cmp compiler.txt baseline/compiler.txt
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 olddefconfig
+          cmp out/.config baseline/resolved.config
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j4 modules_prepare
+          cp baseline/Module.symvers out/Module.symvers
+      - name: Compile, modpost and link haptic module
+        run: |
+          cp -a drivers/aw8697 kernel/drivers/aw8697-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/aw8697-everpal CONFIG_EVERPAL_AW8697_HAPTIC=m modules 2>&1 | tee aw8697-module.log
+          test -s out/drivers/aw8697-everpal/aw8697-haptic.ko
+          echo 'MODULE LINK CHECK ONLY. Firmware/lifetime/ioctl/runtime validation incomplete; do not load on device.' > STATUS.txt
+      - name: Save diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aw8697-module-link-${{ github.run_number }}
+          path: |
+            aw8697-ringbuffer-tests.log
+            aw8697-ringbuffer-concurrency-tests.log
+            aw8697-module.log
+            compiler.txt
+            baseline-run.json
+            STATUS.txt
+            out/drivers/aw8697-everpal/Module.symvers

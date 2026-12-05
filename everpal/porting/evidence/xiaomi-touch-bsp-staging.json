@@ -1,0 +1,29 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "branch": "mt6833-bsp",
+  "parent": "5e3f885c2782977c95641a6e654a52851c0afc97",
+  "revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+  "import_run": 46694658011,
+  "import_conclusion": "success",
+  "orchestration_revision": "4ce1489957800c462e96138777ff803a8447e438",
+  "validated_driver_revision": "4170b464b8a79b5727702d7ce5f32991f9a0f32e",
+  "validated_module_run": 46691437141,
+  "changed_paths": [
+    "drivers/input/touchscreen/Kconfig",
+    "drivers/input/touchscreen/Makefile",
+    "drivers/input/touchscreen/xiaomi-everpal/Kconfig",
+    "drivers/input/touchscreen/xiaomi-everpal/Makefile",
+    "drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.c",
+    "drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.h",
+    "everpal/UNRESOLVED.md"
+  ],
+  "verified_provider_file_blobs": {
+    "drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.c": "4b1f4cad1e69f19db5e6ee3299f6c37ba04fff4c",
+    "drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.h": "ca04f0e1d24dd9e310e7810a438006b81aadea8a",
+    "drivers/input/touchscreen/xiaomi-everpal/Kconfig": "1be42af413125671deb00594173623c9a8e9ddae",
+    "drivers/input/touchscreen/xiaomi-everpal/Makefile": "9ed31b6c4a73b8163dfb33b4990a13733a21fb1d"
+  },
+  "full_bsp_diagnostic_run": 46695355098,
+  "full_bsp_validation": "pending",
+  "note": "The earlier direct tree update failed without moving the staging ref. The existing runner import performed this fast-forward; all provider bytes were read back independently."
+}

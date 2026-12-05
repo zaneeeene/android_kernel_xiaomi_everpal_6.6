@@ -1,0 +1,8 @@
+clang version 21.1.8
+Target: aarch64-unknown-linux-android24
+Thread model: posix
+InstalledDir: /data/data/com.termux/files/usr/bin
+llvm-nm, compatible with GNU nm
+LLVM (http://llvm.org/):
+  LLVM version 21.1.8
+  Optimized build.

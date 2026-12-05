@@ -1,0 +1,9 @@
+config EVERPAL_NT36672C
+	tristate "Everpal stock Novatek NT36672C SPI touchscreen"
+	depends on SPI && INPUT_TOUCHSCREEN && DRM_PANEL && DRM_MEDIATEK_V2 && m
+	select TOUCHSCREEN_XIAOMI_TOUCHFEATURE
+	select EVERPAL_HARDWARE_INFO
+	help
+	  The stock SPI transport and controller/firmware/manufacturing code,
+	  with the matched Everpal panel and MTK recovery interfaces. This is
+	  separate from the unrelated BSP NT36672C_I2C implementation.

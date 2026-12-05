@@ -1,0 +1,502 @@
+{
+  "source_revision": "fd665efc22338844f8331b71eb3c775f563029f9",
+  "import_revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+  "scope": [
+    "kernel/vendor/mediatek/kernel_modules -> vendor/mediatek/kernel_modules",
+    "kernel/oplus/bazel -> oplus/bazel"
+  ],
+  "differences": [
+    {
+      "path": "vendor/mediatek/kernel_modules/afs_common_utils",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "dea7a73243e9f112d38dbb569e82cd75f52b6d5c"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6af67796fa2b40e5eac9a74b0e59c68cbf14619a"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/afs_common_utils",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/afs_common_utils",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6af67796fa2b40e5eac9a74b0e59c68cbf14619a"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/gpu",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "06c877a0e26d2151a5f7c8a664eb1070d2e4e22e"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e26db891cdfd898348caea8768dcd54d0531b0"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/gpu",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/gpu",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4e26db891cdfd898348caea8768dcd54d0531b0"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/hbt_driver",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "108158690e12654c0f6552aa72936b737120f770"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "360f91664c5e6fee9928e140b6df260524028042"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/hbt_driver",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/hbt_driver",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "360f91664c5e6fee9928e140b6df260524028042"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/hbt_driver_cus",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "4f48bb8d101e80615b41f057ffe0afa7462ceaee"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "454c9929d2b13691f514108568645ca9ea3876b0"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/hbt_driver_cus",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/hbt_driver_cus",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "454c9929d2b13691f514108568645ca9ea3876b0"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/met_drv_v2",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "5eb8187ea7e650ff202586b9d33b753f01e8f4ae"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6b58ded866e6586c1f617582ed9f5074f7de4f0a"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/met_drv_v2",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/met_drv_v2",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6b58ded866e6586c1f617582ed9f5074f7de4f0a"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/met_drv_v3",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "07eb6d60b842d6778365a42cce7eb50cb85a6d7b"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cddf0811b61b84783bfca5fddcc59fd3d8ded374"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/met_drv_v3",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/met_drv_v3",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cddf0811b61b84783bfca5fddcc59fd3d8ded374"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/mtkcam",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "3c973db675bf8555da7b7a5ed57799ba4732aca5"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4e0aefa3d9bfb112ebf2ef555e0509843905c7e1"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/mtkcam",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/mtkcam",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4e0aefa3d9bfb112ebf2ef555e0509843905c7e1"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/udc",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "ca7a2a9ab6a483707534d1f3b9ecc36b7373f74b"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "512fca72d7064701438d728ea653451fb92949c9"
+      },
+      "symlink_target": "../../../../vendor/mediatek/kernel_modules/udc",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/udc",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "512fca72d7064701438d728ea653451fb92949c9"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "oplus/bazel/oplus_platform.bzl",
+      "source": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "3fa41de8c2a49938c5f965a1cd5b39b986a4fcaa"
+      },
+      "import": null
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/common",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "d8c05efcaafe003e7e1ddfafc9f93e5b99da16d7"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9ef5a0537cd4c068be06edec2349c360c5052df5"
+      },
+      "symlink_target": "../../../../../vendor/mediatek/kernel_modules/connectivity/common",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/common",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9ef5a0537cd4c068be06edec2349c360c5052df5"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/connfem",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "8197d58bd880630f4d3927aaafe87fd3bc0c5c91"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8a2836446ac9d96479e0bbd373e1ef628636a224"
+      },
+      "symlink_target": "../../../../../vendor/mediatek/kernel_modules/connectivity/connfem",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/connfem",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8a2836446ac9d96479e0bbd373e1ef628636a224"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/conninfra",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "bf81f1d7eca7e4a94349f4b1b332eb554e56082a"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b34e0934773ef10e3d4bcb62c32348fb5c06bd8b"
+      },
+      "symlink_target": "../../../../../vendor/mediatek/kernel_modules/connectivity/conninfra",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/conninfra",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b34e0934773ef10e3d4bcb62c32348fb5c06bd8b"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/fmradio",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "91c2bb27c45162a79b13344fffc2d5ed9b9d3c5e"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b184d90498f048b39eefb02b6ad6c21cdc460fac"
+      },
+      "symlink_target": "../../../../../vendor/mediatek/kernel_modules/connectivity/fmradio",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/fmradio",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b184d90498f048b39eefb02b6ad6c21cdc460fac"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/gps",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "54304ac912be1c679749fc7421ec398f858de856"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "37e977676958bde703db26762843fab4a3d6b0f5"
+      },
+      "symlink_target": "../../../../../vendor/mediatek/kernel_modules/connectivity/gps",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/gps",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "37e977676958bde703db26762843fab4a3d6b0f5"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/bt/linux_v2",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "19e0bf0d5f9b6ec6183a60c9056d600e1fd3cd45"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c35dfc0cdeafaec0500a9fbb37d8654150f5d12c"
+      },
+      "symlink_target": "../../../../../../vendor/mediatek/kernel_modules/connectivity/bt/linux_v2",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/bt/linux_v2",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c35dfc0cdeafaec0500a9fbb37d8654150f5d12c"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/bt/mt66xx",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "9f939f2a2f01776e1dd7e67188bf83c4218029ff"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "984ef5a653a910eb8983336c9756366f206e8c84"
+      },
+      "symlink_target": "../../../../../../vendor/mediatek/kernel_modules/connectivity/bt/mt66xx",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/bt/mt66xx",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "984ef5a653a910eb8983336c9756366f206e8c84"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/adaptor",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "a6f294ddfc28e0ec3a86df9b36770795a71ed5d0"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b364f750b324db3f92ed7118618fe1d8544f019a"
+      },
+      "symlink_target": "../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/adaptor",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/adaptor",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b364f750b324db3f92ed7118618fe1d8544f019a"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/bt/mt76xx/sdio",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "8d289976190a3a1b15a188738bce64c9c2ffa8ef"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2c5fb85372be9355373e6b6f23792303e0395b66"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/bt/mt76xx/sdio",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/bt/mt76xx/sdio",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2c5fb85372be9355373e6b6f23792303e0395b66"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen2",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "8af0ddc6363fbb84da31c45b26774ad45ba300c0"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "270dfbbc117a35e376c6fd5e1c70b1ebbf75f5ca"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/core/gen2",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen2",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "270dfbbc117a35e376c6fd5e1c70b1ebbf75f5ca"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen3",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "deb8e7be395b10fce5250cacdb268456f55bfc61"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9535c43d91a60201c5dae844cce8c3794f2b229b"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/core/gen3",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen3",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9535c43d91a60201c5dae844cce8c3794f2b229b"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt7663",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "952f971b30898960bb70ec4b052d35802a03cf44"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "aa86c1560f11e853fa75338b9e24a732b3d15945"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt7663",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt7663",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "aa86c1560f11e853fa75338b9e24a732b3d15945"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt7668",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "5aa1d8212042444633668e977b3f5c0957921ef5"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d156a5fb82542497339662204e1b190c39d85b28"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt7668",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt7668",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d156a5fb82542497339662204e1b190c39d85b28"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt79xx",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "a7979a8ca14ec215858278a23fd32cb866a5efba"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "92732d0e5e27c6f1e1ac291ebcbac9e7260d9c7f"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt79xx",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt79xx",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "92732d0e5e27c6f1e1ac291ebcbac9e7260d9c7f"
+      },
+      "resolved_matches_import": true
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m",
+      "source": {
+        "mode": "120000",
+        "type": "blob",
+        "sha": "358e0b27898f80ab1070348902ae7247a815d0e8"
+      },
+      "import": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4c4032999a6414892be557953283e1707dd7c43"
+      },
+      "symlink_target": "../../../../../../../vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m",
+      "resolved_source_path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m",
+      "resolved_source_entry": {
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4c4032999a6414892be557953283e1707dd7c43"
+      },
+      "resolved_matches_import": true
+    }
+  ]
+}

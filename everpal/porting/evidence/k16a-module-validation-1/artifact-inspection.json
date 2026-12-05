@@ -1,0 +1,75 @@
+{
+  "passed": false,
+  "source_revision": "bd99644bb6b3bcf30e63276d0bac3a64b83803e5",
+  "ci_run": 46937960465,
+  "module_count": 9,
+  "bsp_device_module_count": 669,
+  "checks": {
+    "complete_nine_module_group": true,
+    "recorded_sha256_match": true,
+    "all_modules_aarch64": true,
+    "module_identities_match": true,
+    "single_vermagic": true,
+    "final_configuration_matches": true,
+    "all_exports_match_retained_tables": true,
+    "all_strong_imports_have_modversions": true,
+    "all_namespaced_imports_declared": true
+  },
+  "checked_import_modversions": 947,
+  "panel_provider_bindings_checked": 28,
+  "binding_crcs": {
+    "mtk_disp_panel_recovery_state": "0xd8ed73b8",
+    "nvt_panel_gesture_enabled": "0xb78cdbb7",
+    "nvt_panel_bootloader_reset": "0x30ab1f34",
+    "nvt_panel_vdd_recover": "0xfec0755f",
+    "lm36273_set_panel_variant": "0xddb8e411",
+    "lm36273_bl_bias_conf": "0xb12a8077",
+    "lm36273_bias_enable": "0xb6710242",
+    "lm36273_brightness_set": "0x39f806a4",
+    "hardwareinfo_set_prop": "0x8124e3e6",
+    "mtk_panel_ext_create": "0x7c0d34d6",
+    "mtk_panel_detach": "0xe4e65339",
+    "mtk_panel_remove": "0xd5e1c671",
+    "find_panel_ext": "0x15775312",
+    "find_panel_ctx": "0xf7582b51"
+  },
+  "module_sha256": {
+    "hardware_info.ko": "f5dd2647e011cd5617474bcfa8ce239ae4b3f1e7a8ccaf7e88cba167acf2b54d",
+    "lm36273-everpal.ko": "dad065d234c25a70544c8abf46d4704f10563bc388a39cd426f82827f4179d9f",
+    "mediatek-drm.ko": "68ee283cc96e67abc6fab4daea8b97fff58e1739740782c22457a18586c8c56e",
+    "mtk_disp_notify.ko": "79f2822a249c2812ac903742f271d24ff495848bffa2b7e40ddeb84bc6819ac4",
+    "mtk_panel_ext.ko": "278b496d2e9d2a35eca969271156196b95b16a9336f19ab6eb366ccca6a5d4c8",
+    "nt36672c-everpal.ko": "2688f705489e297dfc5b4320cf4fc58a4dca18c7016e03419bdb3d78b2bed71b",
+    "panel-k16a-36-02-0a-vdo.ko": "473505c2e44acb8076fb4de6948064ee2140cc6861b8c66d3fcac59f3c311d59",
+    "panel-k16a-42-02-0b-vdo.ko": "47f1fe93180941f7a232c7a64866abe2475298628e4fde0e8f90ff5ea41c73aa",
+    "xiaomi_touch.ko": "bb3435756cabd206e4c8c3ae04bbe75b19d60dbabd84c8d69ac25a494147ae3a"
+  },
+  "import_ownership_failures": [
+    {
+      "consumer": "mediatek-drm",
+      "symbol": "mdp_set_resource_callback",
+      "import_crc": "0x2811d5f8",
+      "owners": [
+        {
+          "crc": "0x2811d5f8",
+          "symbol": "mdp_set_resource_callback",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/cmdq_helper_inf",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        },
+        {
+          "crc": "0x2811d5f8",
+          "symbol": "mdp_set_resource_callback",
+          "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+          "export_type": "EXPORT_SYMBOL",
+          "namespace": ""
+        }
+      ]
+    }
+  ],
+  "modules_with_signature_trailers": [],
+  "required_everpal_coverage_result": 1,
+  "coverage_mismatch_count": 7,
+  "module_load_set_validated": false,
+  "dt_boot_or_hardware_validated": false
+}

@@ -1,0 +1,9 @@
+[DCT_INFO]: DWS file path is <porting>/evidence/stock/drivers/misc/mediatek/dws/mt6853/evergreen.dws
+[DCT_INFO]: Gen files path is <temporary>/evergreen
+[DCT_INFO]: Log files path is <temporary>/evergreen
+[DCT_INFO]: Parameter is cust_dtsi
+[DCT_INFO]: chip id: MT6833
+[DCT_INFO]: Chip ID : MT6833
+[DCT_INFO]: Project Info: P21_Phone1
+[DCT_INFO]: Start to generate cust_dtsi file...
+[DCT_INFO]: Generate cust_dtsi file successfully!

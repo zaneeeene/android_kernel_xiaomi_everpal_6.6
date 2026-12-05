@@ -1,0 +1,1 @@
+MODULE-LINK DIAGNOSTIC FAILED: bsp-device-modules (exit 1). See build logs. No module-loading, board-DT, boot or hardware result.

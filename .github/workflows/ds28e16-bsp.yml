@@ -1,0 +1,98 @@
+name: Everpal battery authentication BSP build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: everpal/porting
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check battery callbacks, transport timing and lifecycle
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 -B scripts/test-ds28e16.py 2>&1 | tee ds28e16-host-check.log
+      - name: Check real SHA3 HMAC with independent known answers and bounds
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 -B scripts/test-ds28e16-crypto.py 2>&1 | tee ds28e16-crypto-check.log
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Obtain the pinned Android clang r510928
+        run: |
+          mkdir -p toolchain
+          archive_url=https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz
+          verified=false
+          for attempt in 1 2 3; do
+            if curl --fail --location --retry 3 --retry-all-errors --silent --show-error "$archive_url?attempt=$attempt" -o toolchain/clang.tar.gz && gzip -t toolchain/clang.tar.gz; then
+              verified=true
+              break
+            fi
+            echo "Toolchain archive attempt $attempt failed validation" >&2
+          done
+          test "$verified" = true
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/everpal/porting/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned everpal BSP source
+        run: |
+          git init kernel
+          git -C kernel remote add origin https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6.git
+          git -C kernel fetch --depth=1 origin 90d36c202436b76a981af879832a8bf0f5e51291
+          git -C kernel checkout --detach FETCH_HEAD
+          git rev-parse HEAD > orchestration-revision.txt
+      - name: Build Image, battery authentication, both panels and all selected BSP modules
+        env:
+          BSP_PROJECT_PROVIDER: '1'
+          BSP_K16A_DIAGNOSTIC: '1'
+          BSP_DS28E16_DIAGNOSTIC: '1'
+          JOBS: '4'
+        run: bash scripts/build-bsp.sh "$GITHUB_WORKSPACE/everpal/porting/kernel" "$GITHUB_WORKSPACE/everpal/porting/out"
+      - name: Inspect actual battery code in the linked ARM64 kernel
+        if: ${{ always() && hashFiles('out/vmlinux') != '' }}
+        run: |
+          llvm-readelf --file-header out/vmlinux > out/vmlinux-header.txt
+          llvm-nm --defined-only out/vmlinux > out/vmlinux-defined-symbols.txt
+          python3 - <<'PYVERIFY'
+          import json
+          from pathlib import Path
+          phases = json.loads(Path('out/phase-results.json').read_text())
+          assert phases['kernel_image_and_core_modules'] == 0, phases
+          assert phases['device_modules'] == 0, phases
+          assert phases['image_present'], phases
+          assert 'AArch64' in Path('out/vmlinux-header.txt').read_text()
+          symbols = {line.split()[-1] for line in Path('out/vmlinux-defined-symbols.txt').read_text().splitlines()}
+          required = {'ds28e16_probe', 'onewire_gpio_probe', 'AuthenticateDS28E16', 'DS28E16_standard_cmd_flow'}
+          assert required <= symbols, required - symbols
+          Path('out/battery-build-verification.json').write_text(json.dumps({
+              'required_defined_symbols': sorted(required), 'phases': phases,
+              'hardware_validated': False}, indent=2) + '\n')
+          PYVERIFY
+      - name: Preserve logs, configuration, battery objects and complete source overlay
+        if: always()
+        run: |
+          mkdir -p evidence-out
+          if [[ -d out ]]; then
+            find out -maxdepth 1 -type f ! -name vmlinux ! -name vmlinux.o ! -name vmlinux.a ! -name vmlinux.unstripped ! -name System.map -exec cp -t evidence-out {} +
+            cp -a out/drivers/misc/maxim-everpal evidence-out/ 2>/dev/null || true
+            cp out/kernel_device_modules-6.6/Module.symvers evidence-out/device.Module.symvers 2>/dev/null || true
+            cp out/kernel_device_modules-6.6/modules.order evidence-out/device.modules.order 2>/dev/null || true
+          fi
+          if [[ -d kernel/drivers/misc/maxim-everpal ]]; then
+            cp -a kernel/drivers/misc/maxim-everpal evidence-out/battery-source
+          fi
+          cp orchestration-revision.txt ds28e16-host-check.log ds28e16-crypto-check.log evidence-out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ds28e16-bsp-${{ github.run_number }}
+          path: evidence-out/
+          include-hidden-files: true

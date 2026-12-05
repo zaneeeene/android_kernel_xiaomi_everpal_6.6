@@ -1,0 +1,1 @@
+COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, loading and hardware validation remain open. No release or device installation is authorized by this evidence.

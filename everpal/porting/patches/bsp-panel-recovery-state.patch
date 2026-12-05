@@ -1,0 +1,77 @@
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c
+@@ -110,6 +110,32 @@
+ }
+ EXPORT_SYMBOL_GPL(mtk_disp_request_esd_recovery);
+ 
++/* Callable from panel callbacks under the display commit/CRTC locks. */
++int mtk_disp_panel_recovery_state(struct drm_panel *panel)
++{
++	struct mtk_drm_esd_ctx *ctx, *match = NULL;
++	int ret = -ENODEV;
++
++	if (!panel)
++		return -EINVAL;
++	mutex_lock(&touch_recovery_lock);
++	list_for_each_entry(ctx, &touch_recovery_contexts, touch_recovery_node) {
++		if (ctx->touch_recovery_panel != panel)
++			continue;
++		if (match) {
++			ret = -EBUSY;
++			goto out;
++		}
++		match = ctx;
++	}
++	if (match)
++		ret = atomic_read(&match->panel_recovery_needed);
++out:
++	mutex_unlock(&touch_recovery_lock);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(mtk_disp_panel_recovery_state);
++
+ static bool mtk_disp_take_touch_recovery(struct mtk_drm_esd_ctx *ctx,
+ 					struct drm_crtc *crtc)
+ {
+@@ -743,5 +769,6 @@
+ 			DDPPR_ERR("[ESD%u]esd check fail, will do esd recovery. try=%d\n",
+ 				crtc_idx, i);
++			atomic_set(&esd_ctx->panel_recovery_needed, 1);
+ 			mtk_drm_esd_recover(crtc);
+ 			recovery_flg = 1;
+ 			mtk_crtc->recovery_flg = true;
+@@ -771,5 +798,6 @@
+ 		} else if (recovery_flg && ret == 0) {
+ 			DDPPR_ERR("[ESD%u] esd recovery success\n", crtc_idx);
++			atomic_set(&esd_ctx->panel_recovery_needed, 0);
+ 			recovery_flg = 0;
+ 			atomic_set(&mtk_crtc->esd_notice_status, 0);
+ 		}
+@@ -1061,6 +1090,7 @@
+ 	INIT_LIST_HEAD(&esd_ctx->touch_recovery_node);
+ 	esd_ctx->touch_recovery_panel = dsi ? dsi->panel : NULL;
+ 	atomic_set(&esd_ctx->touch_recovery_pending, 0);
++	atomic_set(&esd_ctx->panel_recovery_needed, 0);
+ 	timer_setup(&esd_ctx->esd_timer, mtk_esd_timer_do, 0);
+ 
+ 	init_waitqueue_head(&esd_ctx->check_task_wq);
+diff --git a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h
+--- a/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h
++++ b/kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h
+@@ -18,6 +18,7 @@
+ 	struct list_head touch_recovery_node;
+ 	struct drm_panel *touch_recovery_panel;
+ 	atomic_t touch_recovery_pending;
++	atomic_t panel_recovery_needed;
+ 	struct task_struct *disp_esd_chk_task;
+ 	struct drm_crtc *crtc;
+ 	struct timer_list esd_timer;
+@@ -41,6 +42,7 @@
+ void mtk_disp_chk_recover_init(struct drm_crtc *crtc);
+ void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc);
+ int mtk_disp_request_esd_recovery(struct drm_panel *panel);
++int mtk_disp_panel_recovery_state(struct drm_panel *panel);
+ long disp_dts_gpio_init(struct device *dev, struct mtk_drm_private *private);
+ long _set_state(struct drm_crtc *crtc, const char *name);
+ 

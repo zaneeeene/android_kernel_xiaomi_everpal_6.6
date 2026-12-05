@@ -1,0 +1,319 @@
+{
+  "source": {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6"
+  },
+  "stock_reference_source": {
+    "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d"
+  },
+  "experiment": "Rejected direct mapping: input-enable or output-high/low plus input-schmitt-enable/disable",
+  "property_order": [
+    "bias-bus-hold",
+    "bias-disable",
+    "bias-high-impedance",
+    "bias-pull-up",
+    "bias-pull-pin-default",
+    "bias-pull-down",
+    "drive-open-drain",
+    "drive-open-source",
+    "drive-push-pull",
+    "drive-strength",
+    "drive-strength-microamp",
+    "input-debounce",
+    "input-disable",
+    "input-enable",
+    "input-schmitt",
+    "input-schmitt-disable",
+    "input-schmitt-enable",
+    "low-power-disable",
+    "low-power-enable",
+    "output-disable",
+    "output-enable",
+    "output-high",
+    "output-impedance-ohms",
+    "output-low",
+    "power-source",
+    "sleep-hardware-state",
+    "slew-rate",
+    "skew-delay"
+  ],
+  "legacy_tuple_fields": [
+    "pin",
+    "mode",
+    "direction_0_input_1_output",
+    "output_latch",
+    "pull_enable",
+    "pull_select_high",
+    "schmitt_enable"
+  ],
+  "boards": {
+    "evergo": {
+      "checked_pin_count": 189,
+      "direction_mismatches": [
+        {
+          "pin": 42,
+          "legacy_tuple": [
+            42,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 95,
+          "legacy_tuple": [
+            95,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 96,
+          "legacy_tuple": [
+            96,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 162,
+          "legacy_tuple": [
+            162,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 163,
+          "legacy_tuple": [
+            163,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 188,
+          "legacy_tuple": [
+            188,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 189,
+          "legacy_tuple": [
+            189,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 190,
+          "legacy_tuple": [
+            190,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 191,
+          "legacy_tuple": [
+            191,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        }
+      ]
+    },
+    "evergreen": {
+      "checked_pin_count": 189,
+      "direction_mismatches": [
+        {
+          "pin": 42,
+          "legacy_tuple": [
+            42,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 95,
+          "legacy_tuple": [
+            95,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 96,
+          "legacy_tuple": [
+            96,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 162,
+          "legacy_tuple": [
+            162,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 163,
+          "legacy_tuple": [
+            163,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 188,
+          "legacy_tuple": [
+            188,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 189,
+          "legacy_tuple": [
+            189,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 190,
+          "legacy_tuple": [
+            190,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        },
+        {
+          "pin": 191,
+          "legacy_tuple": [
+            191,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "expected_direction": 0,
+          "observed_direction": 1
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Host register recorder, not hardware register validation",
+    "Bias, mux ownership, boot handoff and consumer of gpio_init_default unresolved",
+    "No converted device tree or pinctrl-driver fix is integrated"
+  ]
+}

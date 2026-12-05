@@ -1,0 +1,22 @@
+{
+  "Module.symvers": "841a155b7e384a0bf26c2efd04f9961384e23dfaaa2469d8cd92876aaa758e5a",
+  "build-device-modules.log": "1c75dd4ec44f5759392b5587573cf3a73e536571bd28319f489c146bbb4bf9e7",
+  "build-kernel.log": "0493fae82169f6d8cb507d048f569f37a4a175ede5638722d5d9d17ad1623ef3",
+  "build-warnings.json": "c460e21826131c9f3187a923a3191c9e4f1aa91065fdaa04895f837080b47ab8",
+  "compiler.txt": "c99b7d717dfd0c9c794e97cc1c019b27e2cc59081240e0670a7eb9c3467c4262",
+  "diagnostic-mode.json": "82a05f2c6b5258c50c887ba65c69d1eb00339b87f3f01bf374fb85938a1b5b9a",
+  "everpal-coverage.log": "d964fae8e2cce078dd94471696764be36dbc87a7310865dfaffc9fba5dcdb63a",
+  "kernel_device_modules-6.6/Module.symvers": "7138ab9b008065b60bd6c0c195f03f4830d26dac83f1e8dfddfc2dd5b9045c4a",
+  "kernel_device_modules-6.6/modules.order": "ad1ab3259f08334f954f0e0431a66be2282a65987a997c4b1a79e9cfdc560895",
+  "module-elf-check.log": "21478e3a6b047dc874b599dce6cda33051b4e0f481c15448c23e6b0d2cd5d6e2",
+  "module-elf-summary.json": "64a9b9b7c86aad2533daeb7e69dc2d125be12511d4c5c82560f04815ba391a34",
+  "module-evidence-audit.json": "78e613177a0f2ccbd963490f6dbd34192a69dc5c736ce3bb7fe74db416267d4a",
+  "module-evidence-audit.log": "0d7892ea9154b06f3579983bc1d33e473c9a12dcdf6b6fac53c8299b57400646",
+  "modules.order": "13cb8c79a9d0519f65615133a9dd976568ff1f805dd93b1cf4cd66f255e58731",
+  "phase-results.json": "9dfd0d949f73edf111987a9d002daf168a7a934a5655bd93a4ba455c17153f05",
+  "requested.config": "6e1cff77ec95c3630174ff4afbbbb18ebc7c9416ded49064b9e2229aa8a31ff5",
+  "resolved.config": "b4022392ab1cc441db872d8183a37f56d04067fc0bdf4d0866afb0213c7ec320",
+  "run.json": "a904a03a5d7a810dac058c8a923bc416635b92af4113886d66a65255b76177ff",
+  "source-revision.txt": "b135c154162a294e20633b1c6a60d2faf3af3f87a2affe01ac6d16fa003a47bd",
+  "source-verification.json": "28b2671307efabce1bae87dbffb603cea67fd53718bb68780d0cd2f3fb4fb0b1"
+}

@@ -1,0 +1,44 @@
+name: AW8697 compile
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - drivers/aw8697/**
+      - .github/workflows/aw8697-compile.yml
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install compiler and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 llvm-18 lld-18 bc bison flex libssl-dev libelf-dev
+      - name: Prepare pinned ACK on runner
+        run: |
+          git init kernel
+          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')
+          git -C kernel fetch --depth=1 origin "$revision"
+          git -C kernel checkout --detach FETCH_HEAD
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 gki_defconfig
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 -j4 modules_prepare
+      - name: Compile all haptic and waveform objects
+        run: |
+          cp -a drivers/aw8697 kernel/drivers/aw8697-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=-18 W=1 -j4 M=drivers/aw8697-everpal CONFIG_EVERPAL_AW8697_HAPTIC=m aw8697-haptic.o 2>&1 | tee aw8697-compile.log
+          echo 'Object compilation only. Full module link, CFI and hardware tests remain required.' > STATUS.txt
+      - name: Preserve compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aw8697-compile-${{ github.run_number }}
+          path: |
+            aw8697-compile.log
+            STATUS.txt

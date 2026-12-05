@@ -1,0 +1,65 @@
+{
+  "run": 46801029664,
+  "artifact": "xiaomi-touch-module-link-9",
+  "source_revision": "2b37be6c7cbf0a3132ac23fd9fa2c619da0814c6",
+  "workflow_conclusion": "failure",
+  "verified_object_count": 7,
+  "objects": [
+    {
+      "file": "mtk_disp_recovery.o",
+      "sha256": "3bdb39b4356e1d5015c559d2ce57a83532b55427dcf4fa76f18f5436a259a291",
+      "bytes": 491920,
+      "machine": 183
+    },
+    {
+      "file": "mtk_drm_crtc.o",
+      "sha256": "9e597bba466038a263370e291ffecdb05dce754e286af04edb06f69e7ed4485a",
+      "bytes": 3283032,
+      "machine": 183
+    },
+    {
+      "file": "nt36672c-everpal.o",
+      "sha256": "c61956e1a067a892455999e0dfefabff5724038a949e278f5d64b85008085aa8",
+      "bytes": 1172184,
+      "machine": 183
+    },
+    {
+      "file": "nt36xxx.o",
+      "sha256": "73dd4aa21e52d682f81edb2dcd8a2fc5cdef8d8e9f857291d7452bb0e4ac0136",
+      "bytes": 352296,
+      "machine": 183
+    },
+    {
+      "file": "nt36xxx_ext_proc.o",
+      "sha256": "02d20981c0bb4a50e2e188c0a5899cc4ba61dc89482bdc8eaa4b159a356d2559",
+      "bytes": 229872,
+      "machine": 183
+    },
+    {
+      "file": "nt36xxx_fw_update.o",
+      "sha256": "4abb9e7ce518b7bb030b3a8351f7a171b261fc979f2961249c9aab577931e26c",
+      "bytes": 158264,
+      "machine": 183
+    },
+    {
+      "file": "nt36xxx_mp_ctrlram.o",
+      "sha256": "9c161c4067a7cef9d2292759ea8c02a45a5f904ee333389e2da37b22f193ba53",
+      "bytes": 488896,
+      "machine": 183
+    }
+  ],
+  "recovery_request_definition_and_export_marker_present": true,
+  "controller_imports_real_recovery_request": true,
+  "controller_imports_hardware_info_setter": true,
+  "controller_imports_legacy_globals": false,
+  "kernel_Image_build_log_passed": true,
+  "bsp_device_module_link_log_count": 664,
+  "failed_stage": "post-BSP source-tree-only symbol-table lookup",
+  "hardware_info_matching_BSP_build_reached": false,
+  "final_touchscreen_modpost_or_link_reached": false,
+  "limitations": [
+    "The full provider modules and device export table were not retained before the failed lookup.",
+    "The preliminary provider object has an export marker, not the final module export CRC.",
+    "Object ELF/hash inspection and successful build logs do not validate loading, board DT, boot or hardware."
+  ]
+}

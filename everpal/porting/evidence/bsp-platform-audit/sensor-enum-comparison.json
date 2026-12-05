@@ -1,0 +1,34 @@
+{
+  "comparison": "BSP OPPO algorithm disabled versus pinned Xiaomi stock header; compiled enum values, not firmware observations",
+  "shared_constant_count": 114,
+  "mismatches": {
+    "ID_GYRO_SECONDARY": {
+      "bsp": 73,
+      "stock": 75
+    },
+    "ID_OIS": {
+      "bsp": 72,
+      "stock": 74
+    },
+    "ID_SENSOR_MAX": {
+      "bsp": 76,
+      "stock": 77
+    },
+    "SENSOR_TYPE_ELLIPTIC_FUSION": {
+      "bsp": 120,
+      "stock": 77
+    },
+    "SENSOR_TYPE_GYRO_SECONDARY": {
+      "bsp": 74,
+      "stock": 76
+    },
+    "SENSOR_TYPE_OIS": {
+      "bsp": 73,
+      "stock": 75
+    },
+    "SENSOR_TYPE_SENSOR_MAX": {
+      "bsp": 142,
+      "stock": 78
+    }
+  }
+}

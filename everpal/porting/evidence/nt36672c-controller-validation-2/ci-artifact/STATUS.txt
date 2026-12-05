@@ -1,0 +1,2 @@
+COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, module signatures, loading and hardware validation remain unverified.
+NT36672C: SUPPORT OBJECT COMPILATION ONLY. Main controller, combined-module modpost/link, provider/display lifecycle, DT and runtime remain unverified.

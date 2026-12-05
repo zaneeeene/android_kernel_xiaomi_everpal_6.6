@@ -1,0 +1,22 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "files": [
+    {
+      "path": "drivers/gpu/drm/panel/panel-k16a-36-02-0a-vdo.c",
+      "local": "evidence/stock/k16a-panels/panel-k16a-36-02-0a-vdo.c",
+      "git_blob": "b415d6edeb3c0ad030e2daadf5b0783748cf5046",
+      "bytes": 27693,
+      "sha256": "147b34e52605b8ecde2f0b5d1cab617a4023f880b3f03020aa80b6ab8a4a4b66"
+    },
+    {
+      "path": "drivers/gpu/drm/panel/panel-k16a-42-02-0b-vdo.c",
+      "local": "evidence/stock/k16a-panels/panel-k16a-42-02-0b-vdo.c",
+      "git_blob": "e76f996d1b0c55614e432278ba426717cea6ef58",
+      "bytes": 27389,
+      "sha256": "6d0e79724ef49bf9b42088ae78706b921e8a0ebd45bb74b2e22d7b1092f630bb"
+    }
+  ],
+  "license": "GPL-2.0-only; original source notices are preserved byte-for-byte",
+  "integration_status": "Pinned stock evidence only; not added to a kernel Kbuild or ported"
+}

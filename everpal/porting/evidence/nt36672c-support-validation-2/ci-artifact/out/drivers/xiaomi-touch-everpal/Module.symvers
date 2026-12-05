@@ -1,0 +1,4 @@
+0x14a96387	get_xiaomi_touch_class	drivers/xiaomi-touch-everpal/xiaomi_touch	EXPORT_SYMBOL_GPL	
+0xc82deedd	xiaomitouch_register_modedata	drivers/xiaomi-touch-everpal/xiaomi_touch	EXPORT_SYMBOL_GPL	
+0x9a157aa6	xiaomitouch_unregister_modedata	drivers/xiaomi-touch-everpal/xiaomi_touch	EXPORT_SYMBOL_GPL	
+0x49118811	update_palm_sensor_value	drivers/xiaomi-touch-everpal/xiaomi_touch	EXPORT_SYMBOL_GPL	

@@ -1,0 +1,171 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "scanned_files": 17,
+  "scope": [
+    "The complete Maxim DS28E16 and Xiaomi GPIO one-wire implementation and its UCL/SHA support files.",
+    "The stock drivers/misc Kconfig and Makefile entries that make this implementation selectable.",
+    "The stock Xiaomi power-supply ABI and battery-ID update path consumed by DS28E16."
+  ],
+  "sources": [
+    {
+      "path": "drivers/misc/Kconfig",
+      "local": "stock/drivers/misc/Kconfig",
+      "git_blob": "045eef8b68dfceca26fd2a84fde73cdddb7d0a46",
+      "bytes": 19550,
+      "source_sha256": "a8539bb2504d1f37d9fa9548b6ee9f524534591be06cc82713ea1ed38abeaacb",
+      "retained_sha256": "a8539bb2504d1f37d9fa9548b6ee9f524534591be06cc82713ea1ed38abeaacb",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/Makefile",
+      "local": "stock/drivers/misc/Makefile",
+      "git_blob": "5f48ac8bb9a6c9d52641f3423a76ea285ca61b06",
+      "bytes": 3202,
+      "source_sha256": "ee0b1ab4a55d764ce3155d99f976484f5c13bf8e4e33fa6916a9aff433554f44",
+      "retained_sha256": "ee0b1ab4a55d764ce3155d99f976484f5c13bf8e4e33fa6916a9aff433554f44",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/Kconfig",
+      "local": "stock/drivers/misc/maxim/Kconfig",
+      "git_blob": "ea8531b113fde3d4b64ccdb324fd378500e65368",
+      "bytes": 251,
+      "source_sha256": "30c4f44b20647d9d2f17d393edb3e0e51b2eea3eff7290f250ee2c78763ad95b",
+      "retained_sha256": "30c4f44b20647d9d2f17d393edb3e0e51b2eea3eff7290f250ee2c78763ad95b",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/Makefile",
+      "local": "stock/drivers/misc/maxim/Makefile",
+      "git_blob": "693bdd21d6ef5d6ba4424d1dcc35bf959c8a664f",
+      "bytes": 139,
+      "source_sha256": "49e3c08b0f8ba218ccd07b8fdad0c189d7d43f269cbed826e2131fbc744df0c1",
+      "retained_sha256": "49e3c08b0f8ba218ccd07b8fdad0c189d7d43f269cbed826e2131fbc744df0c1",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/ds28e16.c",
+      "local": "stock/drivers/misc/maxim/ds28e16.c",
+      "git_blob": "cbaa50d5008da79de7fb67e1c3a47e5ab3b07d67",
+      "bytes": 59409,
+      "source_sha256": "03b819fb5da7e554e4f608ff8cddd3b429aacb361d9e95403cf89f619fb1822f",
+      "retained_sha256": "03b819fb5da7e554e4f608ff8cddd3b429aacb361d9e95403cf89f619fb1822f",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/ds28e16.h",
+      "local": "stock/drivers/misc/maxim/ds28e16.h",
+      "git_blob": "abde16a7c650cbc6ba686fa5708fc87c573fe5df",
+      "bytes": 4407,
+      "source_sha256": "57ba422da3b34d9fe8668aeeca4964515265c6c6bb7563764b0245a1d0be4e58",
+      "retained_sha256": "57ba422da3b34d9fe8668aeeca4964515265c6c6bb7563764b0245a1d0be4e58",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/onewire_gpio.c",
+      "local": "stock/drivers/misc/maxim/onewire_gpio.c",
+      "git_blob": "9eb6eacba3f297c445bf2e504f599f926547ecb4",
+      "bytes": 17198,
+      "source_sha256": "00f220a2f483ba516bbbfd6d8f63d8635209098577762262a219b0c124d9dc6b",
+      "retained_sha256": "00f220a2f483ba516bbbfd6d8f63d8635209098577762262a219b0c124d9dc6b",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/onewire_gpio.h",
+      "local": "stock/drivers/misc/maxim/onewire_gpio.h",
+      "git_blob": "f62e4a73fb76880404a6bfd7af722d6b2fcb7688",
+      "bytes": 213,
+      "source_sha256": "3ba14fd6aceee4b9abbe58d294b6806df0594f2a30fbde5e9925220c95b47ed2",
+      "retained_sha256": "3ba14fd6aceee4b9abbe58d294b6806df0594f2a30fbde5e9925220c95b47ed2",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/sha384_software.c",
+      "local": "stock/drivers/misc/maxim/sha384_software.c",
+      "git_blob": "98aad9f71d3805932420dc24b14c02c014779aa5",
+      "bytes": 3576,
+      "source_sha256": "cc117e0d4f6b2d69529460f77adbcae35414456154c9f28cff6e70e7d5cd3f84",
+      "retained_sha256": "cc117e0d4f6b2d69529460f77adbcae35414456154c9f28cff6e70e7d5cd3f84",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/sha384_software.h",
+      "local": "stock/drivers/misc/maxim/sha384_software.h",
+      "git_blob": "3ec0c96e45cdac2b8a989bd76d47f0ddaaa59d38",
+      "bytes": 1561,
+      "source_sha256": "2161ee079017feed9f213879abd42ba6051b904f26c6bd4dc4688f2be3147706",
+      "retained_sha256": "2161ee079017feed9f213879abd42ba6051b904f26c6bd4dc4688f2be3147706",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/ucl_hash.h",
+      "local": "stock/drivers/misc/maxim/ucl_hash.h",
+      "git_blob": "ef0b8b361191f5f1138ab650289a688727de0a92",
+      "bytes": 2294,
+      "source_sha256": "01c6c8e6504ad54a2df27f783f98ce51c3112eb04c736f7c5d5f3db8c517e411",
+      "retained_sha256": "01c6c8e6504ad54a2df27f783f98ce51c3112eb04c736f7c5d5f3db8c517e411",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/ucl_retdefs.h",
+      "local": "stock/drivers/misc/maxim/ucl_retdefs.h",
+      "git_blob": "7c4affd901027db55604103bd4a8409d3dcdb80b",
+      "bytes": 6842,
+      "source_sha256": "e62821c83468a9556cee36edd6f9d7f63a8317b605c5e36df65a7fe4a4bdbe3e",
+      "retained_sha256": "e62821c83468a9556cee36edd6f9d7f63a8317b605c5e36df65a7fe4a4bdbe3e",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/ucl_sha3.c",
+      "local": "stock/drivers/misc/maxim/ucl_sha3.c",
+      "git_blob": "8567706185a314143dbca438d11d6faaeae71016",
+      "bytes": 12590,
+      "source_sha256": "6a79e6e7063fd5f5c84552effe64c66ef7e90faee94ddd591b4997d4329a710a",
+      "retained_sha256": "6a79e6e7063fd5f5c84552effe64c66ef7e90faee94ddd591b4997d4329a710a",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/maxim/ucl_sha3.h",
+      "local": "stock/drivers/misc/maxim/ucl_sha3.h",
+      "git_blob": "b98018043675853c46dbf30824ef1edabc36c096",
+      "bytes": 7592,
+      "source_sha256": "965f413dbf6ace11329bd64847671a6a50ef2a8bc0c99ed88562f8c31169030d",
+      "retained_sha256": "965f413dbf6ace11329bd64847671a6a50ef2a8bc0c99ed88562f8c31169030d",
+      "complete_file": true
+    },
+    {
+      "path": "include/linux/power_supply.h",
+      "local": "stock/include/linux/power_supply.h",
+      "git_blob": "7b45ec9c89a1b5c99bc8bc7aef5af1c523dcd743",
+      "bytes": 17836,
+      "source_sha256": "11af69be06cbf460187a636ff4927ccf0da81ec7ae506f002d38b5e35815757b",
+      "retained_sha256": "11af69be06cbf460187a636ff4927ccf0da81ec7ae506f002d38b5e35815757b",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/power/supply/power_supply_sysfs.c",
+      "local": "stock/drivers/power/supply/power_supply_sysfs.c",
+      "git_blob": "0366a6dc3003ebb5804ababb020b605dbc536a3e",
+      "bytes": 15114,
+      "source_sha256": "07f80a5684eec963766ad28cebf50be71da06dbd9668bfd361bb02a26274f480",
+      "retained_sha256": "07f80a5684eec963766ad28cebf50be71da06dbd9668bfd361bb02a26274f480",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/power/supply/mediatek/battery/mtk_battery.c",
+      "local": "stock/drivers/power/supply/mediatek/battery/mtk_battery.c",
+      "git_blob": "e18df8848895dd40fe536d49e22bbcce8d43f798",
+      "bytes": 125354,
+      "source_sha256": "6d23f8696bcdf044ca00d2e4b20e7a16057dbb60a53779142f68d15bf8885609",
+      "retained_sha256": "6d23f8696bcdf044ca00d2e4b20e7a16057dbb60a53779142f68d15bf8885609",
+      "complete_file": true
+    }
+  ],
+  "scope_limitations": [
+    "This captures stock source and build wiring only; it does not establish Linux 6.6 compatibility.",
+    "Stock evergo and evergreen DTS nodes and defconfig selections remain separate pinned evidence.",
+    "The current 6.6 BSP power-supply and battery-manager sources have different property APIs and need an explicit port.",
+    "No cryptographic device authentication, battery policy, or hardware behavior is validated by this source capture."
+  ]
+}

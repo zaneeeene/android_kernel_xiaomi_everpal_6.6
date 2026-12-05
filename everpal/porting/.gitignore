@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/out/
+/work/
+/toolchain/
+# Large runner artifacts stay in the GitHub Actions artifact, not this tooling repo.
+/evidence/bsp-linked-elf-*/

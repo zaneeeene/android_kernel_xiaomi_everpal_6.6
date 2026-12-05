@@ -1,0 +1,32 @@
+name: Everpal host checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [everpal-6.6]
+    paths: ['everpal/porting/**', '.github/workflows/everpal-host.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: everpal/porting
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all porting host suites after relocation
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: |
+          mkdir -p host-logs
+          for suite in scripts/test-*.py; do
+            python3 -B "$suite" 2>&1 | tee "host-logs/$(basename "$suite" .py).log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: everpal-host-${{ github.run_number }}
+          path: everpal/porting/host-logs/

@@ -1,0 +1,125 @@
+name: Everpal LM36273 module link
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run:
+        description: Successful pinned ACK baseline with matching config and exports
+        required: true
+        default: '46508538746'
+        type: string
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent provider evidence rejection
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-lm36273-link-evidence.py 2>&1 | tee lm36273-link-evidence-check.log
+      - name: Check stock electrical contract, I2C failures and provider lifetime
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-lm36273.py 2>&1 | tee lm36273-host-check.log
+      - name: Check both pinned K16A panel sources and board resources
+        run: python3 scripts/test-k16a-panel-source.py 2>&1 | tee k16a-panel-source-check.log
+      - name: Read verified baseline evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_RUN: ${{ inputs.baseline_run }}
+        run: |
+          [[ "$BASELINE_RUN" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_RUN" > baseline-run.json
+          python3 - <<'PY'
+          import json
+          run = json.load(open('baseline-run.json'))
+          assert run['conclusion'] == 'success', 'ACK baseline must have passed'
+          assert run['path'] == '.github/workflows/ack-baseline.yml', 'Wrong baseline workflow'
+          PY
+          baseline_number=$(python3 -c 'import json; print(json.load(open("baseline-run.json"))["run_number"])')
+          gh run download "$BASELINE_RUN" --repo "$GITHUB_REPOSITORY" --name "ack-baseline-$baseline_number" --dir baseline
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          revision = json.load(open('sources.lock.json'))['ack']['revision']
+          assert Path('baseline/source-revision.txt').read_text().strip() == revision
+          assert Path('baseline/Module.symvers').stat().st_size > 0
+          PY
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Obtain pinned Android clang r510928
+        run: |
+          mkdir -p toolchain
+          archive_url=https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz
+          verified=false
+          for attempt in 1 2 3; do
+            if curl --fail --location --retry 3 --retry-all-errors --silent --show-error "$archive_url?attempt=$attempt" -o toolchain/clang.tar.gz && gzip -t toolchain/clang.tar.gz; then
+              verified=true
+              break
+            fi
+            echo "Toolchain archive attempt $attempt failed validation" >&2
+          done
+          test "$verified" = true
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Prepare unchanged pinned ACK configuration and matching exports
+        run: |
+          git init kernel
+          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')
+          git -C kernel fetch --depth=1 origin "$revision"
+          git -C kernel checkout --detach FETCH_HEAD
+          mkdir -p out
+          cp baseline/resolved.config out/.config
+          clang --version > compiler.txt
+          cmp compiler.txt baseline/compiler.txt
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 olddefconfig
+          cmp out/.config baseline/resolved.config
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j4 modules_prepare
+          cp baseline/Module.symvers out/Module.symvers
+      - name: Compile, strictly modpost and link real ARM64 provider
+        run: |
+          cp -a drivers/lm36273 kernel/drivers/lm36273-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/lm36273-everpal CONFIG_EVERPAL_LM36273=m modules 2>&1 | tee lm36273-module.log
+          module=out/drivers/lm36273-everpal/lm36273-everpal.ko
+          test -s "$module"
+          llvm-readelf --wide --file-header --symbols --string-dump=.modinfo "$module" > lm36273-module-elf.txt
+          grep -q 'AArch64' lm36273-module-elf.txt
+          sha256sum "$module" > lm36273-module.sha256
+          git rev-parse HEAD > orchestration-revision.txt
+          git -C kernel rev-parse HEAD > source-revision.txt
+          cp out/.config resolved.config
+          echo 'PROVIDER COMPILE/MODULE-LINK CHECK ONLY. K16A panel/BSP/DT integration, module loading/signature trust, power sequencing, boot and hardware validation remain open.' > STATUS.txt
+      - name: Verify actual provider exports and matching kernel import CRCs
+        run: python3 scripts/verify-lm36273-link.py "$GITHUB_WORKSPACE" --revision "$(git rev-parse HEAD)" | tee lm36273-independent-verification.json
+      - name: Save module and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lm36273-module-link-${{ github.run_number }}
+          path: |
+            lm36273-link-evidence-check.log
+            lm36273-host-check.log
+            k16a-panel-source-check.log
+            lm36273-module.log
+            lm36273-module-elf.txt
+            lm36273-module.sha256
+            lm36273-independent-verification.json
+            compiler.txt
+            baseline-run.json
+            orchestration-revision.txt
+            source-revision.txt
+            resolved.config
+            STATUS.txt
+            out/Module.symvers
+            out/drivers/lm36273-everpal/Module.symvers
+            out/drivers/lm36273-everpal/lm36273-everpal.ko

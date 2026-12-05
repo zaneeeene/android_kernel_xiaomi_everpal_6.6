@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config ONEWIRE_GPIO
+	bool "Xiaomi GPIO one-wire transport"
+	depends on OF && GPIOLIB && PINCTRL
+	help
+	  Bit-banged MT6833 GPIO53 transport for the Xiaomi battery-authentication
+	  device. The board DT must provide the matching pinctrl states and GPIO
+	  register resources.
+
+config BATT_VERIFY_BY_DS28E16
+	bool "Maxim DS28E16 battery authentication"
+	depends on POWER_SUPPLY && ONEWIRE_GPIO
+	help
+	  Authenticate the Xiaomi battery's Maxim DS28E16 secure IC and publish
+	  the stock batt_verify power-supply interface.

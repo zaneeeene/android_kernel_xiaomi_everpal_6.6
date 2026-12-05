@@ -1,0 +1,124 @@
+{
+  "machine": 183,
+  "undefined_symbols": {
+    "__arch_copy_from_user": "global",
+    "__arch_copy_to_user": "global",
+    "__platform_driver_register": "global",
+    "__stack_chk_fail": "global",
+    "alt_cb_patch_nops": "global",
+    "class_create": "global",
+    "class_destroy": "global",
+    "compat_ptr_ioctl": "global",
+    "device_create": "global",
+    "device_link_add": "global",
+    "device_unregister": "global",
+    "fortify_panic": "global",
+    "kfree": "global",
+    "kmalloc_caches": "global",
+    "kmalloc_trace": "global",
+    "kstrtouint": "global",
+    "memcpy": "global",
+    "memset": "global",
+    "misc_deregister": "global",
+    "misc_register": "global",
+    "module_put": "global",
+    "mutex_lock": "global",
+    "mutex_unlock": "global",
+    "of_property_read_string": "global",
+    "platform_driver_unregister": "global",
+    "refcount_warn_saturate": "global",
+    "sysfs_create_group": "global",
+    "sysfs_emit": "global",
+    "sysfs_notify": "global",
+    "sysfs_remove_group": "global",
+    "system_cpucaps": "global",
+    "try_module_get": "global"
+  },
+  "defined_global_symbols": [
+    "__kcfi_typeid_compat_ptr_ioctl",
+    "__mod_of__xiaomi_touch_of_match_device_table",
+    "__this_module",
+    "cleanup_module",
+    "get_xiaomi_touch_class",
+    "init_module",
+    "update_palm_sensor_value",
+    "xiaomitouch_register_modedata",
+    "xiaomitouch_unregister_modedata"
+  ],
+  "exported_symbols": [
+    "get_xiaomi_touch_class",
+    "update_palm_sensor_value",
+    "xiaomitouch_register_modedata",
+    "xiaomitouch_unregister_modedata"
+  ],
+  "export_crcs": {
+    "get_xiaomi_touch_class": "0x14a96387",
+    "update_palm_sensor_value": "0x49118811",
+    "xiaomitouch_register_modedata": "0xc82deedd",
+    "xiaomitouch_unregister_modedata": "0x9a157aa6"
+  },
+  "import_versions": {
+    "__arch_copy_from_user": "0x2be0c009",
+    "__arch_copy_to_user": "0x9a85eebb",
+    "__platform_driver_register": "0x279498f1",
+    "__stack_chk_fail": "0xf0fdf6cb",
+    "alt_cb_patch_nops": "0xa65c6def",
+    "class_create": "0x126112c8",
+    "class_destroy": "0xa9bff1c6",
+    "compat_ptr_ioctl": "0x59d542c5",
+    "device_create": "0xbeca914b",
+    "device_link_add": "0x767341ae",
+    "device_unregister": "0x7707a9dc",
+    "fortify_panic": "0xcbd4898c",
+    "kfree": "0x037a0cba",
+    "kmalloc_caches": "0x74661383",
+    "kmalloc_trace": "0xa8541c9b",
+    "kstrtouint": "0x3b6c41ea",
+    "memcpy": "0x4829a47e",
+    "memset": "0xdcb764ad",
+    "misc_deregister": "0x1a37bf21",
+    "misc_register": "0xcec599bf",
+    "module_layout": "0x4e276f37",
+    "module_put": "0x20c9e1a3",
+    "mutex_lock": "0xd5977bfb",
+    "mutex_unlock": "0xed55cabd",
+    "of_property_read_string": "0xd2555b9d",
+    "platform_driver_unregister": "0xf5ab7c57",
+    "refcount_warn_saturate": "0x0296695f",
+    "sysfs_create_group": "0x31b8c566",
+    "sysfs_emit": "0xe783e261",
+    "sysfs_notify": "0x37ae43ba",
+    "sysfs_remove_group": "0x3ff466d3",
+    "system_cpucaps": "0x2939a88e",
+    "try_module_get": "0x2ac265a7"
+  },
+  "modinfo": {
+    "alias": [
+      "of:N*T*Cxiaomi-touch",
+      "of:N*T*Cxiaomi-touchC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "description": [
+      "Xiaomi touch feature and palm sensor bridge"
+    ],
+    "license": [
+      "GPL"
+    ],
+    "name": [
+      "xiaomi_touch"
+    ],
+    "vermagic": [
+      "6.6.30-4k-g82cb5c6a92bf SMP preempt mod_unload modversions aarch64"
+    ]
+  },
+  "signature": {
+    "trailer_present": false,
+    "cryptographically_verified": false
+  },
+  "sha256": "38852b0385b5169e393f423de782b9b4d2817441cff1b65564f3c1c666be1829",
+  "module_bytes": 226600,
+  "run_id": 46691437141,
+  "orchestration_revision": "4170b464b8a79b5727702d7ce5f32991f9a0f32e"
+}

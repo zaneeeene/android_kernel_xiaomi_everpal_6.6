@@ -1,0 +1,310 @@
+name: Xiaomi touch bridge and NT36672C controller diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run:
+        description: Successful pinned ACK baseline with matching config and Module.symvers
+        required: true
+        default: '46508538746'
+        type: string
+      full_module_link:
+        description: Rebuild matching BSP Image/providers and perform final NT36672C modpost/link
+        required: true
+        default: true
+        type: boolean
+      k16a_panels:
+        description: Integrate and build both genuine K16A panels and matching providers
+        required: true
+        default: true
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check BSP artifact lookup and module evidence rejection
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          python3 scripts/test-bsp-artifacts.py 2>&1 | tee bsp-artifact-path-check.log
+          python3 scripts/test-nt36672c-link-evidence.py 2>&1 | tee nt36672c-link-evidence-check.log
+          python3 scripts/test-k16a-link-evidence.py 2>&1 | tee k16a-link-evidence-check.log
+      - name: Check unique MDP resource callback ownership with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-mdp-resource-owner.py 2>&1 | tee mdp-resource-owner-host-check.log
+      - name: Check DS28E16 properties, one-wire timing/lifetime and BSP patch context
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-ds28e16.py 2>&1 | tee ds28e16-host-check.log
+      - name: Check pinned K16A panels, board resources and matched BSP APIs
+        run: python3 scripts/test-k16a-panel-source.py 2>&1 | tee k16a-panel-source-check.log
+      - name: Check both actual K16A panel lifecycles and stock command tables
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-k16a-port.py 2>&1 | tee k16a-port-host-check.log
+      - name: Check LM36273 provider faults and concurrency
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-lm36273.py 2>&1 | tee lm36273-host-check.log
+      - name: Check actual bridge ABI, fault and lifetime paths with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-xiaomi-touch.py 2>&1 | tee xiaomi-touch-host-check.log
+      - name: Check pinned stock SPI and BSP I2C transport mismatch
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-bsp-touch-transport.py 2>&1 | tee touch-transport-check.log
+      - name: Check NT36672C diagnostic file paths with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-io.py 2>&1 | tee nt36672c-io-host-check.log
+      - name: Check NT36672C proc publication and cleanup with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-proc.py 2>&1 | tee nt36672c-proc-host-check.log
+      - name: Check NT36672C switch callbacks and transport failures with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-switch.py 2>&1 | tee nt36672c-switch-host-check.log
+      - name: Check NT36672C panel and firmware selection with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-panel.py 2>&1 | tee nt36672c-panel-host-check.log
+      - name: Check panel-facing NT36672C gesture-wake state API
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python3 scripts/test-nt36672c-gesture-api.py 2>&1 | tee nt36672c-gesture-api-host-check.log
+      - name: Check panel-matched Novatek recovery errors and removal drain
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-panel-api.py 2>&1 | tee nt36672c-panel-api-host-check.log
+      - name: Check NT36672C built-in and module boot metadata with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-lockdown.py 2>&1 | tee nt36672c-lockdown-host-check.log
+      - name: Check real SPI setup, timing registers and controller ownership
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-setup.py 2>&1 | tee nt36672c-setup-host-check.log
+      - name: Check MTK display dispatch and callback drain with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-display.py 2>&1 | tee nt36672c-display-host-check.log
+      - name: Check required GPIO failures and request ownership with host sanitizers
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-gpio.py 2>&1 | tee nt36672c-gpio-host-check.log
+      - name: Check stock hardware-info ABI, bounds, publication and lifetime
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-hardware-info.py 2>&1 | tee hardware-info-host-check.log
+      - name: Check real display-recovery request, dispatch and teardown paths
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-bsp-touch-recovery.py 2>&1 | tee bsp-touch-recovery-host-check.log
+      - name: Check touchscreen recovery retry and firmware-error handling
+        env:
+          TMPDIR: ${{ runner.temp }}
+          EVERPAL_HOST_SANITIZERS: -fsanitize=address,undefined -fno-omit-frame-pointer -g
+        run: python3 scripts/test-nt36672c-recovery.py 2>&1 | tee nt36672c-recovery-host-check.log
+      - name: Read verified baseline evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_RUN: ${{ inputs.baseline_run }}
+        run: |
+          [[ "$BASELINE_RUN" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_RUN" > baseline-run.json
+          python3 - <<'PY'
+          import json
+          run = json.load(open('baseline-run.json'))
+          assert run['conclusion'] == 'success', 'ACK baseline must have passed'
+          assert run['path'] == '.github/workflows/ack-baseline.yml', 'Wrong baseline workflow'
+          PY
+          baseline_number=$(python3 -c 'import json; print(json.load(open("baseline-run.json"))["run_number"])')
+          gh run download "$BASELINE_RUN" --repo "$GITHUB_REPOSITORY" --name "ack-baseline-$baseline_number" --dir baseline
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          revision = json.load(open('sources.lock.json'))['ack']['revision']
+          assert Path('baseline/source-revision.txt').read_text().strip() == revision
+          assert Path('baseline/Module.symvers').stat().st_size > 0
+          PY
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Obtain the pinned Android clang r510928
+        run: |
+          mkdir -p toolchain
+          archive_url=https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz
+          verified=false
+          for attempt in 1 2 3; do
+            if curl --fail --location --retry 3 --retry-all-errors --silent --show-error "$archive_url?attempt=$attempt" -o toolchain/clang.tar.gz && gzip -t toolchain/clang.tar.gz; then
+              verified=true
+              break
+            fi
+            echo "Toolchain archive attempt $attempt failed validation" >&2
+          done
+          test "$verified" = true
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Prepare matching kernel configuration and exported symbols
+        run: |
+          git init kernel
+          git -C kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')
+          git -C kernel fetch --depth=1 origin "$revision"
+          git -C kernel checkout --detach FETCH_HEAD
+          mkdir -p out
+          cp baseline/resolved.config out/.config
+          clang --version > compiler.txt
+          cmp compiler.txt baseline/compiler.txt
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 olddefconfig
+          cmp out/.config baseline/resolved.config
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j4 modules_prepare
+          cp baseline/Module.symvers out/Module.symvers
+      - name: Compile, modpost, link and inspect the real ARM64 bridge module
+        run: |
+          cp -a drivers/xiaomi-touch kernel/drivers/xiaomi-touch-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/xiaomi-touch-everpal CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=m modules 2>&1 | tee xiaomi-touch-module.log
+          module=out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko
+          test -s "$module"
+          llvm-readelf --wide --file-header --symbols "$module" > xiaomi-touch-module-elf.txt
+          grep -q 'AArch64' xiaomi-touch-module-elf.txt
+          grep -q 'xiaomitouch_unregister_modedata' xiaomi-touch-module-elf.txt
+          grep -q 'xiaomitouch_register_modedata' xiaomi-touch-module-elf.txt
+          grep -q 'update_palm_sensor_value' xiaomi-touch-module-elf.txt
+          sha256sum "$module" > xiaomi-touch-module.sha256
+          git rev-parse HEAD > orchestration-revision.txt
+          echo 'COMPILE/LINK CHECK ONLY. Touchscreen client and DT integration, module signatures, loading and hardware validation remain unverified.' > STATUS.txt
+      - name: Compile, modpost and link the real hardware-info provider
+        run: |
+          cp -a drivers/hardware-info kernel/drivers/hardware-info-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/hardware-info-everpal modules 2>&1 | tee hardware-info-module.log
+          module=out/drivers/hardware-info-everpal/hardware_info.ko
+          test -s "$module"
+          llvm-readelf --wide --file-header --symbols "$module" > hardware-info-module-elf.txt
+          grep -q 'AArch64' hardware-info-module-elf.txt
+          grep -q 'hardwareinfo_set_prop' hardware-info-module-elf.txt
+          sha256sum "$module" > hardware-info-module.sha256
+      - name: Compile real NT36672C firmware, procfs and manufacturing objects
+        run: |
+          mkdir -p kernel/drivers/input/touchscreen
+          cp -a drivers/xiaomi-touch kernel/drivers/input/touchscreen/xiaomi-everpal
+          cp -a drivers/nt36672c kernel/drivers/input/touchscreen/nt36672c-everpal
+          make -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/input/touchscreen/nt36672c-everpal nt36xxx_fw_update.o nt36xxx_ext_proc.o nt36xxx_mp_ctrlram.o 2>&1 | tee nt36672c-objects.log
+          for object in nt36xxx_fw_update nt36xxx_ext_proc nt36xxx_mp_ctrlram; do
+            path="out/drivers/input/touchscreen/nt36672c-everpal/$object.o"
+            test -s "$path"
+            llvm-readelf --wide --file-header --symbols "$path" > "$object-elf.txt"
+            grep -q 'AArch64' "$object-elf.txt"
+            sha256sum "$path" >> nt36672c-objects.sha256
+          done
+          echo 'NT36672C: SUPPORT OBJECT COMPILATION ONLY. Main controller, combined-module modpost/link, provider/display lifecycle, DT and runtime remain unverified.' >> STATUS.txt
+      - name: Compile genuine MTK recovery provider and main touchscreen controller
+        env:
+          BSP_K16A_DIAGNOSTIC: ${{ inputs.k16a_panels && '1' || '0' }}
+        run: |
+          git init bsp-kernel
+          git -C bsp-kernel remote add origin https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6.git
+          git -C bsp-kernel fetch --depth=1 origin 90d36c202436b76a981af879832a8bf0f5e51291
+          git -C bsp-kernel checkout --detach FETCH_HEAD
+          bash scripts/check-nt36672c-controller.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
+          echo 'NT36672C: MAIN CONTROLLER AND COMPOSITE OBJECT COMPILE PASSED. No NT36672C modpost/final module link, matching provider validation, loading, board DT, boot or hardware result.' >> STATUS.txt
+      - name: Rebuild matching BSP and link the complete NT36672C module
+        if: ${{ inputs.full_module_link }}
+        run: bash scripts/check-nt36672c-module.sh "$GITHUB_WORKSPACE/bsp-kernel" "$GITHUB_WORKSPACE/controller-out"
+      - name: Verify actual linked touchscreen provider identities and CRC bindings
+        if: ${{ inputs.full_module_link }}
+        run: python3 scripts/verify-nt36672c-link.py "$GITHUB_WORKSPACE/controller-out" --revision "$(git rev-parse HEAD)" | tee controller-out/module-independent-verification.json
+      - name: Verify both K16A panels and their matching actual providers
+        if: ${{ inputs.full_module_link && inputs.k16a_panels }}
+        run: python3 scripts/verify-k16a-link.py "$GITHUB_WORKSPACE/controller-out" --revision "$(git rev-parse HEAD)" | tee controller-out/panel-independent-verification.json
+      - name: Save module and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiaomi-touch-module-link-${{ github.run_number }}
+          path: |
+            xiaomi-touch-host-check.log
+            bsp-artifact-path-check.log
+            nt36672c-link-evidence-check.log
+            k16a-link-evidence-check.log
+            mdp-resource-owner-host-check.log
+            k16a-panel-source-check.log
+            k16a-port-host-check.log
+            lm36273-host-check.log
+            touch-transport-check.log
+            nt36672c-io-host-check.log
+            nt36672c-proc-host-check.log
+            nt36672c-switch-host-check.log
+            nt36672c-panel-host-check.log
+            nt36672c-gesture-api-host-check.log
+            nt36672c-panel-api-host-check.log
+            nt36672c-lockdown-host-check.log
+            nt36672c-setup-host-check.log
+            nt36672c-display-host-check.log
+            nt36672c-gpio-host-check.log
+            hardware-info-host-check.log
+            bsp-touch-recovery-host-check.log
+            nt36672c-recovery-host-check.log
+            hardware-info-module.log
+            hardware-info-module-elf.txt
+            hardware-info-module.sha256
+            out/drivers/hardware-info-everpal/Module.symvers
+            out/drivers/hardware-info-everpal/hardware_info.ko
+            nt36672c-objects.log
+            nt36672c-objects.sha256
+            nt36xxx*-elf.txt
+            xiaomi-touch-module.log
+            xiaomi-touch-module-elf.txt
+            xiaomi-touch-module.sha256
+            compiler.txt
+            baseline-run.json
+            orchestration-revision.txt
+            STATUS.txt
+            out/drivers/xiaomi-touch-everpal/Module.symvers
+            out/drivers/xiaomi-touch-everpal/xiaomi_touch.ko
+            out/drivers/input/touchscreen/nt36672c-everpal/*.o
+            controller-out/*.log
+            controller-out/*.json
+            controller-out/*.txt
+            controller-out/*.config
+            controller-out/*.sha256
+            controller-out/*.symvers
+            controller-out/module-link-evidence/
+            controller-out/panel-module-link-evidence/
+            controller-out/mtk_disp_recovery.o
+            controller-out/mtk_drm_crtc.o
+            controller-out/Module.symvers
+            controller-out/modules.order
+            controller-out/kernel_device_modules-6.6/Module.symvers
+            controller-out/kernel_device_modules-6.6/modules.order
+            controller-out/build-repairs.patch
+            controller-out/drivers/input/touchscreen/nt36672c-everpal/*.o
+            controller-out/drivers/input/touchscreen/nt36672c-everpal/*.mod.c
+            controller-out/drivers/input/touchscreen/nt36672c-everpal/Module.symvers

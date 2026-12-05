@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "source_revision": "d28215e8cecb06baa1286c5a0c76bb1a147987f8",
+  "module_count": 9,
+  "vermagic": "6.6.30-4k-g90d36c202436-dirty SMP preempt mod_unload modversions aarch64",
+  "module_sha256": {
+    "mediatek-drm.ko": "751163e835ffd269fd13efcb1cd85f232e079017c7ef29cbf7694347286d2493",
+    "nt36672c-everpal.ko": "2688f705489e297dfc5b4320cf4fc58a4dca18c7016e03419bdb3d78b2bed71b",
+    "hardware_info.ko": "f5dd2647e011cd5617474bcfa8ce239ae4b3f1e7a8ccaf7e88cba167acf2b54d",
+    "lm36273-everpal.ko": "dad065d234c25a70544c8abf46d4704f10563bc388a39cd426f82827f4179d9f",
+    "xiaomi_touch.ko": "bb3435756cabd206e4c8c3ae04bbe75b19d60dbabd84c8d69ac25a494147ae3a",
+    "panel-k16a-42-02-0b-vdo.ko": "47f1fe93180941f7a232c7a64866abe2475298628e4fde0e8f90ff5ea41c73aa",
+    "mtk_disp_notify.ko": "79f2822a249c2812ac903742f271d24ff495848bffa2b7e40ddeb84bc6819ac4",
+    "mtk_panel_ext.ko": "278b496d2e9d2a35eca969271156196b95b16a9336f19ab6eb366ccca6a5d4c8",
+    "panel-k16a-36-02-0a-vdo.ko": "473505c2e44acb8076fb4de6948064ee2140cc6861b8c66d3fcac59f3c311d59"
+  },
+  "checked_import_modversions": 947,
+  "panel_provider_bindings": [
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "mtk_disp_panel_recovery_state",
+      "provider": "mediatek-drm",
+      "crc": "0xd8ed73b8"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "nvt_panel_gesture_enabled",
+      "provider": "nt36672c-everpal",
+      "crc": "0xb78cdbb7"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "nvt_panel_bootloader_reset",
+      "provider": "nt36672c-everpal",
+      "crc": "0x30ab1f34"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "nvt_panel_vdd_recover",
+      "provider": "nt36672c-everpal",
+      "crc": "0xfec0755f"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "lm36273_set_panel_variant",
+      "provider": "lm36273-everpal",
+      "crc": "0xddb8e411"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "lm36273_bl_bias_conf",
+      "provider": "lm36273-everpal",
+      "crc": "0xb12a8077"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "lm36273_bias_enable",
+      "provider": "lm36273-everpal",
+      "crc": "0xb6710242"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "lm36273_brightness_set",
+      "provider": "lm36273-everpal",
+      "crc": "0x39f806a4"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "hardwareinfo_set_prop",
+      "provider": "hardware_info",
+      "crc": "0x8124e3e6"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "mtk_panel_ext_create",
+      "provider": "mtk_panel_ext",
+      "crc": "0x7c0d34d6"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "mtk_panel_detach",
+      "provider": "mtk_panel_ext",
+      "crc": "0xe4e65339"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "mtk_panel_remove",
+      "provider": "mtk_panel_ext",
+      "crc": "0xd5e1c671"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "find_panel_ext",
+      "provider": "mtk_panel_ext",
+      "crc": "0x15775312"
+    },
+    {
+      "panel": "panel-k16a-36-02-0a-vdo",
+      "symbol": "find_panel_ctx",
+      "provider": "mtk_panel_ext",
+      "crc": "0xf7582b51"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "mtk_disp_panel_recovery_state",
+      "provider": "mediatek-drm",
+      "crc": "0xd8ed73b8"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "nvt_panel_gesture_enabled",
+      "provider": "nt36672c-everpal",
+      "crc": "0xb78cdbb7"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "nvt_panel_bootloader_reset",
+      "provider": "nt36672c-everpal",
+      "crc": "0x30ab1f34"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "nvt_panel_vdd_recover",
+      "provider": "nt36672c-everpal",
+      "crc": "0xfec0755f"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "lm36273_set_panel_variant",
+      "provider": "lm36273-everpal",
+      "crc": "0xddb8e411"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "lm36273_bl_bias_conf",
+      "provider": "lm36273-everpal",
+      "crc": "0xb12a8077"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "lm36273_bias_enable",
+      "provider": "lm36273-everpal",
+      "crc": "0xb6710242"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "lm36273_brightness_set",
+      "provider": "lm36273-everpal",
+      "crc": "0x39f806a4"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "hardwareinfo_set_prop",
+      "provider": "hardware_info",
+      "crc": "0x8124e3e6"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "mtk_panel_ext_create",
+      "provider": "mtk_panel_ext",
+      "crc": "0x7c0d34d6"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "mtk_panel_detach",
+      "provider": "mtk_panel_ext",
+      "crc": "0xe4e65339"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "mtk_panel_remove",
+      "provider": "mtk_panel_ext",
+      "crc": "0xd5e1c671"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "find_panel_ext",
+      "provider": "mtk_panel_ext",
+      "crc": "0x15775312"
+    },
+    {
+      "panel": "panel-k16a-42-02-0b-vdo",
+      "symbol": "find_panel_ctx",
+      "provider": "mtk_panel_ext",
+      "crc": "0xf7582b51"
+    }
+  ],
+  "required_everpal_coverage_result": 1,
+  "modules_with_signature_trailer": [],
+  "module_load_set_validated": false,
+  "dt_boot_or_hardware_validated": false
+}

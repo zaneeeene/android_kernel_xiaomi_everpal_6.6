@@ -1,0 +1,6 @@
+PASS: 13 actual-source fault-injection/control scenarios reproduce provider policy hazards
+Missing DT: project=0, unsigned PCB/engineering errors=4294967274, is_project(0)=true
+Eight required properties: no publication; getters retry, with no of_node_put in the initializer
+Missing optional nRF still publishes; missing nFeature1 copies the previous feature byte
+PMIC project predicates follow the fixtures; no everpal identity or hardware safety is established
+PASS: three actual stock Kbuild controls; pd_policy_manager.o is selected by SC8551, including LN8000 fallback

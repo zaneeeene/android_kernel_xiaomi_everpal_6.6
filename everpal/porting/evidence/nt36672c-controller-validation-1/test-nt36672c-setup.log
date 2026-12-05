@@ -1,0 +1,8 @@
+test_actual_register_counts_and_controller_ownership (__main__.SetupChecks.test_actual_register_counts_and_controller_ownership) ... ok
+test_clock_capability_quantization_and_setup_error_unwind (__main__.SetupChecks.test_clock_capability_quantization_and_setup_error_unwind) ... ok
+test_pinned_controller_source_identities (__main__.SetupChecks.test_pinned_controller_source_identities) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.647s
+
+OK

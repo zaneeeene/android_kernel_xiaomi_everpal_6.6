@@ -1,0 +1,8 @@
+test_actual_transport_bounds_dummy_bytes_and_error_paths (__main__.SpiChecks.test_actual_transport_bounds_dummy_bytes_and_error_paths) ... ok
+test_original_source_reproduces_overflow_and_short_transfer_defects (__main__.SpiChecks.test_original_source_reproduces_overflow_and_short_transfer_defects) ... ok
+test_preserved_source_identities_and_buffer_allocations (__main__.SpiChecks.test_preserved_source_identities_and_buffer_allocations) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.131s
+
+OK

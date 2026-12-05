@@ -1,0 +1,107 @@
+{
+  "stock": {
+    "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+    "configuration": {
+      "CONFIG_ONEWIRE_GPIO": {
+        "value": "y",
+        "evidence": "evidence/stock/arch/arm64/configs/evergo_defconfig:96"
+      },
+      "CONFIG_BATT_VERIFY_BY_DS28E16": {
+        "value": "y",
+        "evidence": "evidence/stock/arch/arm64/configs/evergo_defconfig:97"
+      },
+      "symbols_are_separate": true,
+      "battery_kconfig_selects_onewire": false,
+      "battery_kconfig_help": "It needs a onewire physical controller to work."
+    },
+    "build_objects": [
+      "onewire_gpio.o",
+      "ucl_sha3.o",
+      "sha384_software.o",
+      "ds28e16.o"
+    ],
+    "board_contract": {
+      "boards": ["evergo", "evergreen"],
+      "gpio": 53,
+      "compatible": "xiaomi,onewire_gpio",
+      "ds28e16_compatible": "maxim,ds28e16",
+      "register_addresses": [
+        "0x10005010",
+        "0x10005014",
+        "0x10005018",
+        "0x10005110",
+        "0x10005114",
+        "0x10005118",
+        "0x10005210"
+      ],
+      "evidence": [
+        "evidence/stock/arch/arm64/boot/dts/mediatek/evergo.dts:217-263",
+        "evidence/stock/arch/arm64/boot/dts/mediatek/evergreen.dts:217-263"
+      ]
+    },
+    "power_supply": {
+      "device_name": "batt_verify",
+      "device_type": "POWER_SUPPLY_TYPE_BATT_VERIFY",
+      "properties": [
+        "POWER_SUPPLY_PROP_ROMID",
+        "POWER_SUPPLY_PROP_DS_STATUS",
+        "POWER_SUPPLY_PROP_PAGENUMBER",
+        "POWER_SUPPLY_PROP_PAGEDATA",
+        "POWER_SUPPLY_PROP_AUTHEN_RESULT",
+        "POWER_SUPPLY_PROP_SESSION_SEED",
+        "POWER_SUPPLY_PROP_S_SECRET",
+        "POWER_SUPPLY_PROP_CHALLENGE",
+        "POWER_SUPPLY_PROP_AUTH_ANON",
+        "POWER_SUPPLY_PROP_AUTH_BDCONST",
+        "POWER_SUPPLY_PROP_PAGE0_DATA",
+        "POWER_SUPPLY_PROP_PAGE1_DATA",
+        "POWER_SUPPLY_PROP_VERIFY_MODEL_NAME",
+        "POWER_SUPPLY_PROP_CHIP_OK",
+        "POWER_SUPPLY_PROP_MI_BATTERY_ID",
+        "POWER_SUPPLY_PROP_MAXIM_BATT_CYCLE_COUNT",
+        "POWER_SUPPLY_PROP_AUTHENTIC"
+      ],
+      "battery_profile_refresh_property": "POWER_SUPPLY_PROP_BATT_ID_UPDATE",
+      "battery_profile_refresh_action": "fg_custom_init_from_header()",
+      "sysfs_properties": [
+        "romid",
+        "ds_status",
+        "pagenumber",
+        "pagedata",
+        "authen_result",
+        "session_seed",
+        "s_secret",
+        "challenge",
+        "auth_anon",
+        "auth_bdconst",
+        "page0_data",
+        "page1_data",
+        "verify_model_name",
+        "chip_ok",
+        "mi_battery_id",
+        "maxim_batt_cycle_count"
+      ]
+    }
+  },
+  "target_6_6": {
+    "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+    "revision": "d93791710b74490e67fc9eeef000a800e0ad09d6",
+    "custom_stock_power_supply_properties_present": false,
+    "custom_batt_verify_type_present": false,
+    "power_supply_config_attr_group_supported": true,
+    "power_supply_core_evidence": "drivers/power/supply/power_supply_core.c:1457",
+    "battery_manager_set_property": ["POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE"],
+    "fg_custom_init_from_header_present": true,
+    "battery_id_update_present_in_battery_manager": false
+  },
+  "open_port_requirements": [
+    "Port the DS28E16 command/authentication behavior and bundled SHA3/HMAC implementation.",
+    "Port the GPIO53 one-wire timing path against the matched 6.6 pinctrl/GPIO resources.",
+    "Preserve batt_verify property values, names, permissions and battery-ID consumers.",
+    "Integrate the battery-profile refresh with the target MTK battery manager.",
+    "Fix source-backed cleanup, probe validation, shared-state serialization and work teardown defects.",
+    "Compile and review the port before any board or device behavior is claimed."
+  ],
+  "hardware_or_runtime_validated": false
+}

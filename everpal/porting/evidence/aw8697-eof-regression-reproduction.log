@@ -1,0 +1,2 @@
+<stdin>:54: int traced_write(const char *, int32_t): assertion "!atomic_read(&grb->eof)" failed
+Confirmed: revision 45ff976 fails the EOF-before-final-payload assertion. Current source passes.

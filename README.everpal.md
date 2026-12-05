@@ -1,27 +1,23 @@
-# Xiaomi everpal / evergreen / evergo — ACK 6.6
+# Xiaomi everpal / MT6833P: Android Common Kernel 6.6
 
-This is a fresh fork of Android Common Kernel for the MT6833P forward port.
-It is experimental: no everpal build or boot has passed verification yet.
+This is the consolidated experimental everpal kernel repository. The kernel,
+MT6833 BSP, Xiaomi driver overlays, build scripts, tests and unresolved-work
+ledger are now available in one repository. No hardware-ready or boot-validated
+release is available yet.
 
-The `everpal-6.6` branch currently contains the pinned ACK baseline and project
-orchestration. `mt6833-bsp` contains the attributed vendor-source import and,
-on the next import run, the audited AW8697 6.6 source integration. Device
-drivers are integrated with explicit validation and no placeholder
-implementations used to hide missing functionality.
+- Build and layout: [everpal/porting/docs/REPOSITORY.md](everpal/porting/docs/REPOSITORY.md)
+- Current status: [everpal/porting/docs/STATUS.md](everpal/porting/docs/STATUS.md)
+- Remaining work: [everpal/porting/docs/UNRESOLVED.md](everpal/porting/docs/UNRESOLVED.md)
+- Battery integration: [everpal/porting/docs/DS28E16.md](everpal/porting/docs/DS28E16.md)
 
-Hardware inventory, source pins, build scripts and unresolved work:
-https://github.com/zaneeeene/everpal-6.6-porting
+With the pinned Android clang r510928 on Linux:
 
-The GitHub `Import MT6833 BSP` workflow imports source and publishes a staging
-branch on a runner. The companion repository's `ACK baseline` workflow compiles
-generic GKI only. Neither operation establishes everpal hardware support.
+```sh
+bash everpal/porting/scripts/build-integrated.sh /absolute/path/to/output
+```
 
-BSP diagnostics have compiled the kernel Image and core modules, then failed
-required-everpal coverage and separate MediaTek device-module compilation.
-Audited build corrections, exact runner evidence and outstanding camera/sensor
-ABI work are recorded in the companion repository's docs/BSP-BUILD.md. The
-everpal-aw8697 branch separately stages the same attributed haptic module with
-passing compile/link evidence and unresolved runtime blockers; the BSP import
-now wires its Kconfig and Kbuild entry for integrated compilation.
+The `Everpal integrated BSP` Actions workflow builds the actual checkout.
+Hardware-coverage failures remain fatal even when the Image/module phases pass.
+The original porting and kernel histories are retained as merge parents.
+`everpal/legacy-ci/` retains the former external-source CI definitions.
 
-No ready-to-flash everpal 6.6 release is available.

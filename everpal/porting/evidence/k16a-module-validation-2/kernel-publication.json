@@ -1,0 +1,28 @@
+{
+  "published": true,
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "branch": "everpal-k16a-integration",
+  "commit": "d93791710b74490e67fc9eeef000a800e0ad09d6",
+  "parent": "39187b35cecbb468771b82b4f14c7b9b0d615e5a",
+  "base_revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+  "porting_repository": "zaneeeene/everpal-6.6-porting",
+  "porting_revision": "d28215e8cecb06baa1286c5a0c76bb1a147987f8",
+  "ci_run": 46959278150,
+  "artifact_id": 15652626433,
+  "source_manifest_entries": 101,
+  "changed_paths_verified": 3,
+  "changed_paths": [
+    "everpal/README.md",
+    "everpal/k16a-checkpoint.json",
+    "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy.h"
+  ],
+  "mdp_header": {
+    "previous_blob": "4ead175515f0334ede3b6cbb54fbfb65ee32f1e3",
+    "published_blob": "ffba04f7066b6b7f669910f530f1a826159796e5",
+    "sha256": "99f6126f876f7afe786f3e371edcb5e70edc7fab1b4f66b53285ad2a506eba9f"
+  },
+  "panel_ownership_audit_passed": true,
+  "everpal_coverage_passed": false,
+  "module_load_set_validated": false,
+  "boot_or_hardware_validated": false
+}

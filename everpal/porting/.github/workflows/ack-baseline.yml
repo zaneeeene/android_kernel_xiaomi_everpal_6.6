@@ -1,0 +1,49 @@
+name: ACK baseline
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev dwarves lz4 zstd
+      - name: Checkout pinned ACK (runner only)
+        run: |
+          git init work/kernel
+          git -C work/kernel remote add origin https://github.com/aosp-mirror/kernel_common.git
+          revision=$(python3 -c 'import json; print(json.load(open("sources.lock.json"))["ack"]["revision"])')
+          git -C work/kernel fetch --depth=1 origin "$revision"
+          git -C work/kernel checkout --detach FETCH_HEAD
+      - name: Obtain Android clang r510928
+        run: |
+          mkdir -p toolchain
+          curl --fail --location --retry 3 https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/921f6da692b1ffc96a0daa7e741373f0089d40b0/clang-r510928.tar.gz -o toolchain/clang.tar.gz
+          tar -xzf toolchain/clang.tar.gz -C toolchain
+          echo "$GITHUB_WORKSPACE/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Compile unchanged GKI Image and modules
+        env:
+          JOBS: '4'
+        run: bash scripts/build-ack.sh work/kernel out/ack
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ack-baseline-${{ github.run_number }}
+          if-no-files-found: error
+          path: |
+            out/ack/*.log
+            out/ack/*.txt
+            out/ack/*.config
+            out/ack/SHA256SUMS
+            out/ack/arch/arm64/boot/Image
+            out/ack/Module.symvers
+            out/ack/modules.order

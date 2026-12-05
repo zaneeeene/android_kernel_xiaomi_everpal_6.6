@@ -1,0 +1,12 @@
+--- a/kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy.h
++++ b/kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy.h
+@@ -19,6 +19,9 @@ typedef void (*CmdqMdpSetResourceCallback) (enum cmdq_event res_event,
+ 	CmdqResourceReleaseCB res_release);
+ CmdqMdpSetResourceCallback cmdqMdpSetResourceCallback;
+ 
++/* Do not export the full MDP provider's public resource API from this adapter. */
++#define mdp_set_resource_callback mdp_dummy_set_resource_callback
++
+ void mdp_dpc_register(const struct dpc_funcs *funcs, enum mtk_dpc_version version);
+ void mdp_set_resource_callback(enum cmdq_event res_event,
+ 	CmdqResourceAvailableCB res_available,

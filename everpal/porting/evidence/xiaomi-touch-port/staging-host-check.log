@@ -1,0 +1,9 @@
+test_aw8697_replacement_config_is_exclusive (__main__.StagingChecks.test_aw8697_replacement_config_is_exclusive) ... ok
+test_existing_staging_history_and_idempotent_overlay (__main__.StagingChecks.test_existing_staging_history_and_idempotent_overlay) ... ok
+test_remote_failure_does_not_attempt_fresh_import (__main__.StagingChecks.test_remote_failure_does_not_attempt_fresh_import) ... ok
+test_touch_bridge_kbuild_follows_real_tristate_gates (__main__.StagingChecks.test_touch_bridge_kbuild_follows_real_tristate_gates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.604s
+
+OK

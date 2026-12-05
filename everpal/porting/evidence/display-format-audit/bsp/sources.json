@@ -1,0 +1,18 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "revision": "4d671a384c087dd68f83b20ea251570c43b4ef27",
+  "files": [
+    {
+      "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c",
+      "blob": "99c78f00858ed02fd5850f0c75757f6598c01c2b"
+    },
+    {
+      "path": "vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c",
+      "blob": "76c7b1f0611dd6419e1ea519dcbec4293a5ddb58"
+    },
+    {
+      "path": "vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.h",
+      "blob": "34f61ab6a0c7977ddb38f48e69c377dc8938f6fc"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+test_required_gpio_errors_and_request_ownership (__main__.GpioChecks.test_required_gpio_errors_and_request_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.182s
+
+OK

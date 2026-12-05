@@ -1,0 +1,23 @@
+{
+  "repository": "aosp-mirror/kernel_common",
+  "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+  "files": [
+    {
+      "path": "scripts/mod/modpost.c",
+      "blob": "4d14c430a72b52931bd815aace207f42995d7f13"
+    },
+    {
+      "path": "kernel/module/main.c",
+      "blob": "1c00810b3a6e28ae3c461af229cccc4b03bef528"
+    }
+  ],
+  "bsp_source_verification": {
+    "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+    "revision": "4d671a384c087dd68f83b20ea251570c43b4ef27",
+    "matching_files": [
+      "scripts/mod/modpost.c",
+      "kernel/module/main.c"
+    ],
+    "note": "Both unpatched file blobs match the ACK pin; build-repairs.patch only changes MAX_UNRESOLVED_REPORTS in modpost.c"
+  }
+}

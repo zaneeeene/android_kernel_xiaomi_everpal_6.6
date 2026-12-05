@@ -1,0 +1,577 @@
+{
+  "repository": "SantiPT007/kernel_xiaomi_mt6833",
+  "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+  "files": [
+    {
+      "path": "vendor/oplus/kernel/system/oplus_project/Kconfig",
+      "blob": "f7a2479056903427890d6a086579eaccbe386e70"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/oplus_project/Makefile",
+      "blob": "91b62f3a7bf19e2dfad45265797f1196fc0928ab"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/oplus_project/gki_mtk",
+      "entries": [
+        {
+          "name": "oplus_project.c",
+          "sha": "c28b08c72fd5f1d52533f9438262de767e4931c1",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/system/oplus_project/mtk",
+      "entries": [
+        {
+          "name": "oplus_project.c",
+          "sha": "5a8ba2878f4d39f603bc4a16cc19c02e3971f518",
+          "type": "file"
+        },
+        {
+          "name": "oplus_project_oldcdt.c",
+          "sha": "66a38b283e9959e80bf7e012dc681ee7fe6b9c5d",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c",
+      "blob": "bef47856d2ab6a494d31fe9e649105d024a1ad3b"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/Makefile",
+      "blob": "f989f007eb9a1ee04525eab728cd7c884527855b"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/oplus_project/gki",
+      "entries": [
+        {
+          "name": "oplus_project.c",
+          "sha": "f1cb474a566fabdd422b955947a3186c1d4fa6c5",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "kernel_device_modules-6.6/Kconfig",
+      "error": "gh: Not Found (HTTP 404)"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/oplus_project/gki_mtk/oplus_project.c",
+      "blob": "c28b08c72fd5f1d52533f9438262de767e4931c1",
+      "matches": [
+        "#include <linux/uaccess.h>",
+        "#include <linux/module.h>",
+        "#include <linux/moduleparam.h>",
+        "#include <linux/kernel.h>",
+        "#include <linux/proc_fs.h>",
+        "#include <linux/fs.h>",
+        "#include <linux/soc/qcom/smem.h>",
+        "#include <linux/seq_file.h>",
+        "#include <linux/io.h>",
+        "#include <linux/of.h>",
+        "#include <linux/syscalls.h>",
+        "#include <soc/oplus/system/oplus_project.h>",
+        "//#include <soc/oplus/system/oplus_project_oldcdt.h>",
+        "#include <sec_boot_lib.h>",
+        "    np = of_find_node_by_name(NULL, \"oplus_project\");",
+        "unsigned int get_project(void)",
+        "    //    return get_project_oldcdt();",
+        "EXPORT_SYMBOL(get_project);",
+        "EXPORT_SYMBOL(get_prj);",
+        "unsigned int is_project(int project)",
+        "    //    return is_project_oldcdt(project);",
+        "    return ((get_project() == project)?1:0);",
+        "EXPORT_SYMBOL(is_project);",
+        "    np = of_find_node_by_name(NULL, \"oplus_project\");",
+        "unsigned int get_PCB_Version(void)",
+        "    //    return get_PCB_Version_oldcdt();",
+        "EXPORT_SYMBOL(get_PCB_Version);",
+        "EXPORT_SYMBOL(get_Oplus_Boot_Mode);",
+        "EXPORT_SYMBOL(get_Modem_Version);",
+        "EXPORT_SYMBOL(get_Operator_Version);",
+        "EXPORT_SYMBOL(get_dtsiNo);",
+        "EXPORT_SYMBOL(get_audio);",
+        "EXPORT_SYMBOL(rpmb_is_enable);",
+        "unsigned int get_eng_version(void)",
+        "    //    return get_eng_version_oldcdt();",
+        "EXPORT_SYMBOL(get_eng_version);",
+        "    eng_version = get_eng_version();",
+        "EXPORT_SYMBOL(oplus_daily_build);",
+        "EXPORT_SYMBOL(is_confidential);",
+        "EXPORT_SYMBOL(get_oplus_feature);",
+        "EXPORT_SYMBOL(get_serialID);",
+        "    seq_printf(s, \"%d\", get_eng_version());",
+        "    pr_err(\"%s: newcdt --  Operator Version [%d]\\n\", __func__, (get_project()));",
+        "\t    if(get_project() <100000){",
+        "\t\t\tseq_printf(s, \"%d\", get_project());",
+        "\t\t\tseq_printf(s, \"%X\", get_project()); ",
+        "        seq_printf(s, \"%d\", get_PCB_Version());",
+        "static int __init oplus_project_init(void)",
+        "\tpr_err(\"oplus_project_init start\\n\");",
+        "arch_initcall(oplus_project_init);"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/system/platform.c",
+      "blob": "1b6e45e6a969284292c17934426f147a37ad8a57",
+      "matches": [
+        "#include <linux/string.h>",
+        "#include <linux/bug.h>",
+        "#include \"platform.h\""
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/system/platform.h",
+      "blob": "57a1380fdb858c20727d270bcf4000397844f2c5",
+      "matches": [
+        "#include <linux/string.h>",
+        "#include <linux/bug.h>"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/system/include",
+      "entries": [
+        {
+          "name": "boot_mode.h",
+          "sha": "ddf98e187272fffecfcadec5bbaf28f0eb6825c7",
+          "type": "file"
+        },
+        {
+          "name": "device_info.h",
+          "sha": "cda421bd85bdec311165e09330ce7498beda863d",
+          "type": "file"
+        },
+        {
+          "name": "dump_reason.h",
+          "sha": "47241257f1974b3f818564fdd57c4346a82e8946",
+          "type": "file"
+        },
+        {
+          "name": "fff.h",
+          "sha": "4cfd5efd45400caef3654da4d99821f9eac1d1f2",
+          "type": "file"
+        },
+        {
+          "name": "hung_task_enhance.h",
+          "sha": "c7db421bb0afd68c42f6ec655c03cf99302a4515",
+          "type": "file"
+        },
+        {
+          "name": "kernel_fb.h",
+          "sha": "0d1021eb47662a8642d5255feb7f64e6aca87737",
+          "type": "file"
+        },
+        {
+          "name": "olc.h",
+          "sha": "b2e346ab2545a17992aca704d2606ec008290d00",
+          "type": "file"
+        },
+        {
+          "name": "oplus_brightscreen_check.h",
+          "sha": "5ff5ef15d7302777d67fdb0e50c94b0b56ed368e",
+          "type": "file"
+        },
+        {
+          "name": "oplus_bscheck.h",
+          "sha": "492b2c9e1611a9364a95a30b46786cc459b5511e",
+          "type": "file"
+        },
+        {
+          "name": "oplus_misc.h",
+          "sha": "8b26702d9faa99d7c90994310ceb5ef776c03e48",
+          "type": "file"
+        },
+        {
+          "name": "oplus_mm_kevent_fb.h",
+          "sha": "1810ed2b448faba9097a4b708a6aba80c7b62391",
+          "type": "file"
+        },
+        {
+          "name": "oplus_project.h",
+          "sha": "9587022f68bd6aa5f10a5f5c0ebd11f2a82b5cf9",
+          "type": "file"
+        },
+        {
+          "name": "oplus_project_data_ocdt.h",
+          "sha": "93e96020d39a24395fb9b2d91badf18531e11683",
+          "type": "file"
+        },
+        {
+          "name": "oplus_project_oldcdt.h",
+          "sha": "4a457d88bebfa559da903181a7bb8874e98d9fd5",
+          "type": "file"
+        },
+        {
+          "name": "oplus_signal.h",
+          "sha": "46b562c421312641d14c35e76a5bc79bb8fc41da",
+          "type": "file"
+        },
+        {
+          "name": "oplus_sync_time.h",
+          "sha": "5729d9bd53f1d2df3bb9e80512282cbaa630aed4",
+          "type": "file"
+        },
+        {
+          "name": "oppo_process.h",
+          "sha": "ae7cef6d243a40fbede42954fec48e2917a71139",
+          "type": "file"
+        },
+        {
+          "name": "oppo_project.h",
+          "sha": "1d42f124a499f4ddad6df9933f1580976225d1de",
+          "type": "file"
+        },
+        {
+          "name": "param_rw.h",
+          "sha": "cb3978255fca0cf66a1fded330666704292ffcd4",
+          "type": "file"
+        },
+        {
+          "name": "proc.h",
+          "sha": "a79b528be9f9abb8b424e650337b5937fdb07c8a",
+          "type": "file"
+        },
+        {
+          "name": "qcom_minidump_enhance.h",
+          "sha": "108a8feaa4a15cfd0d207ad4dc39acae74c4a724",
+          "type": "file"
+        },
+        {
+          "name": "qcom_pmicwd.h",
+          "sha": "ca4d951ed5fc88f351dfb0ec685455da45b4a88a",
+          "type": "file"
+        },
+        {
+          "name": "theia_send_event.h",
+          "sha": "cc935ff2dcf4ad9e94369436f5d378ae9be3a8d0",
+          "type": "file"
+        },
+        {
+          "name": "uboot_utils.h",
+          "sha": "4eacd381f8ddd044361097dcaf5050d4983e9c70",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "path": "kernel_device_modules-6.6/Makefile",
+      "blob": "e7b601ed06a693ae9e86ee3aca1b086b2d7aa34f",
+      "matches": []
+    },
+    {
+      "path": "scripts/mod/modpost.c",
+      "blob": "4d14c430a72b52931bd815aace207f42995d7f13",
+      "matches": [
+        "#include <elf.h>",
+        "#include <fnmatch.h>",
+        "#include <stdio.h>",
+        "#include <ctype.h>",
+        "#include <string.h>",
+        "#include <limits.h>",
+        "#include <stdbool.h>",
+        "#include <errno.h>",
+        "#include \"modpost.h\"",
+        "#include \"../../include/linux/license.h\"",
+        "static bool warn_unresolved;",
+        "/* Trim EXPORT_SYMBOLs that are unused by in-tree modules */",
+        "#define MAX_UNRESOLVED_REPORTS\t10",
+        "\t * is missing, do not check the use for EXPORT_SYMBOL_GPL() becasue",
+        "\tbool is_gpl_only;\t/* exported by EXPORT_SYMBOL_GPL */",
+        "\t\twarn(\"%s: %s: EXPORT_SYMBOL used for init symbol. Remove __init or EXPORT_SYMBOL.\\n\",",
+        "\t\twarn(\"%s: %s: EXPORT_SYMBOL used for exit symbol. Remove __exit or EXPORT_SYMBOL.\\n\",",
+        "\t\t\tif (!s->weak && nr_unresolved++ < MAX_UNRESOLVED_REPORTS)",
+        "\t\t\t\tmodpost_log(warn_unresolved ? LOG_WARN : LOG_ERROR,",
+        "\tbuf_printf(b, \"#include <linux/module.h>\\n\");",
+        "\tbuf_printf(b, \"#include <linux/build-salt.h>\\n\");",
+        "\tbuf_printf(b, \"#include <linux/elfnote-lto.h>\\n\");",
+        "\tbuf_printf(b, \"#include <linux/export-internal.h>\\n\");",
+        "\tbuf_printf(b, \"#include <linux/vermagic.h>\\n\");",
+        "\tbuf_printf(b, \"#include <linux/compiler.h>\\n\");",
+        "\tbuf_printf(b, \"#include <asm/orc_header.h>\\n\");",
+        "\t\t   \"#include <linux/export-internal.h>\\n\");",
+        "\t\tif (!strcmp(export, \"EXPORT_SYMBOL_GPL\")) {",
+        "\t\t} else if (!strcmp(export, \"EXPORT_SYMBOL\")) {",
+        "\t\t\tbuf_printf(&buf, \"0x%08x\\t%s\\t%s\\tEXPORT_SYMBOL%s\\t%s\\n\",",
+        "\t\t\twarn_unresolved = true;",
+        "\tif (nr_unresolved > MAX_UNRESOLVED_REPORTS)",
+        "\t\t     nr_unresolved - MAX_UNRESOLVED_REPORTS);"
+      ]
+    },
+    {
+      "path": "scripts/Makefile.modpost",
+      "blob": "99249e4f0ccaea117b4ffbbe355ebd556ad0b9fd",
+      "matches": [
+        "\t$(if $(KBUILD_MODPOST_WARN),-w)\t\t\t\t\t\t\t\\",
+        "# from the toolchain, but there is no EXPORT_SYMBOL in it.",
+        "ksym-wl := $(CONFIG_UNUSED_KSYMS_WHITELIST)",
+        "ksym-wl := $(if $(filter-out /%, $(ksym-wl)),$(if $(wildcard $(ksym-wl)),,$(srctree)/))$(ksym-wl)",
+        "modpost-args += -t $(addprefix -u , $(ksym-wl))",
+        "modpost-deps += $(ksym-wl)"
+      ]
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.c",
+      "error": "gh: Not Found (HTTP 404)"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/eccci/ccci_md_sys1_platform.c",
+      "error": "gh: Not Found (HTTP 404)"
+    },
+    {
+      "path": "vendor/oplus/kernel/charger/oplus_charger.c",
+      "blob": "8783aa7fbf42bfab8ef31abd1d08331dc7a655d9",
+      "contexts": [
+        [
+          "4043: \tschedule_delayed_work(&chip->update_work, OPLUS_CHG_UPDATE_INIT_DELAY);",
+          "4044: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "4045: \tif ((get_eng_version() == HIGH_TEMP_AGING) || oplus_is_ptcrb_version())",
+          "4046: \t\tschedule_delayed_work(&chip->aging_check_work,",
+          "4047: \t\t\t\t      OPLUS_CHG_UPDATE_INTERVAL(OPLUS_CHG_UPDATE_INTERVAL_SEC));",
+          "4048: #endif"
+        ],
+        [
+          "4654: ",
+          "4655: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "4656: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version()) {",
+          "4657: \t\tchip->limits.input_current_led_ma = OPCHG_INPUT_CURRENT_LIMIT_CHARGER_MA;",
+          "4658: \t\tchg_err(\" CONFIG_HIGH_TEMP_VERSION enable here,led on current 2A \\n\");",
+          "4659: \t} else"
+        ],
+        [
+          "4667: ",
+          "4668: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "4669: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version()) {",
+          "4670: \t\tchip->limits.input_current_led_ma_high = OPCHG_INPUT_CURRENT_LIMIT_CHARGER_MA;",
+          "4671: \t\tchg_err(\" CONFIG_HIGH_TEMP_VERSION enable here, led_ma_high on current 2A \\n\");",
+          "4672: \t} else"
+        ],
+        [
+          "4686: ",
+          "4687: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "4688: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version()) {",
+          "4689: \t\tchip->limits.input_current_led_ma_warm = OPCHG_INPUT_CURRENT_LIMIT_CHARGER_MA;",
+          "4690: \t\tchg_err(\" CONFIG_HIGH_TEMP_VERSION enable here, led_ma_warm on current 2A \\n\");",
+          "4691: \t} else"
+        ],
+        [
+          "4705: ",
+          "4706: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "4707: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version()) {",
+          "4708: \t\tchip->limits.input_current_led_ma_normal = OPCHG_INPUT_CURRENT_LIMIT_CHARGER_MA;",
+          "4709: \t\tchg_err(\" CONFIG_HIGH_TEMP_VERSION enable here, led_ma_normal on current 2A \\n\");",
+          "4710: \t} else"
+        ],
+        [
+          "4771: ",
+          "4772: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "4773: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version()) {",
+          "4774: \t\tchg_err(\" CONFIG_HIGH_TEMP_VERSION enable here,disable low tbat chg \\n\");",
+          "4775: \t\tbatt_cold_degree_negative = 170;",
+          "4776: \t\tchip->limits.cold_bat_decidegc = -batt_cold_degree_negative;"
+        ],
+        [
+          "5757: \tchip->gsm_call_on = of_property_read_bool(node, \"qcom,gsm_call_on\");",
+          "5758: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "5759: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version() || get_eng_version() == AGING ||",
+          "5760: \t    get_eng_version() == FACTORY) {",
+          "5761: \t\tchg_err(\" HIGH_TEMP_AGING/AGING/FACTORY,disable chg timeout \\n\");",
+          "5762: \t\tchip->limits.max_chg_time_sec = -1;"
+        ],
+        [
+          "5758: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "5759: \tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version() || get_eng_version() == AGING ||",
+          "5760: \t    get_eng_version() == FACTORY) {",
+          "5761: \t\tchg_err(\" HIGH_TEMP_AGING/AGING/FACTORY,disable chg timeout \\n\");",
+          "5762: \t\tchip->limits.max_chg_time_sec = -1;",
+          "5763: \t} else"
+        ],
+        [
+          "6394: \t}",
+          "6395: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "6396: \tif ((get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version() || get_eng_version() == AGING) &&",
+          "6397: \t    chip->charger_type != POWER_SUPPLY_TYPE_USB) {",
+          "6398: \t\tchg_err(\" HIGH_TEMP_AGING/AGING/FACTORY,set current_limit 2A\\n\");",
+          "6399: \t\tif (chip->charger_type == POWER_SUPPLY_TYPE_USB_CDP)"
+        ],
+        [
+          "10328: ",
+          "10329: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "10330: \tif ((get_eng_version() == HIGH_TEMP_AGING || get_eng_version() == AGING || oplus_is_ptcrb_version()) &&",
+          "10331: \t    (chip->smooth_soc >= 0 && chip->smooth_soc <= 100)) {",
+          "10332: \t\tchg_err(\" HIGH_TEMP_AGING/AGING,force ui_soc = smooth_soc \\n\");",
+          "10333: \t\tchip->ui_soc = chip->smooth_soc;"
+        ],
+        [
+          "12010: ",
+          "12011: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "12012: \tif (get_eng_version() != PREVERSION || chip->charger_exist) {",
+          "12013: #else",
+          "12014: \tif (chip->charger_exist) {",
+          "12015: #endif"
+        ],
+        [
+          "13213: ",
+          "13214: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "13215: \tif (chip->charger_exist && ((get_eng_version() == HIGH_TEMP_AGING) || oplus_is_ptcrb_version())) {",
+          "13216: \t\tchg_count++;",
+          "13217: \t\tif (chip->ibus < 1500 && chg_count > 100) {",
+          "13218: \t\t\tcharger_xlog_printk(CHG_LOG_CRTI, \" PQE: led_on = %d, \\"
+        ],
+        [
+          "15044: \tsched_setscheduler(current, SCHED_FIFO, &param);",
+          "15045: \ttbatt_pwroff_enable = 1;",
+          "15046: \tif (get_eng_version() == FACTORY) {",
+          "15047: \t\tpwroff_over_temp_th = FACTORY_PWROFF_HIGH_BATT_TEMP;",
+          "15048: \t\tpwroff_emerg_th = FACTORY_PWROFF_EMERGENCY_BATT_TEMP;",
+          "15049: \t}"
+        ],
+        [
+          "15081: \t\t}",
+          "15082: #ifndef CONFIG_DISABLE_OPLUS_FUNCTION",
+          "15083: \t\tif (get_eng_version() != HIGH_TEMP_AGING && !oplus_is_ptcrb_version()) {",
+          "15084: \t\t\tif (oplus_is_power_off_charging(NULL) && g_charger_chip && g_charger_chip->support_hot_enter_kpoc) {",
+          "15085: \t\t\t} else {",
+          "15086: \t\t\t\tif (over_temp_count >= OPLUS_TBATT_HIGH_PWROFF_COUNT ||"
+        ],
+        [
+          "15234: \t\treturn subboard_temp;",
+          "15235: ",
+          "15236: \tif (oplus_is_rf_ftm_mode() || get_eng_version() == FACTORY) {",
+          "15237: \t\tchg_err(\"is in rf or ftm mode, use subboard temp directly!\\n\");",
+          "15238: \t\treturn subboard_temp;",
+          "15239: \t}"
+        ],
+        [
+          "15358: \t\t\t\tg_charger_chip->subboard_temp = g_charger_chip->chg_ops->get_subboard_temp();",
+          "15359: \t\t\t}",
+          "15360: \t\t\tif (get_eng_version() == HIGH_TEMP_AGING || oplus_is_ptcrb_version()) {",
+          "15361: \t\t\t\tchg_err(\"[OPLUS_CHG]CONFIG_HIGH_TEMP_VERSION \"",
+          "15362: \t\t\t\t\t\"enable here, disable high tbat shutdown\\n\");",
+          "15363: \t\t\t\tif (batt_temp > 690)"
+        ]
+      ],
+      "requested_through": "vendor/oplus/kernel/charger/v1/oplus_charger.c"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/include/oplus_project.h",
+      "blob": "9587022f68bd6aa5f10a5f5c0ebd11f2a82b5cf9",
+      "contexts": [
+        [
+          "24: };",
+          "25: unsigned int get_cdt_version(void);",
+          "26: unsigned int get_eng_version(void);",
+          "27: unsigned int is_new_cdt(void);",
+          "28: #ifdef CONFIG_OPLUS_SYSTEM_KERNEL_QCOM",
+          "29: unsigned int get_serialID(void);"
+        ],
+        [
+          "33: ",
+          "34: //cdt interface for Q or R",
+          "35: unsigned int get_project(void);",
+          "36: unsigned int get_prj(void);",
+          "37: unsigned int is_project(int project);",
+          "38: unsigned int get_Oplus_Boot_Mode(void);"
+        ],
+        [
+          "35: unsigned int get_project(void);",
+          "36: unsigned int get_prj(void);",
+          "37: unsigned int is_project(int project);",
+          "38: unsigned int get_Oplus_Boot_Mode(void);",
+          "39: unsigned int get_PCB_Version(void);",
+          "40: unsigned int get_audio(void);"
+        ],
+        [
+          "37: unsigned int is_project(int project);",
+          "38: unsigned int get_Oplus_Boot_Mode(void);",
+          "39: unsigned int get_PCB_Version(void);",
+          "40: unsigned int get_audio(void);",
+          "41: unsigned int get_dtsiNo(void);",
+          "42: unsigned char get_oplus_feature(OplusBoardFeatureMask feature_num);"
+        ]
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/charger/v1/oplus_charger.c",
+      "symlink_blob": "28c8c5efdc9914ca73783778adc3618f523d62a0",
+      "target": "../oplus_charger.c",
+      "resolved_path": "vendor/oplus/kernel/charger/oplus_charger.c"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/Makefile",
+      "blob": "dc136863de556f630b2de4e4c969c08713f44a99"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/Kconfig",
+      "blob": "5576bc3307a2d476594ae1e0b17f46fcf839a113"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/buildvariant.c",
+      "blob": "a1955fe2f3111aa036219f7c14e9886b74ef42da"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/cmdline_parser/oplusboot.c",
+      "blob": "ebfe73bb9fdad23ea41415855644d203d695946a"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/soc/oplus/system/oplus_project.h",
+      "blob": "b53036fae5aecd29652aea7019fa6c311374d219"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/include/oplus_project_data_ocdt.h",
+      "blob": "93e96020d39a24395fb9b2d91badf18531e11683"
+    },
+    {
+      "path": "vendor/oplus/kernel/system/include/oplus_project.h",
+      "blob": "9587022f68bd6aa5f10a5f5c0ebd11f2a82b5cf9"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/Makefile",
+      "blob": "f520cf79ec660bc5fd3d8b664854b4b73fe16c36"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/Kconfig",
+      "blob": "dfbb1b32286acf63ad00ebbf1d6e11179ec3dffb",
+      "type": "symlink",
+      "target": "kconfig_file/Kconfig_mtk",
+      "evidence_storage": "regular file containing exact Git symlink blob, not dereferenced target"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/oplus_projectinfo/Makefile",
+      "blob": "1b91eebeecd41c42988d26f9b7c0823746d65744"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/oplus_projectinfo/Kconfig",
+      "blob": "f7a2479056903427890d6a086579eaccbe386e70"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/oplus_projectinfo/mtk/oplus_project.c",
+      "blob": "b2b985abc616994e9154f40a4839cbe5ec3cbcbb"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/include/oplus_project.h",
+      "blob": "c0b3430b2d094d6d2f318f53c8bad837fbde409f"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/include/oplus_project_data_ocdt.h",
+      "blob": "32d33de8b38a8447afebe2778859d5edd3ede45b"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/Makefile",
+      "blob": "25343aeeb347ab001a381632e9054bb60293f724"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/Kconfig",
+      "blob": "5545bf59d4ea9a8da60655b137da1713ff8a7339"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/buildvariant.c",
+      "blob": "a1955fe2f3111aa036219f7c14e9886b74ef42da"
+    },
+    {
+      "path": "vendor/oplus/kernel/boot/cmdline_parser/oplusboot.c",
+      "blob": "9061c519e20e80e9361b76a8b28a08c7b27ef0b8"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+link	Compile real NT36672C firmware, procfs and manufacturing objects	﻿2026-12-02T01:02:55.8956091Z ##[group]Run mkdir -p kernel/drivers/input/touchscreen
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8956357Z ^[[36;1mmkdir -p kernel/drivers/input/touchscreen^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8956604Z ^[[36;1mcp -a drivers/xiaomi-touch kernel/drivers/input/touchscreen/xiaomi-everpal^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8956900Z ^[[36;1mcp -a drivers/nt36672c kernel/drivers/input/touchscreen/nt36672c-everpal^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8957387Z ^[[36;1mmake -C kernel O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 W=1 -j4 M=drivers/input/touchscreen/nt36672c-everpal nt36xxx_fw_update.o nt36xxx_ext_proc.o nt36xxx_mp_ctrlram.o 2>&1 | tee nt36672c-objects.log^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8957870Z ^[[36;1mfor object in nt36xxx_fw_update nt36xxx_ext_proc nt36xxx_mp_ctrlram; do^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8958135Z ^[[36;1m  path="out/drivers/input/touchscreen/nt36672c-everpal/$object.o"^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8958340Z ^[[36;1m  test -s "$path"^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8958544Z ^[[36;1m  llvm-readelf --wide --file-header --symbols "$path" > "$object-elf.txt"^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8958817Z ^[[36;1m  grep -q 'AArch64' "$object-elf.txt"^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8959003Z ^[[36;1m  sha256sum "$path" >> nt36672c-objects.sha256^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8959168Z ^[[36;1mdone^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8959524Z ^[[36;1mecho 'NT36672C: SUPPORT OBJECT COMPILATION ONLY. Main controller, combined-module modpost/link, provider/display lifecycle, DT and runtime remain unverified.' >> STATUS.txt^[[0m
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8994188Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.8994378Z ##[endgroup]
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.9131817Z make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:55.9157160Z make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.2449121Z   CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_fw_update.o
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.2455153Z   CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_ext_proc.o
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.2468978Z   CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.o
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.4794371Z /home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.c:2844:20: error: unused function 'lockdowninfo_setup' [-Werror,-Wunused-function]
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.4803463Z  2844 | static int __init  lockdowninfo_setup(char *s)
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.4806836Z       |                    ^~~~~~~~~~~~~~~~~~
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.4807230Z 1 error generated.
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.4848843Z make[3]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/scripts/Makefile.build:243: drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.o] Error 1
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.4849485Z make[3]: *** Waiting for unfinished jobs....
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.7031329Z make[2]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/Makefile:1965: drivers/input/touchscreen/nt36672c-everpal] Error 2
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.7032681Z make[1]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel/Makefile:252: __sub-make] Error 2
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.7033253Z make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.7034389Z make: *** [Makefile:252: __sub-make] Error 2
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.7034807Z make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+link	Compile real NT36672C firmware, procfs and manufacturing objects	2026-12-02T01:02:56.7049643Z ##[error]Process completed with exit code 2.

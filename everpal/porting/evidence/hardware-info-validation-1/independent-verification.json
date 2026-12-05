@@ -1,0 +1,28 @@
+{
+  "run": 46797345835,
+  "source_revision": "fa6cdf1a03fe1c43bc2166de38b129ab05086f06",
+  "conclusion": "success",
+  "hardware_info": {
+    "machine": 183,
+    "sha256": "cfe407818f0a16ce8822996b2a67667f222076b88d03a55f4f85c04a3be488e9",
+    "exports": {
+      "hardwareinfo_set_prop": "0x8124e3e6"
+    },
+    "exports_match_retained_symvers": true,
+    "signature": {
+      "trailer_present": false,
+      "cryptographically_verified": false
+    }
+  },
+  "controller": {
+    "machine": 183,
+    "sha256": "e0963608878b16e6f280b8483ffb4e59f9e0a7bf4781c18401981f2b7b30325f",
+    "imports_hardwareinfo_set_prop": true,
+    "imports_Tp_name": false,
+    "still_imports_unported_recovery_global": true
+  },
+  "limitations": [
+    "This checkpoint compiles the controller composite object but does not link its final module.",
+    "BSP integration, module loading, board DT, boot and hardware behavior remain unverified."
+  ]
+}

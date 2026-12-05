@@ -1,0 +1,16 @@
+{
+  "repository": "aosp-mirror/kernel_common",
+  "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+  "files": [
+    {
+      "path": "fs/proc/inode.c",
+      "size": 17532,
+      "sha256": "c2d174a4dddd2311bd46f838e6367a758f82f82d3da03143ae9bcac1da7dc6e3"
+    },
+    {
+      "path": "fs/proc/generic.c",
+      "size": 19417,
+      "sha256": "261bbb52e255743535c1712133995be1ce28c56a7d5f909f9b680d2f73036792"
+    }
+  ]
+}

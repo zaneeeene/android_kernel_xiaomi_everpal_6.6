@@ -1,0 +1,61 @@
+{
+  "sources": {
+    "stock": {
+      "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+      "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+      "files": [
+        {
+          "path": "stock/arch/arm64/boot/dts/mediatek/cust_mt6833_touch_nt36672c_1080x2400.dtsi",
+          "blob": "1b162726fd3196ced5a48f4f5843ecfd3569e941",
+          "size": 60337
+        },
+        {
+          "path": "stock/drivers/input/touchscreen/Kconfig",
+          "blob": "0dc5ce0a62521dc3f748ee4f4c3f89fb02a69ae1",
+          "size": 34903
+        },
+        {
+          "path": "stock/drivers/input/touchscreen/Makefile",
+          "blob": "b281c0902515fc4c9f3cc994280d32672dfcd2b0",
+          "size": 5342
+        },
+        {
+          "path": "stock/drivers/input/touchscreen/NT36672C/nt36xxx.c",
+          "blob": "0c553313bc37f16c88f2198dfcda3681688fecc5",
+          "size": 87218
+        }
+      ]
+    },
+    "bsp": {
+      "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+      "revision": "5e3f885c2782977c95641a6e654a52851c0afc97",
+      "files": [
+        {
+          "path": "bsp/kernel_device_modules-6.6/drivers/input/touchscreen/Kconfig",
+          "blob": "048b3629f486f55131d06c0ec0cf949fea2a6e69",
+          "size": 1967
+        },
+        {
+          "path": "bsp/kernel_device_modules-6.6/drivers/input/touchscreen/Makefile",
+          "blob": "4da46d26c619bf5f10a85d9d7b2c4aa2411867e2",
+          "size": 818
+        },
+        {
+          "path": "bsp/kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/Makefile",
+          "blob": "1e5fde6b989f5cbc8751b23d157d59eeb77e9fb0",
+          "size": 448
+        },
+        {
+          "path": "bsp/kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx.c",
+          "blob": "dfed4936a99633e17ffce257345ca6432fa59609",
+          "size": 46147
+        },
+        {
+          "path": "bsp/kernel_device_modules-6.6/drivers/input/touchscreen/NT36672C_I2C/nt36xxx.h",
+          "blob": "f16477796af29dd36fa9dd6ba5884f2f7b8438c3",
+          "size": 4672
+        }
+      ]
+    }
+  }
+}

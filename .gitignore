@@ -170,3 +170,7 @@ sphinx_*/
 
 # Rust analyzer configuration
 /rust-project.json
+
+# Everpal runner outputs
+/out/
+/toolchain/

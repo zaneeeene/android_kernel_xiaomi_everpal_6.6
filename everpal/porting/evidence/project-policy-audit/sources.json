@@ -1,0 +1,18 @@
+{
+  "repository": "SantiPT007/kernel_xiaomi_mt6833",
+  "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+  "files": [
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/wl2868c.c",
+      "blob": "fd41f1e8dceb7c0496868bc068388e8457a35c55"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/fan53870.c",
+      "blob": "981db4baca68c8b73d92f14826a4a8441ddbb019"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/DIO8018.c",
+      "blob": "be6e2832db82b178eed8109afed7acfb21e73998"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "files": [
+    {
+      "path": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+      "blob": "cbc9ea9f3b758271f3477860f259f94de6ab0f4e"
+    },
+    {
+      "path": "drivers/pinctrl/mediatek/pinctrl-mt6833.c",
+      "blob": "1a9f8dc2f15a0f945199e8cfc7e7cc65f1949258"
+    },
+    {
+      "path": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2_debug.c",
+      "blob": "0499fe64d9a497ea9e10d1952cf3ca490f466773"
+    },
+    {
+      "path": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+      "blob": "a2c899317638af501b4449d66ea1a8c07a0cf2f9"
+    },
+    {
+      "path": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.h",
+      "blob": "bdac080faa798a3c40420d48a6861267335aa1cc"
+    },
+    {
+      "path": "drivers/pinctrl/mediatek/pinctrl-paris.h",
+      "blob": "5abde00962658794c893031542b0ba58a507e0ac"
+    }
+  ]
+}

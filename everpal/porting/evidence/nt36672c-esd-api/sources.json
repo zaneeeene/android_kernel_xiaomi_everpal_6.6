@@ -1,0 +1,30 @@
+[
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c",
+    "git_blob": "3301d3792a2ce0271b14617e30cc485614ff8e1b",
+    "bytes": 28197
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h",
+    "git_blob": "75f5cb8e51718ec2091502da0b338343eaae026a",
+    "bytes": 913
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_dsi.h",
+    "git_blob": "60acd53f5362266c85cab8ea50800f44eba9cb8e",
+    "bytes": 6202
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c",
+    "git_blob": "bd17a6b158c46b87c5383e7b26bb59d89be823cc",
+    "bytes": 767375
+  }
+]

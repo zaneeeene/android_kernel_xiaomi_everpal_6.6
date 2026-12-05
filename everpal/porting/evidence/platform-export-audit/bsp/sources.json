@@ -1,0 +1,150 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "revision": "4d671a384c087dd68f83b20ea251570c43b4ef27",
+  "files": [
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/Kconfig",
+      "blob": "0f13dbf1f3712b7f64bdaf581ff9cc1d6d163e02"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/Makefile",
+      "blob": "871538ed8677986f59d65cdae360d711dddb4a1c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/Kconfig",
+      "blob": "52d61107248a0031265c050caf75d068d536fd43"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/Makefile",
+      "blob": "6d7a5cda8721f951a71b9e232b0d9dfad3cfc336"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/Makefile",
+      "blob": "4a96bd5a13ff2addd009e3e4558bfa6592fe5937"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/Makefile",
+      "blob": "25ec4db9c847ef4553a05b83f7bc9d8c7a00efa4"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/Makefile",
+      "blob": "d642affcab613ac3f63d13903137c67dc1ead270"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v1/lpm_dbg_logger.c",
+      "blob": "d5f96ade94dab08af2be95abeb6a7cf3e983d436"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/Makefile",
+      "blob": "1fa28eb4a6a67629c83d9dda7dbe047cb95034ee"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/debug/v2/lpm_dbg_logger.c",
+      "blob": "0d636ee1e88dda3684472ebde1d038259ec01c19"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/include/lpm_dbg_common_v1.h",
+      "blob": "dce9f145db7ea153ebe3f4540506bfc4a14cc0ce"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm/modules/include/lpm_dbg_common_v2.h",
+      "blob": "a612607063f7ae5c761d77768d64d05963f51b83"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/Kconfig",
+      "blob": "197dc779cedbdbd5fe70739a2063a4a4b1d912f8"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/Makefile",
+      "blob": "7b4071bee349a9aa99a0f328e87ff0e1114a59fb"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/Makefile",
+      "blob": "82fa20e1d676c1895d20c573306cfef84a7f3ad1"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/Makefile",
+      "blob": "dee01adf609a68733bdacd1f61e9a0c81d86cbd6"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/k6833/Makefile",
+      "blob": "79e30f5e5c7227f44ceefcb057c6f99cf0fd4786"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/k6833/dbg_init.c",
+      "blob": "2a089fb473ac1c3e33a188c918a33c97ef3fd4d7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/k6833/lpm_logger.c",
+      "blob": "bbc639b9eed72e0212fb363eb844ab0618efefe5"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/Makefile",
+      "blob": "6384bf7337305e217b36f0a7c76a6761671c4038"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/debug/v1/lpm_dbg_logger.c",
+      "blob": "da44fd83ff45ac9d6c21250a3cac04c31cbee452"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/include/lpm_dbg_common_v1.h",
+      "blob": "0a61094d5516523a865f1fa1eed3ea5dae3aeb0b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/misc/mediatek/lpm_legacy/modules/include/lpm_dbg_common_v2.h",
+      "blob": "572fc36c74f555d1aa08a429d6948a22df5e16a8"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/Kconfig",
+      "blob": "49aad8dfda595e8dd936d192e55a5f62f98d8725"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/Makefile",
+      "blob": "554cd976e40c4c924898aa02f1f9bc6d3789153c"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_common.c",
+      "blob": "554e9c3f9e66e536fca23723d7ab86e510eada56"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_common.h",
+      "blob": "f097b2e6c33f7b2dc2f6a5780db208b1b05daa2e"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_common_mssv.c",
+      "blob": "3d5dfca0042fbd2bc83ad45f23db34797a59d7d5"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_common_mssv.h",
+      "blob": "3bea3bb562e00d3a5a6e330f1ca0e980eb962b4b"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_ipi.c",
+      "blob": "753cd53ecc9751a291cfcb2afda0ea82a5b5c3c7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_ipi_mssv.c",
+      "blob": "a9c01d0accc33e62023bae98254883e4b2cb19ba"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c",
+      "blob": "14175cb1da94b5b174df687a223e03c1686df424"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.h",
+      "blob": "4a855c7a6be4b63bc7bcac49627968337e1bed44"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c",
+      "blob": "cf1d0e0c814fa0dae69b53b0f110312233ea83b7"
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.h",
+      "blob": "f93c74e3be625db9283ec2e740532ecae2affa44"
+    },
+    {
+      "path": "kernel_device_modules-6.6/include/linux/remoteproc/mtk_ccu.h",
+      "blob": "155329e06896dc346c0f6c400abd84656c5b58b4"
+    }
+  ]
+}

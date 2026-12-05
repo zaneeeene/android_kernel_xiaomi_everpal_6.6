@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "run_id": 46929470675,
+  "run_url": "https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46929470675",
+  "artifact": "lm36273-module-link-1",
+  "source_revision": "953b0d1942929b35c6a93247332913c1c042860c",
+  "ack_revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+  "module": "out/drivers/lm36273-everpal/lm36273-everpal.ko",
+  "module_sha256": "c683618a387a32a2b45f13b95034e9f473784dcda1179f39a12a8aa734c3b0d1",
+  "architecture": "AArch64",
+  "vermagic": "6.6.30-4k-g82cb5c6a92bf SMP preempt mod_unload modversions aarch64",
+  "export_crcs": {
+    "hbm_brightness_get": "0x21562b7c",
+    "hbm_brightness_set": "0x50b55ffc",
+    "lcm_get_cur_level": "0x49c50869",
+    "lm36273_bias_enable": "0xb6710242",
+    "lm36273_bl_bias_conf": "0xb12a8077",
+    "lm36273_brightness_set": "0x39f806a4",
+    "lm36273_get_white_point": "0xbe3a6837",
+    "lm36273_set_panel_variant": "0xddb8e411"
+  },
+  "checked_import_modversions": 17,
+  "signature": {
+    "trailer_present": false,
+    "cryptographically_verified": false
+  },
+  "module_load_validated": false,
+  "panel_bsp_dt_boot_or_hardware_validated": false
+}

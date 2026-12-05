@@ -1,0 +1,85 @@
+{
+  "conclusion": "success",
+  "databaseId": 46694658011,
+  "headSha": "3850cc6e78c31feb6e797b462175322639b0ee9a",
+  "jobs": [
+    {
+      "completedAt": "2026-12-01T16:46:34Z",
+      "conclusion": "success",
+      "databaseId": 142811220307,
+      "name": "assemble",
+      "startedAt": "2026-12-01T16:43:39Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-01T16:43:41Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-01T16:43:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:43:43Z",
+          "conclusion": "success",
+          "name": "Read port orchestration",
+          "number": 2,
+          "startedAt": "2026-12-01T16:43:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:43:43Z",
+          "conclusion": "success",
+          "name": "Check safe staging integration",
+          "number": 3,
+          "startedAt": "2026-12-01T16:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:46:23Z",
+          "conclusion": "success",
+          "name": "Assemble attributed BSP history (runner only)",
+          "number": 4,
+          "startedAt": "2026-12-01T16:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:46:30Z",
+          "conclusion": "success",
+          "name": "Publish BSP staging branch to this fork",
+          "number": 5,
+          "startedAt": "2026-12-01T16:46:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:46:31Z",
+          "conclusion": "success",
+          "name": "Save provenance and diagnostic logs",
+          "number": 6,
+          "startedAt": "2026-12-01T16:46:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:46:31Z",
+          "conclusion": "success",
+          "name": "Post Read port orchestration",
+          "number": 12,
+          "startedAt": "2026-12-01T16:46:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T16:46:32Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-01T16:46:31Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46694658011/job/142811220307"
+    }
+  ],
+  "number": 10,
+  "status": "completed",
+  "url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46694658011"
+}

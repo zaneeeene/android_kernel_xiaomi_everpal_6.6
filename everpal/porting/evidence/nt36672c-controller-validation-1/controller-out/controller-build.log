@@ -1,0 +1,67 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/controller-out'
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx.o
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_fw_update.o
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_ext_proc.o
+  CC [M]  drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.o
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:1239:17: error: call to undeclared function 'of_get_named_gpio_flags'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 1239 |         ts->irq_gpio = of_get_named_gpio_flags(np, "novatek,irq-gpio", 0, &ts->irq_flags);
+      |                        ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:1239:17: note: did you mean 'of_get_named_gpio'?
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/include/linux/of_gpio.h:22:12: note: 'of_get_named_gpio' declared here
+   22 | extern int of_get_named_gpio(const struct device_node *np,
+      |            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:1945:11: error: variable 'pen_battery' set but not used [-Werror,-Wunused-but-set-variable]
+ 1945 |         uint32_t pen_battery = 0;
+      |                  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2308:2: error: use of undeclared identifier 'active_panel'
+ 2308 |         active_panel = NULL;
+      |         ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2322:11: error: call to undeclared function 'of_drm_find_panel'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 2322 |                 panel = of_drm_find_panel(node);
+      |                         ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2322:11: note: did you mean 'of_irq_find_parent'?
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/include/linux/of_irq.h:49:28: note: 'of_irq_find_parent' declared here
+   49 | extern struct device_node *of_irq_find_parent(struct device_node *child);
+      |                            ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2322:9: error: incompatible integer to pointer conversion assigning to 'struct drm_panel *' from 'int' [-Wint-conversion]
+ 2322 |                 panel = of_drm_find_panel(node);
+      |                       ^ ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2329:4: error: use of undeclared identifier 'active_panel'
+ 2329 |                         active_panel = panel;
+      |                         ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2389:23: error: no member named 'drm_tp_lcd' in 'struct nvt_ts_data'
+ 2389 |         init_completion(&ts->drm_tp_lcd);
+      |                          ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2435:6: error: no member named 'panel_tp_flag' in 'struct nvt_ts_data'
+ 2435 |         ts->panel_tp_flag = 0;
+      |         ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2734:6: error: no member named 'panel_tp_flag' in 'struct nvt_ts_data'
+ 2734 |         ts->panel_tp_flag = 1;
+      |         ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2869:6: error: no member named 'panel_tp_flag' in 'struct nvt_ts_data'
+ 2869 |         ts->panel_tp_flag = 0;
+      |         ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2939:16: error: no member named 'drm_tp_lcd' in 'struct nvt_ts_data'
+ 2939 |         complete(&ts->drm_tp_lcd);
+      |                   ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:2978:6: error: no member named 'panel_tp_flag' in 'struct nvt_ts_data'
+ 2978 |         ts->panel_tp_flag = 0;
+      |         ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:3040:16: error: no member named 'drm_tp_lcd' in 'struct nvt_ts_data'
+ 3040 |         complete(&ts->drm_tp_lcd);
+      |                   ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:3109:16: error: no member named 'drm_tp_lcd' in 'struct nvt_ts_data'
+ 3109 |         complete(&ts->drm_tp_lcd);
+      |                   ~~  ^
+/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c:3156:25: error: no member named 'drm_tp_lcd' in 'struct nvt_ts_data'
+ 3156 |         reinit_completion(&ts->drm_tp_lcd);
+      |                            ~~  ^
+15 errors generated.
+make[3]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/scripts/Makefile.build:249: drivers/input/touchscreen/nt36672c-everpal/nt36xxx.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/Makefile:1969: drivers/input/touchscreen/nt36672c-everpal] Error 2
+make[1]: *** [/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel/Makefile:252: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/controller-out'
+make: *** [Makefile:252: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/bsp-kernel'

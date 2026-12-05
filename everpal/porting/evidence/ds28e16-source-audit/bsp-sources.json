@@ -1,0 +1,97 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "revision": "d93791710b74490e67fc9eeef000a800e0ad09d6",
+  "scanned_files": 9,
+  "scope": [
+    "The target 6.6 power-supply descriptor, sysfs core and core registration behavior.",
+    "The matched MTK battery-manager setter and battery implementation used by the BSP.",
+    "The target MTK battery-gauge header and build traversal needed for the profile-refresh contract."
+  ],
+  "sources": [
+    {
+      "path": "include/linux/power_supply.h",
+      "local": "bsp/include/linux/power_supply.h",
+      "git_blob": "5eed0e2bfa2ab5a27d64d8f8bda7ab7cac094555",
+      "bytes": 41773,
+      "source_sha256": "79a229b62a347bfa905d05afe620d19920e1bcc5bdbcca2bf25d84d637b85b49",
+      "retained_sha256": "79a229b62a347bfa905d05afe620d19920e1bcc5bdbcca2bf25d84d637b85b49",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/power/supply/power_supply_core.c",
+      "local": "bsp/drivers/power/supply/power_supply_core.c",
+      "git_blob": "a2c1d5319cab4a786d59dfab48b6f57961d8a8d6",
+      "bytes": 49100,
+      "source_sha256": "aeb7c1e55ef37b96e495851c6d6d13537007cc5c706c679cde5254b930de624c",
+      "retained_sha256": "aeb7c1e55ef37b96e495851c6d6d13537007cc5c706c679cde5254b930de624c",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/power/supply/power_supply_sysfs.c",
+      "local": "bsp/drivers/power/supply/power_supply_sysfs.c",
+      "git_blob": "c464a99f0fe43bf1718d994741bd55764b0b1368",
+      "bytes": 16759,
+      "source_sha256": "68b10db1ace8911bf32cca32670f45b7632fdd9fc1e380e90e773fa202aec101",
+      "retained_sha256": "68b10db1ace8911bf32cca32670f45b7632fdd9fc1e380e90e773fa202aec101",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/power/supply/mtk-battery-manager.c",
+      "local": "bsp/kernel_device_modules-6.6/drivers/power/supply/mtk-battery-manager.c",
+      "git_blob": "a694495533a5e33abe2b8fc9fed2ad6964e4bb87",
+      "bytes": 53859,
+      "source_sha256": "178663f774e0c6dbf5df10e41809f3a477fc3afc318403424b04bf5779d57699",
+      "retained_sha256": "178663f774e0c6dbf5df10e41809f3a477fc3afc318403424b04bf5779d57699",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/power/supply/mtk_battery.c",
+      "local": "bsp/kernel_device_modules-6.6/drivers/power/supply/mtk_battery.c",
+      "git_blob": "e52a0c5e6c15802545aa17d6a0f6bf65bdc00267",
+      "bytes": 146690,
+      "source_sha256": "5b84f0fda6b61155a5419044f7b02c0a828880adc4bbd94de7977684da8eec3e",
+      "retained_sha256": "5b84f0fda6b61155a5419044f7b02c0a828880adc4bbd94de7977684da8eec3e",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/Kconfig",
+      "local": "bsp/drivers/misc/Kconfig",
+      "git_blob": "68aee8dbad5940f11558bbbda5baaad3d059ba39",
+      "bytes": 20160,
+      "source_sha256": "7a4489b1b192702ed4ae71808803c6cd0d0efcd8442b47c091f58946e1454879",
+      "retained_sha256": "7a4489b1b192702ed4ae71808803c6cd0d0efcd8442b47c091f58946e1454879",
+      "complete_file": true
+    },
+    {
+      "path": "drivers/misc/Makefile",
+      "local": "bsp/drivers/misc/Makefile",
+      "git_blob": "1c8873fd750c8d0936788644314a3740f2655c89",
+      "bytes": 2723,
+      "source_sha256": "6d73d41c51c67f737089b02984da7161c19b9d7b6e597cae8e069eb9a7230628",
+      "retained_sha256": "6d73d41c51c67f737089b02984da7161c19b9d7b6e597cae8e069eb9a7230628",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/power/supply/Makefile",
+      "local": "bsp/kernel_device_modules-6.6/drivers/power/supply/Makefile",
+      "git_blob": "fad4df125044b7f17190f9502db01be9206b3c8f",
+      "bytes": 4988,
+      "source_sha256": "530518ea0c783b16a2ea5250422e019c93ff370e9251bd9f914e046e1f8566fa",
+      "retained_sha256": "530518ea0c783b16a2ea5250422e019c93ff370e9251bd9f914e046e1f8566fa",
+      "complete_file": true
+    },
+    {
+      "path": "kernel_device_modules-6.6/drivers/power/supply/mtk_battery.h",
+      "local": "bsp/kernel_device_modules-6.6/drivers/power/supply/mtk_battery.h",
+      "git_blob": "7de1e78f5c087a801ea4d7e4bb850273b870cfd8",
+      "bytes": 44665,
+      "source_sha256": "794a0a119d782386318a209570d2dbea4033c2a52ac5f4c3290615c3a1d160fb",
+      "retained_sha256": "794a0a119d782386318a209570d2dbea4033c2a52ac5f4c3290615c3a1d160fb",
+      "complete_file": true
+    }
+  ],
+  "scope_limitations": [
+    "These exact sources do not contain Xiaomi stock DS28E16 custom power-supply property identifiers.",
+    "This capture maps the target API only; no driver integration or runtime behavior is validated."
+  ]
+}

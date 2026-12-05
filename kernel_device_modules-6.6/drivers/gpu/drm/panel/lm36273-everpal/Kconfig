@@ -1,0 +1,9 @@
+config EVERPAL_LM36273
+	tristate "Everpal LM36273 backlight and panel bias provider"
+	depends on I2C
+	help
+	  Stock Everpal LM36273 register sequences, brightness and HBM interface
+	  used by the K16A panels. The matching panel supplies its actual variant
+	  and owns GPIO/regulator sequencing. This does not select a panel or DT.
+
+	  To build a module, choose M. The module is called lm36273-everpal.

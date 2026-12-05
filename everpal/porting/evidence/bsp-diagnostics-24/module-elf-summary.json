@@ -1,0 +1,39 @@
+{
+  "scope": "Summary of the full remote collector report, not the complete per-module ELF inventory. No local module bytes are included.",
+  "full_report": {
+    "artifact": "mt6833-diagnostics-24",
+    "path": "module-elf-evidence.json",
+    "size": 6553987,
+    "sha256": "5f62bedb63ee5fc1894d80d2a0b44ab3f21e74e1b53ad683a887921eb4e01225"
+  },
+  "module_count": 784,
+  "device_module_count": 664,
+  "device_build_order_matches_elf_set": true,
+  "elf_export_table_mismatches": [],
+  "ambiguous_import_count": 152,
+  "crc_binding_without_matching_owner_count": 0,
+  "signature_trailer_count": 0,
+  "duplicate_module_names": {},
+  "load_set_validated": false,
+  "goodix_contract": {
+    "passed": true,
+    "aliases": {
+      "ts_core_for_tui": "legacy_gt9896s_ts_core_for_tui",
+      "gt9896s_register_ext_module": "legacy_gt9896s_register_ext_module",
+      "gt9896s_unregister_ext_module": "legacy_gt9896s_unregister_ext_module",
+      "gt9896s_get_default_ktype": "legacy_gt9896s_get_default_ktype",
+      "gt9896s_get_default_kobj": "legacy_gt9896s_get_default_kobj",
+      "gt9896s_msg_printf": "legacy_gt9896s_msg_printf",
+      "gt9896s_ts_register_notifier": "legacy_gt9896s_ts_register_notifier",
+      "gt9896s_ts_unregister_notifier": "legacy_gt9896s_ts_unregister_notifier",
+      "gt9896s_ts_blocking_notify": "legacy_gt9896s_ts_blocking_notify",
+      "gt9896s_ts_irq_enable": "legacy_gt9896s_ts_irq_enable",
+      "gt9896s_tui_flag": "legacy_gt9896s_tui_flag",
+      "gt9896s_tpd_enter_tui": "legacy_gt9896s_tpd_enter_tui",
+      "gt9896s_tpd_exit_tui": "legacy_gt9896s_tpd_exit_tui"
+    },
+    "errors": [],
+    "current_export_crcs_match_run_9": true,
+    "runtime_validated": false
+  }
+}

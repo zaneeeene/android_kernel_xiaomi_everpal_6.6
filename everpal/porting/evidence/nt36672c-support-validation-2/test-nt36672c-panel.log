@@ -1,0 +1,9 @@
+test_both_panel_and_firmware_selections_are_preserved (__main__.PanelChecks.test_both_panel_and_firmware_selections_are_preserved) ... ok
+test_missing_malformed_and_unknown_properties_fail_without_stale_selection (__main__.PanelChecks.test_missing_malformed_and_unknown_properties_fail_without_stale_selection) ... ok
+test_original_source_reproduces_parser_and_lookup_defects (__main__.PanelChecks.test_original_source_reproduces_parser_and_lookup_defects) ... ok
+test_panel_provider_errors_defer_and_release_node_references (__main__.PanelChecks.test_panel_provider_errors_defer_and_release_node_references) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.714s
+
+OK

@@ -1,0 +1,4 @@
+# Preserve original source excerpts, including upstream CRLF and whitespace.
+evidence/** -text -whitespace
+# This userspace ABI header is a byte-identical pinned stock source.
+drivers/hardware-info/hardware_info.h -text -whitespace

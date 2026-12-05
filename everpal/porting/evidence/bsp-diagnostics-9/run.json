@@ -1,0 +1,26 @@
+{
+  "id": 46556786530,
+  "head_sha": "957fe059d9f1b0ac10a7f20bcbbc7f1b99c913b6",
+  "head_branch": "everpal-6.6",
+  "run_number": 9,
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-01T01:52:45Z",
+  "updated_at": "2026-12-01T02:20:51Z",
+  "html_url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/46556786530",
+  "orchestration": "c469e9f68b2f76b84790ba2f0a4ca0d497cee135",
+  "artifact": {
+    "id": 15445936664,
+    "name": "mt6833-diagnostics-9",
+    "size_in_bytes": 519061,
+    "expired": false,
+    "created_at": "2026-12-01T02:20:48Z",
+    "expires_at": "2027-03-01T01:52:46Z",
+    "digest": "sha256:3d84b2a937574574b78899d593a65585533d19024b913aa7e6dc8a6e89584855",
+    "digest_note": "GitHub-reported archive digest; extracted files are hashed separately"
+  },
+  "actions_failed_step_log": {
+    "path": "../bsp-diagnostics-46556786530.log",
+    "sha256": "d1ab31f3f5366dce909ecc600a90c30e4d45a5371da6ba63441727c32ac5eb22"
+  }
+}

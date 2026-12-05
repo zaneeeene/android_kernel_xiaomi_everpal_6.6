@@ -1,0 +1,2 @@
+PASS: independent generation produces identical DTSIs, reports, diffs and sanitized logs
+PASS: changed chip config is rejected before generator execution or output writes

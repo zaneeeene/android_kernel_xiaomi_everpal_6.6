@@ -1,0 +1,15 @@
+test_bias_polarity_order_delays_and_best_effort_shutdown_errors (__main__.LM36273Checks.test_bias_polarity_order_delays_and_best_effort_shutdown_errors) ... ok
+test_bounded_boot_calibration_and_chosen_reference_release (__main__.LM36273Checks.test_bounded_boot_calibration_and_chosen_reference_release) ... ok
+test_brightness_scaling_bounds_every_transfer_fault_and_full_retry (__main__.LM36273Checks.test_brightness_scaling_bounds_every_transfer_fault_and_full_retry) ... ok
+test_concurrent_brightness_transactions_do_not_mix_register_pairs (__main__.LM36273Checks.test_concurrent_brightness_transactions_do_not_mix_register_pairs) ... ok
+test_configuration_writes_both_voltage_registers_and_rejects_short_sends (__main__.LM36273Checks.test_configuration_writes_both_voltage_registers_and_rejects_short_sends) ... ok
+test_original_pinned_sources_and_electrical_constants (__main__.LM36273Checks.test_original_pinned_sources_and_electrical_constants) ... ok
+test_panel_specific_hbm_dark_state_and_latest_normal_level_restore (__main__.LM36273Checks.test_panel_specific_hbm_dark_state_and_latest_normal_level_restore) ... ok
+test_registration_missing_provider_and_remove_rebind_ownership (__main__.LM36273Checks.test_registration_missing_provider_and_remove_rebind_ownership) ... ok
+test_remove_drains_inflight_transfer_before_releasing_client (__main__.LM36273Checks.test_remove_drains_inflight_transfer_before_releasing_client) ... ok
+test_stock_failure_controls (__main__.LM36273Checks.test_stock_failure_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.396s
+
+OK

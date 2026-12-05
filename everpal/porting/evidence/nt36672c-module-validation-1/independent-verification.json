@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "run_id": 46895974736,
+  "run_url": "https://github.com/zaneeeene/everpal-6.6-porting/actions/runs/46895974736",
+  "artifact": "xiaomi-touch-module-link-12",
+  "source_revision": "f26c021fde9b16604ef423aabfa423188d68428c",
+  "verifier": "scripts/verify-nt36672c-link.py",
+  "build_phases": {
+    "kernel_image_and_core_modules": 0,
+    "bsp_device_modules": 0,
+    "hardware_info_module": 0,
+    "nt36672c_module": 0,
+    "everpal_required_coverage": 1
+  },
+  "module_count": 5,
+  "architecture": "AArch64",
+  "vermagic": "6.6.30-4k-g90d36c202436-dirty SMP preempt mod_unload modversions aarch64",
+  "checked_client_import_modversions": 115,
+  "matched_touchscreen_provider_bindings": 8,
+  "matched_namespaced_kernel_imports": [
+    {
+      "symbol": "filp_open",
+      "namespace": "VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver",
+      "crc": "0x02d10f8f"
+    },
+    {
+      "symbol": "kernel_write",
+      "namespace": "VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver",
+      "crc": "0x15f48b34"
+    }
+  ],
+  "module_sha256": {
+    "hardware_info.ko": "a4030f48e8faac839238ba06c50e25887c3854c8505c280ff66e280b6ed2225d",
+    "mediatek-drm.ko": "fe8adfd1af1bee715857dd3cce3aa6505b970fa33d40612b1326b0003d4fcca4",
+    "mtk_disp_notify.ko": "79f2822a249c2812ac903742f271d24ff495848bffa2b7e40ddeb84bc6819ac4",
+    "nt36672c-everpal.ko": "e07eebcf1ef595c6066391bdb1bcf62b1ee66137476c20a303ba3f64b44d6dc9",
+    "xiaomi_touch.ko": "bb3435756cabd206e4c8c3ae04bbe75b19d60dbabd84c8d69ac25a494147ae3a"
+  },
+  "signatures": {
+    "appended_signature_trailers": 0,
+    "cryptographic_trust_validated": false
+  },
+  "module_load_set_validated": false,
+  "board_dt_boot_or_hardware_validated": false,
+  "known_scope_limit": "The separate required-Everpal configuration check still fails on ten hardware selections."
+}

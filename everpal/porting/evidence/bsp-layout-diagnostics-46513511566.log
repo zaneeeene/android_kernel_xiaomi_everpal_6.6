@@ -1,0 +1,76 @@
+compile	Compile published BSP configuration and audit everpal coverage	﻿2026-11-30T21:13:37.5715349Z ##[group]Run bash porting/scripts/build-bsp.sh kernel out/mt6833
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:37.5715763Z ^[[36;1mbash porting/scripts/build-bsp.sh kernel out/mt6833^[[0m
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:37.5757582Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:37.5757856Z env:
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:37.5758011Z   JOBS: 4
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:37.5758165Z ##[endgroup]
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.1501832Z make: Entering directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.1530307Z make[1]: Entering directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.2485753Z   GEN     Makefile
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.2807710Z   HOSTCC  scripts/basic/fixdep
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.4803565Z   HOSTCC  scripts/kconfig/conf.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.5828093Z   HOSTCC  scripts/kconfig/confdata.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.6949077Z   HOSTCC  scripts/kconfig/expr.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.7940042Z   LEX     scripts/kconfig/lexer.lex.c
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.8355132Z   YACC    scripts/kconfig/parser.tab.[ch]
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:38.9661305Z   HOSTCC  scripts/kconfig/lexer.lex.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:39.1199281Z   HOSTCC  scripts/kconfig/menu.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:39.2101431Z   HOSTCC  scripts/kconfig/parser.tab.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:39.3057343Z   HOSTCC  scripts/kconfig/preprocess.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:39.3731431Z   HOSTCC  scripts/kconfig/symbol.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:39.5150348Z   HOSTCC  scripts/kconfig/util.o
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:39.5450529Z   HOSTLD  scripts/kconfig/conf
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7672024Z kernel_device_modules-6.6/drivers/power/Kconfig:5:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7672655Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7673256Z kernel_device_modules-6.6/drivers/power/Kconfig:6:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7673769Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7674194Z kernel_device_modules-6.6/drivers/power/Kconfig:7:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7674747Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7675163Z kernel_device_modules-6.6/drivers/power/Kconfig:8:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7675700Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7676096Z kernel_device_modules-6.6/drivers/power/Kconfig:9:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7676595Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7677008Z kernel_device_modules-6.6/drivers/power/Kconfig:11:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7677523Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7677938Z kernel_device_modules-6.6/drivers/power/Kconfig:12:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7678441Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7678848Z kernel_device_modules-6.6/drivers/power/Kconfig:13:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7679347Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7679750Z kernel_device_modules-6.6/drivers/power/Kconfig:14:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7680563Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7689210Z kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:4:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7689840Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7690362Z kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:5:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7690950Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7691443Z kernel_device_modules-6.6/drivers/input/touchscreen/GT9966/Kconfig:6:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7692021Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7692506Z kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:1:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7693224Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7693722Z kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:2:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7694295Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7694776Z kernel_device_modules-6.6/drivers/input/touchscreen/ILITEK/Kconfig:3:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7695365Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7755884Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/sensorHub/Kconfig:14:warning: no new line at end of file
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7759435Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:1:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7760052Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7760405Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:2:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7761028Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7761563Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:3:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7762045Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7762373Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:4:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7762755Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7763235Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:9:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7763632Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7763975Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/rear_als/Kconfig:10:warning: ignoring unsupported character '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7764382Z '
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7764690Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/Kconfig:33:warning: no new line at end of file
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7765369Z kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/nanohub/Kconfig:3:warning: ignoring type redefinition of 'NANOHUB' from 'tristate' to 'bool'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7773498Z kernel_device_modules-6.6/sound/soc/mediatek/Kconfig:438:warning: ignoring unsupported character '+'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7780617Z kernel_device_modules-6.6/Kconfig.ext:145: can't open file "kernel_device_modules-6.6/drivers/input/fingerprint/Kconfig"
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7796912Z make[3]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/scripts/kconfig/Makefile:94: gki_defconfig] Error 1
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7799327Z make[2]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/Makefile:714: gki_defconfig] Error 2
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7801116Z make[1]: *** [/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel/Makefile:252: __sub-make] Error 2
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7802046Z make[1]: Leaving directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7802695Z make: *** [Makefile:252: __sub-make] Error 2
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7803514Z make: Leaving directory '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/kernel'
+compile	Compile published BSP configuration and audit everpal coverage	2026-11-30T21:13:40.7820941Z ##[error]Process completed with exit code 2.

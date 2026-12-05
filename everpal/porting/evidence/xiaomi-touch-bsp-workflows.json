@@ -1,0 +1,13 @@
+{
+  "repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "branch": "everpal-6.6",
+  "parent": "498deaba94dbfd8fc87cce16d73e55f446e9bdf0",
+  "revision": "3850cc6e78c31feb6e797b462175322639b0ee9a",
+  "tree": "c1d19cb321fe721cd9739131bd2b91d862f7e67d",
+  "orchestration_revision": "4ce1489957800c462e96138777ff803a8447e438",
+  "previous_workflow_blobs": {
+    ".github/workflows/mt6833-bsp.yml": "a566121570106eb14667f13d841e639f7aa83ddb",
+    ".github/workflows/mt6833-build.yml": "f679cf5013fef4a87667e03517e1ecbce5c94836"
+  },
+  "scope": "Two workflow files only. Retains existing ELF source/ownership audits; adds bridge, transport and staging checks."
+}

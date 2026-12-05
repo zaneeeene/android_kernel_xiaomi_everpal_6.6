@@ -1,0 +1,135 @@
+compile	Check pinned platform corrections	﻿2026-12-01T02:54:12.9262049Z ##[group]Run python3 porting/scripts/test-bsp-platform.py
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9262453Z ^[[36;1mpython3 porting/scripts/test-bsp-platform.py^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9262789Z ^[[36;1mpython3 porting/scripts/test-bsp-project-provider.py^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9263116Z ^[[36;1mpython3 porting/scripts/test-bsp-touch-exports.py^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9263419Z ^[[36;1mpython3 porting/scripts/test-bsp-module-elf.py^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9263668Z ^[[36;1mmkdir -p out/mt6833^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9264088Z ^[[36;1mpython3 porting/scripts/audit-project-provider-policy.py | tee out/mt6833/project-provider-policy-check.log^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9264742Z ^[[36;1mcp porting/evidence/project-policy-audit/provider-policy-report.json out/mt6833/project-provider-policy-report.json^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9265778Z ^[[36;1mpython3 porting/scripts/compare-sensor-enums.py > sensor-enum-comparison.json^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9266291Z ^[[36;1mcmp porting/evidence/bsp-platform-audit/sensor-enum-comparison.json sensor-enum-comparison.json^[[0m
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9308327Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9308610Z env:
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9308781Z   TMPDIR: /home/runner/work/_temp
+compile	Check pinned platform corrections	2026-12-01T02:54:12.9308980Z ##[endgroup]
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4295501Z ....
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4295895Z ----------------------------------------------------------------------
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4296351Z Ran 4 tests in 0.443s
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4296465Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4296538Z OK
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4832791Z ...
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4833185Z ----------------------------------------------------------------------
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4833550Z Ran 3 tests in 0.007s
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4833668Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:13.4833733Z OK
+compile	Check pinned platform corrections	2026-12-01T02:54:14.2073215Z test_actual_ack_export_records_use_distinct_symbol_names (__main__.TouchExportChecks.test_actual_ack_export_records_use_distinct_symbol_names) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3033182Z test_actual_notifier_wrappers_keep_separate_chains_and_results (__main__.TouchExportChecks.test_actual_notifier_wrappers_keep_separate_chains_and_results) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3097355Z test_all_colliding_exports_mapped_without_other_source_changes (__main__.TouchExportChecks.test_all_colliding_exports_mapped_without_other_source_changes) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3197177Z test_genksyms_preprocessing_uses_renamed_legacy_exports (__main__.TouchExportChecks.test_genksyms_preprocessing_uses_renamed_legacy_exports) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3305206Z test_preserved_source_identities (__main__.TouchExportChecks.test_preserved_source_identities) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3305890Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3306078Z ----------------------------------------------------------------------
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3306501Z Ran 5 tests in 0.801s
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3306675Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:14.3306764Z OK
+compile	Check pinned platform corrections	2026-12-01T02:54:14.4024739Z test_compiler_elf_imports_exports_versions_and_metadata (__main__.ModuleElfChecks.test_compiler_elf_imports_exports_versions_and_metadata) ... FAIL
+compile	Check pinned platform corrections	2026-12-01T02:54:14.7527004Z test_complete_capture_retains_exact_arm64_modules_and_rejects_missing_file (__main__.ModuleElfChecks.test_complete_capture_retains_exact_arm64_modules_and_rejects_missing_file) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.7726769Z test_invalid_section_table_and_signature_lengths_fail_closed (__main__.ModuleElfChecks.test_invalid_section_table_and_signature_lengths_fail_closed) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.7927784Z test_signature_trailer_is_reported_without_trust_claim (__main__.ModuleElfChecks.test_signature_trailer_is_reported_without_trust_claim) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8126271Z test_truncated_wrong_class_and_big_endian_fail_closed (__main__.ModuleElfChecks.test_truncated_wrong_class_and_big_endian_fail_closed) ... ok
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8127391Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8127775Z ======================================================================
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8128498Z FAIL: test_compiler_elf_imports_exports_versions_and_metadata (__main__.ModuleElfChecks.test_compiler_elf_imports_exports_versions_and_metadata)
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8129499Z ----------------------------------------------------------------------
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8129873Z Traceback (most recent call last):
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8130712Z   File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/test-bsp-module-elf.py", line 57, in test_compiler_elf_imports_exports_versions_and_metadata
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8131395Z     self.assertEqual(report['undefined_symbols'],
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8131830Z AssertionError: {'_GLOBAL_OFFSET_TABLE_': 'global', 'strong[37 chars]eak'} != {'strong_import': 'global', 'weak_import': 'weak'}
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8132251Z + {'strong_import': 'global', 'weak_import': 'weak'}
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8132488Z - {'_GLOBAL_OFFSET_TABLE_': 'global',
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8132891Z -  'strong_import': 'global',
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8133094Z -  'weak_import': 'weak'}
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8133203Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8133330Z ----------------------------------------------------------------------
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8133595Z Ran 5 tests in 0.428s
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8133700Z 
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8133777Z FAILED (failures=1)
+compile	Check pinned platform corrections	2026-12-01T02:54:14.8234026Z ##[error]Process completed with exit code 1.
+compile	Inspect actual linked module ELF and preserve unmodified binaries	﻿2026-12-01T02:54:14.8396454Z ##[group]Run python3 porting/scripts/capture-bsp-module-elf.py out/mt6833 --source-tree kernel --archive 2>&1 | tee out/mt6833/module-elf-check.log
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.8397259Z ^[[36;1mpython3 porting/scripts/capture-bsp-module-elf.py out/mt6833 --source-tree kernel --archive 2>&1 | tee out/mt6833/module-elf-check.log^[[0m
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.8437801Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.8438080Z ##[endgroup]
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.8519719Z tee: out/mt6833/module-elf-check.log: No such file or directory
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9452278Z Traceback (most recent call last):
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9453217Z   File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 320, in <module>
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9454029Z     main()
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9454646Z   File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 315, in main
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9455582Z     report = capture(args.output, args.source_tree, args.archive)
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9456018Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9456649Z   File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 189, in capture
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9457174Z     owners = symbol_tables(out)
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9457366Z              ^^^^^^^^^^^^^^^^^^
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9457881Z   File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 148, in symbol_tables
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9458419Z     for row in module.read_symbols(out / name):
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9458652Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9459177Z   File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/audit-bsp-module-evidence.py", line 34, in read_symbols
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9459773Z     for number, line in enumerate(path.read_text().splitlines(), 1):
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9460056Z                                   ^^^^^^^^^^^^^^^^
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9460327Z   File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9461048Z     with self.open(mode='r', encoding=encoding, errors=errors) as f:
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9461402Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9461675Z   File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9463021Z     return io.open(self, mode, buffering, encoding, errors, newline)
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9463311Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9463875Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833/Module.symvers'
+compile	Inspect actual linked module ELF and preserve unmodified binaries	2026-12-01T02:54:14.9589234Z ##[error]Process completed with exit code 1.
+compile	Preserve resolved configuration and compiler failures	﻿2026-12-01T02:54:14.9672717Z ##[group]Run actions/upload-artifact@v4
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9672946Z with:
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9673125Z   name: mt6833-diagnostics-10
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9673320Z   if-no-files-found: error
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9674064Z   path: out/mt6833/*.log
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.txt
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.config
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.json
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.patch
+compile	Preserve resolved configuration and compiler failures	out/mt6833/Module.symvers
+compile	Preserve resolved configuration and compiler failures	out/mt6833/modules.order
+compile	Preserve resolved configuration and compiler failures	out/mt6833/kernel_device_modules-6.6/Module.symvers
+compile	Preserve resolved configuration and compiler failures	out/mt6833/kernel_device_modules-6.6/modules.order
+compile	Preserve resolved configuration and compiler failures	out/mt6833/elf-focus/**/*.ko
+compile	Preserve resolved configuration and compiler failures	
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9674990Z   compression-level: 6
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9675168Z   overwrite: false
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9675606Z   include-hidden-files: false
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:14.9675797Z ##[endgroup]
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:15.1065753Z (node:2526) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:15.1066678Z (Use `node --trace-deprecation ...` to show where the warning was created)
+compile	Preserve resolved configuration and compiler failures	2026-12-01T02:54:15.1121296Z ##[error]No files were found with the provided path: out/mt6833/*.log
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.txt
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.config
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.json
+compile	Preserve resolved configuration and compiler failures	out/mt6833/*.patch
+compile	Preserve resolved configuration and compiler failures	out/mt6833/Module.symvers
+compile	Preserve resolved configuration and compiler failures	out/mt6833/modules.order
+compile	Preserve resolved configuration and compiler failures	out/mt6833/kernel_device_modules-6.6/Module.symvers
+compile	Preserve resolved configuration and compiler failures	out/mt6833/kernel_device_modules-6.6/modules.order
+compile	Preserve resolved configuration and compiler failures	out/mt6833/elf-focus/**/*.ko. No artifacts will be uploaded.
+compile	Retain Image and unmodified linked modules	﻿2026-12-01T02:54:15.1275119Z ##[group]Run actions/upload-artifact@v4
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1275665Z with:
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1275904Z   name: mt6833-linked-elf-10
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1276224Z   if-no-files-found: error
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1276509Z   compression-level: 0
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1277004Z   path: out/mt6833/arch/arm64/boot/Image
+compile	Retain Image and unmodified linked modules	out/mt6833/System.map
+compile	Retain Image and unmodified linked modules	out/mt6833/linked-modules.tar.gz
+compile	Retain Image and unmodified linked modules	
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1277588Z   overwrite: false
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1277855Z   include-hidden-files: false
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.1278150Z ##[endgroup]
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.2642000Z (node:2538) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.2642758Z (Use `node --trace-deprecation ...` to show where the warning was created)
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.2683914Z Multiple search paths detected. Calculating the least common ancestor of all paths
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.2689338Z The least common ancestor is /home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/out/mt6833. This will be the root directory of the artifact
+compile	Retain Image and unmodified linked modules	2026-12-01T02:54:15.2691649Z ##[error]No files were found with the provided path: out/mt6833/arch/arm64/boot/Image
+compile	Retain Image and unmodified linked modules	out/mt6833/System.map
+compile	Retain Image and unmodified linked modules	out/mt6833/linked-modules.tar.gz. No artifacts will be uploaded.

@@ -1,0 +1,28 @@
+diff --git a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c
+--- a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c
++++ b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c
+@@ -317,9 +317,9 @@ struct platform_device *mtk_ccu_get_pdev(struct platform_device *pdev)
+ 	}
+ 
+ 	ccu_pdev = of_find_device_by_node(ccu_node);
++	of_node_put(ccu_node);
+ 	if (WARN_ON(!ccu_pdev)) {
+ 		dev_err(dev, "failed to get ccu pdev\n");
+-		of_node_put(ccu_node);
+ 		return NULL;
+ 	}
+ 
+diff --git a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c
+--- a/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c
++++ b/kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c
+@@ -536,9 +536,9 @@ struct platform_device *mtk_ccu_get_pdev(struct platform_device *pdev)
+ 	}
+ 
+ 	ccu_pdev = of_find_device_by_node(ccu_node);
++	of_node_put(ccu_node);
+ 	if (WARN_ON(!ccu_pdev)) {
+ 		dev_err(dev, "failed to get ccu pdev\n");
+-		of_node_put(ccu_node);
+ 		return NULL;
+ 	}
+ 

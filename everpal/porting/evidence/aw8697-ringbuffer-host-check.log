@@ -1,0 +1,1 @@
+PASS: allocation failures, empty/short/EOF reads, wraparound, capacity, invalid lengths, interrupted wait and forced exit

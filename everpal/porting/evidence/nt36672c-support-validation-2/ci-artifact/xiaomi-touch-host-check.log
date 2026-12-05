@@ -1,0 +1,9 @@
+test_actual_bridge_error_abi_lifetime_and_concurrency_paths (__main__.XiaomiTouchChecks.test_actual_bridge_error_abi_lifetime_and_concurrency_paths) ... ok
+test_original_ioctl_reproduces_copy_and_callback_guard_failures (__main__.XiaomiTouchChecks.test_original_ioctl_reproduces_copy_and_callback_guard_failures) ... ok
+test_preserved_source_identities (__main__.XiaomiTouchChecks.test_preserved_source_identities) ... ok
+test_stock_userspace_constants_and_payload_preserved (__main__.XiaomiTouchChecks.test_stock_userspace_constants_and_payload_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.173s
+
+OK

@@ -1,0 +1,9 @@
+test_builtin_and_module_values_bounds_and_output (__main__.LockdownChecks.test_builtin_and_module_values_bounds_and_output) ... ok
+test_builtin_value_outlives_setup_input (__main__.LockdownChecks.test_builtin_value_outlives_setup_input) ... ok
+test_module_of_errors_token_boundaries_duplicates_and_references (__main__.LockdownChecks.test_module_of_errors_token_boundaries_duplicates_and_references) ... ok
+test_original_source_reproduces_bounds_validation_and_lifetime_failures (__main__.LockdownChecks.test_original_source_reproduces_bounds_validation_and_lifetime_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.063s
+
+OK

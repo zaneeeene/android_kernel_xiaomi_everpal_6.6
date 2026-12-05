@@ -1,0 +1,6012 @@
+{
+  "source": {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6"
+  },
+  "boards": {
+    "evergo": {
+      "verified_pin_count": 189,
+      "runtime_pins_without_legacy_init": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "pins": [
+        {
+          "pin": 0,
+          "mode": 0,
+          "macro": "PINMUX_GPIO0__FUNC_GPIO0",
+          "function": "GPIO0",
+          "legacy_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 1,
+          "mode": 0,
+          "macro": "PINMUX_GPIO1__FUNC_GPIO1",
+          "function": "GPIO1",
+          "legacy_tuple": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 2,
+          "mode": 0,
+          "macro": "PINMUX_GPIO2__FUNC_GPIO2",
+          "function": "GPIO2",
+          "legacy_tuple": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 3,
+          "mode": 0,
+          "macro": "PINMUX_GPIO3__FUNC_GPIO3",
+          "function": "GPIO3",
+          "legacy_tuple": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 4,
+          "mode": 0,
+          "macro": "PINMUX_GPIO4__FUNC_GPIO4",
+          "function": "GPIO4",
+          "legacy_tuple": [
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 5,
+          "mode": 0,
+          "macro": "PINMUX_GPIO5__FUNC_GPIO5",
+          "function": "GPIO5",
+          "legacy_tuple": [
+            5,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 6,
+          "mode": 0,
+          "macro": "PINMUX_GPIO6__FUNC_GPIO6",
+          "function": "GPIO6",
+          "legacy_tuple": [
+            6,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 7,
+          "mode": 0,
+          "macro": "PINMUX_GPIO7__FUNC_GPIO7",
+          "function": "GPIO7",
+          "legacy_tuple": [
+            7,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 8,
+          "mode": 7,
+          "macro": "PINMUX_GPIO8__FUNC_JTRSTN_SEL1",
+          "function": "JTRSTN_SEL1",
+          "legacy_tuple": [
+            8,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 9,
+          "mode": 0,
+          "macro": "PINMUX_GPIO9__FUNC_GPIO9",
+          "function": "GPIO9",
+          "legacy_tuple": [
+            9,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 10,
+          "mode": 0,
+          "macro": "PINMUX_GPIO10__FUNC_GPIO10",
+          "function": "GPIO10",
+          "legacy_tuple": [
+            10,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 11,
+          "mode": 0,
+          "macro": "PINMUX_GPIO11__FUNC_GPIO11",
+          "function": "GPIO11",
+          "legacy_tuple": [
+            11,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 12,
+          "mode": 2,
+          "macro": "PINMUX_GPIO12__FUNC_SPI4_MI",
+          "function": "SPI4_MI",
+          "legacy_tuple": [
+            12,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 13,
+          "mode": 2,
+          "macro": "PINMUX_GPIO13__FUNC_SPI4_MO",
+          "function": "SPI4_MO",
+          "legacy_tuple": [
+            13,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 14,
+          "mode": 0,
+          "macro": "PINMUX_GPIO14__FUNC_GPIO14",
+          "function": "GPIO14",
+          "legacy_tuple": [
+            14,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 15,
+          "mode": 0,
+          "macro": "PINMUX_GPIO15__FUNC_GPIO15",
+          "function": "GPIO15",
+          "legacy_tuple": [
+            15,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 16,
+          "mode": 0,
+          "macro": "PINMUX_GPIO16__FUNC_GPIO16",
+          "function": "GPIO16",
+          "legacy_tuple": [
+            16,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 17,
+          "mode": 0,
+          "macro": "PINMUX_GPIO17__FUNC_GPIO17",
+          "function": "GPIO17",
+          "legacy_tuple": [
+            17,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 18,
+          "mode": 0,
+          "macro": "PINMUX_GPIO18__FUNC_GPIO18",
+          "function": "GPIO18",
+          "legacy_tuple": [
+            18,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 19,
+          "mode": 0,
+          "macro": "PINMUX_GPIO19__FUNC_GPIO19",
+          "function": "GPIO19",
+          "legacy_tuple": [
+            19,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 20,
+          "mode": 0,
+          "macro": "PINMUX_GPIO20__FUNC_GPIO20",
+          "function": "GPIO20",
+          "legacy_tuple": [
+            20,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 21,
+          "mode": 7,
+          "macro": "PINMUX_GPIO21__FUNC_DAP_MD32_SWD",
+          "function": "DAP_MD32_SWD",
+          "legacy_tuple": [
+            21,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 22,
+          "mode": 7,
+          "macro": "PINMUX_GPIO22__FUNC_DAP_MD32_SWCK",
+          "function": "DAP_MD32_SWCK",
+          "legacy_tuple": [
+            22,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 23,
+          "mode": 7,
+          "macro": "PINMUX_GPIO23__FUNC_JTCK_SEL1",
+          "function": "JTCK_SEL1",
+          "legacy_tuple": [
+            23,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 24,
+          "mode": 7,
+          "macro": "PINMUX_GPIO24__FUNC_JTMS_SEL1",
+          "function": "JTMS_SEL1",
+          "legacy_tuple": [
+            24,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 25,
+          "mode": 7,
+          "macro": "PINMUX_GPIO25__FUNC_JTDI_SEL1",
+          "function": "JTDI_SEL1",
+          "legacy_tuple": [
+            25,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 26,
+          "mode": 7,
+          "macro": "PINMUX_GPIO26__FUNC_JTDO_SEL1",
+          "function": "JTDO_SEL1",
+          "legacy_tuple": [
+            26,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 27,
+          "mode": 1,
+          "macro": "PINMUX_GPIO27__FUNC_SPI1_CLK",
+          "function": "SPI1_CLK",
+          "legacy_tuple": [
+            27,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 28,
+          "mode": 1,
+          "macro": "PINMUX_GPIO28__FUNC_SPI1_CSB",
+          "function": "SPI1_CSB",
+          "legacy_tuple": [
+            28,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 29,
+          "mode": 1,
+          "macro": "PINMUX_GPIO29__FUNC_SPI1_MO",
+          "function": "SPI1_MO",
+          "legacy_tuple": [
+            29,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 30,
+          "mode": 1,
+          "macro": "PINMUX_GPIO30__FUNC_SPI1_MI",
+          "function": "SPI1_MI",
+          "legacy_tuple": [
+            30,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 31,
+          "mode": 2,
+          "macro": "PINMUX_GPIO31__FUNC_SCP_SPI2_CK",
+          "function": "SCP_SPI2_CK",
+          "legacy_tuple": [
+            31,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 32,
+          "mode": 2,
+          "macro": "PINMUX_GPIO32__FUNC_SCP_SPI2_CS",
+          "function": "SCP_SPI2_CS",
+          "legacy_tuple": [
+            32,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 33,
+          "mode": 2,
+          "macro": "PINMUX_GPIO33__FUNC_SCP_SPI2_MO",
+          "function": "SCP_SPI2_MO",
+          "legacy_tuple": [
+            33,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 34,
+          "mode": 2,
+          "macro": "PINMUX_GPIO34__FUNC_SCP_SPI2_MI",
+          "function": "SCP_SPI2_MI",
+          "legacy_tuple": [
+            34,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 35,
+          "mode": 1,
+          "macro": "PINMUX_GPIO35__FUNC_SPI5_CLK",
+          "function": "SPI5_CLK",
+          "legacy_tuple": [
+            35,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 36,
+          "mode": 1,
+          "macro": "PINMUX_GPIO36__FUNC_SPI5_CSB",
+          "function": "SPI5_CSB",
+          "legacy_tuple": [
+            36,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 37,
+          "mode": 1,
+          "macro": "PINMUX_GPIO37__FUNC_SPI5_MO",
+          "function": "SPI5_MO",
+          "legacy_tuple": [
+            37,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 38,
+          "mode": 1,
+          "macro": "PINMUX_GPIO38__FUNC_SPI5_MI",
+          "function": "SPI5_MI",
+          "legacy_tuple": [
+            38,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 39,
+          "mode": 0,
+          "macro": "PINMUX_GPIO39__FUNC_GPIO39",
+          "function": "GPIO39",
+          "legacy_tuple": [
+            39,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 40,
+          "mode": 1,
+          "macro": "PINMUX_GPIO40__FUNC_I2S3_BCK",
+          "function": "I2S3_BCK",
+          "legacy_tuple": [
+            40,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 41,
+          "mode": 1,
+          "macro": "PINMUX_GPIO41__FUNC_I2S3_LRCK",
+          "function": "I2S3_LRCK",
+          "legacy_tuple": [
+            41,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 42,
+          "mode": 1,
+          "macro": "PINMUX_GPIO42__FUNC_I2S0_DI",
+          "function": "I2S0_DI",
+          "legacy_tuple": [
+            42,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 43,
+          "mode": 0,
+          "macro": "PINMUX_GPIO43__FUNC_GPIO43",
+          "function": "GPIO43",
+          "legacy_tuple": [
+            43,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 44,
+          "mode": 0,
+          "macro": "PINMUX_GPIO44__FUNC_GPIO44",
+          "function": "GPIO44",
+          "legacy_tuple": [
+            44,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 45,
+          "mode": 0,
+          "macro": "PINMUX_GPIO45__FUNC_GPIO45",
+          "function": "GPIO45",
+          "legacy_tuple": [
+            45,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 46,
+          "mode": 0,
+          "macro": "PINMUX_GPIO46__FUNC_GPIO46",
+          "function": "GPIO46",
+          "legacy_tuple": [
+            46,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 47,
+          "mode": 0,
+          "macro": "PINMUX_GPIO47__FUNC_GPIO47",
+          "function": "GPIO47",
+          "legacy_tuple": [
+            47,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 48,
+          "mode": 0,
+          "macro": "PINMUX_GPIO48__FUNC_GPIO48",
+          "function": "GPIO48",
+          "legacy_tuple": [
+            48,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 49,
+          "mode": 1,
+          "macro": "PINMUX_GPIO49__FUNC_CMMCLK0",
+          "function": "CMMCLK0",
+          "legacy_tuple": [
+            49,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 50,
+          "mode": 1,
+          "macro": "PINMUX_GPIO50__FUNC_CMMCLK1",
+          "function": "CMMCLK1",
+          "legacy_tuple": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 51,
+          "mode": 1,
+          "macro": "PINMUX_GPIO51__FUNC_CMMCLK2",
+          "function": "CMMCLK2",
+          "legacy_tuple": [
+            51,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 52,
+          "mode": 1,
+          "macro": "PINMUX_GPIO52__FUNC_CMMCLK3",
+          "function": "CMMCLK3",
+          "legacy_tuple": [
+            52,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 53,
+          "mode": 0,
+          "macro": "PINMUX_GPIO53__FUNC_GPIO53",
+          "function": "GPIO53",
+          "legacy_tuple": [
+            53,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 54,
+          "mode": 0,
+          "macro": "PINMUX_GPIO54__FUNC_GPIO54",
+          "function": "GPIO54",
+          "legacy_tuple": [
+            54,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 55,
+          "mode": 0,
+          "macro": "PINMUX_GPIO55__FUNC_GPIO55",
+          "function": "GPIO55",
+          "legacy_tuple": [
+            55,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 56,
+          "mode": 0,
+          "macro": "PINMUX_GPIO56__FUNC_GPIO56",
+          "function": "GPIO56",
+          "legacy_tuple": [
+            56,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 57,
+          "mode": 0,
+          "macro": "PINMUX_GPIO57__FUNC_GPIO57",
+          "function": "GPIO57",
+          "legacy_tuple": [
+            57,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 58,
+          "mode": 0,
+          "macro": "PINMUX_GPIO58__FUNC_GPIO58",
+          "function": "GPIO58",
+          "legacy_tuple": [
+            58,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 59,
+          "mode": 0,
+          "macro": "PINMUX_GPIO59__FUNC_GPIO59",
+          "function": "GPIO59",
+          "legacy_tuple": [
+            59,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 60,
+          "mode": 0,
+          "macro": "PINMUX_GPIO60__FUNC_GPIO60",
+          "function": "GPIO60",
+          "legacy_tuple": [
+            60,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 61,
+          "mode": 1,
+          "macro": "PINMUX_GPIO61__FUNC_URXD0",
+          "function": "URXD0",
+          "legacy_tuple": [
+            61,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 62,
+          "mode": 1,
+          "macro": "PINMUX_GPIO62__FUNC_UTXD0",
+          "function": "UTXD0",
+          "legacy_tuple": [
+            62,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 63,
+          "mode": 1,
+          "macro": "PINMUX_GPIO63__FUNC_URXD1",
+          "function": "URXD1",
+          "legacy_tuple": [
+            63,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 64,
+          "mode": 1,
+          "macro": "PINMUX_GPIO64__FUNC_UTXD1",
+          "function": "UTXD1",
+          "legacy_tuple": [
+            64,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 77,
+          "mode": 1,
+          "macro": "PINMUX_GPIO77__FUNC_MD_INT1_C2K_UIM0_HOT_PLUG",
+          "function": "MD_INT1_C2K_UIM0_HOT_PLUG",
+          "legacy_tuple": [
+            77,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 78,
+          "mode": 1,
+          "macro": "PINMUX_GPIO78__FUNC_MD_INT2_C2K_UIM1_HOT_PLUG",
+          "function": "MD_INT2_C2K_UIM1_HOT_PLUG",
+          "legacy_tuple": [
+            78,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 79,
+          "mode": 1,
+          "macro": "PINMUX_GPIO79__FUNC_KPCOL0",
+          "function": "KPCOL0",
+          "legacy_tuple": [
+            79,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 80,
+          "mode": 0,
+          "macro": "PINMUX_GPIO80__FUNC_GPIO80",
+          "function": "GPIO80",
+          "legacy_tuple": [
+            80,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 81,
+          "mode": 3,
+          "macro": "PINMUX_GPIO81__FUNC_SRCLKENAI0",
+          "function": "SRCLKENAI0",
+          "legacy_tuple": [
+            81,
+            3,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 82,
+          "mode": 0,
+          "macro": "PINMUX_GPIO82__FUNC_GPIO82",
+          "function": "GPIO82",
+          "legacy_tuple": [
+            82,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 83,
+          "mode": 1,
+          "macro": "PINMUX_GPIO83__FUNC_AP_GOOD",
+          "function": "AP_GOOD",
+          "legacy_tuple": [
+            83,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 84,
+          "mode": 1,
+          "macro": "PINMUX_GPIO84__FUNC_DSI_TE",
+          "function": "DSI_TE",
+          "legacy_tuple": [
+            84,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 85,
+          "mode": 1,
+          "macro": "PINMUX_GPIO85__FUNC_DISP_PWM",
+          "function": "DISP_PWM",
+          "legacy_tuple": [
+            85,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 86,
+          "mode": 1,
+          "macro": "PINMUX_GPIO86__FUNC_LCM_RST",
+          "function": "LCM_RST",
+          "legacy_tuple": [
+            86,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 87,
+          "mode": 0,
+          "macro": "PINMUX_GPIO87__FUNC_GPIO87",
+          "function": "GPIO87",
+          "legacy_tuple": [
+            87,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 88,
+          "mode": 0,
+          "macro": "PINMUX_GPIO88__FUNC_GPIO88",
+          "function": "GPIO88",
+          "legacy_tuple": [
+            88,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 89,
+          "mode": 0,
+          "macro": "PINMUX_GPIO89__FUNC_GPIO89",
+          "function": "GPIO89",
+          "legacy_tuple": [
+            89,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 90,
+          "mode": 1,
+          "macro": "PINMUX_GPIO90__FUNC_ANT_SEL3",
+          "function": "ANT_SEL3",
+          "legacy_tuple": [
+            90,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 91,
+          "mode": 0,
+          "macro": "PINMUX_GPIO91__FUNC_GPIO91",
+          "function": "GPIO91",
+          "legacy_tuple": [
+            91,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 92,
+          "mode": 0,
+          "macro": "PINMUX_GPIO92__FUNC_GPIO92",
+          "function": "GPIO92",
+          "legacy_tuple": [
+            92,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 93,
+          "mode": 0,
+          "macro": "PINMUX_GPIO93__FUNC_GPIO93",
+          "function": "GPIO93",
+          "legacy_tuple": [
+            93,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 94,
+          "mode": 0,
+          "macro": "PINMUX_GPIO94__FUNC_GPIO94",
+          "function": "GPIO94",
+          "legacy_tuple": [
+            94,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 95,
+          "mode": 1,
+          "macro": "PINMUX_GPIO95__FUNC_MD_UCNT_A_TGL",
+          "function": "MD_UCNT_A_TGL",
+          "legacy_tuple": [
+            95,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 96,
+          "mode": 1,
+          "macro": "PINMUX_GPIO96__FUNC_DIGRF_IRQ",
+          "function": "DIGRF_IRQ",
+          "legacy_tuple": [
+            96,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 97,
+          "mode": 1,
+          "macro": "PINMUX_GPIO97__FUNC_SCL0",
+          "function": "SCL0",
+          "legacy_tuple": [
+            97,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 98,
+          "mode": 1,
+          "macro": "PINMUX_GPIO98__FUNC_SDA0",
+          "function": "SDA0",
+          "legacy_tuple": [
+            98,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 99,
+          "mode": 2,
+          "macro": "PINMUX_GPIO99__FUNC_SCP_SCL0",
+          "function": "SCP_SCL0",
+          "legacy_tuple": [
+            99,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 100,
+          "mode": 2,
+          "macro": "PINMUX_GPIO100__FUNC_SCP_SDA0",
+          "function": "SCP_SDA0",
+          "legacy_tuple": [
+            100,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 101,
+          "mode": 1,
+          "macro": "PINMUX_GPIO101__FUNC_SCL2",
+          "function": "SCL2",
+          "legacy_tuple": [
+            101,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 102,
+          "mode": 1,
+          "macro": "PINMUX_GPIO102__FUNC_SDA2",
+          "function": "SDA2",
+          "legacy_tuple": [
+            102,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 103,
+          "mode": 1,
+          "macro": "PINMUX_GPIO103__FUNC_SCL3",
+          "function": "SCL3",
+          "legacy_tuple": [
+            103,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 104,
+          "mode": 1,
+          "macro": "PINMUX_GPIO104__FUNC_SDA3",
+          "function": "SDA3",
+          "legacy_tuple": [
+            104,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 105,
+          "mode": 1,
+          "macro": "PINMUX_GPIO105__FUNC_SCL4",
+          "function": "SCL4",
+          "legacy_tuple": [
+            105,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 106,
+          "mode": 1,
+          "macro": "PINMUX_GPIO106__FUNC_SDA4",
+          "function": "SDA4",
+          "legacy_tuple": [
+            106,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 107,
+          "mode": 1,
+          "macro": "PINMUX_GPIO107__FUNC_SCL5",
+          "function": "SCL5",
+          "legacy_tuple": [
+            107,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 108,
+          "mode": 1,
+          "macro": "PINMUX_GPIO108__FUNC_SDA5",
+          "function": "SDA5",
+          "legacy_tuple": [
+            108,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 109,
+          "mode": 1,
+          "macro": "PINMUX_GPIO109__FUNC_SCL6",
+          "function": "SCL6",
+          "legacy_tuple": [
+            109,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 110,
+          "mode": 1,
+          "macro": "PINMUX_GPIO110__FUNC_SDA6",
+          "function": "SDA6",
+          "legacy_tuple": [
+            110,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 111,
+          "mode": 7,
+          "macro": "PINMUX_GPIO111__FUNC_DAP_SONIC_SWCK",
+          "function": "DAP_SONIC_SWCK",
+          "legacy_tuple": [
+            111,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 112,
+          "mode": 5,
+          "macro": "PINMUX_GPIO112__FUNC_PWM_0",
+          "function": "PWM_0",
+          "legacy_tuple": [
+            112,
+            5,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 113,
+          "mode": 1,
+          "macro": "PINMUX_GPIO113__FUNC_SCL8",
+          "function": "SCL8",
+          "legacy_tuple": [
+            113,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 114,
+          "mode": 1,
+          "macro": "PINMUX_GPIO114__FUNC_SDA8",
+          "function": "SDA8",
+          "legacy_tuple": [
+            114,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 115,
+          "mode": 1,
+          "macro": "PINMUX_GPIO115__FUNC_SPMI_SCL",
+          "function": "SPMI_SCL",
+          "legacy_tuple": [
+            115,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 116,
+          "mode": 1,
+          "macro": "PINMUX_GPIO116__FUNC_SPMI_SDA",
+          "function": "SPMI_SDA",
+          "legacy_tuple": [
+            116,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 117,
+          "mode": 0,
+          "macro": "PINMUX_GPIO117__FUNC_GPIO117",
+          "function": "GPIO117",
+          "legacy_tuple": [
+            117,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 118,
+          "mode": 0,
+          "macro": "PINMUX_GPIO118__FUNC_GPIO118",
+          "function": "GPIO118",
+          "legacy_tuple": [
+            118,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 119,
+          "mode": 1,
+          "macro": "PINMUX_GPIO119__FUNC_MD1_SIM2_SCLK",
+          "function": "MD1_SIM2_SCLK",
+          "legacy_tuple": [
+            119,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 120,
+          "mode": 1,
+          "macro": "PINMUX_GPIO120__FUNC_MD1_SIM2_SRST",
+          "function": "MD1_SIM2_SRST",
+          "legacy_tuple": [
+            120,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 121,
+          "mode": 1,
+          "macro": "PINMUX_GPIO121__FUNC_MD1_SIM2_SIO",
+          "function": "MD1_SIM2_SIO",
+          "legacy_tuple": [
+            121,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 122,
+          "mode": 1,
+          "macro": "PINMUX_GPIO122__FUNC_MD1_SIM1_SIO",
+          "function": "MD1_SIM1_SIO",
+          "legacy_tuple": [
+            122,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 123,
+          "mode": 1,
+          "macro": "PINMUX_GPIO123__FUNC_MD1_SIM1_SRST",
+          "function": "MD1_SIM1_SRST",
+          "legacy_tuple": [
+            123,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 124,
+          "mode": 1,
+          "macro": "PINMUX_GPIO124__FUNC_MD1_SIM1_SCLK",
+          "function": "MD1_SIM1_SCLK",
+          "legacy_tuple": [
+            124,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 125,
+          "mode": 1,
+          "macro": "PINMUX_GPIO125__FUNC_MSDC1_CLK",
+          "function": "MSDC1_CLK",
+          "legacy_tuple": [
+            125,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 126,
+          "mode": 1,
+          "macro": "PINMUX_GPIO126__FUNC_MSDC1_CMD",
+          "function": "MSDC1_CMD",
+          "legacy_tuple": [
+            126,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 127,
+          "mode": 1,
+          "macro": "PINMUX_GPIO127__FUNC_MSDC1_DAT1",
+          "function": "MSDC1_DAT1",
+          "legacy_tuple": [
+            127,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 128,
+          "mode": 1,
+          "macro": "PINMUX_GPIO128__FUNC_MSDC1_DAT0",
+          "function": "MSDC1_DAT0",
+          "legacy_tuple": [
+            128,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 129,
+          "mode": 1,
+          "macro": "PINMUX_GPIO129__FUNC_MSDC1_DAT2",
+          "function": "MSDC1_DAT2",
+          "legacy_tuple": [
+            129,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 130,
+          "mode": 1,
+          "macro": "PINMUX_GPIO130__FUNC_MSDC1_DAT3",
+          "function": "MSDC1_DAT3",
+          "legacy_tuple": [
+            130,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 131,
+          "mode": 0,
+          "macro": "PINMUX_GPIO131__FUNC_GPIO131",
+          "function": "GPIO131",
+          "legacy_tuple": [
+            131,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 132,
+          "mode": 0,
+          "macro": "PINMUX_GPIO132__FUNC_GPIO132",
+          "function": "GPIO132",
+          "legacy_tuple": [
+            132,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 133,
+          "mode": 0,
+          "macro": "PINMUX_GPIO133__FUNC_GPIO133",
+          "function": "GPIO133",
+          "legacy_tuple": [
+            133,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 134,
+          "mode": 0,
+          "macro": "PINMUX_GPIO134__FUNC_GPIO134",
+          "function": "GPIO134",
+          "legacy_tuple": [
+            134,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 135,
+          "mode": 0,
+          "macro": "PINMUX_GPIO135__FUNC_GPIO135",
+          "function": "GPIO135",
+          "legacy_tuple": [
+            135,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 136,
+          "mode": 0,
+          "macro": "PINMUX_GPIO136__FUNC_GPIO136",
+          "function": "GPIO136",
+          "legacy_tuple": [
+            136,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 137,
+          "mode": 0,
+          "macro": "PINMUX_GPIO137__FUNC_GPIO137",
+          "function": "GPIO137",
+          "legacy_tuple": [
+            137,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 138,
+          "mode": 0,
+          "macro": "PINMUX_GPIO138__FUNC_GPIO138",
+          "function": "GPIO138",
+          "legacy_tuple": [
+            138,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 139,
+          "mode": 1,
+          "macro": "PINMUX_GPIO139__FUNC_PWM_2",
+          "function": "PWM_2",
+          "legacy_tuple": [
+            139,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 140,
+          "mode": 1,
+          "macro": "PINMUX_GPIO140__FUNC_GPS_L1_ELNA_EN",
+          "function": "GPS_L1_ELNA_EN",
+          "legacy_tuple": [
+            140,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 141,
+          "mode": 1,
+          "macro": "PINMUX_GPIO141__FUNC_SCL9",
+          "function": "SCL9",
+          "legacy_tuple": [
+            141,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 142,
+          "mode": 1,
+          "macro": "PINMUX_GPIO142__FUNC_SDA9",
+          "function": "SDA9",
+          "legacy_tuple": [
+            142,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 143,
+          "mode": 1,
+          "macro": "PINMUX_GPIO143__FUNC_SRCLKENA0",
+          "function": "SRCLKENA0",
+          "legacy_tuple": [
+            143,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 144,
+          "mode": 1,
+          "macro": "PINMUX_GPIO144__FUNC_SRCLKENA1",
+          "function": "SRCLKENA1",
+          "legacy_tuple": [
+            144,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 145,
+          "mode": 1,
+          "macro": "PINMUX_GPIO145__FUNC_SCP_VREQ_VAO",
+          "function": "SCP_VREQ_VAO",
+          "legacy_tuple": [
+            145,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 146,
+          "mode": 1,
+          "macro": "PINMUX_GPIO146__FUNC_WATCHDOG",
+          "function": "WATCHDOG",
+          "legacy_tuple": [
+            146,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 147,
+          "mode": 1,
+          "macro": "PINMUX_GPIO147__FUNC_PWRAP_SPI0_CSN",
+          "function": "PWRAP_SPI0_CSN",
+          "legacy_tuple": [
+            147,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 148,
+          "mode": 1,
+          "macro": "PINMUX_GPIO148__FUNC_PWRAP_SPI0_CK",
+          "function": "PWRAP_SPI0_CK",
+          "legacy_tuple": [
+            148,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 149,
+          "mode": 1,
+          "macro": "PINMUX_GPIO149__FUNC_PWRAP_SPI0_MO",
+          "function": "PWRAP_SPI0_MO",
+          "legacy_tuple": [
+            149,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 150,
+          "mode": 1,
+          "macro": "PINMUX_GPIO150__FUNC_PWRAP_SPI0_MI",
+          "function": "PWRAP_SPI0_MI",
+          "legacy_tuple": [
+            150,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 151,
+          "mode": 1,
+          "macro": "PINMUX_GPIO151__FUNC_RTC32K_CK",
+          "function": "RTC32K_CK",
+          "legacy_tuple": [
+            151,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 152,
+          "mode": 1,
+          "macro": "PINMUX_GPIO152__FUNC_AUD_CLK_MOSI",
+          "function": "AUD_CLK_MOSI",
+          "legacy_tuple": [
+            152,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 153,
+          "mode": 1,
+          "macro": "PINMUX_GPIO153__FUNC_AUD_SYNC_MOSI",
+          "function": "AUD_SYNC_MOSI",
+          "legacy_tuple": [
+            153,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 154,
+          "mode": 1,
+          "macro": "PINMUX_GPIO154__FUNC_AUD_DAT_MOSI0",
+          "function": "AUD_DAT_MOSI0",
+          "legacy_tuple": [
+            154,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 155,
+          "mode": 1,
+          "macro": "PINMUX_GPIO155__FUNC_AUD_DAT_MOSI1",
+          "function": "AUD_DAT_MOSI1",
+          "legacy_tuple": [
+            155,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 156,
+          "mode": 1,
+          "macro": "PINMUX_GPIO156__FUNC_AUD_DAT_MOSI2",
+          "function": "AUD_DAT_MOSI2",
+          "legacy_tuple": [
+            156,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 157,
+          "mode": 1,
+          "macro": "PINMUX_GPIO157__FUNC_AUD_NLE_MOSI0",
+          "function": "AUD_NLE_MOSI0",
+          "legacy_tuple": [
+            157,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 158,
+          "mode": 1,
+          "macro": "PINMUX_GPIO158__FUNC_AUD_NLE_MOSI1",
+          "function": "AUD_NLE_MOSI1",
+          "legacy_tuple": [
+            158,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 159,
+          "mode": 1,
+          "macro": "PINMUX_GPIO159__FUNC_AUD_DAT_MISO0",
+          "function": "AUD_DAT_MISO0",
+          "legacy_tuple": [
+            159,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 160,
+          "mode": 1,
+          "macro": "PINMUX_GPIO160__FUNC_AUD_DAT_MISO1",
+          "function": "AUD_DAT_MISO1",
+          "legacy_tuple": [
+            160,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 161,
+          "mode": 1,
+          "macro": "PINMUX_GPIO161__FUNC_AUD_DAT_MISO2",
+          "function": "AUD_DAT_MISO2",
+          "legacy_tuple": [
+            161,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 162,
+          "mode": 1,
+          "macro": "PINMUX_GPIO162__FUNC_MIPI2_D_SCLK",
+          "function": "MIPI2_D_SCLK",
+          "legacy_tuple": [
+            162,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 163,
+          "mode": 1,
+          "macro": "PINMUX_GPIO163__FUNC_MIPI2_D_SDATA",
+          "function": "MIPI2_D_SDATA",
+          "legacy_tuple": [
+            163,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 164,
+          "mode": 1,
+          "macro": "PINMUX_GPIO164__FUNC_MIPI_M_SCLK",
+          "function": "MIPI_M_SCLK",
+          "legacy_tuple": [
+            164,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 165,
+          "mode": 1,
+          "macro": "PINMUX_GPIO165__FUNC_MIPI_M_SDATA",
+          "function": "MIPI_M_SDATA",
+          "legacy_tuple": [
+            165,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 166,
+          "mode": 1,
+          "macro": "PINMUX_GPIO166__FUNC_BPI_BUS0",
+          "function": "BPI_BUS0",
+          "legacy_tuple": [
+            166,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 167,
+          "mode": 1,
+          "macro": "PINMUX_GPIO167__FUNC_BPI_BUS1",
+          "function": "BPI_BUS1",
+          "legacy_tuple": [
+            167,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 168,
+          "mode": 1,
+          "macro": "PINMUX_GPIO168__FUNC_BPI_BUS2",
+          "function": "BPI_BUS2",
+          "legacy_tuple": [
+            168,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 169,
+          "mode": 1,
+          "macro": "PINMUX_GPIO169__FUNC_BPI_BUS3",
+          "function": "BPI_BUS3",
+          "legacy_tuple": [
+            169,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 170,
+          "mode": 1,
+          "macro": "PINMUX_GPIO170__FUNC_BPI_BUS4",
+          "function": "BPI_BUS4",
+          "legacy_tuple": [
+            170,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 171,
+          "mode": 0,
+          "macro": "PINMUX_GPIO171__FUNC_GPIO171",
+          "function": "GPIO171",
+          "legacy_tuple": [
+            171,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 172,
+          "mode": 1,
+          "macro": "PINMUX_GPIO172__FUNC_BPI_BUS6",
+          "function": "BPI_BUS6",
+          "legacy_tuple": [
+            172,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 173,
+          "mode": 1,
+          "macro": "PINMUX_GPIO173__FUNC_BPI_BUS7",
+          "function": "BPI_BUS7",
+          "legacy_tuple": [
+            173,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 174,
+          "mode": 1,
+          "macro": "PINMUX_GPIO174__FUNC_BPI_BUS8",
+          "function": "BPI_BUS8",
+          "legacy_tuple": [
+            174,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 175,
+          "mode": 1,
+          "macro": "PINMUX_GPIO175__FUNC_BPI_BUS9",
+          "function": "BPI_BUS9",
+          "legacy_tuple": [
+            175,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 176,
+          "mode": 1,
+          "macro": "PINMUX_GPIO176__FUNC_BPI_BUS10",
+          "function": "BPI_BUS10",
+          "legacy_tuple": [
+            176,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 177,
+          "mode": 1,
+          "macro": "PINMUX_GPIO177__FUNC_BPI_BUS11_OLAT0",
+          "function": "BPI_BUS11_OLAT0",
+          "legacy_tuple": [
+            177,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 178,
+          "mode": 1,
+          "macro": "PINMUX_GPIO178__FUNC_BPI_BUS12_OLAT1",
+          "function": "BPI_BUS12_OLAT1",
+          "legacy_tuple": [
+            178,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 179,
+          "mode": 1,
+          "macro": "PINMUX_GPIO179__FUNC_BPI_BUS13_OLAT2",
+          "function": "BPI_BUS13_OLAT2",
+          "legacy_tuple": [
+            179,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 180,
+          "mode": 1,
+          "macro": "PINMUX_GPIO180__FUNC_BPI_BUS14_OLAT3",
+          "function": "BPI_BUS14_OLAT3",
+          "legacy_tuple": [
+            180,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 181,
+          "mode": 1,
+          "macro": "PINMUX_GPIO181__FUNC_BPI_BUS15_OLAT4",
+          "function": "BPI_BUS15_OLAT4",
+          "legacy_tuple": [
+            181,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 182,
+          "mode": 1,
+          "macro": "PINMUX_GPIO182__FUNC_BPI_BUS16_OLAT5",
+          "function": "BPI_BUS16_OLAT5",
+          "legacy_tuple": [
+            182,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 183,
+          "mode": 1,
+          "macro": "PINMUX_GPIO183__FUNC_BPI_BUS17_ANT0",
+          "function": "BPI_BUS17_ANT0",
+          "legacy_tuple": [
+            183,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 184,
+          "mode": 1,
+          "macro": "PINMUX_GPIO184__FUNC_BPI_BUS18_ANT1",
+          "function": "BPI_BUS18_ANT1",
+          "legacy_tuple": [
+            184,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 185,
+          "mode": 0,
+          "macro": "PINMUX_GPIO185__FUNC_GPIO185",
+          "function": "GPIO185",
+          "legacy_tuple": [
+            185,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 186,
+          "mode": 0,
+          "macro": "PINMUX_GPIO186__FUNC_GPIO186",
+          "function": "GPIO186",
+          "legacy_tuple": [
+            186,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 187,
+          "mode": 0,
+          "macro": "PINMUX_GPIO187__FUNC_GPIO187",
+          "function": "GPIO187",
+          "legacy_tuple": [
+            187,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 188,
+          "mode": 1,
+          "macro": "PINMUX_GPIO188__FUNC_MIPI1_D_SCLK",
+          "function": "MIPI1_D_SCLK",
+          "legacy_tuple": [
+            188,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 189,
+          "mode": 1,
+          "macro": "PINMUX_GPIO189__FUNC_MIPI1_D_SDATA",
+          "function": "MIPI1_D_SDATA",
+          "legacy_tuple": [
+            189,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 190,
+          "mode": 1,
+          "macro": "PINMUX_GPIO190__FUNC_MIPI0_D_SCLK",
+          "function": "MIPI0_D_SCLK",
+          "legacy_tuple": [
+            190,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 191,
+          "mode": 1,
+          "macro": "PINMUX_GPIO191__FUNC_MIPI0_D_SDATA",
+          "function": "MIPI0_D_SDATA",
+          "legacy_tuple": [
+            191,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 192,
+          "mode": 0,
+          "macro": "PINMUX_GPIO192__FUNC_GPIO192",
+          "function": "GPIO192",
+          "legacy_tuple": [
+            192,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 193,
+          "mode": 0,
+          "macro": "PINMUX_GPIO193__FUNC_GPIO193",
+          "function": "GPIO193",
+          "legacy_tuple": [
+            193,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 194,
+          "mode": 0,
+          "macro": "PINMUX_GPIO194__FUNC_GPIO194",
+          "function": "GPIO194",
+          "legacy_tuple": [
+            194,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 195,
+          "mode": 0,
+          "macro": "PINMUX_GPIO195__FUNC_GPIO195",
+          "function": "GPIO195",
+          "legacy_tuple": [
+            195,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 196,
+          "mode": 0,
+          "macro": "PINMUX_GPIO196__FUNC_GPIO196",
+          "function": "GPIO196",
+          "legacy_tuple": [
+            196,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 197,
+          "mode": 0,
+          "macro": "PINMUX_GPIO197__FUNC_GPIO197",
+          "function": "GPIO197",
+          "legacy_tuple": [
+            197,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 198,
+          "mode": 0,
+          "macro": "PINMUX_GPIO198__FUNC_GPIO198",
+          "function": "GPIO198",
+          "legacy_tuple": [
+            198,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 199,
+          "mode": 0,
+          "macro": "PINMUX_GPIO199__FUNC_GPIO199",
+          "function": "GPIO199",
+          "legacy_tuple": [
+            199,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 200,
+          "mode": 0,
+          "macro": "PINMUX_GPIO200__FUNC_GPIO200",
+          "function": "GPIO200",
+          "legacy_tuple": [
+            200,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "evergreen": {
+      "verified_pin_count": 189,
+      "runtime_pins_without_legacy_init": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "pins": [
+        {
+          "pin": 0,
+          "mode": 0,
+          "macro": "PINMUX_GPIO0__FUNC_GPIO0",
+          "function": "GPIO0",
+          "legacy_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 1,
+          "mode": 0,
+          "macro": "PINMUX_GPIO1__FUNC_GPIO1",
+          "function": "GPIO1",
+          "legacy_tuple": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 2,
+          "mode": 0,
+          "macro": "PINMUX_GPIO2__FUNC_GPIO2",
+          "function": "GPIO2",
+          "legacy_tuple": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 3,
+          "mode": 0,
+          "macro": "PINMUX_GPIO3__FUNC_GPIO3",
+          "function": "GPIO3",
+          "legacy_tuple": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 4,
+          "mode": 0,
+          "macro": "PINMUX_GPIO4__FUNC_GPIO4",
+          "function": "GPIO4",
+          "legacy_tuple": [
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 5,
+          "mode": 0,
+          "macro": "PINMUX_GPIO5__FUNC_GPIO5",
+          "function": "GPIO5",
+          "legacy_tuple": [
+            5,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 6,
+          "mode": 0,
+          "macro": "PINMUX_GPIO6__FUNC_GPIO6",
+          "function": "GPIO6",
+          "legacy_tuple": [
+            6,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 7,
+          "mode": 0,
+          "macro": "PINMUX_GPIO7__FUNC_GPIO7",
+          "function": "GPIO7",
+          "legacy_tuple": [
+            7,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 8,
+          "mode": 7,
+          "macro": "PINMUX_GPIO8__FUNC_JTRSTN_SEL1",
+          "function": "JTRSTN_SEL1",
+          "legacy_tuple": [
+            8,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 9,
+          "mode": 0,
+          "macro": "PINMUX_GPIO9__FUNC_GPIO9",
+          "function": "GPIO9",
+          "legacy_tuple": [
+            9,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 10,
+          "mode": 0,
+          "macro": "PINMUX_GPIO10__FUNC_GPIO10",
+          "function": "GPIO10",
+          "legacy_tuple": [
+            10,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 11,
+          "mode": 0,
+          "macro": "PINMUX_GPIO11__FUNC_GPIO11",
+          "function": "GPIO11",
+          "legacy_tuple": [
+            11,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 12,
+          "mode": 2,
+          "macro": "PINMUX_GPIO12__FUNC_SPI4_MI",
+          "function": "SPI4_MI",
+          "legacy_tuple": [
+            12,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 13,
+          "mode": 2,
+          "macro": "PINMUX_GPIO13__FUNC_SPI4_MO",
+          "function": "SPI4_MO",
+          "legacy_tuple": [
+            13,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 14,
+          "mode": 0,
+          "macro": "PINMUX_GPIO14__FUNC_GPIO14",
+          "function": "GPIO14",
+          "legacy_tuple": [
+            14,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 15,
+          "mode": 0,
+          "macro": "PINMUX_GPIO15__FUNC_GPIO15",
+          "function": "GPIO15",
+          "legacy_tuple": [
+            15,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 16,
+          "mode": 0,
+          "macro": "PINMUX_GPIO16__FUNC_GPIO16",
+          "function": "GPIO16",
+          "legacy_tuple": [
+            16,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 17,
+          "mode": 0,
+          "macro": "PINMUX_GPIO17__FUNC_GPIO17",
+          "function": "GPIO17",
+          "legacy_tuple": [
+            17,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 18,
+          "mode": 0,
+          "macro": "PINMUX_GPIO18__FUNC_GPIO18",
+          "function": "GPIO18",
+          "legacy_tuple": [
+            18,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 19,
+          "mode": 0,
+          "macro": "PINMUX_GPIO19__FUNC_GPIO19",
+          "function": "GPIO19",
+          "legacy_tuple": [
+            19,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 20,
+          "mode": 0,
+          "macro": "PINMUX_GPIO20__FUNC_GPIO20",
+          "function": "GPIO20",
+          "legacy_tuple": [
+            20,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 21,
+          "mode": 7,
+          "macro": "PINMUX_GPIO21__FUNC_DAP_MD32_SWD",
+          "function": "DAP_MD32_SWD",
+          "legacy_tuple": [
+            21,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 22,
+          "mode": 7,
+          "macro": "PINMUX_GPIO22__FUNC_DAP_MD32_SWCK",
+          "function": "DAP_MD32_SWCK",
+          "legacy_tuple": [
+            22,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 23,
+          "mode": 1,
+          "macro": "PINMUX_GPIO23__FUNC_SPI0_CLK",
+          "function": "SPI0_CLK",
+          "legacy_tuple": [
+            23,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 24,
+          "mode": 1,
+          "macro": "PINMUX_GPIO24__FUNC_SPI0_CSB",
+          "function": "SPI0_CSB",
+          "legacy_tuple": [
+            24,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 25,
+          "mode": 1,
+          "macro": "PINMUX_GPIO25__FUNC_SPI0_MO",
+          "function": "SPI0_MO",
+          "legacy_tuple": [
+            25,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 26,
+          "mode": 1,
+          "macro": "PINMUX_GPIO26__FUNC_SPI0_MI",
+          "function": "SPI0_MI",
+          "legacy_tuple": [
+            26,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 27,
+          "mode": 1,
+          "macro": "PINMUX_GPIO27__FUNC_SPI1_CLK",
+          "function": "SPI1_CLK",
+          "legacy_tuple": [
+            27,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 28,
+          "mode": 1,
+          "macro": "PINMUX_GPIO28__FUNC_SPI1_CSB",
+          "function": "SPI1_CSB",
+          "legacy_tuple": [
+            28,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 29,
+          "mode": 1,
+          "macro": "PINMUX_GPIO29__FUNC_SPI1_MO",
+          "function": "SPI1_MO",
+          "legacy_tuple": [
+            29,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 30,
+          "mode": 1,
+          "macro": "PINMUX_GPIO30__FUNC_SPI1_MI",
+          "function": "SPI1_MI",
+          "legacy_tuple": [
+            30,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 31,
+          "mode": 2,
+          "macro": "PINMUX_GPIO31__FUNC_SCP_SPI2_CK",
+          "function": "SCP_SPI2_CK",
+          "legacy_tuple": [
+            31,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 32,
+          "mode": 2,
+          "macro": "PINMUX_GPIO32__FUNC_SCP_SPI2_CS",
+          "function": "SCP_SPI2_CS",
+          "legacy_tuple": [
+            32,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 33,
+          "mode": 2,
+          "macro": "PINMUX_GPIO33__FUNC_SCP_SPI2_MO",
+          "function": "SCP_SPI2_MO",
+          "legacy_tuple": [
+            33,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 34,
+          "mode": 2,
+          "macro": "PINMUX_GPIO34__FUNC_SCP_SPI2_MI",
+          "function": "SCP_SPI2_MI",
+          "legacy_tuple": [
+            34,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 35,
+          "mode": 1,
+          "macro": "PINMUX_GPIO35__FUNC_SPI5_CLK",
+          "function": "SPI5_CLK",
+          "legacy_tuple": [
+            35,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 36,
+          "mode": 1,
+          "macro": "PINMUX_GPIO36__FUNC_SPI5_CSB",
+          "function": "SPI5_CSB",
+          "legacy_tuple": [
+            36,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 37,
+          "mode": 1,
+          "macro": "PINMUX_GPIO37__FUNC_SPI5_MO",
+          "function": "SPI5_MO",
+          "legacy_tuple": [
+            37,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 38,
+          "mode": 1,
+          "macro": "PINMUX_GPIO38__FUNC_SPI5_MI",
+          "function": "SPI5_MI",
+          "legacy_tuple": [
+            38,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 39,
+          "mode": 0,
+          "macro": "PINMUX_GPIO39__FUNC_GPIO39",
+          "function": "GPIO39",
+          "legacy_tuple": [
+            39,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 40,
+          "mode": 1,
+          "macro": "PINMUX_GPIO40__FUNC_I2S3_BCK",
+          "function": "I2S3_BCK",
+          "legacy_tuple": [
+            40,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 41,
+          "mode": 1,
+          "macro": "PINMUX_GPIO41__FUNC_I2S3_LRCK",
+          "function": "I2S3_LRCK",
+          "legacy_tuple": [
+            41,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 42,
+          "mode": 1,
+          "macro": "PINMUX_GPIO42__FUNC_I2S0_DI",
+          "function": "I2S0_DI",
+          "legacy_tuple": [
+            42,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 43,
+          "mode": 0,
+          "macro": "PINMUX_GPIO43__FUNC_GPIO43",
+          "function": "GPIO43",
+          "legacy_tuple": [
+            43,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 44,
+          "mode": 0,
+          "macro": "PINMUX_GPIO44__FUNC_GPIO44",
+          "function": "GPIO44",
+          "legacy_tuple": [
+            44,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 45,
+          "mode": 0,
+          "macro": "PINMUX_GPIO45__FUNC_GPIO45",
+          "function": "GPIO45",
+          "legacy_tuple": [
+            45,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 46,
+          "mode": 0,
+          "macro": "PINMUX_GPIO46__FUNC_GPIO46",
+          "function": "GPIO46",
+          "legacy_tuple": [
+            46,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 47,
+          "mode": 0,
+          "macro": "PINMUX_GPIO47__FUNC_GPIO47",
+          "function": "GPIO47",
+          "legacy_tuple": [
+            47,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 48,
+          "mode": 0,
+          "macro": "PINMUX_GPIO48__FUNC_GPIO48",
+          "function": "GPIO48",
+          "legacy_tuple": [
+            48,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 49,
+          "mode": 1,
+          "macro": "PINMUX_GPIO49__FUNC_CMMCLK0",
+          "function": "CMMCLK0",
+          "legacy_tuple": [
+            49,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 50,
+          "mode": 1,
+          "macro": "PINMUX_GPIO50__FUNC_CMMCLK1",
+          "function": "CMMCLK1",
+          "legacy_tuple": [
+            50,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 51,
+          "mode": 1,
+          "macro": "PINMUX_GPIO51__FUNC_CMMCLK2",
+          "function": "CMMCLK2",
+          "legacy_tuple": [
+            51,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 52,
+          "mode": 1,
+          "macro": "PINMUX_GPIO52__FUNC_CMMCLK3",
+          "function": "CMMCLK3",
+          "legacy_tuple": [
+            52,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 53,
+          "mode": 0,
+          "macro": "PINMUX_GPIO53__FUNC_GPIO53",
+          "function": "GPIO53",
+          "legacy_tuple": [
+            53,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 54,
+          "mode": 0,
+          "macro": "PINMUX_GPIO54__FUNC_GPIO54",
+          "function": "GPIO54",
+          "legacy_tuple": [
+            54,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 55,
+          "mode": 0,
+          "macro": "PINMUX_GPIO55__FUNC_GPIO55",
+          "function": "GPIO55",
+          "legacy_tuple": [
+            55,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 56,
+          "mode": 0,
+          "macro": "PINMUX_GPIO56__FUNC_GPIO56",
+          "function": "GPIO56",
+          "legacy_tuple": [
+            56,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 57,
+          "mode": 0,
+          "macro": "PINMUX_GPIO57__FUNC_GPIO57",
+          "function": "GPIO57",
+          "legacy_tuple": [
+            57,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 58,
+          "mode": 0,
+          "macro": "PINMUX_GPIO58__FUNC_GPIO58",
+          "function": "GPIO58",
+          "legacy_tuple": [
+            58,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 59,
+          "mode": 0,
+          "macro": "PINMUX_GPIO59__FUNC_GPIO59",
+          "function": "GPIO59",
+          "legacy_tuple": [
+            59,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 60,
+          "mode": 0,
+          "macro": "PINMUX_GPIO60__FUNC_GPIO60",
+          "function": "GPIO60",
+          "legacy_tuple": [
+            60,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 61,
+          "mode": 1,
+          "macro": "PINMUX_GPIO61__FUNC_URXD0",
+          "function": "URXD0",
+          "legacy_tuple": [
+            61,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 62,
+          "mode": 1,
+          "macro": "PINMUX_GPIO62__FUNC_UTXD0",
+          "function": "UTXD0",
+          "legacy_tuple": [
+            62,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 63,
+          "mode": 1,
+          "macro": "PINMUX_GPIO63__FUNC_URXD1",
+          "function": "URXD1",
+          "legacy_tuple": [
+            63,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 64,
+          "mode": 1,
+          "macro": "PINMUX_GPIO64__FUNC_UTXD1",
+          "function": "UTXD1",
+          "legacy_tuple": [
+            64,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 77,
+          "mode": 1,
+          "macro": "PINMUX_GPIO77__FUNC_MD_INT1_C2K_UIM0_HOT_PLUG",
+          "function": "MD_INT1_C2K_UIM0_HOT_PLUG",
+          "legacy_tuple": [
+            77,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 78,
+          "mode": 1,
+          "macro": "PINMUX_GPIO78__FUNC_MD_INT2_C2K_UIM1_HOT_PLUG",
+          "function": "MD_INT2_C2K_UIM1_HOT_PLUG",
+          "legacy_tuple": [
+            78,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 79,
+          "mode": 1,
+          "macro": "PINMUX_GPIO79__FUNC_KPCOL0",
+          "function": "KPCOL0",
+          "legacy_tuple": [
+            79,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 80,
+          "mode": 0,
+          "macro": "PINMUX_GPIO80__FUNC_GPIO80",
+          "function": "GPIO80",
+          "legacy_tuple": [
+            80,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 81,
+          "mode": 3,
+          "macro": "PINMUX_GPIO81__FUNC_SRCLKENAI0",
+          "function": "SRCLKENAI0",
+          "legacy_tuple": [
+            81,
+            3,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 82,
+          "mode": 0,
+          "macro": "PINMUX_GPIO82__FUNC_GPIO82",
+          "function": "GPIO82",
+          "legacy_tuple": [
+            82,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 83,
+          "mode": 1,
+          "macro": "PINMUX_GPIO83__FUNC_AP_GOOD",
+          "function": "AP_GOOD",
+          "legacy_tuple": [
+            83,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 84,
+          "mode": 1,
+          "macro": "PINMUX_GPIO84__FUNC_DSI_TE",
+          "function": "DSI_TE",
+          "legacy_tuple": [
+            84,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 85,
+          "mode": 1,
+          "macro": "PINMUX_GPIO85__FUNC_DISP_PWM",
+          "function": "DISP_PWM",
+          "legacy_tuple": [
+            85,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 86,
+          "mode": 1,
+          "macro": "PINMUX_GPIO86__FUNC_LCM_RST",
+          "function": "LCM_RST",
+          "legacy_tuple": [
+            86,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 87,
+          "mode": 0,
+          "macro": "PINMUX_GPIO87__FUNC_GPIO87",
+          "function": "GPIO87",
+          "legacy_tuple": [
+            87,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 88,
+          "mode": 0,
+          "macro": "PINMUX_GPIO88__FUNC_GPIO88",
+          "function": "GPIO88",
+          "legacy_tuple": [
+            88,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 89,
+          "mode": 0,
+          "macro": "PINMUX_GPIO89__FUNC_GPIO89",
+          "function": "GPIO89",
+          "legacy_tuple": [
+            89,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 90,
+          "mode": 1,
+          "macro": "PINMUX_GPIO90__FUNC_ANT_SEL3",
+          "function": "ANT_SEL3",
+          "legacy_tuple": [
+            90,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 91,
+          "mode": 0,
+          "macro": "PINMUX_GPIO91__FUNC_GPIO91",
+          "function": "GPIO91",
+          "legacy_tuple": [
+            91,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 92,
+          "mode": 0,
+          "macro": "PINMUX_GPIO92__FUNC_GPIO92",
+          "function": "GPIO92",
+          "legacy_tuple": [
+            92,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 93,
+          "mode": 0,
+          "macro": "PINMUX_GPIO93__FUNC_GPIO93",
+          "function": "GPIO93",
+          "legacy_tuple": [
+            93,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 94,
+          "mode": 0,
+          "macro": "PINMUX_GPIO94__FUNC_GPIO94",
+          "function": "GPIO94",
+          "legacy_tuple": [
+            94,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 95,
+          "mode": 1,
+          "macro": "PINMUX_GPIO95__FUNC_MD_UCNT_A_TGL",
+          "function": "MD_UCNT_A_TGL",
+          "legacy_tuple": [
+            95,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 96,
+          "mode": 1,
+          "macro": "PINMUX_GPIO96__FUNC_DIGRF_IRQ",
+          "function": "DIGRF_IRQ",
+          "legacy_tuple": [
+            96,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 97,
+          "mode": 1,
+          "macro": "PINMUX_GPIO97__FUNC_SCL0",
+          "function": "SCL0",
+          "legacy_tuple": [
+            97,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 98,
+          "mode": 1,
+          "macro": "PINMUX_GPIO98__FUNC_SDA0",
+          "function": "SDA0",
+          "legacy_tuple": [
+            98,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 99,
+          "mode": 2,
+          "macro": "PINMUX_GPIO99__FUNC_SCP_SCL0",
+          "function": "SCP_SCL0",
+          "legacy_tuple": [
+            99,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 100,
+          "mode": 2,
+          "macro": "PINMUX_GPIO100__FUNC_SCP_SDA0",
+          "function": "SCP_SDA0",
+          "legacy_tuple": [
+            100,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 101,
+          "mode": 1,
+          "macro": "PINMUX_GPIO101__FUNC_SCL2",
+          "function": "SCL2",
+          "legacy_tuple": [
+            101,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 102,
+          "mode": 1,
+          "macro": "PINMUX_GPIO102__FUNC_SDA2",
+          "function": "SDA2",
+          "legacy_tuple": [
+            102,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 103,
+          "mode": 3,
+          "macro": "PINMUX_GPIO103__FUNC_SCP_SCL1",
+          "function": "SCP_SCL1",
+          "legacy_tuple": [
+            103,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 104,
+          "mode": 3,
+          "macro": "PINMUX_GPIO104__FUNC_SCP_SDA1",
+          "function": "SCP_SDA1",
+          "legacy_tuple": [
+            104,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 105,
+          "mode": 1,
+          "macro": "PINMUX_GPIO105__FUNC_SCL4",
+          "function": "SCL4",
+          "legacy_tuple": [
+            105,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 106,
+          "mode": 1,
+          "macro": "PINMUX_GPIO106__FUNC_SDA4",
+          "function": "SDA4",
+          "legacy_tuple": [
+            106,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 107,
+          "mode": 1,
+          "macro": "PINMUX_GPIO107__FUNC_SCL5",
+          "function": "SCL5",
+          "legacy_tuple": [
+            107,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 108,
+          "mode": 1,
+          "macro": "PINMUX_GPIO108__FUNC_SDA5",
+          "function": "SDA5",
+          "legacy_tuple": [
+            108,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 109,
+          "mode": 1,
+          "macro": "PINMUX_GPIO109__FUNC_SCL6",
+          "function": "SCL6",
+          "legacy_tuple": [
+            109,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 110,
+          "mode": 1,
+          "macro": "PINMUX_GPIO110__FUNC_SDA6",
+          "function": "SDA6",
+          "legacy_tuple": [
+            110,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 111,
+          "mode": 1,
+          "macro": "PINMUX_GPIO111__FUNC_SCL7",
+          "function": "SCL7",
+          "legacy_tuple": [
+            111,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 112,
+          "mode": 1,
+          "macro": "PINMUX_GPIO112__FUNC_SDA7",
+          "function": "SDA7",
+          "legacy_tuple": [
+            112,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 113,
+          "mode": 1,
+          "macro": "PINMUX_GPIO113__FUNC_SCL8",
+          "function": "SCL8",
+          "legacy_tuple": [
+            113,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 114,
+          "mode": 1,
+          "macro": "PINMUX_GPIO114__FUNC_SDA8",
+          "function": "SDA8",
+          "legacy_tuple": [
+            114,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 115,
+          "mode": 1,
+          "macro": "PINMUX_GPIO115__FUNC_SPMI_SCL",
+          "function": "SPMI_SCL",
+          "legacy_tuple": [
+            115,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 116,
+          "mode": 1,
+          "macro": "PINMUX_GPIO116__FUNC_SPMI_SDA",
+          "function": "SPMI_SDA",
+          "legacy_tuple": [
+            116,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 117,
+          "mode": 0,
+          "macro": "PINMUX_GPIO117__FUNC_GPIO117",
+          "function": "GPIO117",
+          "legacy_tuple": [
+            117,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 118,
+          "mode": 0,
+          "macro": "PINMUX_GPIO118__FUNC_GPIO118",
+          "function": "GPIO118",
+          "legacy_tuple": [
+            118,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 119,
+          "mode": 1,
+          "macro": "PINMUX_GPIO119__FUNC_MD1_SIM2_SCLK",
+          "function": "MD1_SIM2_SCLK",
+          "legacy_tuple": [
+            119,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 120,
+          "mode": 1,
+          "macro": "PINMUX_GPIO120__FUNC_MD1_SIM2_SRST",
+          "function": "MD1_SIM2_SRST",
+          "legacy_tuple": [
+            120,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 121,
+          "mode": 1,
+          "macro": "PINMUX_GPIO121__FUNC_MD1_SIM2_SIO",
+          "function": "MD1_SIM2_SIO",
+          "legacy_tuple": [
+            121,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 122,
+          "mode": 1,
+          "macro": "PINMUX_GPIO122__FUNC_MD1_SIM1_SIO",
+          "function": "MD1_SIM1_SIO",
+          "legacy_tuple": [
+            122,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 123,
+          "mode": 1,
+          "macro": "PINMUX_GPIO123__FUNC_MD1_SIM1_SRST",
+          "function": "MD1_SIM1_SRST",
+          "legacy_tuple": [
+            123,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 124,
+          "mode": 1,
+          "macro": "PINMUX_GPIO124__FUNC_MD1_SIM1_SCLK",
+          "function": "MD1_SIM1_SCLK",
+          "legacy_tuple": [
+            124,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 125,
+          "mode": 1,
+          "macro": "PINMUX_GPIO125__FUNC_MSDC1_CLK",
+          "function": "MSDC1_CLK",
+          "legacy_tuple": [
+            125,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 126,
+          "mode": 1,
+          "macro": "PINMUX_GPIO126__FUNC_MSDC1_CMD",
+          "function": "MSDC1_CMD",
+          "legacy_tuple": [
+            126,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 127,
+          "mode": 1,
+          "macro": "PINMUX_GPIO127__FUNC_MSDC1_DAT1",
+          "function": "MSDC1_DAT1",
+          "legacy_tuple": [
+            127,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 128,
+          "mode": 1,
+          "macro": "PINMUX_GPIO128__FUNC_MSDC1_DAT0",
+          "function": "MSDC1_DAT0",
+          "legacy_tuple": [
+            128,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 129,
+          "mode": 1,
+          "macro": "PINMUX_GPIO129__FUNC_MSDC1_DAT2",
+          "function": "MSDC1_DAT2",
+          "legacy_tuple": [
+            129,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 130,
+          "mode": 1,
+          "macro": "PINMUX_GPIO130__FUNC_MSDC1_DAT3",
+          "function": "MSDC1_DAT3",
+          "legacy_tuple": [
+            130,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 131,
+          "mode": 0,
+          "macro": "PINMUX_GPIO131__FUNC_GPIO131",
+          "function": "GPIO131",
+          "legacy_tuple": [
+            131,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 132,
+          "mode": 0,
+          "macro": "PINMUX_GPIO132__FUNC_GPIO132",
+          "function": "GPIO132",
+          "legacy_tuple": [
+            132,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 133,
+          "mode": 0,
+          "macro": "PINMUX_GPIO133__FUNC_GPIO133",
+          "function": "GPIO133",
+          "legacy_tuple": [
+            133,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 134,
+          "mode": 0,
+          "macro": "PINMUX_GPIO134__FUNC_GPIO134",
+          "function": "GPIO134",
+          "legacy_tuple": [
+            134,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 135,
+          "mode": 0,
+          "macro": "PINMUX_GPIO135__FUNC_GPIO135",
+          "function": "GPIO135",
+          "legacy_tuple": [
+            135,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 136,
+          "mode": 0,
+          "macro": "PINMUX_GPIO136__FUNC_GPIO136",
+          "function": "GPIO136",
+          "legacy_tuple": [
+            136,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 137,
+          "mode": 0,
+          "macro": "PINMUX_GPIO137__FUNC_GPIO137",
+          "function": "GPIO137",
+          "legacy_tuple": [
+            137,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 138,
+          "mode": 0,
+          "macro": "PINMUX_GPIO138__FUNC_GPIO138",
+          "function": "GPIO138",
+          "legacy_tuple": [
+            138,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 139,
+          "mode": 1,
+          "macro": "PINMUX_GPIO139__FUNC_PWM_2",
+          "function": "PWM_2",
+          "legacy_tuple": [
+            139,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 140,
+          "mode": 1,
+          "macro": "PINMUX_GPIO140__FUNC_GPS_L1_ELNA_EN",
+          "function": "GPS_L1_ELNA_EN",
+          "legacy_tuple": [
+            140,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 141,
+          "mode": 1,
+          "macro": "PINMUX_GPIO141__FUNC_SCL9",
+          "function": "SCL9",
+          "legacy_tuple": [
+            141,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 142,
+          "mode": 1,
+          "macro": "PINMUX_GPIO142__FUNC_SDA9",
+          "function": "SDA9",
+          "legacy_tuple": [
+            142,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 143,
+          "mode": 1,
+          "macro": "PINMUX_GPIO143__FUNC_SRCLKENA0",
+          "function": "SRCLKENA0",
+          "legacy_tuple": [
+            143,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 144,
+          "mode": 1,
+          "macro": "PINMUX_GPIO144__FUNC_SRCLKENA1",
+          "function": "SRCLKENA1",
+          "legacy_tuple": [
+            144,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 145,
+          "mode": 1,
+          "macro": "PINMUX_GPIO145__FUNC_SCP_VREQ_VAO",
+          "function": "SCP_VREQ_VAO",
+          "legacy_tuple": [
+            145,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 146,
+          "mode": 1,
+          "macro": "PINMUX_GPIO146__FUNC_WATCHDOG",
+          "function": "WATCHDOG",
+          "legacy_tuple": [
+            146,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 147,
+          "mode": 1,
+          "macro": "PINMUX_GPIO147__FUNC_PWRAP_SPI0_CSN",
+          "function": "PWRAP_SPI0_CSN",
+          "legacy_tuple": [
+            147,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 148,
+          "mode": 1,
+          "macro": "PINMUX_GPIO148__FUNC_PWRAP_SPI0_CK",
+          "function": "PWRAP_SPI0_CK",
+          "legacy_tuple": [
+            148,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 149,
+          "mode": 1,
+          "macro": "PINMUX_GPIO149__FUNC_PWRAP_SPI0_MO",
+          "function": "PWRAP_SPI0_MO",
+          "legacy_tuple": [
+            149,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 150,
+          "mode": 1,
+          "macro": "PINMUX_GPIO150__FUNC_PWRAP_SPI0_MI",
+          "function": "PWRAP_SPI0_MI",
+          "legacy_tuple": [
+            150,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 151,
+          "mode": 1,
+          "macro": "PINMUX_GPIO151__FUNC_RTC32K_CK",
+          "function": "RTC32K_CK",
+          "legacy_tuple": [
+            151,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 152,
+          "mode": 1,
+          "macro": "PINMUX_GPIO152__FUNC_AUD_CLK_MOSI",
+          "function": "AUD_CLK_MOSI",
+          "legacy_tuple": [
+            152,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 153,
+          "mode": 1,
+          "macro": "PINMUX_GPIO153__FUNC_AUD_SYNC_MOSI",
+          "function": "AUD_SYNC_MOSI",
+          "legacy_tuple": [
+            153,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 154,
+          "mode": 1,
+          "macro": "PINMUX_GPIO154__FUNC_AUD_DAT_MOSI0",
+          "function": "AUD_DAT_MOSI0",
+          "legacy_tuple": [
+            154,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 155,
+          "mode": 1,
+          "macro": "PINMUX_GPIO155__FUNC_AUD_DAT_MOSI1",
+          "function": "AUD_DAT_MOSI1",
+          "legacy_tuple": [
+            155,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 156,
+          "mode": 1,
+          "macro": "PINMUX_GPIO156__FUNC_AUD_DAT_MOSI2",
+          "function": "AUD_DAT_MOSI2",
+          "legacy_tuple": [
+            156,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 157,
+          "mode": 1,
+          "macro": "PINMUX_GPIO157__FUNC_AUD_NLE_MOSI0",
+          "function": "AUD_NLE_MOSI0",
+          "legacy_tuple": [
+            157,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 158,
+          "mode": 1,
+          "macro": "PINMUX_GPIO158__FUNC_AUD_NLE_MOSI1",
+          "function": "AUD_NLE_MOSI1",
+          "legacy_tuple": [
+            158,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 159,
+          "mode": 1,
+          "macro": "PINMUX_GPIO159__FUNC_AUD_DAT_MISO0",
+          "function": "AUD_DAT_MISO0",
+          "legacy_tuple": [
+            159,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 160,
+          "mode": 1,
+          "macro": "PINMUX_GPIO160__FUNC_AUD_DAT_MISO1",
+          "function": "AUD_DAT_MISO1",
+          "legacy_tuple": [
+            160,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 161,
+          "mode": 1,
+          "macro": "PINMUX_GPIO161__FUNC_AUD_DAT_MISO2",
+          "function": "AUD_DAT_MISO2",
+          "legacy_tuple": [
+            161,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 162,
+          "mode": 1,
+          "macro": "PINMUX_GPIO162__FUNC_MIPI2_D_SCLK",
+          "function": "MIPI2_D_SCLK",
+          "legacy_tuple": [
+            162,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 163,
+          "mode": 1,
+          "macro": "PINMUX_GPIO163__FUNC_MIPI2_D_SDATA",
+          "function": "MIPI2_D_SDATA",
+          "legacy_tuple": [
+            163,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 164,
+          "mode": 1,
+          "macro": "PINMUX_GPIO164__FUNC_MIPI_M_SCLK",
+          "function": "MIPI_M_SCLK",
+          "legacy_tuple": [
+            164,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 165,
+          "mode": 1,
+          "macro": "PINMUX_GPIO165__FUNC_MIPI_M_SDATA",
+          "function": "MIPI_M_SDATA",
+          "legacy_tuple": [
+            165,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 166,
+          "mode": 1,
+          "macro": "PINMUX_GPIO166__FUNC_BPI_BUS0",
+          "function": "BPI_BUS0",
+          "legacy_tuple": [
+            166,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 167,
+          "mode": 1,
+          "macro": "PINMUX_GPIO167__FUNC_BPI_BUS1",
+          "function": "BPI_BUS1",
+          "legacy_tuple": [
+            167,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 168,
+          "mode": 1,
+          "macro": "PINMUX_GPIO168__FUNC_BPI_BUS2",
+          "function": "BPI_BUS2",
+          "legacy_tuple": [
+            168,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 169,
+          "mode": 1,
+          "macro": "PINMUX_GPIO169__FUNC_BPI_BUS3",
+          "function": "BPI_BUS3",
+          "legacy_tuple": [
+            169,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 170,
+          "mode": 1,
+          "macro": "PINMUX_GPIO170__FUNC_BPI_BUS4",
+          "function": "BPI_BUS4",
+          "legacy_tuple": [
+            170,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 171,
+          "mode": 0,
+          "macro": "PINMUX_GPIO171__FUNC_GPIO171",
+          "function": "GPIO171",
+          "legacy_tuple": [
+            171,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 172,
+          "mode": 1,
+          "macro": "PINMUX_GPIO172__FUNC_BPI_BUS6",
+          "function": "BPI_BUS6",
+          "legacy_tuple": [
+            172,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 173,
+          "mode": 1,
+          "macro": "PINMUX_GPIO173__FUNC_BPI_BUS7",
+          "function": "BPI_BUS7",
+          "legacy_tuple": [
+            173,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 174,
+          "mode": 1,
+          "macro": "PINMUX_GPIO174__FUNC_BPI_BUS8",
+          "function": "BPI_BUS8",
+          "legacy_tuple": [
+            174,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 175,
+          "mode": 1,
+          "macro": "PINMUX_GPIO175__FUNC_BPI_BUS9",
+          "function": "BPI_BUS9",
+          "legacy_tuple": [
+            175,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 176,
+          "mode": 1,
+          "macro": "PINMUX_GPIO176__FUNC_BPI_BUS10",
+          "function": "BPI_BUS10",
+          "legacy_tuple": [
+            176,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 177,
+          "mode": 1,
+          "macro": "PINMUX_GPIO177__FUNC_BPI_BUS11_OLAT0",
+          "function": "BPI_BUS11_OLAT0",
+          "legacy_tuple": [
+            177,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 178,
+          "mode": 1,
+          "macro": "PINMUX_GPIO178__FUNC_BPI_BUS12_OLAT1",
+          "function": "BPI_BUS12_OLAT1",
+          "legacy_tuple": [
+            178,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 179,
+          "mode": 1,
+          "macro": "PINMUX_GPIO179__FUNC_BPI_BUS13_OLAT2",
+          "function": "BPI_BUS13_OLAT2",
+          "legacy_tuple": [
+            179,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 180,
+          "mode": 1,
+          "macro": "PINMUX_GPIO180__FUNC_BPI_BUS14_OLAT3",
+          "function": "BPI_BUS14_OLAT3",
+          "legacy_tuple": [
+            180,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 181,
+          "mode": 1,
+          "macro": "PINMUX_GPIO181__FUNC_BPI_BUS15_OLAT4",
+          "function": "BPI_BUS15_OLAT4",
+          "legacy_tuple": [
+            181,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 182,
+          "mode": 1,
+          "macro": "PINMUX_GPIO182__FUNC_BPI_BUS16_OLAT5",
+          "function": "BPI_BUS16_OLAT5",
+          "legacy_tuple": [
+            182,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 183,
+          "mode": 1,
+          "macro": "PINMUX_GPIO183__FUNC_BPI_BUS17_ANT0",
+          "function": "BPI_BUS17_ANT0",
+          "legacy_tuple": [
+            183,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 184,
+          "mode": 1,
+          "macro": "PINMUX_GPIO184__FUNC_BPI_BUS18_ANT1",
+          "function": "BPI_BUS18_ANT1",
+          "legacy_tuple": [
+            184,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 185,
+          "mode": 0,
+          "macro": "PINMUX_GPIO185__FUNC_GPIO185",
+          "function": "GPIO185",
+          "legacy_tuple": [
+            185,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 186,
+          "mode": 0,
+          "macro": "PINMUX_GPIO186__FUNC_GPIO186",
+          "function": "GPIO186",
+          "legacy_tuple": [
+            186,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 187,
+          "mode": 0,
+          "macro": "PINMUX_GPIO187__FUNC_GPIO187",
+          "function": "GPIO187",
+          "legacy_tuple": [
+            187,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "pin": 188,
+          "mode": 1,
+          "macro": "PINMUX_GPIO188__FUNC_MIPI1_D_SCLK",
+          "function": "MIPI1_D_SCLK",
+          "legacy_tuple": [
+            188,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 189,
+          "mode": 1,
+          "macro": "PINMUX_GPIO189__FUNC_MIPI1_D_SDATA",
+          "function": "MIPI1_D_SDATA",
+          "legacy_tuple": [
+            189,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 190,
+          "mode": 1,
+          "macro": "PINMUX_GPIO190__FUNC_MIPI0_D_SCLK",
+          "function": "MIPI0_D_SCLK",
+          "legacy_tuple": [
+            190,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 191,
+          "mode": 1,
+          "macro": "PINMUX_GPIO191__FUNC_MIPI0_D_SDATA",
+          "function": "MIPI0_D_SDATA",
+          "legacy_tuple": [
+            191,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pin": 192,
+          "mode": 0,
+          "macro": "PINMUX_GPIO192__FUNC_GPIO192",
+          "function": "GPIO192",
+          "legacy_tuple": [
+            192,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 193,
+          "mode": 0,
+          "macro": "PINMUX_GPIO193__FUNC_GPIO193",
+          "function": "GPIO193",
+          "legacy_tuple": [
+            193,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 194,
+          "mode": 0,
+          "macro": "PINMUX_GPIO194__FUNC_GPIO194",
+          "function": "GPIO194",
+          "legacy_tuple": [
+            194,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 195,
+          "mode": 0,
+          "macro": "PINMUX_GPIO195__FUNC_GPIO195",
+          "function": "GPIO195",
+          "legacy_tuple": [
+            195,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 196,
+          "mode": 0,
+          "macro": "PINMUX_GPIO196__FUNC_GPIO196",
+          "function": "GPIO196",
+          "legacy_tuple": [
+            196,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 197,
+          "mode": 0,
+          "macro": "PINMUX_GPIO197__FUNC_GPIO197",
+          "function": "GPIO197",
+          "legacy_tuple": [
+            197,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 198,
+          "mode": 0,
+          "macro": "PINMUX_GPIO198__FUNC_GPIO198",
+          "function": "GPIO198",
+          "legacy_tuple": [
+            198,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 199,
+          "mode": 0,
+          "macro": "PINMUX_GPIO199__FUNC_GPIO199",
+          "function": "GPIO199",
+          "legacy_tuple": [
+            199,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "pin": 200,
+          "mode": 0,
+          "macro": "PINMUX_GPIO200__FUNC_GPIO200",
+          "function": "GPIO200",
+          "legacy_tuple": [
+            200,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "changed_pins": {
+    "23": {
+      "evergo": {
+        "pin": 23,
+        "mode": 7,
+        "macro": "PINMUX_GPIO23__FUNC_JTCK_SEL1",
+        "function": "JTCK_SEL1",
+        "legacy_tuple": [
+          23,
+          7,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 23,
+        "mode": 1,
+        "macro": "PINMUX_GPIO23__FUNC_SPI0_CLK",
+        "function": "SPI0_CLK",
+        "legacy_tuple": [
+          23,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "24": {
+      "evergo": {
+        "pin": 24,
+        "mode": 7,
+        "macro": "PINMUX_GPIO24__FUNC_JTMS_SEL1",
+        "function": "JTMS_SEL1",
+        "legacy_tuple": [
+          24,
+          7,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 24,
+        "mode": 1,
+        "macro": "PINMUX_GPIO24__FUNC_SPI0_CSB",
+        "function": "SPI0_CSB",
+        "legacy_tuple": [
+          24,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "25": {
+      "evergo": {
+        "pin": 25,
+        "mode": 7,
+        "macro": "PINMUX_GPIO25__FUNC_JTDI_SEL1",
+        "function": "JTDI_SEL1",
+        "legacy_tuple": [
+          25,
+          7,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 25,
+        "mode": 1,
+        "macro": "PINMUX_GPIO25__FUNC_SPI0_MO",
+        "function": "SPI0_MO",
+        "legacy_tuple": [
+          25,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "26": {
+      "evergo": {
+        "pin": 26,
+        "mode": 7,
+        "macro": "PINMUX_GPIO26__FUNC_JTDO_SEL1",
+        "function": "JTDO_SEL1",
+        "legacy_tuple": [
+          26,
+          7,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 26,
+        "mode": 1,
+        "macro": "PINMUX_GPIO26__FUNC_SPI0_MI",
+        "function": "SPI0_MI",
+        "legacy_tuple": [
+          26,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "88": {
+      "evergo": {
+        "pin": 88,
+        "mode": 0,
+        "macro": "PINMUX_GPIO88__FUNC_GPIO88",
+        "function": "GPIO88",
+        "legacy_tuple": [
+          88,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 88,
+        "mode": 0,
+        "macro": "PINMUX_GPIO88__FUNC_GPIO88",
+        "function": "GPIO88",
+        "legacy_tuple": [
+          88,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "103": {
+      "evergo": {
+        "pin": 103,
+        "mode": 1,
+        "macro": "PINMUX_GPIO103__FUNC_SCL3",
+        "function": "SCL3",
+        "legacy_tuple": [
+          103,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 103,
+        "mode": 3,
+        "macro": "PINMUX_GPIO103__FUNC_SCP_SCL1",
+        "function": "SCP_SCL1",
+        "legacy_tuple": [
+          103,
+          3,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "104": {
+      "evergo": {
+        "pin": 104,
+        "mode": 1,
+        "macro": "PINMUX_GPIO104__FUNC_SDA3",
+        "function": "SDA3",
+        "legacy_tuple": [
+          104,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 104,
+        "mode": 3,
+        "macro": "PINMUX_GPIO104__FUNC_SCP_SDA1",
+        "function": "SCP_SDA1",
+        "legacy_tuple": [
+          104,
+          3,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "111": {
+      "evergo": {
+        "pin": 111,
+        "mode": 7,
+        "macro": "PINMUX_GPIO111__FUNC_DAP_SONIC_SWCK",
+        "function": "DAP_SONIC_SWCK",
+        "legacy_tuple": [
+          111,
+          7,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 111,
+        "mode": 1,
+        "macro": "PINMUX_GPIO111__FUNC_SCL7",
+        "function": "SCL7",
+        "legacy_tuple": [
+          111,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "112": {
+      "evergo": {
+        "pin": 112,
+        "mode": 5,
+        "macro": "PINMUX_GPIO112__FUNC_PWM_0",
+        "function": "PWM_0",
+        "legacy_tuple": [
+          112,
+          5,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "evergreen": {
+        "pin": 112,
+        "mode": 1,
+        "macro": "PINMUX_GPIO112__FUNC_SDA7",
+        "function": "SDA7",
+        "legacy_tuple": [
+          112,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Mux identity only; not a complete 6.6 pinctrl conversion",
+    "Legacy tuple bias, output, direction and Schmitt behavior need mapping",
+    "Pins omitted from legacy init are not assigned new defaults",
+    "Ownership, boot sequencing, DT compilation and hardware unvalidated"
+  ]
+}

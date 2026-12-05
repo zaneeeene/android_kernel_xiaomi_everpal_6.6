@@ -1,0 +1,7 @@
+Evidence extraction complete: {"phase_results": {"everpal_coverage": 1, "kernel_image_and_core_modules": 0, "device_modules": 0, "image_present": true}, "linked_device_module_count": 666, "device_build_order_count": 666, "device_export_row_count": 4741, "device_unique_export_names": 4550, "colliding_symbol_name_count": 156, "colliding_symbol_names_with_different_crcs": 7, "colliding_module_pair_count": 69, "load_set_validated": false}
+PASS: phase results, coverage, link/order sets, source/config/compiler/patch identity and CI policy report verified
+PASS: strict uniqueness control exits 1 for the retained real collision set; module loading remains blocked
+PASS: actual multi-owner/differing-CRC records survive parsing without provider collapse
+PASS: malformed evidence rejected: same-owner duplicate
+PASS: malformed evidence rejected: truncated record
+PASS: current required-everpal checker reproduces the byte-identical ten fatal mismatches

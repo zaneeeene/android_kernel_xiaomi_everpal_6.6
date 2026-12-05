@@ -1,0 +1,54 @@
+{
+  "stock": {
+    "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "subtree": "09c4ead37784b2c3859b75032a22c8300f3630b6",
+    "entries": [
+      {
+        "path": "mt6853/evergo.dws",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "aca54d5c6bd52919ae479fbdcd61c96fb94d635e",
+        "size": 91160,
+        "url": "https://api.github.com/repos/Xiaomi-MT6833/kernel_xiaomi_evergo/git/blobs/aca54d5c6bd52919ae479fbdcd61c96fb94d635e"
+      },
+      {
+        "path": "mt6853/evergreen.dws",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "82661291289272585334ab08af1d20f495fa9b86",
+        "size": 91279,
+        "url": "https://api.github.com/repos/Xiaomi-MT6833/kernel_xiaomi_evergo/git/blobs/82661291289272585334ab08af1d20f495fa9b86"
+      },
+      {
+        "path": "mt6853/k6833v1_64.dws",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c1657e3bacf981db4c93f611da218238ade7f4ad",
+        "size": 89634,
+        "url": "https://api.github.com/repos/Xiaomi-MT6833/kernel_xiaomi_evergo/git/blobs/c1657e3bacf981db4c93f611da218238ade7f4ad"
+      }
+    ]
+  },
+  "addster": {
+    "repository": "Addster09/android_kernel_xiaomi_mt6833",
+    "subtree": "36a98ce351359d505336da8906934acef3bb29f2",
+    "entries": [
+      {
+        "path": "mt6853/k6833v1_64.dws",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c1657e3bacf981db4c93f611da218238ade7f4ad",
+        "size": 89634,
+        "url": "https://api.github.com/repos/Addster09/android_kernel_xiaomi_mt6833/git/blobs/c1657e3bacf981db4c93f611da218238ade7f4ad"
+      },
+      {
+        "path": "mt6853/k6833v1_64_saipan.dws",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c1657e3bacf981db4c93f611da218238ade7f4ad",
+        "size": 89634,
+        "url": "https://api.github.com/repos/Addster09/android_kernel_xiaomi_mt6833/git/blobs/c1657e3bacf981db4c93f611da218238ade7f4ad"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+make: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'
+make[1]: Entering directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+  CC [M]  drivers/xiaomi-touch-everpal/xiaomi_touch.o
+  MODPOST drivers/xiaomi-touch-everpal/Module.symvers
+  CC [M]  drivers/xiaomi-touch-everpal/xiaomi_touch.mod.o
+  LD [M]  drivers/xiaomi-touch-everpal/xiaomi_touch.ko
+  BTF [M] drivers/xiaomi-touch-everpal/xiaomi_touch.ko
+Skipping BTF generation for drivers/xiaomi-touch-everpal/xiaomi_touch.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/out'
+make: Leaving directory '/home/runner/work/everpal-6.6-porting/everpal-6.6-porting/kernel'

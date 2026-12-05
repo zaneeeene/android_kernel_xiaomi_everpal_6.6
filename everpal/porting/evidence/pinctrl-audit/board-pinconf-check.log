@@ -1,0 +1,4 @@
+PASS: evergo: rejected direct translation reproduces nine input-to-output changes
+Affected pins: [42, 95, 96, 162, 163, 188, 189, 190, 191]
+PASS: evergreen: rejected direct translation reproduces nine input-to-output changes
+Affected pins: [42, 95, 96, 162, 163, 188, 189, 190, 191]

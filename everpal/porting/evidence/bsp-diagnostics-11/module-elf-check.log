@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 320, in <module>
+    main()
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 315, in main
+    report = capture(args.output, args.source_tree, args.archive)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 209, in capture
+    require(expected <= {path.relative_to(out).as_posix() for path in paths},
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 27, in require
+    raise ValueError(message)
+ValueError: A linked device ELF file is missing

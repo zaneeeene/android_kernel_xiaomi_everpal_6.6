@@ -57,6 +57,7 @@ static const char * const POWER_SUPPLY_TYPE_TEXT[] = {
 	[POWER_SUPPLY_TYPE_USB_PD_DRP]		= "USB_PD_DRP",
 	[POWER_SUPPLY_TYPE_APPLE_BRICK_ID]	= "BrickID",
 	[POWER_SUPPLY_TYPE_WIRELESS]		= "Wireless",
+	[POWER_SUPPLY_TYPE_BATT_VERIFY]	= "Batt_Verity",
 };
 
 static const char * const POWER_SUPPLY_USB_TYPE_TEXT[] = {
@@ -221,6 +222,24 @@ static struct power_supply_attr power_supply_attrs[] = {
 	POWER_SUPPLY_ATTR(MODEL_NAME),
 	POWER_SUPPLY_ATTR(MANUFACTURER),
 	POWER_SUPPLY_ATTR(SERIAL_NUMBER),
+	/* Xiaomi DS28E16 battery-authentication properties. */
+	POWER_SUPPLY_ATTR(ROMID),
+	POWER_SUPPLY_ATTR(DS_STATUS),
+	POWER_SUPPLY_ATTR(PAGENUMBER),
+	POWER_SUPPLY_ATTR(PAGEDATA),
+	POWER_SUPPLY_ATTR(AUTHEN_RESULT),
+	POWER_SUPPLY_ATTR(SESSION_SEED),
+	POWER_SUPPLY_ATTR(S_SECRET),
+	POWER_SUPPLY_ATTR(CHALLENGE),
+	POWER_SUPPLY_ATTR(AUTH_ANON),
+	POWER_SUPPLY_ATTR(AUTH_BDCONST),
+	POWER_SUPPLY_ATTR(PAGE0_DATA),
+	POWER_SUPPLY_ATTR(PAGE1_DATA),
+	POWER_SUPPLY_ATTR(CHIP_OK),
+	POWER_SUPPLY_ATTR(MAXIM_BATT_CYCLE_COUNT),
+	POWER_SUPPLY_ATTR(MI_BATTERY_ID),
+	POWER_SUPPLY_ATTR(BATT_ID_UPDATE),
+	POWER_SUPPLY_ATTR(VERIFY_MODEL_NAME),
 };
 #define POWER_SUPPLY_ATTR_CNT ARRAY_SIZE(power_supply_attrs)
 
@@ -307,6 +326,9 @@ static ssize_t power_supply_show_property(struct device *dev,
 	case POWER_SUPPLY_PROP_USB_TYPE:
 		ret = power_supply_show_usb_type(dev, psy->desc,
 						&value, buf);
+		break;
+	case POWER_SUPPLY_PROP_VERIFY_MODEL_NAME:
+		ret = sysfs_emit(buf, "%s\n", value.strval);
 		break;
 	case POWER_SUPPLY_PROP_MODEL_NAME ... POWER_SUPPLY_PROP_SERIAL_NUMBER:
 		ret = sysfs_emit(buf, "%s\n", value.strval);

@@ -1,0 +1,9 @@
+{
+  "kernel_image_and_core_modules": 0,
+  "bsp_device_modules": 0,
+  "hardware_info_module": 0,
+  "nt36672c_module": 0,
+  "everpal_coverage": 1,
+  "module_loading_validated": false,
+  "boot_or_hardware_validated": false
+}

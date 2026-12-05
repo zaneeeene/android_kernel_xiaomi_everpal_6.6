@@ -1,0 +1,2 @@
+PASS: blocked writer resumes on space and exits on cancellation without overwriting payload
+PASS: 4194304 patterned bytes transferred across concurrent wraps with an advisory-size observer

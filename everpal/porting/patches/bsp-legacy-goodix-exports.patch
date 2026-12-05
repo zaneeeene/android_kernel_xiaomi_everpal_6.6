@@ -1,0 +1,29 @@
+--- a/kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h
++++ b/kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h
+@@ -20,6 +20,26 @@
+ #ifndef _GOODIX_TS_CORE_H_
+ #define _GOODIX_TS_CORE_H_
+ 
++/*
++ * The legacy and current GT9896S drivers have different private structure
++ * layouts. Keep this driver's exported API and every consumer of this header
++ * in its own symbol family; the current driver's API remains unchanged.
++ * Module symbol names change; device interfaces and implementations do not.
++ */
++#define ts_core_for_tui legacy_gt9896s_ts_core_for_tui
++#define gt9896s_register_ext_module legacy_gt9896s_register_ext_module
++#define gt9896s_unregister_ext_module legacy_gt9896s_unregister_ext_module
++#define gt9896s_get_default_ktype legacy_gt9896s_get_default_ktype
++#define gt9896s_get_default_kobj legacy_gt9896s_get_default_kobj
++#define gt9896s_msg_printf legacy_gt9896s_msg_printf
++#define gt9896s_ts_register_notifier legacy_gt9896s_ts_register_notifier
++#define gt9896s_ts_unregister_notifier legacy_gt9896s_ts_unregister_notifier
++#define gt9896s_ts_blocking_notify legacy_gt9896s_ts_blocking_notify
++#define gt9896s_ts_irq_enable legacy_gt9896s_ts_irq_enable
++#define gt9896s_tui_flag legacy_gt9896s_tui_flag
++#define gt9896s_tpd_enter_tui legacy_gt9896s_tpd_enter_tui
++#define gt9896s_tpd_exit_tui legacy_gt9896s_tpd_exit_tui
++
+ #include <linux/module.h>
+ #include <linux/kernel.h>
+ #include <linux/init.h>

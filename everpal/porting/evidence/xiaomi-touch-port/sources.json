@@ -1,0 +1,26 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "files": [
+    {
+      "path": "stock/drivers/input/touchscreen/xiaomi/xiaomi_touch.c",
+      "blob": "6db8d481e686c06fc4e36028be2f12d7fe2ca1fb",
+      "size": 9160
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/xiaomi/xiaomi_touch.h",
+      "blob": "abb445b76b04b0f95ecd45a41fb4d2507e68c869",
+      "size": 2328
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/xiaomi/Kconfig",
+      "blob": "bab7644f364e19391e0bdf4248195fe44ac85d0d",
+      "size": 235
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/xiaomi/Makefile",
+      "blob": "9ed31b6c4a73b8163dfb33b4990a13733a21fb1d",
+      "size": 64
+    }
+  ]
+}

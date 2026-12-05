@@ -1,0 +1,25 @@
+commit 7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6
+Author:     SantiPT007 <80758423+SantiPT007@users.noreply.github.com>
+AuthorDate: Wed Oct 21 12:53:41 2026 +0100
+Commit:     SantiPT007 <80758423+SantiPT007@users.noreply.github.com>
+CommitDate: Wed Oct 21 12:53:41 2026 +0100
+
+    Import the MT6833 6.6 vendor release (OPPO source drop)
+    
+    The MediaTek MT6833 Linux 6.6 BSP as published by OPPO, on top of
+    MediaTek's 6.6 history (parent 1011832d18b5, Linux 6.6.30 / Android
+    Common Kernel android15-6.6 with MediaTek's ALPS changes):
+    
+    - kernel: oppo-source/android_kernel_oppo_mt6833 @ 90ec041f3559
+      (branch oppo/mt6833_v_15.0.0), i.e. OPPO's three "Synchronize code for
+      OPPO CPH2553/CPH2617/CPH2483" source drops squashed into this commit.
+      The tree of this commit's kernel part is identical to 90ec041f3559.
+    - MediaTek device modules (kernel_device_modules-6.6/, vendor/mediatek/
+      kernel_modules/) and build files: oppo-source/
+      android_kernel_modules_oppo_mt6833 @ fd665efc2233, whose published
+      history is a single source drop.
+    
+    The following commits remove OPPO's device-specific (oplus) code and port
+    the tree to the Xiaomi Redmi Note 10 5G / POCO M3 Pro 5G (camellia),
+    using Xiaomi's 4.14 source (MiCode/Xiaomi_Kernel_OpenSource
+    camellian-t-oss) as the reference for the device drivers.

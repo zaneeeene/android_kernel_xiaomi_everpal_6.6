@@ -1,0 +1,138 @@
+{
+  "source": {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6"
+  },
+  "source_files": [
+    "vendor/oplus/kernel/boot/oplus_projectinfo/mtk/oplus_project.c",
+    "vendor/oplus/kernel/boot/include/oplus_project_data_ocdt.h",
+    "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/fan53870.c",
+    "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/DIO8018.c"
+  ],
+  "observations": [
+    {
+      "case": "missing_node",
+      "project": 0,
+      "pcb": 4294967274,
+      "engineering_version": 4294967274,
+      "is_project_zero": true,
+      "pmic_helpers": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "nVersion",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "nProject",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "nPrj",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "nDtsi",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "nAudio",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "nPCB",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "eng_version",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "missing_required_property",
+      "property": "is_confidential",
+      "provider_published": false,
+      "node_lookups": 27
+    },
+    {
+      "case": "complete_host_fixture",
+      "provider_published": true,
+      "node_lookups": 1
+    },
+    {
+      "case": "retry_after_required_property_restored",
+      "provider_published": true,
+      "node_lookups": 2
+    },
+    {
+      "case": "missing_optional_rf",
+      "provider_published": true,
+      "rf": 0
+    },
+    {
+      "case": "missing_optional_feature",
+      "property": "nFeature1",
+      "provider_published": true,
+      "previous_feature_copied": true
+    }
+  ],
+  "initializer_has_of_node_put": false,
+  "stock_charger_contract": {
+    "source": {
+      "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+      "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d"
+    },
+    "selection_checks": [
+      {
+        "case": "both_required_pumps",
+        "selected_charge_pump_objects": [
+          "sc8551_charger.o",
+          "pd_policy_manager.o",
+          "ln8000_charger.o"
+        ]
+      },
+      {
+        "case": "ln8000_only_control",
+        "selected_charge_pump_objects": [
+          "ln8000_charger.o"
+        ]
+      },
+      {
+        "case": "neither_control",
+        "selected_charge_pump_objects": []
+      }
+    ],
+    "primary_cp_supply_names": [
+      "sc8551-master",
+      "sc8551-standalone",
+      "ln8000-master",
+      "ln8000-standalone"
+    ],
+    "limitations": [
+      "Kbuild object selection only, not a stock or 6.6 build",
+      "Supply names are source inspection, not runtime discovery",
+      "No Xiaomi-to-OPPO project/PCB mapping established"
+    ]
+  },
+  "limitations": [
+    "Host-only OF fixtures and extracted, unmodified source functions",
+    "Characterizes existing failure paths; not a provider safety pass",
+    "Synthetic fixture values are not everpal project, PCB or policy mappings",
+    "PMIC helpers exercise project predicates only; no physical IO",
+    "No module loading, concurrent initialization, procfs lifetime or hardware validation",
+    "No runtime provider, DT, kernel configuration or charging policy is changed"
+  ]
+}

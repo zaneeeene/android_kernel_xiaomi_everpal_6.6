@@ -1,0 +1,14 @@
+{
+  "repository": "aosp-mirror/kernel_common",
+  "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+  "files": [
+    {
+      "path": "include/linux/of.h",
+      "blob": "03ed4e37ca5752c8ec841b652c7b608e039ecc99"
+    },
+    {
+      "path": "drivers/of/platform.c",
+      "blob": "f235ab55b91e6c3aaad337d90ee829a50bfe474c"
+    }
+  ]
+}

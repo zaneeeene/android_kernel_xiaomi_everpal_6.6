@@ -1,0 +1,177 @@
+{
+  "scope": "Compact summary, not the full per-module inventory or module archive.",
+  "full_report": {
+    "artifact": "mt6833-diagnostics-27",
+    "path": "module-elf-evidence.json",
+    "size": 6558570,
+    "sha256": "ff15a0b9d842d3586b928e0e3d39afa9179af5f5603dcbfe06805b62d160b13a"
+  },
+  "module_count": 785,
+  "device_module_count": 664,
+  "device_build_order_matches_elf_set": true,
+  "elf_export_table_mismatches": [],
+  "ambiguous_import_count": 152,
+  "crc_binding_without_matching_owner_count": 0,
+  "signature_trailer_count": 0,
+  "duplicate_module_names": {},
+  "load_set_validated": false,
+  "goodix_contract": {
+    "passed": true,
+    "aliases": {
+      "ts_core_for_tui": "legacy_gt9896s_ts_core_for_tui",
+      "gt9896s_register_ext_module": "legacy_gt9896s_register_ext_module",
+      "gt9896s_unregister_ext_module": "legacy_gt9896s_unregister_ext_module",
+      "gt9896s_get_default_ktype": "legacy_gt9896s_get_default_ktype",
+      "gt9896s_get_default_kobj": "legacy_gt9896s_get_default_kobj",
+      "gt9896s_msg_printf": "legacy_gt9896s_msg_printf",
+      "gt9896s_ts_register_notifier": "legacy_gt9896s_ts_register_notifier",
+      "gt9896s_ts_unregister_notifier": "legacy_gt9896s_ts_unregister_notifier",
+      "gt9896s_ts_blocking_notify": "legacy_gt9896s_ts_blocking_notify",
+      "gt9896s_ts_irq_enable": "legacy_gt9896s_ts_irq_enable",
+      "gt9896s_tui_flag": "legacy_gt9896s_tui_flag",
+      "gt9896s_tpd_enter_tui": "legacy_gt9896s_tpd_enter_tui",
+      "gt9896s_tpd_exit_tui": "legacy_gt9896s_tpd_exit_tui"
+    },
+    "errors": [],
+    "current_export_crcs_match_run_9": true,
+    "runtime_validated": false
+  },
+  "xiaomi_touch_modules": [
+    {
+      "machine": 183,
+      "undefined_symbols": {
+        "__arch_copy_from_user": "global",
+        "__arch_copy_to_user": "global",
+        "__might_fault": "global",
+        "__platform_driver_register": "global",
+        "__stack_chk_fail": "global",
+        "alt_cb_patch_nops": "global",
+        "class_create": "global",
+        "class_destroy": "global",
+        "compat_ptr_ioctl": "global",
+        "device_create": "global",
+        "device_link_add": "global",
+        "device_unregister": "global",
+        "fortify_panic": "global",
+        "kfree": "global",
+        "kmalloc_caches": "global",
+        "kmalloc_trace": "global",
+        "kstrtouint": "global",
+        "memcpy": "global",
+        "memset": "global",
+        "misc_deregister": "global",
+        "misc_register": "global",
+        "module_put": "global",
+        "mutex_lock": "global",
+        "mutex_unlock": "global",
+        "of_property_read_string": "global",
+        "platform_driver_unregister": "global",
+        "refcount_warn_saturate": "global",
+        "sysfs_create_group": "global",
+        "sysfs_emit": "global",
+        "sysfs_notify": "global",
+        "sysfs_remove_group": "global",
+        "system_cpucaps": "global",
+        "try_module_get": "global"
+      },
+      "defined_global_symbols": [
+        "__kcfi_typeid_compat_ptr_ioctl",
+        "__mod_of__xiaomi_touch_of_match_device_table",
+        "__this_module",
+        "cleanup_module",
+        "get_xiaomi_touch_class",
+        "init_module",
+        "update_palm_sensor_value",
+        "xiaomitouch_register_modedata",
+        "xiaomitouch_unregister_modedata"
+      ],
+      "exported_symbols": [
+        "get_xiaomi_touch_class",
+        "update_palm_sensor_value",
+        "xiaomitouch_register_modedata",
+        "xiaomitouch_unregister_modedata"
+      ],
+      "export_crcs": {
+        "get_xiaomi_touch_class": "0x3bde5885",
+        "update_palm_sensor_value": "0x49118811",
+        "xiaomitouch_register_modedata": "0xa6ac33ba",
+        "xiaomitouch_unregister_modedata": "0x361c8172"
+      },
+      "import_versions": {
+        "__arch_copy_from_user": "0x2be0c009",
+        "__arch_copy_to_user": "0x9a85eebb",
+        "__might_fault": "0x0b70789e",
+        "__platform_driver_register": "0xa608651c",
+        "__stack_chk_fail": "0xf0fdf6cb",
+        "alt_cb_patch_nops": "0xa65c6def",
+        "class_create": "0xb3d0dbf0",
+        "class_destroy": "0x44bc53a5",
+        "compat_ptr_ioctl": "0xaa4b4277",
+        "device_create": "0x61a7bbca",
+        "device_link_add": "0x70b56b04",
+        "device_unregister": "0x2722e3cb",
+        "fortify_panic": "0xcbd4898c",
+        "kfree": "0x037a0cba",
+        "kmalloc_caches": "0x88c782df",
+        "kmalloc_trace": "0x3954f8e1",
+        "kstrtouint": "0x3b6c41ea",
+        "memcpy": "0x4829a47e",
+        "memset": "0xdcb764ad",
+        "misc_deregister": "0xf75901c0",
+        "misc_register": "0x7cbd61f2",
+        "module_layout": "0x41a04d49",
+        "module_put": "0x44288f54",
+        "mutex_lock": "0xd5977bfb",
+        "mutex_unlock": "0xed55cabd",
+        "of_property_read_string": "0x9bdebb0a",
+        "platform_driver_unregister": "0x5f54fa90",
+        "refcount_warn_saturate": "0x0296695f",
+        "sysfs_create_group": "0xe821c017",
+        "sysfs_emit": "0xe783e261",
+        "sysfs_notify": "0x569d913d",
+        "sysfs_remove_group": "0x31ed36e8",
+        "system_cpucaps": "0x2939a88e",
+        "try_module_get": "0x0362dee0"
+      },
+      "modinfo": {
+        "alias": [
+          "of:N*T*Cxiaomi-touch",
+          "of:N*T*Cxiaomi-touchC*"
+        ],
+        "depends": [
+          ""
+        ],
+        "description": [
+          "Xiaomi touch feature and palm sensor bridge"
+        ],
+        "intree": [
+          "Y"
+        ],
+        "license": [
+          "GPL"
+        ],
+        "name": [
+          "xiaomi_touch"
+        ],
+        "scmversion": [
+          "g90d36c202436-dirty"
+        ],
+        "vermagic": [
+          "6.6.30-4k-g90d36c202436-dirty SMP preempt mod_unload modversions aarch64"
+        ]
+      },
+      "signature": {
+        "trailer_present": false,
+        "cryptographically_verified": false
+      },
+      "path": "drivers/input/touchscreen/xiaomi-everpal/xiaomi_touch.ko",
+      "size": 229608,
+      "sha256": "c758d64249db15af5e1bfa680c1bf1678744dcc764e5e2da024f45c3c0ebb3e6",
+      "capture_origin": "output_tree",
+      "ambiguous_imports": [],
+      "imports_without_retained_export": [],
+      "crc_bindings_without_matching_owner": [],
+      "declared_dependency_candidates": {}
+    }
+  ]
+}

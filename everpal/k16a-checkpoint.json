@@ -1,0 +1,596 @@
+{
+  "artifact_id": 15652626433,
+  "artifact_name": "xiaomi-touch-module-link-15",
+  "base_revision": "90d36c202436b76a981af879832a8bf0f5e51291",
+  "branch": "everpal-k16a-integration",
+  "build_repairs_sha256": "67641682e9725d85c87fb80d43af791812a51980a4ce2708c87cc5e044572f4d",
+  "ci_run": 46959278150,
+  "kernel_repository": "zaneeeene/android_kernel_xiaomi_everpal_6.6",
+  "mdp_resource_ownership": {
+    "consumer": "mediatek-drm",
+    "dummy_adapter_owner": {
+      "crc": "0x7d2078f8",
+      "module": "mdp_drv_dummy"
+    },
+    "dummy_adapter_symbol": "mdp_dummy_set_resource_callback",
+    "duplicate_public_export_resolved": true,
+    "public_owner": {
+      "crc": "0x2811d5f8",
+      "module": "cmdq_helper_inf"
+    },
+    "public_symbol": "mdp_set_resource_callback"
+  },
+  "module_validation": {
+    "bsp_device_module_count": 669,
+    "checked_import_modversions": 947,
+    "dt_boot_or_hardware_validated": false,
+    "module_count": 9,
+    "module_load_set_validated": false,
+    "module_sha256": {
+      "hardware_info.ko": "f5dd2647e011cd5617474bcfa8ce239ae4b3f1e7a8ccaf7e88cba167acf2b54d",
+      "lm36273-everpal.ko": "dad065d234c25a70544c8abf46d4704f10563bc388a39cd426f82827f4179d9f",
+      "mediatek-drm.ko": "751163e835ffd269fd13efcb1cd85f232e079017c7ef29cbf7694347286d2493",
+      "mtk_disp_notify.ko": "79f2822a249c2812ac903742f271d24ff495848bffa2b7e40ddeb84bc6819ac4",
+      "mtk_panel_ext.ko": "278b496d2e9d2a35eca969271156196b95b16a9336f19ab6eb366ccca6a5d4c8",
+      "nt36672c-everpal.ko": "2688f705489e297dfc5b4320cf4fc58a4dca18c7016e03419bdb3d78b2bed71b",
+      "panel-k16a-36-02-0a-vdo.ko": "473505c2e44acb8076fb4de6948064ee2140cc6861b8c66d3fcac59f3c311d59",
+      "panel-k16a-42-02-0b-vdo.ko": "47f1fe93180941f7a232c7a64866abe2475298628e4fde0e8f90ff5ea41c73aa",
+      "xiaomi_touch.ko": "bb3435756cabd206e4c8c3ae04bbe75b19d60dbabd84c8d69ac25a494147ae3a"
+    },
+    "modules_with_signature_trailers": [],
+    "panel_provider_bindings_checked": 28
+  },
+  "panel_ownership_audit_passed": true,
+  "phase_results": {
+    "boot_or_hardware_validated": false,
+    "bsp_device_modules": 0,
+    "everpal_coverage": 1,
+    "hardware_info_module": 0,
+    "kernel_image_and_core_modules": 0,
+    "module_loading_validated": false,
+    "nt36672c_module": 0
+  },
+  "porting_repository": "zaneeeene/everpal-6.6-porting",
+  "porting_revision": "d28215e8cecb06baa1286c5a0c76bb1a147987f8",
+  "source_files": {
+    "everpal/README.md": {
+      "blob": "c7fcad715be24109680f014878b541a294a23bbf",
+      "mode": "100644",
+      "sha256": "4d5577e597db5233a189bfedda3ccd79d9e6c5f41aa383992eab0da751eefb3f"
+    },
+    "everpal/diagnostics/k16a-diagnostic.config": {
+      "blob": "ad17c3b26d573cf90d3c6b0a2dc17d7eba7cf9f5",
+      "mode": "100644",
+      "porting_source": "configs/k16a-diagnostic.config",
+      "sha256": "778e77d1335305cb81b4d73911449ace00f23c82c6e3bfb72a4f39e86d690ff4"
+    },
+    "everpal/diagnostics/mt6833-diagnostic.config": {
+      "blob": "49423ac344d12c113fb85f4fe7523ab9a9b5e467",
+      "mode": "100644",
+      "porting_source": "configs/mt6833-diagnostic.config",
+      "sha256": "eee878d9878ee871a661a65a219de10da4c2e8b75e0b0d4cb58ef29fe785e947"
+    },
+    "everpal/diagnostics/mt6833-project-provider-diagnostic.config": {
+      "blob": "7f8dac12fb4bd11617dd7ca6e8f5963cc2b3c4a7",
+      "mode": "100644",
+      "porting_source": "configs/mt6833-project-provider-diagnostic.config",
+      "sha256": "4b4d883c596793c0ea9a798f655b6efb1c3d763d09b45e046500f10d33441746"
+    },
+    "everpal/diagnostics/resolved-k16a-46937960465.config": {
+      "blob": "a37aa84d1c0466b128c17288a0176396d5be1d87",
+      "mode": "100644",
+      "sha256": "2c921ccb2b37aedcf6527c3b75d52a42dfbc3a7c429622f104dbf4793d1340b6"
+    },
+    "kernel/locking/locking_main.h": {
+      "blob": "d5f27aafb303831797fb3c1e90b9844aa5ddbfdd",
+      "mode": "120000",
+      "sha256": "acc98d9cdaedfe4a8b220f2798c0a0c67ba9774375d97afceef105798a59c6b1"
+    },
+    "kernel/locking/oplus_locking.c": {
+      "blob": "284a471cc24b8184c7882d15fdace385bec581d8",
+      "mode": "120000",
+      "sha256": "f37f065d4cc3a6ef53d2a2f645089c160a6e7246fada41ab7e95aa8854d6635b"
+    },
+    "kernel/locking/sa_common_struct.h": {
+      "blob": "5939dd8e5914da0c6d682d460cc5dad0a3bf2839",
+      "mode": "120000",
+      "sha256": "654585d01b6bf697b143ac4ed5495b9ea3fdc64360795dc946f1d195cd59a60d"
+    },
+    "kernel/oplus_cpu": {
+      "blob": "2a1d42cf9268dfdd336db624b6e4aa71459ecde0",
+      "mode": "120000",
+      "sha256": "f499450716e4897930e0b47042e67cada4973674341d8bb31a4979a1ba4a4cf8"
+    },
+    "kernel_device_modules-6.6/Kbuild": {
+      "blob": "649f5178e2a86449cfaeb48e39c3faee7423fe58",
+      "mode": "100755",
+      "sha256": "80f8003f1aad814a66aaca04db1c75e51b2f5f051b04f1ef126dd9a19c9256c9"
+    },
+    "kernel_device_modules-6.6/drivers/base/kernelFwUpdate": {
+      "blob": "90f7615549fe8b62ec645a77450c0166730cf184",
+      "mode": "120000",
+      "sha256": "60589e7ce5577851ecd4598da6a359c8b2c03d8bd0941c8625a8c5db87c42d29"
+    },
+    "kernel_device_modules-6.6/drivers/base/magtransfer": {
+      "blob": "676024dce047463d1e7a64117dbb777175716d1d",
+      "mode": "120000",
+      "sha256": "49213d1b669a17dad309adeb767e286a987f6e181b1b46173b6dec8eb5e8d1f9"
+    },
+    "kernel_device_modules-6.6/drivers/base/touchpanel_notify": {
+      "blob": "005d5f4197ba7b33391c6aa51f5d983a88d0d52a",
+      "mode": "120000",
+      "sha256": "a8fb1ae5d752ce98754ee15a108331975a40a61f230f62523e95dc50e31fa064"
+    },
+    "kernel_device_modules-6.6/drivers/dma-buf/heaps/Makefile": {
+      "blob": "e7a691661f0d3a47e804fb7644765fadef03c349",
+      "mode": "100644",
+      "sha256": "9b528e4830749df4cafcd05fa1d6de04522d084686a46d53f508d8327b7d8e98"
+    },
+    "kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_boost_pool": {
+      "blob": "7cdaaa3815433bb5cde5def62e12c1e73a1471bb",
+      "mode": "120000",
+      "sha256": "e9f3fd7af4576f633b64612d15d22203e3a6d557046cb76ec4db5d18edf80ab6"
+    },
+    "kernel_device_modules-6.6/drivers/dma-buf/heaps/mm_osvelte": {
+      "blob": "81972cf0f4c2d9ca8d70b5b41b03a615d971e45a",
+      "mode": "120000",
+      "sha256": "a676b800a37070525349880b46efa3d1775d3cec81babb9e9a4c148e0ce7b341"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_aal.c": {
+      "blob": "f5f536c99eaf11d431cc50b9a53d3e7a0e83c0ac",
+      "mode": "100755",
+      "sha256": "d58d851a69803075e41e3667bf6d344a3645545415860d4af1ec0ab24119f3cf"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.c": {
+      "blob": "080f2ad4453bdae964c7a430481d84026bcf858a",
+      "mode": "100755",
+      "sha256": "040bc2fd4b7b3e6bb93fdda886bb04054d0dadf875319dedcd1c2d0120498b05"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_recovery.h": {
+      "blob": "6ef735ab5640023539f22089a8ed10c92ac72819",
+      "mode": "100644",
+      "sha256": "160efa93c4730e74779579f42017bb24c520c37d7248158c904787b580af3ffd"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_drm_crtc.c": {
+      "blob": "1af6c108456311bb37b27cad16e3da254956c16e",
+      "mode": "100755",
+      "sha256": "97198ce07ff0a66cefe219e06e2bf0cff5ef66c6114d566e37b93e5f950f9619"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/oplus": {
+      "blob": "c67d0bb272a59c21397967eb18cea9e9b806c17e",
+      "mode": "120000",
+      "sha256": "fe56af29c8d28ff0aecb2506ea5f1a1499859b4d3869e22050b67fda3f28eb91"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/Kconfig": {
+      "blob": "fc8c2ee740c46fb9bbe0bcaa16d6aaa9374b6699",
+      "mode": "100755",
+      "sha256": "50412fd43740024ff16e8bea332f87f6f770caf650de38802779ce4c7364c59f"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/Makefile": {
+      "blob": "6796ae18726e282e74201ffa7478855a70f449ff",
+      "mode": "100755",
+      "sha256": "6a56d1c0b7a17b908a091e7aa5272198327e264625fda8533e044ac79fd92940"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/hardware_info.h": {
+      "blob": "b4ed56a7ab862c0bf28efd9d8308e5215ca956df",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/hardware_info.h",
+      "sha256": "3a5622818ed00590d521df96f9e25c1d70bd36f2ff4c209646dd7234b94bb84c"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/lcm_cust_common.h": {
+      "blob": "d617d698aa0e3f8dbe0dd0aeb26021ea181df92e",
+      "mode": "100644",
+      "porting_source": "drivers/lm36273/lcm_cust_common.h",
+      "sha256": "d8f759a313a1e03b55e62ee7745e98ffd186bcea835d35dfa783bb69169994de"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/lm36273-everpal/Kconfig": {
+      "blob": "380e93b743ddf8849687e2cb7c4e3e82379a8edf",
+      "mode": "100644",
+      "porting_source": "drivers/lm36273/Kconfig",
+      "sha256": "e5d03c52a93a0a6ac79762b25e61fd86639490f41c79e32af8b1974a875d3aa6"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/lm36273-everpal/Makefile": {
+      "blob": "19beb6a288ebfcaafd5dfbc023ba327a555d79b7",
+      "mode": "100644",
+      "porting_source": "drivers/lm36273/Makefile",
+      "sha256": "717e4095f06b728ab89d915dcd107b89ea7eadba446d9ef5d3ecac8b543cce0e"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/lm36273-everpal/lcm_cust_common.c": {
+      "blob": "7d45761e1e08a2392e54e65519a348ba00c0fa0a",
+      "mode": "100644",
+      "porting_source": "drivers/lm36273/lcm_cust_common.c",
+      "sha256": "f609aee54e80293f97b43ebcfac4e42e9c31d84ed887c6c1a2797a3e14429c79"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/lm36273-everpal/lcm_cust_common.h": {
+      "blob": "d617d698aa0e3f8dbe0dd0aeb26021ea181df92e",
+      "mode": "100644",
+      "porting_source": "drivers/lm36273/lcm_cust_common.h",
+      "sha256": "d8f759a313a1e03b55e62ee7745e98ffd186bcea835d35dfa783bb69169994de"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/panel-k16a-36-02-0a-vdo.c": {
+      "blob": "df9098e97d74053c5843a5b2f7eb88bdd44a91f6",
+      "mode": "100644",
+      "porting_source": "drivers/k16a/panel-k16a-36-02-0a-vdo.c",
+      "sha256": "3852706b527aae1fcf6b377705200d0904df4930cf715eb8cb60ebe91f353aad"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/panel-k16a-42-02-0b-vdo.c": {
+      "blob": "2ef0b9b4b0e4fa829872b21db8de199b9e2e2f85",
+      "mode": "100644",
+      "porting_source": "drivers/k16a/panel-k16a-42-02-0b-vdo.c",
+      "sha256": "c385b271950b60bd6585b179af63bfaf2b4a29d2074f751e641f32badf8790a0"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/panel-k16a-common.h": {
+      "blob": "4ef2eb985ee7b08375eff28dbfe6f73d537b7044",
+      "mode": "100644",
+      "porting_source": "drivers/k16a/panel-k16a-common.h",
+      "sha256": "30afd5ccf9504e90f68126193bb73b4989986943f5d107540e4cad6aa6f16929"
+    },
+    "kernel_device_modules-6.6/drivers/gpu/drm/panel/panel_api.h": {
+      "blob": "424c824781272f266674fe75e05f02841b72caff",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/panel_api.h",
+      "sha256": "133ba96b2ff42eb8cc86c587a14212ef5f8fdd0a501485289bb1e34d01183494"
+    },
+    "kernel_device_modules-6.6/drivers/input/fingerprint": {
+      "blob": "9cc35f41a47f14907e3ff7d66accf0662cbff736",
+      "mode": "120000",
+      "sha256": "42de734b43e40b826bf2dd4e7a56bcc47bfde7e397f021fe28b7fbfd37fa8ef5"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/legacy_gt9896s/goodix_ts_core.h": {
+      "blob": "870f4053d1a0650778b6a5f8af132af0bf47626e",
+      "mode": "100644",
+      "sha256": "d9a8901d87486281cca0181b24f97f5230bb8d0fe5f71e8b55e5625fe1fc97fa"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/Kconfig": {
+      "blob": "d24715ddc8abf1cb559f09f5d0b1fd1235d2c606",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/Kconfig",
+      "sha256": "d1e08c32083abae4e6819ebaa5d2040b1771e9a642661042ebfb304c93d744cc"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/Makefile": {
+      "blob": "38309a28b35cd7784ff3b7a550520a96772855ed",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/Makefile",
+      "sha256": "6d7c6820729b9a2d56d1cff1c3ea25a4cc587c53e80e83a4c873f717270dc5e2"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/README.md": {
+      "blob": "cd3f643c61fda912b732f0808712ab38ede32074",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/README.md",
+      "sha256": "ef552ae2768f118b05e9d4ddb6772faed578f3317088f1e9d3ee79ee732f0f73"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/display_recovery.h": {
+      "blob": "224cc6b055b4d920ae409d937dcd192224d3b69b",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/display_recovery.h",
+      "sha256": "7708032b4b53f8a5490e0983e98ea186ea251aa9091a9f7fef331fde5c010d2b"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/hardware_info.h": {
+      "blob": "b4ed56a7ab862c0bf28efd9d8308e5215ca956df",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/hardware_info.h",
+      "sha256": "3a5622818ed00590d521df96f9e25c1d70bd36f2ff4c209646dd7234b94bb84c"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/mtk_disp_notify.h": {
+      "blob": "7d33487a9b7156215335bbb1ead26e2376498954",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/mtk_disp_notify.h",
+      "sha256": "cbda8005358568cc02d7572e773aff8b36cce9fd312ce998db58062ebedd042a"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.c": {
+      "blob": "e3c3da95e4ee2eae9930beb208fc5a937f82e28f",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx.c",
+      "sha256": "72730ba6ce260bb8738535e1ca5817d74f4d4f26b626d3f4d317efd69296bfd1"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx.h": {
+      "blob": "85f67aedf590f6bb71d06dbca7a613ee01c21c19",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx.h",
+      "sha256": "bf986dec25385b9aaff980792c3302641d3182c5231bb942af8cd831f97f60a7"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_ext_proc.c": {
+      "blob": "ec701e0f231f48b5eb28d17655f79c61796fc85b",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx_ext_proc.c",
+      "sha256": "3ab07e4469d6a01a86a6e73105c1bf63b64ea31c85de7048910005a568ad88fc"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_fw_update.c": {
+      "blob": "6339983f7336fa317dd5b7c7d3876f91f8f8e62b",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx_fw_update.c",
+      "sha256": "c245b9a3f6995fc953b10c085f13e9080027718d31749638e6d185420c9fa87b"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_io.h": {
+      "blob": "af9d6a6824d3c6773ee333428eefcbe0345269eb",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx_io.h",
+      "sha256": "59e6dbb4df2b2d55587b17492818af8839e479654bbfafc28027ae4b8df4c8b0"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mem_map.h": {
+      "blob": "2b956c780e0a396b6fdce54fc1aa27663660ef52",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx_mem_map.h",
+      "sha256": "81bc64d56fc009387b54c01e6f7d11d7bd2f74cdd7fc22998c2a71bbfbdcff93"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.c": {
+      "blob": "2cd013201d44f1d1b29f5243b06e1a36b970c0b8",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx_mp_ctrlram.c",
+      "sha256": "357f84e64ad89e170b62a29d0cec32f82a0bddd07fc4c5ac0ad7fc7e6ecdcc3d"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/nt36xxx_mp_ctrlram.h": {
+      "blob": "af0d457bb4781156a79a06bd12a3b1263ba1b11a",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/nt36xxx_mp_ctrlram.h",
+      "sha256": "817efd5126c9fbcd6fe180820beab2d98afbcf6cf9a543c44ead110876653149"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/panel_api.h": {
+      "blob": "424c824781272f266674fe75e05f02841b72caff",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/panel_api.h",
+      "sha256": "133ba96b2ff42eb8cc86c587a14212ef5f8fdd0a501485289bb1e34d01183494"
+    },
+    "kernel_device_modules-6.6/drivers/input/touchscreen/nt36672c-everpal/xiaomi_touch.h": {
+      "blob": "58c943dea4e3e10e4aa167a1a29f44339f35c637",
+      "mode": "100644",
+      "porting_source": "drivers/nt36672c/xiaomi_touch.h",
+      "sha256": "4d2af979ffef909a4bf6838b3a11e062b71fc245c755f0513940017dbf728fd6"
+    },
+    "kernel_device_modules-6.6/drivers/misc/everpal-hardware-info/Kconfig": {
+      "blob": "1221ec294e6de998de30634a619685ed2dfa6a67",
+      "mode": "100644",
+      "porting_source": "drivers/hardware-info/Kconfig",
+      "sha256": "cc88806d4526cd0cccca96a2f9829bc4c583734fd1cfe8c5dd014b67b0e8f7d7"
+    },
+    "kernel_device_modules-6.6/drivers/misc/everpal-hardware-info/Makefile": {
+      "blob": "96ba3f52ef26a9cd937c4d5c4be106296da6b5a1",
+      "mode": "100644",
+      "porting_source": "drivers/hardware-info/Makefile",
+      "sha256": "1ae1a164ddfd5b15f51958edfb447d6a93700a2afd51a62332acb6fa6a18e760"
+    },
+    "kernel_device_modules-6.6/drivers/misc/everpal-hardware-info/hardware_info.c": {
+      "blob": "45393091357d7a642f019fd3e543c746bd337388",
+      "mode": "100644",
+      "porting_source": "drivers/hardware-info/hardware_info.c",
+      "sha256": "3f3ecb1ef31f21e5e261b326b43cd78c35a7351933874b7308726617c10f17e4"
+    },
+    "kernel_device_modules-6.6/drivers/misc/everpal-hardware-info/hardware_info.h": {
+      "blob": "b4ed56a7ab862c0bf28efd9d8308e5215ca956df",
+      "mode": "100644",
+      "porting_source": "drivers/hardware-info/hardware_info.h",
+      "sha256": "3a5622818ed00590d521df96f9e25c1d70bd36f2ff4c209646dd7234b94bb84c"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/conn_scp/aolextra": {
+      "blob": "d86c96a4adb195a90ee09aa4595e4c37f90a7a31",
+      "mode": "120000",
+      "sha256": "8bba68550698beac8e614cac88d67a208cc0ab44efc114cfdacb2e522d519e9a"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/oplus_dfx": {
+      "blob": "0b69f1a57c70c7c0d5df2aac236a136ff2b54242",
+      "mode": "120000",
+      "sha256": "01582318936c7904b99ac5ef0a2b21deedbe8cffbd398b5eb7d052592aa556fe"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/camera_hw/Makefile": {
+      "blob": "bc329162e4793b92f539910a55f6eda5ccd109d7",
+      "mode": "100755",
+      "sha256": "61f8cd979a5043624405a27249e638e8314a8b0dc3996d25d6f49b303ea1b426"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy.h": {
+      "blob": "ffba04f7066b6b7f669910f530f1a826159796e5",
+      "mode": "100644",
+      "porting_source": "patches/bsp-mdp-resource-owner.patch",
+      "sha256": "99f6126f876f7afe786f3e371edcb5e70edc7fab1b4f66b53285ad2a506eba9f"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_sensor_devinfo": {
+      "blob": "0c731a2e3e144ceb5caa91c7be334a346ef419d9",
+      "mode": "120000",
+      "sha256": "c8415acc25e6200a95e5ec8cdfa9f2c2ca4f145cc824c4c021b507362333c57d"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/1.0/oplus_virtual_sensor": {
+      "blob": "41ce9b1ac96803afd4c4b05339bfe00a3b5ddd74",
+      "mode": "120000",
+      "sha256": "8eacdbd5281d5f78f5268512e106a4fcc5289a2bded57ec0881c5f5c620f39ca"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/mtk_nanohub/mtk_nanohub.c": {
+      "blob": "b7a37e9122fb3230d7d3704ef91260fb2c62e3a3",
+      "mode": "100755",
+      "sha256": "10d9877ed00b07e11c31c0f2336f0984c4674c90d7d494df87d6ea08aa0e9878"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_consumer_ir": {
+      "blob": "95aeceed19eb7121023155e198e4d429abc52529",
+      "mode": "120000",
+      "sha256": "e215274ee84ab374a29954b3626de4923c457f3bebc3b6fa10bdadcfe832fcc7"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_sensor_devinfo": {
+      "blob": "0c731a2e3e144ceb5caa91c7be334a346ef419d9",
+      "mode": "120000",
+      "sha256": "c8415acc25e6200a95e5ec8cdfa9f2c2ca4f145cc824c4c021b507362333c57d"
+    },
+    "kernel_device_modules-6.6/drivers/misc/mediatek/sensor/2.0/oplus_virtual_sensor": {
+      "blob": "41ce9b1ac96803afd4c4b05339bfe00a3b5ddd74",
+      "mode": "120000",
+      "sha256": "8eacdbd5281d5f78f5268512e106a4fcc5289a2bded57ec0881c5f5c620f39ca"
+    },
+    "kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio": {
+      "blob": "2a3d9c5e6863f93892679500e7219879f4bfb60c",
+      "mode": "120000",
+      "sha256": "be7bf9f98ace41a41a4586b745be82b64ce85c68a2508686a1c2186d41fa1a49"
+    },
+    "kernel_device_modules-6.6/drivers/misc/oplus/sim_detect": {
+      "blob": "a8772239026fc3ff24e2caa6c081dec043637ee1",
+      "mode": "120000",
+      "sha256": "2dcfeef153701f7f6ecde569e7f6ca65596285d7f1ea40c97f92aeb6c2117cc6"
+    },
+    "kernel_device_modules-6.6/drivers/misc/oplus/vibrator": {
+      "blob": "1daadce53019aba62f93f4db18c07b8586d838b4",
+      "mode": "120000",
+      "sha256": "bce326831b0d8fbde01cd3b28ad35b4d17a44e1b473e68816089d3c4d49439b6"
+    },
+    "kernel_device_modules-6.6/drivers/power/oplus": {
+      "blob": "e85eb098a5616c6a8c2554b1e6147e13ef1a25ff",
+      "mode": "120000",
+      "sha256": "f3e6a911e65c2b67e66f99a9f5a4c1898f6cc47bd25350df58b4f6cbbd9061de"
+    },
+    "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71.c": {
+      "blob": "7b0d80162fd31037d009feaec88c1ff0267a2da7",
+      "mode": "100644",
+      "sha256": "e0807ef7c93cf8222233f0ca98fddd5282081a092acd9f7a17166ff05ec6e33f"
+    },
+    "kernel_device_modules-6.6/drivers/remoteproc/mtk_ccu_isp71_mssv.c": {
+      "blob": "25499f4fd56f0d4a8ae857d4d47f2df9e81f5026",
+      "mode": "100644",
+      "sha256": "a6ae74c6e0982ab19dc8fcc76ea52ed69fa63c27720a7cd3e214717918e67c1b"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/boot": {
+      "blob": "365fed76fc9adce83f59c28ba5ea5a5a40f856c2",
+      "mode": "120000",
+      "sha256": "de59c026ebb5ac53c5defbbc6a1ba8b9952f7d644610cc91777414ef6ba2dac5"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/device_info": {
+      "blob": "d31ca15f7b87bcd0167d07b73c389353bae34b12",
+      "mode": "120000",
+      "sha256": "4800507695e29e4d7092d12e2ea3372805cca2a8ebd39dede9b95c95cce5270b"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/dfr": {
+      "blob": "66c18671fa7909d13e7ec1e57a61fd8b3f4efea5",
+      "mode": "120000",
+      "sha256": "fcc4d945a6396d55d91d804239eab2e6e3348c6daa7f82bd2941d7465d3202a5"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/dft": {
+      "blob": "f6f06ab1b6e8ad0aa8a53f85b7ff38eacd695fe8",
+      "mode": "120000",
+      "sha256": "dc764f6684cb19d313c5637b7231977d79848d49d5d454f21f621be0f123b7ad"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/locking": {
+      "blob": "377068823db21fbd7a1320f4565ff90454270c84",
+      "mode": "120000",
+      "sha256": "b49f3a75111dd149428590e96be2c44f87ff487ffc22dd2b228000538c45c961"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/oplus_mm_fb": {
+      "blob": "5829461d514866c1915e23faae9dcd241384dab1",
+      "mode": "120000",
+      "sha256": "af60a6f83396140c02a20b5712fd3ba4a76f744e9d1fbb59c124d2ddde058f7b"
+    },
+    "kernel_device_modules-6.6/drivers/soc/oplus/storage": {
+      "blob": "9c76c17e6b4ac455aa13442a41c0540fef5c9f34",
+      "mode": "120000",
+      "sha256": "cc00a0ff04d23e498411c4c188c83bbaab479cb80ba128b435fda036fd645b05"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/boot": {
+      "blob": "6914c3e296917076b7630835b57e53e9a056bbd3",
+      "mode": "120000",
+      "sha256": "b5e1038439d3a778a050c7940c8b1305528c458b4ffec09b4add34292cbfd908"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/device_info.h": {
+      "blob": "9b259ed1cc90a5586b7dc8153eb2b1f1b3200977",
+      "mode": "120000",
+      "sha256": "bce1c89075573b32f3fc8ec62906e62b50656bf29aea03dd9a6494613fb9e924"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/dfr": {
+      "blob": "09fa6c74fafa8d03540d35087d755a296cfadff2",
+      "mode": "120000",
+      "sha256": "26de5159c37beb47150c5b6ffdca9892fe90161b111597f819a780876eb0e6d1"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/dft": {
+      "blob": "a7ada6bdd046123ba0b894ac641d45304c855278",
+      "mode": "120000",
+      "sha256": "d21665bba90b8848bd199783dacc10b4d9cfd79481849390af22effa378b716e"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/kernelFwUpdate.h": {
+      "blob": "7cd80797a3d5d4f9549dbf7563dfbeec99dbedd6",
+      "mode": "120000",
+      "sha256": "52a3e594061298f22c8927f829fd019962ee244f52cbdfbbba09539555966d71"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/magcvr_notify.h": {
+      "blob": "fbf622b6b4188ad2d13d1750445e3b47b8ee126c",
+      "mode": "120000",
+      "sha256": "2aea78c0146bfd7a76b19989e3ec22defb4ad462022bd399925883e1b90f10da"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/system/kernel_fb.h": {
+      "blob": "fa1fa786019490ff4d5d4e63bab68322ab2c2b7d",
+      "mode": "120000",
+      "sha256": "66ccf5d7f844113993f3540f994f53b728be4deb3012e6db42b566c7db8e9f2c"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/system/olc.h": {
+      "blob": "62e1e797c7a9aff0e3cab74a7fa29947e28405fb",
+      "mode": "120000",
+      "sha256": "4f87530ce679f728834a85f5b42af325044f33bfefac1aa84d6cb1c30586986e"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/system/oplus_mm_kevent_fb.h": {
+      "blob": "8d342e786e67b985f6871f6fbe6db63a736b4261",
+      "mode": "120000",
+      "sha256": "70b50a32ea351464743e6f9786a372cece9f93dd3b02a87f99cdf997289c18f6"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/touchpanel_event_notify.h": {
+      "blob": "17fb476e33f7e6a28185c52ae072dd60aa93dad0",
+      "mode": "120000",
+      "sha256": "c3b1d07adf64c286b0fe588194defe71c03c11c146d63df2297909e02a014aab"
+    },
+    "kernel_device_modules-6.6/include/soc/oplus/ufs-oplus-dbg.h": {
+      "blob": "a6503f4d3cf88fe9a61f850294777b627e377973",
+      "mode": "120000",
+      "sha256": "91bd83f46d64dcb47b2a51e34af77ad2bf80eae9c488b492275f6d9d695dda11"
+    },
+    "kernel_device_modules-6.6/kernel/oplus_cpu": {
+      "blob": "bfd3d0b433eaf85476feafe0d638aeae5511256c",
+      "mode": "120000",
+      "sha256": "8901f86d9141bf738f59312c80ffb9c22057702d433e7fcde6b08c77bc6f2b3b"
+    },
+    "kernel_device_modules-6.6/sound/soc/codecs/Makefile": {
+      "blob": "768a1efb38c1af75f71e67af9861985e0090f653",
+      "mode": "100755",
+      "sha256": "69b987afd450701ff7ecc1f2340c442234f5a44cbe97df8b418b508a670bda67"
+    },
+    "kernel_device_modules-6.6/sound/soc/codecs/audio": {
+      "blob": "358a625ca458c46024430961796694376164eb1f",
+      "mode": "120000",
+      "sha256": "63f89f52df2bee439a4c262d85db6b31ad52a695ef7d62f66db6b8bb8a156852"
+    },
+    "scripts/mod/modpost.c": {
+      "blob": "c5e81b5d7d8b5633acf038edf82a88b90d7834b5",
+      "mode": "100644",
+      "sha256": "a4d1da686a9bd68591f3e2e93a10c3600b53655193f523b5d38ef0cfbb686607"
+    },
+    "vendor/oplus/kernel/charger/v1/Makefile": {
+      "blob": "a4f0bb1559c3a63f7170aedd3f63cd69d2926449",
+      "mode": "100755",
+      "sha256": "966366f27eb9f1485a98147fe6e1f7cca67b5a843e3640766b71e951999244f8"
+    },
+    "vendor/oplus/kernel/cpu/oplus_slc/Makefile": {
+      "blob": "86acd450bba23af26fffc7dcc1c399c9d4b09450",
+      "mode": "100644",
+      "sha256": "dfecdcac4c56feeeae20494923d7a26150ee90d6bd717e38de057a8f2036ae2f"
+    },
+    "vendor/oplus/kernel/cpu/oplus_slc/idc_collect.c": {
+      "blob": "f05f0fc93a41e7d1505a9a811bbf6aac50c8fd7e",
+      "mode": "100755",
+      "sha256": "9bba30b8bfadc00c05a00e9d1747e89489dd7c0845411ba782c057f3d764b18d"
+    },
+    "vendor/oplus/kernel/cpu/oplus_slc/osml.c": {
+      "blob": "62d20942e2fa2603e97f441724da4289c5187a46",
+      "mode": "100644",
+      "sha256": "979d080174d3e9862758532da9bd5e3b85d04ebb5456ccd2e2c2956f5124a575"
+    },
+    "vendor/oplus/kernel/dfr/soc/oplus/dfr/include": {
+      "blob": "8a5dba6c4b5602c9f69de971b2fdb44487942207",
+      "mode": "120000",
+      "sha256": "29519406aaf108939e6e974193d799f354efcbc3d01b489c5052b5498ec5d772"
+    },
+    "vendor/oplus/kernel/misc/mtk_oplus_gpio/oplus_gpio.c": {
+      "blob": "5b2fe504f81024f93c3c6fdb3252ea7a7d5b25f4",
+      "mode": "100755",
+      "sha256": "70a7f368903899d55235d47fabc8b616e4652885a37f7ecf5a666389014485f4"
+    },
+    "vendor/oplus/kernel/mm/mm_boost_pool/oplus_boost_pool_mtk.h": {
+      "blob": "011f1be0130ba35ad90298f19e347f634ee71ad4",
+      "mode": "100755",
+      "sha256": "ccff95c2e16e8f159de392d9a2eb3651c64229fb75bcc8eb38ad8a35c87bfc06"
+    },
+    "vendor/oplus/kernel_device_modules-6.6/drivers/gpu/drm/oplus/oplus_adfr.c": {
+      "blob": "a50a5a5d287e761b010ba2051e8c34f49d56337e",
+      "mode": "100755",
+      "sha256": "1c01ccf2b02c93f3d68d0cebbb689dbb2068390654751b16d06c2efb98ceb9a6"
+    }
+  }
+}

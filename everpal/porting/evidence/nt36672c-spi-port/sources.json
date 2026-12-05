@@ -1,0 +1,61 @@
+{
+  "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+  "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+  "files": [
+    {
+      "path": "stock/drivers/input/touchscreen/NT36672C/Makefile",
+      "blob": "240d960724e52a358ea30c9effbd14b219d4f66d",
+      "size": 193
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/NT36672C/nt36xxx.c",
+      "blob": "0c553313bc37f16c88f2198dfcda3681688fecc5",
+      "size": 87218
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/NT36672C/nt36xxx_ext_proc.c",
+      "blob": "7786e55d9bb5abcc8e5d800db6af4cba082da0dc",
+      "size": 47575
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/NT36672C/nt36xxx_fw_update.c",
+      "blob": "96f8f51e134bfa18d9ca64e5d4cfac26bc950d39",
+      "size": 28273
+    },
+    {
+      "path": "stock/drivers/input/touchscreen/NT36672C/nt36xxx_mp_ctrlram.c",
+      "blob": "e0e4f9f92f6f514980a68060004aaa6abdd2213f",
+      "size": 88128
+    },
+    {
+      "path": "stock/include/touch/nova36672c/nt36xxx.h",
+      "blob": "9385faca61d08048d33c7ae3d55fcd4d68829436",
+      "size": 7359
+    },
+    {
+      "path": "stock/include/touch/nova36672c/nt36xxx_mem_map.h",
+      "blob": "2b956c780e0a396b6fdce54fc1aa27663660ef52",
+      "size": 16000
+    },
+    {
+      "path": "stock/include/touch/nova36672c/nt36xxx_mp_ctrlram.h",
+      "blob": "af0d457bb4781156a79a06bd12a3b1263ba1b11a",
+      "size": 90852
+    },
+    {
+      "path": "stock/include/linux/hardware_info.h",
+      "blob": "b4ed56a7ab862c0bf28efd9d8308e5215ca956df",
+      "size": 9690
+    },
+    {
+      "path": "stock/drivers/misc/hardware_info.c",
+      "blob": "40c5f19a7d4e737b9b5d1c3d2032fed44cb62682",
+      "size": 13902
+    },
+    {
+      "path": "stock/include/linux/platform_data/spi-mt65xx.h",
+      "blob": "2dea9d3ad90dc05f4089fc9458c30ca3d08946c5",
+      "size": 648
+    }
+  ]
+}

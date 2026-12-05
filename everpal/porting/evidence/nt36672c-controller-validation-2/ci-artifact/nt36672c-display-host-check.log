@@ -1,0 +1,9 @@
+test_bsp_header_matches_the_pinned_real_provider (__main__.DisplayChecks.test_bsp_header_matches_the_pinned_real_provider) ... ok
+test_event_order_payload_filtering_and_duplicate_notifications (__main__.DisplayChecks.test_event_order_payload_filtering_and_duplicate_notifications) ... ok
+test_registration_errors_dispatch_errors_and_owned_cleanup (__main__.DisplayChecks.test_registration_errors_dispatch_errors_and_owned_cleanup) ... ok
+test_unregister_waits_for_the_active_callback (__main__.DisplayChecks.test_unregister_waits_for_the_active_callback) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.137s
+
+OK

@@ -1,0 +1,47 @@
+{
+  "generator": {
+    "repository": "Mashopy/android_tools_dct",
+    "revision": "a2d4ad51dcac2fa5ed64b64c00a4ff15efbb7b14"
+  },
+  "stock": {
+    "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+    "path": "arch/arm64/boot/dts/mediatek/evergo/cust.dtsi",
+    "blob": "5a01b9317cd8a79172b4cf11c871ef38f1be7954"
+  },
+  "comparison": "Exact byte match after replacing only the banner timestamp",
+  "fixed_generation_timestamp": "1970-01-01 00:00:00",
+  "timestamp_note": "Deterministic placeholder, not an original generation date",
+  "evergo_matches_published_stock_except_timestamp": true,
+  "changed_gpio_init_pins": [
+    23,
+    24,
+    25,
+    26,
+    88,
+    103,
+    104,
+    111,
+    112
+  ],
+  "nfc_bus": {
+    "evergo": "i2c3",
+    "evergreen": "i2c7"
+  },
+  "boards": {
+    "evergo": {
+      "dws_sha256": "9198bbb10a08a35757f945fc0b51b25219fc89301784864deca7a4384474fcb5",
+      "generated_dtsi_sha256": "cd11216d06cd95149546b0ba191902d37acee6de00f2aa14ca2d929065747dc9",
+      "generated_bytes": 10940
+    },
+    "evergreen": {
+      "dws_sha256": "fc613673afb06ed1657502f744a785a57e5beca697deda1045a8562434a398b4",
+      "generated_dtsi_sha256": "9f733ed257b96e86a0cb3a3596c180f46c9aa8789e9916b3c52d47939fab4e44",
+      "generated_bytes": 10940
+    }
+  },
+  "limitations": [
+    "Legacy 4.14 source format; not integrated into 6.6",
+    "6.6 bindings, DT compilation and hardware unvalidated"
+  ]
+}

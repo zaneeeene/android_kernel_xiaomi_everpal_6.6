@@ -1,0 +1,17 @@
+config DRM_PANEL_K16A_36_02_0A_VDO
+	tristate "Everpal K16A Tianma NT36672C video panel"
+	depends on DRM_MEDIATEK_V2 && DRM_MIPI_DSI && GPIOLIB && REGULATOR && SPI && m
+	select EVERPAL_LM36273
+	select EVERPAL_NT36672C
+	help
+	  Stock K16A Tianma C-PHY panel, with distinct initialization and
+	  50/60/90 Hz timings. Requires the matched Everpal Novatek recovery API.
+
+config DRM_PANEL_K16A_42_02_0B_VDO
+	tristate "Everpal K16A CSOT NT36672C video panel"
+	depends on DRM_MEDIATEK_V2 && DRM_MIPI_DSI && GPIOLIB && REGULATOR && SPI && m
+	select EVERPAL_LM36273
+	select EVERPAL_NT36672C
+	help
+	  Stock K16A CSOT C-PHY panel, with distinct initialization and
+	  50/60/90 Hz timings. Requires the matched Everpal Novatek recovery API.

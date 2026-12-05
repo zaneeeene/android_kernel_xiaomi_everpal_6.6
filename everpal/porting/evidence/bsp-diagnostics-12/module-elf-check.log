@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 357, in <module>
+    main()
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 352, in main
+    report = capture(args.output, args.source_tree, args.archive)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 199, in capture
+    require(all(name.startswith(DEVICE + '/') and name.endswith('.o') and
+  File "/home/runner/work/android_kernel_xiaomi_everpal_6.6/android_kernel_xiaomi_everpal_6.6/porting/scripts/capture-bsp-module-elf.py", line 27, in require
+    raise ValueError(message)
+ValueError: Unexpected device build-order path

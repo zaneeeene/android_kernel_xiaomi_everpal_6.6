@@ -1,0 +1,10 @@
+test_actual_ack_export_records_use_distinct_symbol_names (__main__.TouchExportChecks.test_actual_ack_export_records_use_distinct_symbol_names) ... ok
+test_actual_notifier_wrappers_keep_separate_chains_and_results (__main__.TouchExportChecks.test_actual_notifier_wrappers_keep_separate_chains_and_results) ... ok
+test_all_colliding_exports_mapped_without_other_source_changes (__main__.TouchExportChecks.test_all_colliding_exports_mapped_without_other_source_changes) ... ok
+test_genksyms_preprocessing_uses_renamed_legacy_exports (__main__.TouchExportChecks.test_genksyms_preprocessing_uses_renamed_legacy_exports) ... ok
+test_preserved_source_identities (__main__.TouchExportChecks.test_preserved_source_identities) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.764s
+
+OK

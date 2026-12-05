@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "porting_revision": "d28215e8cecb06baa1286c5a0c76bb1a147987f8",
+  "ci_run": 46959278150,
+  "artifact_id": 15652626433,
+  "artifact_name": "xiaomi-touch-module-link-15",
+  "kernel_parent": "90d36c202436b76a981af879832a8bf0f5e51291",
+  "module_count": 9,
+  "bsp_device_module_count": 669,
+  "checks": {
+    "image_and_core_modules": true,
+    "all_selected_bsp_device_modules": true,
+    "complete_nine_module_group": true,
+    "module_hashes_match": true,
+    "all_modules_aarch64": true,
+    "module_identities_and_vermagic_match": true,
+    "all_import_modversions_have_unique_matching_owners": true,
+    "panel_provider_bindings_match": true,
+    "mdp_duplicate_public_export_resolved": true
+  },
+  "checked_import_modversions": 947,
+  "panel_provider_bindings_checked": 28,
+  "module_sha256": {
+    "mediatek-drm.ko": "751163e835ffd269fd13efcb1cd85f232e079017c7ef29cbf7694347286d2493",
+    "nt36672c-everpal.ko": "2688f705489e297dfc5b4320cf4fc58a4dca18c7016e03419bdb3d78b2bed71b",
+    "hardware_info.ko": "f5dd2647e011cd5617474bcfa8ce239ae4b3f1e7a8ccaf7e88cba167acf2b54d",
+    "lm36273-everpal.ko": "dad065d234c25a70544c8abf46d4704f10563bc388a39cd426f82827f4179d9f",
+    "xiaomi_touch.ko": "bb3435756cabd206e4c8c3ae04bbe75b19d60dbabd84c8d69ac25a494147ae3a",
+    "panel-k16a-42-02-0b-vdo.ko": "47f1fe93180941f7a232c7a64866abe2475298628e4fde0e8f90ff5ea41c73aa",
+    "mtk_disp_notify.ko": "79f2822a249c2812ac903742f271d24ff495848bffa2b7e40ddeb84bc6819ac4",
+    "mtk_panel_ext.ko": "278b496d2e9d2a35eca969271156196b95b16a9336f19ab6eb366ccca6a5d4c8",
+    "panel-k16a-36-02-0a-vdo.ko": "473505c2e44acb8076fb4de6948064ee2140cc6861b8c66d3fcac59f3c311d59"
+  },
+  "mdp_resource_exports": [
+    {
+      "crc": "0x2811d5f8",
+      "symbol": "mdp_set_resource_callback",
+      "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/cmdq_helper_inf",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    },
+    {
+      "crc": "0x7d2078f8",
+      "symbol": "mdp_dummy_set_resource_callback",
+      "provider": "kernel_device_modules-6.6/drivers/misc/mediatek/mdp/mdp_drv_dummy",
+      "export_type": "EXPORT_SYMBOL",
+      "namespace": ""
+    }
+  ],
+  "required_everpal_coverage_result": 1,
+  "coverage_mismatch_count": 7,
+  "modules_with_signature_trailers": [],
+  "module_load_set_validated": false,
+  "dt_boot_or_hardware_validated": false
+}

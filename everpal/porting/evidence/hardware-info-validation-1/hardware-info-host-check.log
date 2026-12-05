@@ -1,0 +1,12 @@
+test_all_stock_get_commands_and_bounded_publication (__main__.HardwareInfoChecks.test_all_stock_get_commands_and_bounded_publication) ... ok
+test_all_sysfs_labels_values_and_full_page_bounds (__main__.HardwareInfoChecks.test_all_sysfs_labels_values_and_full_page_bounds) ... ok
+test_bounded_boot_tokens_and_real_node_reference_cleanup (__main__.HardwareInfoChecks.test_bounded_boot_tokens_and_real_node_reference_cleanup) ... ok
+test_fixed_size_set_copies_and_userspace_faults (__main__.HardwareInfoChecks.test_fixed_size_set_copies_and_userspace_faults) ... ok
+test_original_userspace_abi_header_is_byte_identical (__main__.HardwareInfoChecks.test_original_userspace_abi_header_is_byte_identical) ... ok
+test_readers_never_observe_torn_published_values (__main__.HardwareInfoChecks.test_readers_never_observe_torn_published_values) ... ok
+test_registration_unwind_and_device_attribute_ownership (__main__.HardwareInfoChecks.test_registration_unwind_and_device_attribute_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.367s
+
+OK

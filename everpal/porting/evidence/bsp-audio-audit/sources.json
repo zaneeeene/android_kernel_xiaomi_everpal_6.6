@@ -1,0 +1,804 @@
+{
+  "repository": "SantiPT007/kernel_xiaomi_mt6833",
+  "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+  "files": [
+    {
+      "path": "kernel_device_modules-6.6/sound/soc/codecs/Makefile",
+      "blob": "91ae8df473ccdb616a91485f9d0978f6df7adce9",
+      "contexts": [
+        [
+          "24: snd-soc-mt6366-objs := mt6358.o",
+          "25: ",
+          "26: obj-$(CONFIG_SND_SOC_MT6338)\t+= snd-soc-mt6338.o",
+          "27: obj-$(CONFIG_SND_SOC_MT6338_ACCDET) += mt6338-accdet.o",
+          "28: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6351)\t+= snd-soc-mt6351.o",
+          "29: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6358)\t+= snd-soc-mt6358.o"
+        ],
+        [
+          "25: ",
+          "26: obj-$(CONFIG_SND_SOC_MT6338)\t+= snd-soc-mt6338.o",
+          "27: obj-$(CONFIG_SND_SOC_MT6338_ACCDET) += mt6338-accdet.o",
+          "28: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6351)\t+= snd-soc-mt6351.o",
+          "29: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6358)\t+= snd-soc-mt6358.o",
+          "30: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359)\t+= snd-soc-mt6359.o"
+        ],
+        [
+          "26: obj-$(CONFIG_SND_SOC_MT6338)\t+= snd-soc-mt6338.o",
+          "27: obj-$(CONFIG_SND_SOC_MT6338_ACCDET) += mt6338-accdet.o",
+          "28: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6351)\t+= snd-soc-mt6351.o",
+          "29: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6358)\t+= snd-soc-mt6358.o",
+          "30: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359)\t+= snd-soc-mt6359.o",
+          "31: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359P)\t+= snd-soc-mt6359.o"
+        ],
+        [
+          "27: obj-$(CONFIG_SND_SOC_MT6338_ACCDET) += mt6338-accdet.o",
+          "28: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6351)\t+= snd-soc-mt6351.o",
+          "29: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6358)\t+= snd-soc-mt6358.o",
+          "30: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359)\t+= snd-soc-mt6359.o",
+          "31: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359P)\t+= snd-soc-mt6359.o",
+          "32: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o"
+        ],
+        [
+          "28: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6351)\t+= snd-soc-mt6351.o",
+          "29: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6358)\t+= snd-soc-mt6358.o",
+          "30: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359)\t+= snd-soc-mt6359.o",
+          "31: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359P)\t+= snd-soc-mt6359.o",
+          "32: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o",
+          "33: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6660)\t+= snd-soc-mt6660.o"
+        ],
+        [
+          "29: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6358)\t+= snd-soc-mt6358.o",
+          "30: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359)\t+= snd-soc-mt6359.o",
+          "31: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359P)\t+= snd-soc-mt6359.o",
+          "32: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o",
+          "33: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6660)\t+= snd-soc-mt6660.o",
+          "34: obj-$(CONFIG_SND_SOC_MT6357_ACCDET) += mt6357-accdet.o"
+        ],
+        [
+          "30: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359)\t+= snd-soc-mt6359.o",
+          "31: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359P)\t+= snd-soc-mt6359.o",
+          "32: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o",
+          "33: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6660)\t+= snd-soc-mt6660.o",
+          "34: obj-$(CONFIG_SND_SOC_MT6357_ACCDET) += mt6357-accdet.o",
+          "35: obj-$(CONFIG_SND_SOC_MT6358_ACCDET) += mt6358-accdet.o"
+        ],
+        [
+          "31: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359P)\t+= snd-soc-mt6359.o",
+          "32: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o",
+          "33: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6660)\t+= snd-soc-mt6660.o",
+          "34: obj-$(CONFIG_SND_SOC_MT6357_ACCDET) += mt6357-accdet.o",
+          "35: obj-$(CONFIG_SND_SOC_MT6358_ACCDET) += mt6358-accdet.o",
+          "36: obj-$(CONFIG_SND_SOC_MT6359P_ACCDET) += mt6359p-accdet.o"
+        ],
+        [
+          "32: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o",
+          "33: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6660)\t+= snd-soc-mt6660.o",
+          "34: obj-$(CONFIG_SND_SOC_MT6357_ACCDET) += mt6357-accdet.o",
+          "35: obj-$(CONFIG_SND_SOC_MT6358_ACCDET) += mt6358-accdet.o",
+          "36: obj-$(CONFIG_SND_SOC_MT6359P_ACCDET) += mt6359p-accdet.o",
+          "37: obj-$(CONFIG_SND_SOC_MT6368)\t+= snd-soc-mt6368.o"
+        ],
+        [
+          "33: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6660)\t+= snd-soc-mt6660.o",
+          "34: obj-$(CONFIG_SND_SOC_MT6357_ACCDET) += mt6357-accdet.o",
+          "35: obj-$(CONFIG_SND_SOC_MT6358_ACCDET) += mt6358-accdet.o",
+          "36: obj-$(CONFIG_SND_SOC_MT6359P_ACCDET) += mt6359p-accdet.o",
+          "37: obj-$(CONFIG_SND_SOC_MT6368)\t+= snd-soc-mt6368.o",
+          "38: obj-$(CONFIG_SND_SOC_MT6368_ACCDET) += mt6368-accdet.o"
+        ],
+        [
+          "34: obj-$(CONFIG_SND_SOC_MT6357_ACCDET) += mt6357-accdet.o",
+          "35: obj-$(CONFIG_SND_SOC_MT6358_ACCDET) += mt6358-accdet.o",
+          "36: obj-$(CONFIG_SND_SOC_MT6359P_ACCDET) += mt6359p-accdet.o",
+          "37: obj-$(CONFIG_SND_SOC_MT6368)\t+= snd-soc-mt6368.o",
+          "38: obj-$(CONFIG_SND_SOC_MT6368_ACCDET) += mt6368-accdet.o",
+          "39: obj-$(CONFIG_SND_SOC_MT6681)\t+= snd-soc-mt6681.o"
+        ],
+        [
+          "35: obj-$(CONFIG_SND_SOC_MT6358_ACCDET) += mt6358-accdet.o",
+          "36: obj-$(CONFIG_SND_SOC_MT6359P_ACCDET) += mt6359p-accdet.o",
+          "37: obj-$(CONFIG_SND_SOC_MT6368)\t+= snd-soc-mt6368.o",
+          "38: obj-$(CONFIG_SND_SOC_MT6368_ACCDET) += mt6368-accdet.o",
+          "39: obj-$(CONFIG_SND_SOC_MT6681)\t+= snd-soc-mt6681.o",
+          "40: obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o"
+        ],
+        [
+          "36: obj-$(CONFIG_SND_SOC_MT6359P_ACCDET) += mt6359p-accdet.o",
+          "37: obj-$(CONFIG_SND_SOC_MT6368)\t+= snd-soc-mt6368.o",
+          "38: obj-$(CONFIG_SND_SOC_MT6368_ACCDET) += mt6368-accdet.o",
+          "39: obj-$(CONFIG_SND_SOC_MT6681)\t+= snd-soc-mt6681.o",
+          "40: obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o",
+          "41: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)\t+= snd-soc-hdmi-codec.o"
+        ],
+        [
+          "37: obj-$(CONFIG_SND_SOC_MT6368)\t+= snd-soc-mt6368.o",
+          "38: obj-$(CONFIG_SND_SOC_MT6368_ACCDET) += mt6368-accdet.o",
+          "39: obj-$(CONFIG_SND_SOC_MT6681)\t+= snd-soc-mt6681.o",
+          "40: obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o",
+          "41: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)\t+= snd-soc-hdmi-codec.o",
+          "42: obj-$(CONFIG_SND_SOC_RT5512)\t+= richtek/"
+        ],
+        [
+          "38: obj-$(CONFIG_SND_SOC_MT6368_ACCDET) += mt6368-accdet.o",
+          "39: obj-$(CONFIG_SND_SOC_MT6681)\t+= snd-soc-mt6681.o",
+          "40: obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o",
+          "41: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)\t+= snd-soc-hdmi-codec.o",
+          "42: obj-$(CONFIG_SND_SOC_RT5512)\t+= richtek/",
+          "43: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)\t+= audio/"
+        ],
+        [
+          "39: obj-$(CONFIG_SND_SOC_MT6681)\t+= snd-soc-mt6681.o",
+          "40: obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o",
+          "41: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)\t+= snd-soc-hdmi-codec.o",
+          "42: obj-$(CONFIG_SND_SOC_RT5512)\t+= richtek/",
+          "43: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)\t+= audio/",
+          "44: # obj-$(CONFIG_SND_SOC_TFA9874)\t+= tfa98xx/"
+        ],
+        [
+          "40: obj-$(CONFIG_SND_SOC_MT6681_ACCDET) += mt6681-accdet.o",
+          "41: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)\t+= snd-soc-hdmi-codec.o",
+          "42: obj-$(CONFIG_SND_SOC_RT5512)\t+= richtek/",
+          "43: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)\t+= audio/",
+          "44: # obj-$(CONFIG_SND_SOC_TFA9874)\t+= tfa98xx/",
+          "45: obj-$(CONFIG_SND_SOC_RT5509) \t+= snd-soc-rt5509.o"
+        ],
+        [
+          "41: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_HDMI_CODEC)\t+= snd-soc-hdmi-codec.o",
+          "42: obj-$(CONFIG_SND_SOC_RT5512)\t+= richtek/",
+          "43: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)\t+= audio/",
+          "44: # obj-$(CONFIG_SND_SOC_TFA9874)\t+= tfa98xx/",
+          "45: obj-$(CONFIG_SND_SOC_RT5509) \t+= snd-soc-rt5509.o",
+          "46: obj-$(CONFIG_SND_SOC_AK7709)\t+= ak7709/"
+        ],
+        [
+          "42: obj-$(CONFIG_SND_SOC_RT5512)\t+= richtek/",
+          "43: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)\t+= audio/",
+          "44: # obj-$(CONFIG_SND_SOC_TFA9874)\t+= tfa98xx/",
+          "45: obj-$(CONFIG_SND_SOC_RT5509) \t+= snd-soc-rt5509.o",
+          "46: obj-$(CONFIG_SND_SOC_AK7709)\t+= ak7709/",
+          "47: obj-$(CONFIG_SND_SOC_HFDA80X)\t+= hfda80x/"
+        ],
+        [
+          "43: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT)\t+= audio/",
+          "44: # obj-$(CONFIG_SND_SOC_TFA9874)\t+= tfa98xx/",
+          "45: obj-$(CONFIG_SND_SOC_RT5509) \t+= snd-soc-rt5509.o",
+          "46: obj-$(CONFIG_SND_SOC_AK7709)\t+= ak7709/",
+          "47: obj-$(CONFIG_SND_SOC_HFDA80X)\t+= hfda80x/",
+          "48: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6366)\t+= snd-soc-mt6366.o"
+        ],
+        [
+          "44: # obj-$(CONFIG_SND_SOC_TFA9874)\t+= tfa98xx/",
+          "45: obj-$(CONFIG_SND_SOC_RT5509) \t+= snd-soc-rt5509.o",
+          "46: obj-$(CONFIG_SND_SOC_AK7709)\t+= ak7709/",
+          "47: obj-$(CONFIG_SND_SOC_HFDA80X)\t+= hfda80x/",
+          "48: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6366)\t+= snd-soc-mt6366.o",
+          "49: obj-$(CONFIG_SND_SOC_FS16XX)    += fs18xx/"
+        ],
+        [
+          "45: obj-$(CONFIG_SND_SOC_RT5509) \t+= snd-soc-rt5509.o",
+          "46: obj-$(CONFIG_SND_SOC_AK7709)\t+= ak7709/",
+          "47: obj-$(CONFIG_SND_SOC_HFDA80X)\t+= hfda80x/",
+          "48: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6366)\t+= snd-soc-mt6366.o",
+          "49: obj-$(CONFIG_SND_SOC_FS16XX)    += fs18xx/"
+        ],
+        [
+          "46: obj-$(CONFIG_SND_SOC_AK7709)\t+= ak7709/",
+          "47: obj-$(CONFIG_SND_SOC_HFDA80X)\t+= hfda80x/",
+          "48: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6366)\t+= snd-soc-mt6366.o",
+          "49: obj-$(CONFIG_SND_SOC_FS16XX)    += fs18xx/"
+        ],
+        [
+          "47: obj-$(CONFIG_SND_SOC_HFDA80X)\t+= hfda80x/",
+          "48: obj-$(CONFIG_DEVICE_MODULES_SND_SOC_MT6366)\t+= snd-soc-mt6366.o",
+          "49: obj-$(CONFIG_SND_SOC_FS16XX)    += fs18xx/"
+        ]
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/Kbuild",
+      "blob": "f426a50e1e48355d389c9b1a7a46c4a95fdfd976",
+      "contexts": [
+        [
+          "4: #Qcom Platform",
+          "5: $(warning \"Build audio driver for Qcom plaform\")",
+          "6: obj-y += qcom/ codecs/",
+          "7: obj-y += codecs/tfa98xx-v6/",
+          "8: #add for aw882xx bringup",
+          "9: obj-y += codecs/aw882xx/"
+        ],
+        [
+          "5: $(warning \"Build audio driver for Qcom plaform\")",
+          "6: obj-y += qcom/ codecs/",
+          "7: obj-y += codecs/tfa98xx-v6/",
+          "8: #add for aw882xx bringup",
+          "9: obj-y += codecs/aw882xx/",
+          "10: #add for sipa"
+        ],
+        [
+          "7: obj-y += codecs/tfa98xx-v6/",
+          "8: #add for aw882xx bringup",
+          "9: obj-y += codecs/aw882xx/",
+          "10: #add for sipa",
+          "11: obj-y += codecs/sipa/",
+          "12: #add for aw87xxx pa"
+        ],
+        [
+          "8: #add for aw882xx bringup",
+          "9: obj-y += codecs/aw882xx/",
+          "10: #add for sipa",
+          "11: obj-y += codecs/sipa/",
+          "12: #add for aw87xxx pa",
+          "13: obj-y += codecs/aw87xxx/"
+        ],
+        [
+          "9: obj-y += codecs/aw882xx/",
+          "10: #add for sipa",
+          "11: obj-y += codecs/sipa/",
+          "12: #add for aw87xxx pa",
+          "13: obj-y += codecs/aw87xxx/",
+          "14: obj-y += qcom/oplus_speaker_manager/"
+        ],
+        [
+          "11: obj-y += codecs/sipa/",
+          "12: #add for aw87xxx pa",
+          "13: obj-y += codecs/aw87xxx/",
+          "14: obj-y += qcom/oplus_speaker_manager/",
+          "15: obj-y += codecs/usbc_switch/",
+          "16: "
+        ],
+        [
+          "12: #add for aw87xxx pa",
+          "13: obj-y += codecs/aw87xxx/",
+          "14: obj-y += qcom/oplus_speaker_manager/",
+          "15: obj-y += codecs/usbc_switch/",
+          "16: ",
+          "17: else"
+        ],
+        [
+          "13: obj-y += codecs/aw87xxx/",
+          "14: obj-y += qcom/oplus_speaker_manager/",
+          "15: obj-y += codecs/usbc_switch/",
+          "16: ",
+          "17: else",
+          "18: #MTK Platform"
+        ],
+        [
+          "19: $(warning \"Build audio driver for mtk plaform\")",
+          "20: ",
+          "21: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT) += mtk/",
+          "22: obj-$(CONFIG_SND_SOC_TFA9873) += codecs/tfa98xx/",
+          "23: obj-$(CONFIG_SND_SOC_TFA9874) += codecs/tfa98xx/",
+          "24: obj-$(CONFIG_SND_SOC_FSA) += codecs/fsa44xx/"
+        ],
+        [
+          "20: ",
+          "21: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT) += mtk/",
+          "22: obj-$(CONFIG_SND_SOC_TFA9873) += codecs/tfa98xx/",
+          "23: obj-$(CONFIG_SND_SOC_TFA9874) += codecs/tfa98xx/",
+          "24: obj-$(CONFIG_SND_SOC_FSA) += codecs/fsa44xx/",
+          "25: obj-$(CONFIG_SND_SOC_TFA_HAPTIC) += codecs/tfa_haptic/"
+        ],
+        [
+          "21: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT) += mtk/",
+          "22: obj-$(CONFIG_SND_SOC_TFA9873) += codecs/tfa98xx/",
+          "23: obj-$(CONFIG_SND_SOC_TFA9874) += codecs/tfa98xx/",
+          "24: obj-$(CONFIG_SND_SOC_FSA) += codecs/fsa44xx/",
+          "25: obj-$(CONFIG_SND_SOC_TFA_HAPTIC) += codecs/tfa_haptic/",
+          "26: obj-$(CONFIG_SND_SOC_SIA81XX) += codecs/sia81xx/"
+        ],
+        [
+          "22: obj-$(CONFIG_SND_SOC_TFA9873) += codecs/tfa98xx/",
+          "23: obj-$(CONFIG_SND_SOC_TFA9874) += codecs/tfa98xx/",
+          "24: obj-$(CONFIG_SND_SOC_FSA) += codecs/fsa44xx/",
+          "25: obj-$(CONFIG_SND_SOC_TFA_HAPTIC) += codecs/tfa_haptic/",
+          "26: obj-$(CONFIG_SND_SOC_SIA81XX) += codecs/sia81xx/",
+          "27: obj-$(CONFIG_SND_SOC_OPLUS_PA_MANAGER) += mtk/oplus_speaker_manager/"
+        ],
+        [
+          "23: obj-$(CONFIG_SND_SOC_TFA9874) += codecs/tfa98xx/",
+          "24: obj-$(CONFIG_SND_SOC_FSA) += codecs/fsa44xx/",
+          "25: obj-$(CONFIG_SND_SOC_TFA_HAPTIC) += codecs/tfa_haptic/",
+          "26: obj-$(CONFIG_SND_SOC_SIA81XX) += codecs/sia81xx/",
+          "27: obj-$(CONFIG_SND_SOC_OPLUS_PA_MANAGER) += mtk/oplus_speaker_manager/",
+          "28: obj-$(CONFIG_SND_SOC_OPLUS_TYPEC_SWITCH) += codecs/oplus_typec_switch/"
+        ],
+        [
+          "24: obj-$(CONFIG_SND_SOC_FSA) += codecs/fsa44xx/",
+          "25: obj-$(CONFIG_SND_SOC_TFA_HAPTIC) += codecs/tfa_haptic/",
+          "26: obj-$(CONFIG_SND_SOC_SIA81XX) += codecs/sia81xx/",
+          "27: obj-$(CONFIG_SND_SOC_OPLUS_PA_MANAGER) += mtk/oplus_speaker_manager/",
+          "28: obj-$(CONFIG_SND_SOC_OPLUS_TYPEC_SWITCH) += codecs/oplus_typec_switch/",
+          "29: obj-$(CONFIG_SND_SOC_SIA91XX_V3_1_0) += codecs/sia91xx_v3.1.0/"
+        ],
+        [
+          "25: obj-$(CONFIG_SND_SOC_TFA_HAPTIC) += codecs/tfa_haptic/",
+          "26: obj-$(CONFIG_SND_SOC_SIA81XX) += codecs/sia81xx/",
+          "27: obj-$(CONFIG_SND_SOC_OPLUS_PA_MANAGER) += mtk/oplus_speaker_manager/",
+          "28: obj-$(CONFIG_SND_SOC_OPLUS_TYPEC_SWITCH) += codecs/oplus_typec_switch/",
+          "29: obj-$(CONFIG_SND_SOC_SIA91XX_V3_1_0) += codecs/sia91xx_v3.1.0/",
+          "30: obj-$(CONFIG_SND_SOC_AW87XXX_2_X_0) += codecs/aw87xxx_2.x.0/"
+        ],
+        [
+          "26: obj-$(CONFIG_SND_SOC_SIA81XX) += codecs/sia81xx/",
+          "27: obj-$(CONFIG_SND_SOC_OPLUS_PA_MANAGER) += mtk/oplus_speaker_manager/",
+          "28: obj-$(CONFIG_SND_SOC_OPLUS_TYPEC_SWITCH) += codecs/oplus_typec_switch/",
+          "29: obj-$(CONFIG_SND_SOC_SIA91XX_V3_1_0) += codecs/sia91xx_v3.1.0/",
+          "30: obj-$(CONFIG_SND_SOC_AW87XXX_2_X_0) += codecs/aw87xxx_2.x.0/",
+          "31: obj-$(CONFIG_SND_SOC_AW882XX) += codecs/aw882xx/"
+        ],
+        [
+          "27: obj-$(CONFIG_SND_SOC_OPLUS_PA_MANAGER) += mtk/oplus_speaker_manager/",
+          "28: obj-$(CONFIG_SND_SOC_OPLUS_TYPEC_SWITCH) += codecs/oplus_typec_switch/",
+          "29: obj-$(CONFIG_SND_SOC_SIA91XX_V3_1_0) += codecs/sia91xx_v3.1.0/",
+          "30: obj-$(CONFIG_SND_SOC_AW87XXX_2_X_0) += codecs/aw87xxx_2.x.0/",
+          "31: obj-$(CONFIG_SND_SOC_AW882XX) += codecs/aw882xx/",
+          "32: obj-$(CONFIG_SND_SOC_CODEC_AW882XX_V1_13_0) += codecs/aw882xx_v1.13.0/"
+        ],
+        [
+          "28: obj-$(CONFIG_SND_SOC_OPLUS_TYPEC_SWITCH) += codecs/oplus_typec_switch/",
+          "29: obj-$(CONFIG_SND_SOC_SIA91XX_V3_1_0) += codecs/sia91xx_v3.1.0/",
+          "30: obj-$(CONFIG_SND_SOC_AW87XXX_2_X_0) += codecs/aw87xxx_2.x.0/",
+          "31: obj-$(CONFIG_SND_SOC_AW882XX) += codecs/aw882xx/",
+          "32: obj-$(CONFIG_SND_SOC_CODEC_AW882XX_V1_13_0) += codecs/aw882xx_v1.13.0/",
+          "33: obj-$(CONFIG_SND_SOC_OPLUS_DISCRETE_TYPEC_SWITCH) += codecs/oplus_discrete_typec_switch/"
+        ],
+        [
+          "29: obj-$(CONFIG_SND_SOC_SIA91XX_V3_1_0) += codecs/sia91xx_v3.1.0/",
+          "30: obj-$(CONFIG_SND_SOC_AW87XXX_2_X_0) += codecs/aw87xxx_2.x.0/",
+          "31: obj-$(CONFIG_SND_SOC_AW882XX) += codecs/aw882xx/",
+          "32: obj-$(CONFIG_SND_SOC_CODEC_AW882XX_V1_13_0) += codecs/aw882xx_v1.13.0/",
+          "33: obj-$(CONFIG_SND_SOC_OPLUS_DISCRETE_TYPEC_SWITCH) += codecs/oplus_discrete_typec_switch/",
+          "34: endif"
+        ],
+        [
+          "30: obj-$(CONFIG_SND_SOC_AW87XXX_2_X_0) += codecs/aw87xxx_2.x.0/",
+          "31: obj-$(CONFIG_SND_SOC_AW882XX) += codecs/aw882xx/",
+          "32: obj-$(CONFIG_SND_SOC_CODEC_AW882XX_V1_13_0) += codecs/aw882xx_v1.13.0/",
+          "33: obj-$(CONFIG_SND_SOC_OPLUS_DISCRETE_TYPEC_SWITCH) += codecs/oplus_discrete_typec_switch/",
+          "34: endif"
+        ],
+        [
+          "31: obj-$(CONFIG_SND_SOC_AW882XX) += codecs/aw882xx/",
+          "32: obj-$(CONFIG_SND_SOC_CODEC_AW882XX_V1_13_0) += codecs/aw882xx_v1.13.0/",
+          "33: obj-$(CONFIG_SND_SOC_OPLUS_DISCRETE_TYPEC_SWITCH) += codecs/oplus_discrete_typec_switch/",
+          "34: endif"
+        ]
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/Kbuild",
+      "blob": "8047b4a1125702525415b4e94dd71add98558056",
+      "contexts": []
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/Kconfig",
+      "blob": "c7718d940dde94441d38dda99c92ed7fe75b7916",
+      "contexts": [
+        [
+          "2: # oplus extend audio codec configuration",
+          "3: #",
+          "4: config SND_SOC_SIA81XX",
+          "5: \ttristate \"SoC Audio for  SIA81XX PA\"",
+          "6: \tdefault n",
+          "7: \thelp"
+        ],
+        [
+          "3: #",
+          "4: config SND_SOC_SIA81XX",
+          "5: \ttristate \"SoC Audio for  SIA81XX PA\"",
+          "6: \tdefault n",
+          "7: \thelp",
+          "8: \t  This option enables support for SIA81XX  K PA."
+        ],
+        [
+          "6: \tdefault n",
+          "7: \thelp",
+          "8: \t  This option enables support for SIA81XX  K PA.",
+          "9: ",
+          "10: config SND_SOC_OPLUS_PA_MANAGER",
+          "11: \ttristate \"SoC Audio for PA MANAGER\""
+        ],
+        [
+          "14: \t  This option enables support for PA MANAGER.",
+          "15: ",
+          "16: config SIA_PA_ALGO",
+          "17: \ttristate \"Use SIA PA ALGO\"",
+          "18: \tdefault n",
+          "19: "
+        ],
+        [
+          "15: ",
+          "16: config SIA_PA_ALGO",
+          "17: \ttristate \"Use SIA PA ALGO\"",
+          "18: \tdefault n",
+          "19: ",
+          "20: config HSKEY_BLOCK"
+        ],
+        [
+          "26: \tdefault n",
+          "27: \thelp",
+          "28: \t  This adds sipa driver for Mediatek boards",
+          "29: \t  that can be used with other platforms",
+          "30: \t  Select m if you have such device.",
+          "31: \t  If unsure select \"N\"."
+        ],
+        [
+          "115: \t  If unsure select \"N\".",
+          "116: ",
+          "117: # add for SIA SmartPA sia91xxseries",
+          "118: config SND_SOC_SIA91XX_V3_1_0",
+          "119: \ttristate \"SIA91XX speaker amplifier\"",
+          "120: \tdepends on I2C"
+        ],
+        [
+          "116: ",
+          "117: # add for SIA SmartPA sia91xxseries",
+          "118: config SND_SOC_SIA91XX_V3_1_0",
+          "119: \ttristate \"SIA91XX speaker amplifier\"",
+          "120: \tdepends on I2C",
+          "121: \thelp"
+        ],
+        [
+          "117: # add for SIA SmartPA sia91xxseries",
+          "118: config SND_SOC_SIA91XX_V3_1_0",
+          "119: \ttristate \"SIA91XX speaker amplifier\"",
+          "120: \tdepends on I2C",
+          "121: \thelp",
+          "122: \t  Config of SIA98xxx. It is a Smart power"
+        ],
+        [
+          "120: \tdepends on I2C",
+          "121: \thelp",
+          "122: \t  Config of SIA98xxx. It is a Smart power",
+          "123: \t  amplifier which contain speaker protection,",
+          "124: \t  multi-band DRC, equalizer function. It would",
+          "125: \t  be set to yes if device with SIA91xxx on it."
+        ],
+        [
+          "123: \t  amplifier which contain speaker protection,",
+          "124: \t  multi-band DRC, equalizer function. It would",
+          "125: \t  be set to yes if device with SIA91xxx on it.",
+          "126: ",
+          "127: config SND_SOC_CODEC_AW882XX_V1_13_0",
+          "128: \ttristate \"Use Awinic PA Driver V1.13.0\""
+        ]
+      ]
+    },
+    {
+      "path": "kernel_device_modules-6.6/sound/soc/mediatek/mt6833/mt6833-mt6359p.c",
+      "blob": "17d16ea4faa4c23da784b4df74121fa64edca5df",
+      "contexts": [
+        [
+          "32: #endif",
+          "33: #include \"../common/mtk-sp-spk-amp.h\"",
+          "34: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "35: #include \"../../codecs/audio/codecs/sia91xx_v3.1.0/sipa_aux_dev_if.h\"",
+          "36: #endif",
+          "37: #if IS_ENABLED(CONFIG_SND_SOC_OPLUS_PA_MANAGER)"
+        ],
+        [
+          "33: #include \"../common/mtk-sp-spk-amp.h\"",
+          "34: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "35: #include \"../../codecs/audio/codecs/sia91xx_v3.1.0/sipa_aux_dev_if.h\"",
+          "36: #endif",
+          "37: #if IS_ENABLED(CONFIG_SND_SOC_OPLUS_PA_MANAGER)",
+          "38: #include \"../../codecs/audio/mtk/oplus_speaker_manager/oplus_speaker_manager_platform.h\""
+        ],
+        [
+          "36: #endif",
+          "37: #if IS_ENABLED(CONFIG_SND_SOC_OPLUS_PA_MANAGER)",
+          "38: #include \"../../codecs/audio/mtk/oplus_speaker_manager/oplus_speaker_manager_platform.h\"",
+          "39: #include \"../../codecs/audio/mtk/oplus_speaker_manager/oplus_speaker_manager_codec.h\"",
+          "40: #endif /*CONFIG_SND_SOC_OPLUS_PA_MANAGER*/",
+          "41: "
+        ],
+        [
+          "37: #if IS_ENABLED(CONFIG_SND_SOC_OPLUS_PA_MANAGER)",
+          "38: #include \"../../codecs/audio/mtk/oplus_speaker_manager/oplus_speaker_manager_platform.h\"",
+          "39: #include \"../../codecs/audio/mtk/oplus_speaker_manager/oplus_speaker_manager_codec.h\"",
+          "40: #endif /*CONFIG_SND_SOC_OPLUS_PA_MANAGER*/",
+          "41: ",
+          "42: #if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_FEEDBACK)"
+        ],
+        [
+          "62: #endif /* CONFIG_OPLUS_MTK_AUDIO_EXT */",
+          "63: //#ifdef OPLUS_BUG_COMPATIBILITY",
+          "64: #include \"../../codecs/audio/codecs/sia81xx/sipa_aux_dev_if.h\"",
+          "65: //#endif  /*OPLUS_BUG_COMPATIBILITY*/",
+          "66: ",
+          "67: #define SKIP_SWRDG"
+        ],
+        [
+          "161: \t\t\taw87339_audio_spk_if_off();",
+          "162:                 #endif  /*CONFIG_SND_SOC_CODEC_AW87339*/",
+          "163: \t\t} else if (OPLUS_PA_SIA == oplus_pa_type) {",
+          "164: \t\t\tsia81xx_stop();",
+          "165: \t\t}",
+          "166: #endif //CONFIG_SND_SOC_OPLUS_PA_MANAGER"
+        ],
+        [
+          "162:                 #endif  /*CONFIG_SND_SOC_CODEC_AW87339*/",
+          "163: \t\t} else if (OPLUS_PA_SIA == oplus_pa_type) {",
+          "164: \t\t\tsia81xx_stop();",
+          "165: \t\t}",
+          "166: #endif //CONFIG_SND_SOC_OPLUS_PA_MANAGER",
+          "167: \t} else {"
+        ],
+        [
+          "174: \t\t\taw87339_audio_spk_if_kspk();",
+          "175:                 #endif  /*CONFIG_SND_SOC_CODEC_AW87339*/",
+          "176: \t\t} else if ((kspk_enable_spk_pa_state)&&(OPLUS_PA_SIA == oplus_pa_type)) {",
+          "177: \t\t\tsia81xx_start();",
+          "178: \t\t}",
+          "179: #endif //CONFIG_SND_SOC_OPLUS_PA_MANAGER"
+        ],
+        [
+          "175:                 #endif  /*CONFIG_SND_SOC_CODEC_AW87339*/",
+          "176: \t\t} else if ((kspk_enable_spk_pa_state)&&(OPLUS_PA_SIA == oplus_pa_type)) {",
+          "177: \t\t\tsia81xx_start();",
+          "178: \t\t}",
+          "179: #endif //CONFIG_SND_SOC_OPLUS_PA_MANAGER",
+          "180: \t}"
+        ],
+        [
+          "1453: ",
+          "1454: \tcard->dev = &pdev->dev;",
+          "1455: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "1456: \tsoc_codec_conf_sipa(pdev, card);",
+          "1457: #endif",
+          "1458: \tret = devm_snd_soc_register_card(&pdev->dev, card);"
+        ],
+        [
+          "1454: \tcard->dev = &pdev->dev;",
+          "1455: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "1456: \tsoc_codec_conf_sipa(pdev, card);",
+          "1457: #endif",
+          "1458: \tret = devm_snd_soc_register_card(&pdev->dev, card);",
+          "1459: \tif (ret)"
+        ]
+      ]
+    },
+    {
+      "path": "kernel_device_modules-6.6/sound/soc/mediatek/mt6991/mt6991-mt6681.c",
+      "blob": "bd37d7ad0fc6bc5a536f27d64bbe0ba4c6b10d0a",
+      "contexts": [
+        [
+          "35: ",
+          "36: ",
+          "37: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "38: #include \"../../codecs/audio/codecs/sia91xx_v3.1.0/sipa_aux_dev_if.h\"",
+          "39: #endif",
+          "40: "
+        ],
+        [
+          "36: ",
+          "37: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "38: #include \"../../codecs/audio/codecs/sia91xx_v3.1.0/sipa_aux_dev_if.h\"",
+          "39: #endif",
+          "40: ",
+          "41: "
+        ],
+        [
+          "2591: \tcard->dev = &pdev->dev;",
+          "2592: ",
+          "2593: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "2594: \tsoc_codec_conf_sia91xx(pdev, card);",
+          "2595: #endif",
+          "2596: \tret = devm_snd_soc_register_card(&pdev->dev, card);"
+        ],
+        [
+          "2592: ",
+          "2593: #if IS_ENABLED(CONFIG_SND_SOC_SIA91XX_V3_1_0)",
+          "2594: \tsoc_codec_conf_sia91xx(pdev, card);",
+          "2595: #endif",
+          "2596: \tret = devm_snd_soc_register_card(&pdev->dev, card);",
+          "2597: \tif (ret)"
+        ]
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia91xx_v3.1.0/Makefile",
+      "blob": "5d1c0d76c972f7f73046a4a9f19cbf905e28e6ee",
+      "matches": [
+        "47: obj-m += snd-soc-sipa.o",
+        "48: obj-m += snd-soc-sipa-tuning.o",
+        "50: obj-y += snd-soc-sipa.o",
+        "51: obj-y += snd-soc-sipa-tuning.o"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia91xx_v3.1.0/sipa.c",
+      "blob": "4ccb2693e8c467c50cccf0b43e65c0ddebdabee6",
+      "matches": [
+        "1017: EXPORT_SYMBOL(sipa_multi_channel_load_fw);",
+        "1051: EXPORT_SYMBOL(sipa_multi_channel_power_on_and_set_scene);",
+        "1075: EXPORT_SYMBOL(sipa_multi_channel_power_off);",
+        "1088: EXPORT_SYMBOL(sipa_get_channels);",
+        "1102: EXPORT_SYMBOL(sipa_multi_channel_reg_dump);",
+        "3101: EXPORT_SYMBOL(sipa_i2c_probe);",
+        "3137: EXPORT_SYMBOL(sipa_i2c_remove);"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia81xx/sia81xx.c",
+      "error": "gh: Not Found (HTTP 404)"
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia81xx/Makefile",
+      "blob": "2eee454968f72aac55d462b059a0470f78f7ff70",
+      "matches": [
+        "41: obj-m += snd-soc-sipa.o",
+        "42: obj-m += snd-soc-sipa-tuning.o",
+        "44: obj-y += snd-soc-sipa.o",
+        "45: obj-y += snd-soc-sipa-tuning.o"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/mtk/Makefile",
+      "blob": "144fbc071145b355e24ea5892dd28142e80372e4",
+      "matches": [
+        "15: obj-$(CONFIG_OPLUS_MTK_AUDIO_EXT) += snd-audio-extend.o",
+        "17: obj-$(CONFIG_OPLUS_FEATURE_MM_FEEDBACK) += snd-hal-feedback.o"
+      ]
+    },
+    {
+      "path": "kernel_device_modules-6.6/sound/soc/codecs/Kconfig",
+      "blob": "5ef0ec8fc04992f9d9fd58210c61efcfe687e7b9",
+      "matches": [
+        "214: source \"$(KCONFIG_EXT_PREFIX)sound/soc/codecs/audio/Kconfig\""
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sipa/Kbuild",
+      "blob": "74d59d8472e5ebfc2d48c04146f8f2a681a70528",
+      "matches": [
+        "132: obj-$(CONFIG_SND_SOC_SIPA) += oplus_audio_sipa.o",
+        "134: obj-$(CONFIG_SND_SOC_SIPA_TUNING) += oplus_audio_sipa_tuning.o"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia81xx/sipa_aux_dev_if.c",
+      "blob": "d294978c8ac2daf554101c4983e79464f229b1c5",
+      "matches": [
+        "73: EXPORT_SYMBOL(soc_sia81xx_get_aux_num);",
+        "80: EXPORT_SYMBOL(soc_sia81xx_get_codec_conf_num);",
+        "86: \tstruct snd_soc_codec_conf *codec_conf,",
+        "190: EXPORT_SYMBOL(soc_sia81xx_init);",
+        "196: \tstruct snd_soc_codec_conf *codec_conf,",
+        "224: EXPORT_SYMBOL(soc_sia81xx_deinit);",
+        "233: \tstruct snd_soc_codec_conf *codec_conf = NULL;",
+        "252: \t\t\t\t\tconf_num * sizeof(struct snd_soc_codec_conf),",
+        "272: EXPORT_SYMBOL(soc_aux_init_only_sia81xx);",
+        "310: EXPORT_SYMBOL(soc_aux_deinit_only_sia81xx);",
+        "315: \tstruct snd_soc_codec_conf *codec_conf,",
+        "375: EXPORT_SYMBOL(soc_sia91xx_init);",
+        "377: int soc_codec_conf_sia91xx(",
+        "383: \tstruct snd_soc_codec_conf *codec_conf = NULL;",
+        "388: \t\t\t\t\tconf_num * sizeof(struct snd_soc_codec_conf),",
+        "405: EXPORT_SYMBOL(soc_codec_conf_sia91xx);"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia91xx_v3.1.0/sipa_aux_dev_if.c",
+      "blob": "47ab0ca71e3984d60fc69a441952a7a1a16141cb",
+      "matches": [
+        "73: EXPORT_SYMBOL(soc_sipa81xx_get_aux_num);",
+        "80: EXPORT_SYMBOL(soc_sipa81xx_get_codec_conf_num);",
+        "86: \tstruct snd_soc_codec_conf *codec_conf,",
+        "190: EXPORT_SYMBOL(soc_sipa81xx_init);",
+        "196: \tstruct snd_soc_codec_conf *codec_conf,",
+        "224: EXPORT_SYMBOL(soc_sipa81xx_deinit);",
+        "233: \tstruct snd_soc_codec_conf *codec_conf = NULL;",
+        "252: \t\t\t\t\tconf_num * sizeof(struct snd_soc_codec_conf),",
+        "272: EXPORT_SYMBOL(soc_aux_init_only_sipa81xx);",
+        "310: EXPORT_SYMBOL(soc_aux_deinit_only_sipa81xx);",
+        "315: \tstruct snd_soc_codec_conf *codec_conf,",
+        "375: EXPORT_SYMBOL(soc_sia91xx_init);",
+        "377: int soc_codec_conf_sia91xx(",
+        "383: \tstruct snd_soc_codec_conf *codec_conf = NULL;",
+        "388: \t\t\t\t\tconf_num * sizeof(struct snd_soc_codec_conf),",
+        "405: EXPORT_SYMBOL(soc_codec_conf_sia91xx);",
+        "406: int soc_codec_conf_sipa(",
+        "422: \t\tret = soc_codec_conf_sia91xx(pdev, card);",
+        "427: EXPORT_SYMBOL(soc_codec_conf_sipa);"
+      ]
+    },
+    {
+      "path": "vendor/oplus/kernel/audio/codecs/sia81xx/sipa.c",
+      "blob": "0681e85c821c2b5a8b39a776cadb9b6b67b68ac3",
+      "matches": [
+        "77: \tSIA81XX_CHANNEL_L = 0,",
+        "78: \tSIA81XX_CHANNEL_R,",
+        "101: #define SIA81XX_ENABLE_LEVEL\t\t\t\t(1)",
+        "102: #define SIA81XX_DISABLE_LEVEL\t\t\t\t(0)",
+        "112: #define OWI_POLARITY\t\t\t\t\t\t(SIA81XX_DISABLE_LEVEL)",
+        "150: \t[CHIP_TYPE_SIA8101]  = \"sia8101\",",
+        "151: \t[CHIP_TYPE_SIA8109]  = \"sia8109\",",
+        "152: \t[CHIP_TYPE_SIA8152]  = \"sia8152\",",
+        "153: \t[CHIP_TYPE_SIA8152S] = \"sia8152s\",",
+        "154: \t[CHIP_TYPE_SIA8100X] = \"sia8100x\",",
+        "156: \t[CHIP_TYPE_SIA8102]  = \"sia8102\",",
+        "157: \t[CHIP_TYPE_SIA8159]  = \"sia8159\",",
+        "158: \t[CHIP_TYPE_SIA8159A] = \"sia8159a\",",
+        "159: \t[CHIP_TYPE_SIA81X9]  = \"sia81x9\",",
+        "160: \t[CHIP_TYPE_SIA8152X] = \"sia8152x\",",
+        "161: \t[CHIP_TYPE_SIA815T]  = \"sia815T\",",
+        "162: \t[CHIP_TYPE_SIA9195]  = \"sia9195\",",
+        "163: \t[CHIP_TYPE_SIA9196]  = \"sia9196\",",
+        "164: \t[CHIP_TYPE_SIA9175]  = \"sia9175\"",
+        "194: \tif (si_pa->chip_type == CHIP_TYPE_SIA9196) {",
+        "631: #ifndef SIA91XX_TYPE",
+        "768: #ifdef SIA91XX_TYPE",
+        "769: \t\tif ((SIA91XX_ENABLE_LEVEL == gpio_get_value(si_pa->rst_pin))",
+        "773: \t\tif (si_pa->chip_type == CHIP_TYPE_SIA815T ||",
+        "774: \t\t\t\t\tsi_pa->chip_type == CHIP_TYPE_SIA8159 ||",
+        "775: \t\t\t\t\tsi_pa->chip_type == CHIP_TYPE_SIA8159A) {",
+        "776: \t\t\tif ((SIA81XX_ENABLE_LEVEL == gpio_get_value(si_pa->rst_pin))",
+        "780: \t\t\tif (SIA81XX_ENABLE_LEVEL == gpio_get_value(si_pa->rst_pin))",
+        "798: \tif (CHIP_TYPE_SIA8101 == si_pa->chip_type",
+        "834: \t\t\tif (CHIP_TYPE_SIA8101 == si_pa->chip_type",
+        "846: #ifndef SIA91XX_TYPE",
+        "852: \t\t\tgpio_set_value(si_pa->rst_pin, SIA81XX_ENABLE_LEVEL);",
+        "856: \t\t\tif (CHIP_TYPE_SIA8109 == si_pa->chip_type ||",
+        "857: \t\t\t\tCHIP_TYPE_SIA81X9 == si_pa->chip_type)",
+        "866: \t\t\tif (CHIP_TYPE_SIA8101 == si_pa->chip_type",
+        "900: \t\t\tgpio_set_value(si_pa->rst_pin, SIA81XX_DISABLE_LEVEL);",
+        "928: \tif (si_pa->chip_type == CHIP_TYPE_SIA9195) {",
+        "929: \t\tpr_info(\"[ info]SIA9195 no mode set\\n\");",
+        "1012: \tif (si_pa->chip_type == CHIP_TYPE_SIA9195 ||",
+        "1013: \t\tsi_pa->chip_type == CHIP_TYPE_SIA9175 ||",
+        "1014: \t\tsi_pa->chip_type == CHIP_TYPE_SIA9196) {",
+        "1021: \tcase CHIP_TYPE_SIA8109:",
+        "1025: \tcase CHIP_TYPE_SIA8100X:",
+        "1390: #ifdef SIA91XX_TYPE",
+        "1514: \t\t\tif(CHIP_TYPE_SIA8152 == sia81xx->chip_type) {",
+        "1578: \t\t\tif (CHIP_TYPE_SIA8152 == sia81xx->chip_type) {",
+        "1588: \t\t\t} else if (CHIP_TYPE_SIA8109 == sia81xx->chip_type) {",
+        "1654: \tsia81xx_pa_enable_by_scene(enable, mode, SIA81XX_CHANNEL_L);",
+        "1659: \tsia81xx_pa_enable_by_scene(enable, mode, SIA81XX_CHANNEL_R);",
+        "1743: #ifdef SIA91XX_TYPE",
+        "1759: \t\t\t.rates = SIA91XX_RATES,",
+        "1760: \t\t\t.formats = SIA91XX_FORMATS,",
+        "1766: \t\t\t .rates = SIA91XX_RATES,",
+        "1767: \t\t\t .formats = SIA91XX_FORMATS,",
+        "1825: #ifdef SIA91XX_TYPE",
+        "1842: #ifdef SIA91XX_TYPE",
+        "2111: /* CHIP_TYPE_SIA81X9 */",
+        "2113: \tCHIP_TYPE_SIA815T,",
+        "2114: \tCHIP_TYPE_SIA8159,",
+        "2115: \tCHIP_TYPE_SIA8159A,",
+        "2116: \tCHIP_TYPE_SIA8109",
+        "2119: /* CHIP_TYPE_SIA8152X */",
+        "2121: \tCHIP_TYPE_SIA8152S,\t// first chip reg range should cover all other chips",
+        "2122: \tCHIP_TYPE_SIA8152",
+        "2128: \t\tCHIP_TYPE_SIA81X9,",
+        "2132: \t\tCHIP_TYPE_SIA8152X,",
+        "2170: \tsipa_set_rst(si_pa, SIA81XX_ENABLE_LEVEL);",
+        "2180: \tsipa_set_rst(si_pa, SIA81XX_DISABLE_LEVEL);",
+        "2194: \t\t\tsipa_set_rst(si_pa, SIA81XX_ENABLE_LEVEL);",
+        "2205: \t\t\tsipa_set_rst(si_pa, SIA81XX_DISABLE_LEVEL);",
+        "2249: #ifndef SIA91XX_TYPE",
+        "2270: \t\tgpio_set_value(sia81xx->rst_pin, SIA81XX_ENABLE_LEVEL);",
+        "2275: \t\tgpio_set_value(sia81xx->rst_pin, SIA81XX_DISABLE_LEVEL);",
+        "2280: \t\tgpio_set_value(sia81xx->rst_pin, SIA81XX_ENABLE_LEVEL);",
+        "2291: \tgpio_set_value(sia81xx->rst_pin, SIA81XX_DISABLE_LEVEL);",
+        "2313: #ifdef SIA91XX_TYPE",
+        "2387: \tif (CHIP_TYPE_SIA8101 == si_pa->chip_type",
+        "2455: \tif (CHIP_TYPE_SIA8100X != si_pa->chip_type) {",
+        "2460: #ifdef SIA91XX_TYPE",
+        "2497: EXPORT_SYMBOL(sipa_i2c_probe);",
+        "2525: EXPORT_SYMBOL(sipa_i2c_remove);",
+        "2623: #ifdef SIA91XX_TYPE",
+        "2704: #ifdef SIA91XX_TYPE",
+        "2788: #ifdef SIA91XX_TYPE",
+        "2801: \t\tgpio_direction_output(si_pa->rst_pin, SIA81XX_DISABLE_LEVEL);",
+        "2803: #ifdef SIA91XX_TYPE",
+        "2805: \t\t\tdevm_gpio_request_one(&pdev->dev, si_pa->irq_pin, GPIOF_DIR_IN, \"SIA91XX_INT\");",
+        "2811: #ifndef SIA91XX_TYPE",
+        "2847: \tif (CHIP_TYPE_SIA8100X == si_pa->chip_type ||",
+        "2849: \t    CHIP_TYPE_SIA8102 == si_pa->chip_type) {",
+        "3075: MODULE_DESCRIPTION(\"SI-IN SIA81xx ASoC driver\");"
+      ]
+    }
+  ]
+}

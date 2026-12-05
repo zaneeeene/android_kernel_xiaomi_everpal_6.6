@@ -1,0 +1,58 @@
+[
+  {
+    "repository": "Xiaomi-MT6833/kernel_xiaomi_evergo",
+    "revision": "b11b1d0b968ed95f2495e568b6c098bf92dcb18d",
+    "path": "drivers/spi/spi-mt65xx.c",
+    "git_blob": "b80843c5914af63744391d4eb23a1ccc14c41795",
+    "bytes": 30442
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/spi/spi-mt65xx.c",
+    "git_blob": "d696a61028d53edbb90af0c9d561c6b96cddc888",
+    "bytes": 59073
+  },
+  {
+    "repository": "aosp-mirror/kernel_common",
+    "revision": "82cb5c6a92bfc730cbdb7332932cdea00cfe3da3",
+    "path": "drivers/spi/spi-mt65xx.c",
+    "git_blob": "ea8e38bfa174696fd72c47d3c074dfe8a7f77419",
+    "bytes": 38594
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/include/linux/platform_data/spi-mt65xx.h",
+    "git_blob": "8aab232601fe6500cd5b06cb937cf71d81d481c3",
+    "bytes": 467
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/spi/Makefile",
+    "git_blob": "4e0bba2d3c9316d609e4db6d24d4762f90ede388",
+    "bytes": 186
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/spi/Kconfig",
+    "git_blob": "c98523cf109e0eaecaca3beb7ea4062b7aaacb61",
+    "bytes": 417
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_notify.h",
+    "git_blob": "7d33487a9b7156215335bbb1ead26e2376498954",
+    "bytes": 1150
+  },
+  {
+    "repository": "SantiPT007/kernel_xiaomi_mt6833",
+    "revision": "7c0fc6f3b7e43c5672aa615edd4467b452a9f0d6",
+    "path": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mtk_disp_notify.c",
+    "git_blob": "68bd4f32c0ce5edcdc02a67d67a2d07454350b48",
+    "bytes": 2371
+  }
+]

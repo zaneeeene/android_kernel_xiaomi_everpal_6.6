@@ -1,0 +1,132 @@
+{
+  "run": 46550901160,
+  "orchestration": "04bb23a82e506889a2cd942c689c147d2471b446",
+  "phase_results": {
+    "everpal_coverage": 1,
+    "kernel_image_and_core_modules": 0,
+    "device_modules": 0,
+    "image_present": true
+  },
+  "diagnostic_mode": {
+    "oppo_project_provider_diagnostic": true,
+    "everpal_policy_validated": false,
+    "packaging_or_loading_validated": false
+  },
+  "unresolved_references": [],
+  "symbols": [],
+  "reference_count": 0,
+  "section_warnings": 0,
+  "resolved_since_previous_run": [
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mt6379-chg.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mtk_battery_manager.ko"
+    },
+    {
+      "symbol": "get_project",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko"
+    },
+    {
+      "symbol": "get_project",
+      "module": "kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko"
+    },
+    {
+      "symbol": "get_PCB_Version",
+      "module": "kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/input/keyboard/mtk-kpd.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mediatek-drm.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/eccci/ccci_md_all.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/flashlight/flashlight.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/imgsensor_isp6s_mon.ko"
+    },
+    {
+      "symbol": "get_PCB_Version",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/imgsensor/src/mt6853/imgsensor_isp6s_mon.ko"
+    },
+    {
+      "symbol": "get_eng_version",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/thermal/thermal_monitor.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/wl2868c.ko"
+    },
+    {
+      "symbol": "get_PCB_Version",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/wl2868c.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/fan53870.ko"
+    },
+    {
+      "symbol": "is_project",
+      "module": "kernel_device_modules-6.6/drivers/misc/mediatek/pmic_ldo_set/DIO8018.ko"
+    }
+  ],
+  "linked_device_module_count": 666,
+  "linked_provider_modules": [
+    "kernel_device_modules-6.6/drivers/soc/oplus/boot/cmdline_parser/oplusboot.ko",
+    "kernel_device_modules-6.6/drivers/soc/oplus/boot/cmdline_parser/buildvariant.ko",
+    "kernel_device_modules-6.6/drivers/soc/oplus/boot/oplus_projectinfo/oplus_bsp_boot_projectinfo.ko"
+  ],
+  "limitations": [
+    "Imported diagnostic configuration, not an everpal hardware build",
+    "OPPO project/revision/engineering-mode policy mapping remains unvalidated",
+    "Required coverage still has ten mismatches; no packaging, loading or boot validation"
+  ],
+  "configuration_changes": {
+    "CONFIG_OPLUS_FEATURE_BUILDVARIANT": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_OPLUS_FEATURE_OPLUSBOOT": {
+      "before": "n",
+      "after": "m"
+    },
+    "CONFIG_OPLUS_FEATURE_OPROJECT": {
+      "before": "n",
+      "after": "m"
+    }
+  },
+  "coverage_mismatch_count": 10,
+  "artifact_scope": {
+    "root_core_module_symvers": true,
+    "complete_device_module_symbol_table": false,
+    "complete_device_modules_order": false,
+    "linked_device_module_binaries": false
+  },
+  "actions_failed_step_log": {
+    "path": "../bsp-diagnostics-46550901160.log",
+    "sha256": "d18e0c4d52068311284c1d56c606197d1dabf37404f5e3678c352017850364ab"
+  },
+  "warning_inventory": "build-warnings.json",
+  "device_compiler_warning_line_count": 211,
+  "core_kconfig_warning_line_count": 37
+}

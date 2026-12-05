@@ -1,0 +1,13 @@
+4777:WARNING: modpost: kernel_device_modules-6.6/drivers/misc/oplus/oplus_gpio/oplus_gpio: section mismatch in reference: __UNIQUE_ID___addressable_cleanup_module384+0x0 (section: .exit.data) -> cleanup_module (section: .init.text)
+4778:ERROR: modpost: "get_eng_version" [kernel_device_modules-6.6/drivers/power/supply/mt6379-chg.ko] undefined!
+4779:ERROR: modpost: "get_eng_version" [kernel_device_modules-6.6/drivers/power/supply/mtk_battery_manager.ko] undefined!
+4780:ERROR: modpost: "get_project" [kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.ko] undefined!
+4781:ERROR: modpost: "get_eng_version" [kernel_device_modules-6.6/drivers/power/supply/mt6359p_battery.ko] undefined!
+4782:ERROR: modpost: "get_eng_version" [kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko] undefined!
+4783:ERROR: modpost: "get_project" [kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko] undefined!
+4784:ERROR: modpost: "get_PCB_Version" [kernel_device_modules-6.6/drivers/power/oplus/v1/oplus_chg.ko] undefined!
+4785:ERROR: modpost: "get_eng_version" [kernel_device_modules-6.6/drivers/input/keyboard/mtk-kpd.ko] undefined!
+4786:ERROR: modpost: "get_eng_version" [kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/mediatek-drm.ko] undefined!
+4787:ERROR: modpost: "is_project" [kernel_device_modules-6.6/drivers/misc/mediatek/eccci/ccci_md_all.ko] undefined!
+4788:ERROR: modpost: Section mismatches detected.
+4790:WARNING: modpost: suppressed 10 unresolved symbol warnings because there were too many)

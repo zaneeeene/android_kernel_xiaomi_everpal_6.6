@@ -1,0 +1,1 @@
+BSP DIAGNOSTIC ONLY: no everpal boot validation; GPU and connectivity integration still required.
