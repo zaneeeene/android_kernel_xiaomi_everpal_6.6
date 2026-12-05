@@ -16,7 +16,13 @@ prepare_only=${BSP_PREPARE_ONLY:-0}
 [[ $prepare_only == 0 || $prepare_only == 1 ]] || exit 2
 k16a=${BSP_K16A_DIAGNOSTIC:-0}
 [[ $k16a == 0 || $k16a == 1 ]] || exit 2
+battery_auth=${BSP_DS28E16_DIAGNOSTIC:-0}
+[[ $battery_auth == 0 || $battery_auth == 1 ]] || exit 2
 fragments=("$root/configs/mt6833-diagnostic.config")
+if [[ $battery_auth == 1 ]]; then
+    python3 "$root/scripts/integrate-ds28e16-overlay.py" "$kernel" > "$out/ds28e16-overlay.json"
+    fragments+=("$root/configs/ds28e16-diagnostic.config")
+fi
 if [[ $project_provider == 1 ]]; then
     fragments+=("$root/configs/mt6833-project-provider-diagnostic.config")
 fi
@@ -68,6 +74,16 @@ for name in ('DRM_PANEL_K16A_36_02_0A_VDO', 'DRM_PANEL_K16A_42_02_0B_VDO',
     if 'CONFIG_' + name + '=m' not in lines:
         raise SystemExit('Required genuine K16A/provider selection did not resolve: ' + name)
 PY
+fi
+if [[ $battery_auth == 1 ]]; then
+    python3 - "$out/resolved.config" <<'PYCONFIG'
+from pathlib import Path
+import sys
+lines = set(Path(sys.argv[1]).read_text().splitlines())
+for symbol in ('ONEWIRE_GPIO', 'BATT_VERIFY_BY_DS28E16'):
+    if 'CONFIG_' + symbol + '=y' not in lines:
+        raise SystemExit('Required battery selection did not resolve: ' + symbol)
+PYCONFIG
 fi
 if [[ $project_provider == 1 ]]; then
     python3 - "$out/resolved.config" <<'PY'
