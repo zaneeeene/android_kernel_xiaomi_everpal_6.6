@@ -17,3 +17,8 @@ resources; multi-command authentication transactions are not yet serialized as
 a whole. Complete power-supply ABI mapping, target Kbuild and board DT are also
 unfinished. Host tests are not a kernel build or hardware validation; this is
 not validated for loading or use on a device.
+
+The diagnostic integration and crypto continuation are documented in
+`docs/DS28E16.md`. The actual SHA3/HMAC checks now cover digest output bounds,
+negative lengths, independent expected values and reduced stack usage. This
+does not resolve the MMIO, whole-transaction locking or power-supply ABI gaps.

@@ -97,34 +97,18 @@ unsigned char mi_page1_data[16] = {0x00};
 unsigned char mi_counter[16] = {0x00};
 int mi_auth_result = 0x00;
 
-static void set_sched_affinity_to_current(void)
+/* Keep timing loops on one CPU without changing the caller's allowed mask
+ * or calling a sleeping affinity operation with preemption disabled. Nested
+ * retry helpers are supported by the scheduler's migration-disable counter.
+ */
+static void ds28e16_pin_cpu(void)
 {
-    long ret;
-    int current_cpu;
-
-    preempt_disable();
-    current_cpu = smp_processor_id();
-    ret = sched_setaffinity(CURRENT_DS28E16_TASK, cpumask_of(current_cpu));
-    preempt_enable();
-    if(ret) {
-        pr_info("Setting cpu affinity to current cpu failed(%ld) in %s.\n", ret, __func__);
-    } else {
-        pr_info("Setting cpu affinity to current cpu(%d) in %s.\n", current_cpu, __func__);
-    }
+	migrate_disable();
 }
 
-static void set_sched_affinity_to_all(void)
+static void ds28e16_unpin_cpu(void)
 {
-    long ret;
-    cpumask_t dstp;
-
-    cpumask_setall(&dstp);
-    ret = sched_setaffinity(CURRENT_DS28E16_TASK, &dstp);
-    if(ret) {
-        pr_info("Setting cpu affinity to all valid cpus failed(%ld) in %s.\n", ret, __func__);
-    } else {
-        pr_info("Setting cpu affinity to all valid cpus in %s.\n", __func__);
-    }
+	migrate_enable();
 }
 
 unsigned char crc_low_first(unsigned char *ptr, unsigned char len)
@@ -944,7 +928,8 @@ unsigned char *Challenge, unsigned char *Secret_Seeds, unsigned char *S_Secret)
 	msg_len += 2;
 
 	// calculate the MAC
-	sha3_256_hmac(S_Secret, 32, MAC_Computer_Datainput, msg_len, CAL_MAC);
+	if (!sha3_256_hmac(S_Secret, 32, MAC_Computer_Datainput, msg_len, CAL_MAC))
+		return ERROR_COMPUTE_MAC;
 
 	ds_dbg("host data:\n");
 	ds_dbg("%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x",
@@ -1014,17 +999,17 @@ static int ds28el16_Read_RomID_retry(unsigned char *RomID)
 	int i;
 	unsigned char data[50];
 
-	set_sched_affinity_to_current();
+	ds28e16_pin_cpu();
 	for (i = 0; i < GET_ROM_ID_RETRY; i++) {
 		ds_info("read rom id communication start %d...\n", i);
 		if (DS28E16_cmd_readStatus(data) == DS_TRUE) {
 			if (Read_RomID(RomID) == DS_TRUE) {
-				set_sched_affinity_to_all();
+				ds28e16_unpin_cpu();
 				return DS_TRUE;
 			}
 		}
 	}
-	set_sched_affinity_to_all();
+	ds28e16_unpin_cpu();
 	return DS_FALSE;
 }
 
@@ -1032,16 +1017,16 @@ static int ds28el16_get_page_status_retry(unsigned char *data)
 {
 	int i;
 
-	set_sched_affinity_to_current();
+	ds28e16_pin_cpu();
 	for (i = 0; i < GET_BLOCK_STATUS_RETRY; i++) {
 		ds_info("read page status communication start... %d\n", i);
 
 		if (DS28E16_cmd_readStatus(data) == DS_TRUE) {
-			set_sched_affinity_to_all();
+			ds28e16_unpin_cpu();
 			return DS_TRUE;
 		}
 	}
-	set_sched_affinity_to_all();
+	ds28e16_unpin_cpu();
 
 	return DS_FALSE;
 }
@@ -1070,12 +1055,12 @@ static int ds28el16_get_page_data_retry(int page, unsigned char *data)
 	if (page >= MAX_PAGENUM)
 		return DS_FALSE;
 */
-	set_sched_affinity_to_current();
+	ds28e16_pin_cpu();
 	for (i = 0; i < GET_USER_MEMORY_RETRY; i++) {
 		ds_info("read page data communication start... %d\n", i);
 
 		if (DS28E16_cmd_readMemory(page, data) == DS_TRUE) {
-			set_sched_affinity_to_all();
+			ds28e16_unpin_cpu();
 			ds_dbg("page number is %d\n", page);
 			ds_dbg("page data:\n");
 			ds_dbg("%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x",
@@ -1092,7 +1077,7 @@ static int ds28el16_get_page_data_retry(int page, unsigned char *data)
 			mi_page0_data[12], mi_page0_data[13], mi_page0_data[14], mi_page0_data[15]);
 			ds_dbg("flag_mi_page1_data is %d\n", flag_mi_page1_data);
 			ds_dbg("mi_page1_data data:\n");
-			ds_dbg("%%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x",
+			ds_dbg("%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x",
 			mi_page1_data[0], mi_page1_data[1], mi_page1_data[2], mi_page1_data[3],
 			mi_page1_data[4], mi_page1_data[5], mi_page1_data[6], mi_page1_data[7],
 			mi_page1_data[8], mi_page1_data[9], mi_page1_data[10], mi_page1_data[11],
@@ -1101,7 +1086,7 @@ static int ds28el16_get_page_data_retry(int page, unsigned char *data)
 			return DS_TRUE;
 		}
 	}
-	set_sched_affinity_to_all();
+	ds28e16_unpin_cpu();
 
 	return DS_FALSE;
 }
@@ -1153,18 +1138,18 @@ static int ds28el16_do_authentication(struct ds28e16_data *data)
         return result;
 	}
 
-	set_sched_affinity_to_current();
+	ds28e16_pin_cpu();
 	for (i = 0; i < GET_VERIFY_RETRY; i++) {
 		result = AuthenticateDS28E16(auth_ANON, auth_BDCONST, 0,
 			pagenumber, challenge, session_seed, S_secret);
 		if (result == DS_TRUE) {
 			data->batt_verified = 1;
-			set_sched_affinity_to_all();
+			ds28e16_unpin_cpu();
 			ds_log("%s battery verify ok[%d]", __func__, result);
 			return result;
 		}
 	}
-	set_sched_affinity_to_all();
+	ds28e16_unpin_cpu();
 
 	if (result != DS_TRUE) {
 		data->batt_verified = 0;

@@ -58,51 +58,49 @@
 /// TRUE - command successful @n
 /// FALSE - command failed
 ///
-int sha3_256_hmac(unsigned char *key, int key_len, unsigned char *message, int msg_len, unsigned char *mac)
+int sha3_256_hmac(unsigned char *key, int key_len, unsigned char *message,
+		  int msg_len, unsigned char *mac)
 {
-	int i;
-	unsigned char thash[256];
-	unsigned char tmac[256];
-	unsigned char cat_input_thash[1024];
-	unsigned char cat_input_final[1024];
+	ucl_sha3_ctx_t ctx;
+	unsigned char pad[136];
+	unsigned char inner[32];
+	unsigned char result[32];
+	int i, ret = 0;
 
-	int blocksize = 136;
-	int hashsize = 32;
-	unsigned char opad[136];
-	unsigned char ipad[136];
-
-	memset(opad, 0x5C, blocksize);
-	memset(ipad, 0x36, blocksize);
-
-	//  Check to see if key is larger then blocksize
-	if (key_len > blocksize)
-		return 0;  // Not supported
-
-	// check for blocks too big
-	if (msg_len > 512)
+	/* Preserve the stock supported domain; reject signed lengths before any
+	 * conversion to size_t. Never publish a partial digest on failure.
+	 */
+	if (!key || !message || !mac || key_len < 0 || key_len > 136 ||
+	    msg_len < 0 || msg_len > 512)
 		return 0;
 
-	// Loop through bytes of ipad/opad and XOR with key
-	for (i = 0; i < key_len; i++) {
-		// XOR ipad with key
-		ipad[i] ^= key[i];
-		// XOR opad with key
-		opad[i] ^= key[i];
-	}
+	memset(pad, 0x36, sizeof(pad));
+	for (i = 0; i < key_len; i++)
+		pad[i] ^= key[i];
 
-	// thash = hash(ipad || message)
-	memcpy(cat_input_thash, ipad, blocksize);
-	memcpy(&cat_input_thash[blocksize], message, msg_len);
+	/* Stream both hashes instead of putting two 1-KiB concatenations and
+	 * two oversized digests on the kernel stack.
+	 */
+	if (ucl_sha3_256_init(&ctx) ||
+	    ucl_sha3_core(&ctx, pad, sizeof(pad)) ||
+	    ucl_sha3_core(&ctx, message, msg_len) ||
+	    ucl_sha3_finish(inner, &ctx))
+		goto out;
 
-	ucl_sha3_256(thash, cat_input_thash, blocksize + msg_len);
+	for (i = 0; i < 136; i++)
+		pad[i] ^= 0x36 ^ 0x5c;
+	if (ucl_sha3_256_init(&ctx) ||
+	    ucl_sha3_core(&ctx, pad, sizeof(pad)) ||
+	    ucl_sha3_core(&ctx, inner, sizeof(inner)) ||
+	    ucl_sha3_finish(result, &ctx))
+		goto out;
 
-	// return hash(opad || thash)
-	memcpy(cat_input_final, opad, blocksize);
-	memcpy(&cat_input_final[blocksize], thash, hashsize);
-
-	ucl_sha3_256(tmac, cat_input_final, blocksize + hashsize);
-
-	memcpy(mac, tmac, hashsize);
-
-	return 1;
+	memcpy(mac, result, sizeof(result));
+	ret = 1;
+out:
+	memzero_explicit(&ctx, sizeof(ctx));
+	memzero_explicit(pad, sizeof(pad));
+	memzero_explicit(inner, sizeof(inner));
+	memzero_explicit(result, sizeof(result));
+	return ret;
 }

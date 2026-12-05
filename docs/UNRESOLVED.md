@@ -3,6 +3,17 @@
 No task in this document is a decision to abandon a driver. Nothing has been
 declared impossible. No flashable everpal 6.6 kernel is available yet.
 
+## DS28E16 continuation (2026-12-05)
+
+The dedicated battery BSP workflow now stages the real built-in authentication
+and GPIO53 drivers with the matched power-supply patch and checks the linked
+ARM64 kernel. Initial run 47466425878 is in progress. The crypto continuation
+fixes the inherited 200-byte SHA3 output overrun and unsafe HMAC lengths/stack
+usage; independent host digest checks pass. Native validation is pending.
+[DS28E16.md](DS28E16.md) records the incomplete raw-data property callbacks,
+transaction/global-state locking, MMIO ownership, affinity helper, profile
+refresh and runtime requirements. No required driver is dropped or stubbed.
+
 ## BUILD-001: build validation
 
 The ACK baseline build is separate from the MT6833 BSP build. The imported

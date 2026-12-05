@@ -171,7 +171,7 @@ int  ucl_sha3_512_init(ucl_sha3_ctx_t *ctx)
 
 int ucl_sha3_core(ucl_sha3_ctx_t *ctx, const unsigned char *bufIn, unsigned int len)
 {
-	unsigned int old_tail = (8 - ctx->byteIndex) & 7;
+	unsigned int old_tail;
 	size_t words;
 	int tail;
 	size_t i;
@@ -181,6 +181,7 @@ int ucl_sha3_core(ucl_sha3_ctx_t *ctx, const unsigned char *bufIn, unsigned int 
 		return UCL_INVALID_INPUT;
 	if (bufIn == NULL)
 		return UCL_INVALID_INPUT;
+	old_tail = (8 - ctx->byteIndex) & 7;
 	if (len < old_tail) {
 		while (len--)
 			ctx->saved |= (unsigned long long) (*(buf++)) << ((ctx->byteIndex++) * 8);
@@ -229,15 +230,15 @@ int ucl_sha3_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx)
 {
 	int i;
 
-	// SHA3 version
-	ctx->s[ctx->wordIndex] ^= (ctx->saved ^ ((unsigned long long) ((unsigned long long) (0x02 | (1 << 2)) << ((ctx->byteIndex) * 8))));
-	ctx->s[(int)SHA3_SPONGE_WORDS - ctx->capacityWords - 1] ^= (unsigned long long)0x8000000000000000UL;
-	kcf(ctx->s);
-
 	if (digest == NULL)
 		return UCL_INVALID_OUTPUT;
 	if (ctx == NULL)
 		return UCL_INVALID_INPUT;
+
+	// SHA3 version
+	ctx->s[ctx->wordIndex] ^= (ctx->saved ^ ((unsigned long long) ((unsigned long long) (0x02 | (1 << 2)) << ((ctx->byteIndex) * 8))));
+	ctx->s[(int)SHA3_SPONGE_WORDS - ctx->capacityWords - 1] ^= (unsigned long long)0x8000000000000000UL;
+	kcf(ctx->s);
 
 	for (i = 0; i < (int)SHA3_SPONGE_WORDS; i++) {
 		const unsigned int t1 = (unsigned int) ctx->s[i];
@@ -253,7 +254,8 @@ int ucl_sha3_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx)
 		ctx->sb[i * 8 + 7] = (unsigned char) (t2 >> 24);
 	}
 
-	for (i = 0; i < (int)SHA3_SPONGE_WORDS * 8; i++)
+	/* SHA3 output is half the capacity, not the full 200-byte state. */
+	for (i = 0; i < ctx->capacityWords * 4; i++)
 		digest[i] = ctx->sb[i];
 
 	return UCL_OK;

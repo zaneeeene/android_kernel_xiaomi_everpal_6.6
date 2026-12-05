@@ -595,5 +595,39 @@ class DS28E16LifetimeChecks(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class DS28E16BuildIntegrationTests(unittest.TestCase):
+    def test_overlay_applies_to_real_bsp_and_selects_all_four_builtin_objects(self):
+        evidence = ROOT / 'evidence/ds28e16-source-audit'
+        metadata = json.loads((evidence / 'bsp-sources.json').read_text())
+        with tempfile.TemporaryDirectory(prefix='everpal-battery-integration-') as temporary:
+            tree = Path(temporary)
+            for item in metadata['sources']:
+                target = tree / item['path']
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(evidence / item['local'], target)
+            script = ROOT / 'scripts/integrate-ds28e16-overlay.py'
+            run = subprocess.run(['python3', '-B', str(script), str(tree)],
+                                 capture_output=True, text=True, timeout=10)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            manifest = json.loads(run.stdout)
+            self.assertFalse(manifest['hardware_validated'])
+            parent = tree / 'drivers/misc'
+            self.assertIn('source "drivers/misc/maxim-everpal/Kconfig"',
+                          (parent / 'Kconfig').read_text())
+            self.assertIn('maxim-everpal/', (parent / 'Makefile').read_text())
+            build = parent / 'maxim-everpal/Makefile'
+            result = subprocess.run([
+                'make', '--no-print-directory', '-f', str(build), '-f', '-',
+                'CONFIG_ONEWIRE_GPIO=y', 'CONFIG_BATT_VERIFY_BY_DS28E16=y', 'check'
+            ], input='check:\n\t@echo $(obj-y)\n', capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(set(result.stdout.split()), {
+                'onewire_gpio.o', 'ds28e16.o', 'sha384_software.o', 'ucl_sha3.o'})
+            # A second staging attempt must fail rather than double-patch a tree.
+            repeat = subprocess.run(['python3', '-B', str(script), str(tree)],
+                                    capture_output=True, text=True, timeout=10)
+            self.assertNotEqual(repeat.returncode, 0)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
