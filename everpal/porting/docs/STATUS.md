@@ -1,5 +1,24 @@
 # Verified progress and next actions
 
+## Repository consolidation (2026-12-05)
+
+Development is consolidated in `android_kernel_xiaomi_everpal_6.6` on its default
+`everpal-6.6` branch. Merge `15a90ad22a46ca866ad8aa2b9e0e7b3d633951a1` retains the
+previous default, K16A/BSP integration and independent tooling histories.
+The complete 1245-file porting snapshot is imported unchanged at
+`everpal/porting/`; all 41 additional merge entries were verified by Git blob or
+tree identity. Root workflows use the local tooling. The old import workflows
+are archived under `everpal/legacy-ci/` and the nested historical snapshot.
+
+[Host run 47470620176](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/47470620176)
+passes all relocated host checks, including 214 unittest cases across 36 suites.
+[Integrated BSP run 47470698817](https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/actions/runs/47470698817)
+is in progress against the actual merged kernel tree. Earlier pinned-source
+battery run 47468460048 is also still running. No native result is claimed yet.
+Use [REPOSITORY.md](REPOSITORY.md) for the combined build command. Historical
+links and checkpoint descriptions below retain their original source scope.
+
+
 ## Source authority
 
 Use SantiPT007/kernel_xiaomi_mt6833, `camellia-6.6` at

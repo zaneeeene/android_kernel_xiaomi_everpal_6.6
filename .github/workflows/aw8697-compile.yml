@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - drivers/aw8697/**
+      - everpal/porting/drivers/aw8697/**
+      - drivers/input/misc/aw8697-everpal/**
       - .github/workflows/aw8697-compile.yml
 permissions:
   contents: read

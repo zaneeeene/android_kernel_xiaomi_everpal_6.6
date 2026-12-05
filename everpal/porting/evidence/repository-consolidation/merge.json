@@ -1,0 +1,61 @@
+{
+  "previous_default": "3850cc6e78c31feb6e797b462175322639b0ee9a",
+  "kernel_integration": "d93791710b74490e67fc9eeef000a800e0ad09d6",
+  "porting_source": "14b308020c39290434bd1e0622fa52e0548602a3",
+  "porting_tree": "10bde7f737ebe2d1d8ded8a533da1ebeb99944f3",
+  "import_prefix": "everpal/porting",
+  "active_battery_files_sha256": {
+    "drivers/misc/Kconfig": "85bd299b22cbe80ffcef58ed759e8aea72df5f1ae7fc629a4d98296fc437757a",
+    "drivers/misc/Makefile": "c54ae04e1046ff06b91a6514990a4f1005b3e4abcde8d76f62af275d1e319709",
+    "drivers/misc/maxim-everpal/Kconfig": "0417f9e51a24693468e5579b7fa017a0c96c3cd6cd570ccb8df8863937136fe7",
+    "drivers/misc/maxim-everpal/Makefile": "b35294ca381a9746ee93aa41220407dc61a3a36e1c644d3db7dafb33f3814090",
+    "drivers/misc/maxim-everpal/README.md": "74f1b1724922ba861546c647d2a049a9ca4aa4f396d7bad1e0e0104deaf2af1d",
+    "drivers/misc/maxim-everpal/ds28e16.c": "1cc5cf5cd57cbb2b5bc8b1858a20e8a5c483a61d85db2065223b855d61dd6bef",
+    "drivers/misc/maxim-everpal/ds28e16.h": "57ba422da3b34d9fe8668aeeca4964515265c6c6bb7563764b0245a1d0be4e58",
+    "drivers/misc/maxim-everpal/onewire_gpio.c": "bd8e6b1c02a248c50e7de1afce8275f7fd1bce626454a8cf2520dd985ba6b79d",
+    "drivers/misc/maxim-everpal/onewire_gpio.h": "3fb031a491344b24556684817d23b5fbb4f199b2f2467af7d7c1313e8c04211f",
+    "drivers/misc/maxim-everpal/sha384_software.c": "e3dcf4eb543255995908f3bebdd8d59e5cabbce2e1e815210b63f07aa04e01d3",
+    "drivers/misc/maxim-everpal/sha384_software.h": "2161ee079017feed9f213879abd42ba6051b904f26c6bd4dc4688f2be3147706",
+    "drivers/misc/maxim-everpal/ucl_hash.h": "01c6c8e6504ad54a2df27f783f98ce51c3112eb04c736f7c5d5f3db8c517e411",
+    "drivers/misc/maxim-everpal/ucl_retdefs.h": "e62821c83468a9556cee36edd6f9d7f63a8317b605c5e36df65a7fe4a4bdbe3e",
+    "drivers/misc/maxim-everpal/ucl_sha3.c": "89f535775d376bc2d31b77709c66e1101117aa21bfd702be4f8204e1df3b6aa0",
+    "drivers/misc/maxim-everpal/ucl_sha3.h": "965f413dbf6ace11329bd64847671a6a50ef2a8bc0c99ed88562f8c31169030d",
+    "drivers/power/supply/power_supply_core.c": "aeb7c1e55ef37b96e495851c6d6d13537007cc5c706c679cde5254b930de624c",
+    "drivers/power/supply/power_supply_sysfs.c": "f9d26515e56964d05d5a99455b407d81b8e14f570f38cc338f8562f63f6f80a8",
+    "include/linux/power_supply.h": "9450f8273edd487c01aa22d3b48f9820e6e5ed05082e1cc306008c1133cc4245",
+    "kernel_device_modules-6.6/drivers/power/supply/Makefile": "530518ea0c783b16a2ea5250422e019c93ff370e9251bd9f914e046e1f8566fa",
+    "kernel_device_modules-6.6/drivers/power/supply/mtk-battery-manager.c": "f982351efbfc2147f5f3165fc3177e53a131baba090b7139ddbaefedafa47a6f",
+    "kernel_device_modules-6.6/drivers/power/supply/mtk_battery.c": "36b22804cbd545e13aa583b8cad7b3c294193b9e5f038b335d964aacdc91dacf",
+    "kernel_device_modules-6.6/drivers/power/supply/mtk_battery.h": "94db8cee9fb36e5ec7ef0ab33d9f06e0d5e27363ac0b4595e001f51aa894239f"
+  },
+  "hardware_validated": false,
+  "source_repository_deleted": false,
+  "merge_commit": "15a90ad22a46ca866ad8aa2b9e0e7b3d633951a1",
+  "tree": "46ab4199f06c343dea843f1b55d2d1ecbe6d4b79",
+  "parents": [
+    {
+      "sha": "3850cc6e78c31feb6e797b462175322639b0ee9a",
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/commits/3850cc6e78c31feb6e797b462175322639b0ee9a",
+      "html_url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/commit/3850cc6e78c31feb6e797b462175322639b0ee9a"
+    },
+    {
+      "sha": "d93791710b74490e67fc9eeef000a800e0ad09d6",
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/commits/d93791710b74490e67fc9eeef000a800e0ad09d6",
+      "html_url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/commit/d93791710b74490e67fc9eeef000a800e0ad09d6"
+    },
+    {
+      "sha": "14b308020c39290434bd1e0622fa52e0548602a3",
+      "url": "https://api.github.com/repos/zaneeeene/android_kernel_xiaomi_everpal_6.6/git/commits/14b308020c39290434bd1e0622fa52e0548602a3",
+      "html_url": "https://github.com/zaneeeene/android_kernel_xiaomi_everpal_6.6/commit/14b308020c39290434bd1e0622fa52e0548602a3"
+    }
+  ],
+  "verified_entries": 41,
+  "published": true,
+  "host_validation": {
+    "run": 47470620176,
+    "conclusion": "success",
+    "unittest_suites": 36,
+    "unittest_cases": 214
+  },
+  "integrated_bsp_run": 47470698817
+}
