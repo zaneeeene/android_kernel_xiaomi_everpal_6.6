@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [everpal-6.6]
-    paths: ['everpal/porting/**', '.github/workflows/everpal-host.yml']
+    paths: ['everpal/porting/scripts/**', 'everpal/porting/drivers/**', 'everpal/porting/patches/**', 'everpal/porting/configs/**', '.github/workflows/everpal-host.yml']
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,8 @@ jobs:
         working-directory: everpal/porting
     steps:
       - uses: actions/checkout@v4
+      - name: Verify active driver sources match their attributed inputs
+        run: python3 -B scripts/check-integrated-sources.py
       - name: Check all porting host suites after relocation
         env:
           TMPDIR: ${{ runner.temp }}
